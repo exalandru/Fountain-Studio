@@ -3,7 +3,7 @@ ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 DIST := $(ROOT)/dist
 APP  := $(DIST)/Fountain Studio.app
 
-.PHONY: help app dmg test install run clean
+.PHONY: help app dmg test install run clean editor-demo editor-bench
 
 help:
 	@printf '%s\n' \
@@ -12,6 +12,8 @@ help:
 		'make test     Run the Swift test suites' \
 		'make install  Copy the app to /Applications (replaces the installed app!)' \
 		'make run      Build and open the app' \
+		'make editor-demo [FILE=path] [STATE=k=v,k=v]  Open the Step 3 editor test window (default: Tests/Fixtures/complet.fountain; never writes FILE)' \
+		'make editor-bench [FILE=path]  Release timings of the editor on a file (I5)' \
 		'make clean    Remove dist/ and the SwiftPM build directory'
 
 app:
@@ -29,8 +31,9 @@ app:
 dmg:
 	@echo "make dmg: TODO -- packaging arrives with step 10" >&2; exit 1
 
+# Guarded: a timeout or a runaway allocation kills swift test AND its test helpers.
 test:
-	cd "$(ROOT)" && swift test
+	cd "$(ROOT)" && scripts/swift-test-guarded.sh
 
 install: app
 	rm -rf "/Applications/Fountain Studio.app"
@@ -39,6 +42,17 @@ install: app
 
 run: app
 	open "$(APP)"
+
+FILE ?= $(ROOT)/Tests/Fixtures/complet.fountain
+STATE ?=
+
+editor-demo:
+	cd "$(ROOT)" && swift build -c release
+	cd "$(ROOT)" && exec "$$(swift build -c release --show-bin-path)/FountainStudioApp" --editor-demo "$(FILE)" $(if $(STATE),--demo-state "$(STATE)")
+
+editor-bench:
+	cd "$(ROOT)" && swift build -c release
+	cd "$(ROOT)" && "$$(swift build -c release --show-bin-path)/FountainStudioApp" --editor-bench "$(FILE)"
 
 clean:
 	rm -rf "$(DIST)" "$(ROOT)/.build"

@@ -1,0 +1,186 @@
+import FountainCore
+import Foundation
+
+/// What the view needs from Core's pagination, in terms of source lines. Pure and `Sendable`:
+/// computed off the main actor from a lexed + parsed document, applied on the main actor.
+///
+/// How a page break is rendered without touching the text (D5):
+///  * the text container is a plain rectangle; a sheet break is paragraph spacing: the line before
+///    the first line of the next sheet gets `paragraphSpacing` = the free rows of the sheet plus the
+///    gap between the sheets (which holds the `(MORE)` row of this sheet and the `NAME (CONT'D)` row of
+///    the next), so TextKit itself puts the line on the next sheet;
+///  * a paragraph that the paginator splits across two sheets is a `PagedFragment`: its lines that
+///    would fall in the gap are drawn on the next sheet, and the paragraph that holds the last line
+///    of the sheet gets the same spacing after it, so what follows starts where the text ends;
+///  * `(MORE)` / `NAME (CONT'D)` take a line in the paginator's count; the view draws the two marker
+///    lines in those reserved rows (they are not characters of the document);
+///  * the paginator measures lines in the same cells the typesetter does (`CellWidthProvider`).
+public struct PagePlan: Sendable, Equatable {
+    /// Pages the sheets are drawn for (title page included when there is one).
+    public var pageCount: Int = 1
+    /// Label drawn at the top right of each display page, nil when none (title page, page 1).
+    public var pageLabels: [String?] = [nil]
+    /// Source line index -> space in em that must precede that line (realised as `paragraphSpacing`
+    /// of the line before it): the free rows of a sheet plus the gap to the next one at a break.
+    public var lineSpacing: [Int: Double] = [:]
+    /// Per display page: the page ends with a `(MORE)` line / starts with a `(CONT'D)` line.
+    public var endsWithMore: [Bool] = [false]
+    public var startsWithContinued: [Bool] = [false]
+    /// `NAME (CONT'D)` text for pages starting with one.
+    public var continuedText: [Int: String] = [:]
+    /// Scene start lines (ascending) and their numbers as displayed.
+    public var sceneLines: [Int] = []
+    public var sceneNumbers: [String] = []
+    public var linesPerPage: Int = 54
+    /// Source lines of elements the paginator splits across two sheets (their paragraphs may
+    /// straddle a gap: they are laid out again whenever the plan changes).
+    public var splitLines: Set<Int> = []
+
+    public init() {}
+}
+
+/// Planner inputs that depend on what the editor displays.
+public struct PlanOptions: Sendable, Equatable {
+    public var format: PageFormat
+    public var showNotes: Bool
+    public var showSections: Bool
+    public var showSynopses: Bool
+
+    public init(format: PageFormat, showNotes: Bool, showSections: Bool, showSynopses: Bool) {
+        self.format = format
+        self.showNotes = showNotes
+        self.showSections = showSections
+        self.showSynopses = showSynopses
+    }
+}
+
+public func makePagePlan(document: LexDocument, hidden: [Bool], options: PlanOptions) -> PagePlan {
+    let screenplay = parseScreenplay(document)
+    let cells = CellWidthProvider.shared.function
+    let pagination = paginateScreenplay(
+        screenplay,
+        options: PaginationOptions(
+            format: options.format, includeSections: options.showSections,
+            includeSynopses: options.showSynopses, includeNotes: options.showNotes,
+            cellWidth: cells))
+    return makePagePlan(screenplay: screenplay, pagination: pagination, hidden: hidden, cellWidth: cells)
+}
+
+func makePagePlan(
+    screenplay: Screenplay, pagination: PaginationResult, hidden: [Bool], cellWidth: CellWidth? = nil
+) -> PagePlan {
+    var plan = PagePlan()
+    let lpp = pagination.linesPerPage
+    plan.linesPerPage = lpp
+    let elements = screenplay.elements
+    let pages = pagination.pages
+    let hasTitle = !screenplay.titlePage.fields.isEmpty
+    let offset = hasTitle ? 1 : 0
+    let total = pages.count + offset
+    plan.pageCount = total
+    plan.pageLabels = Array(repeating: nil, count: total)
+    plan.endsWithMore = Array(repeating: false, count: total)
+    plan.startsWithContinued = Array(repeating: false, count: total)
+    for (k, page) in pages.enumerated() where k > 0 { plan.pageLabels[k + offset] = page.number + "." }
+
+    for scene in screenplay.scenes {
+        plan.sceneLines.append(scene.line)
+        plan.sceneNumbers.append(scene.number)
+    }
+
+    // The space between the end of the text area of sheet `d` and the start of the next one, in em:
+    // the unused rows of the sheet's text area are not in it (the paginator's free lines are), the
+    // (MORE) row is, and so is the (CONT'D) row of the next sheet. A break at an element boundary or
+    // in the middle of an element is made of real paragraph spacing of this size: TextKit positions
+    // everything below from it (a position that only the drawing knew about, the lines below it
+    // were drawn on top of each other).
+    let metrics = EditorMetrics(format: pagination.format)
+    func gapEm(_ d: Int) -> Double {
+        let more = d < plan.endsWithMore.count && plan.endsWithMore[d]
+        let contd = d + 1 < plan.startsWithContinued.count && plan.startsWithContinued[d + 1]
+        return Double(metrics.stride / metrics.em) - Double(lpp) + (more ? 1 : 0) + (contd ? 1 : 0)
+    }
+
+    func displayed(_ from: Int, _ to: Int) -> Int {
+        var n = 0
+        var j = max(from, 0)
+        while j < to {
+            if j >= hidden.count || !hidden[j] { n += 1 }
+            j += 1
+        }
+        return n
+    }
+
+    /// Lines the sheet shows beyond the paginator's count: for each pair of consecutive elements,
+    /// the displayed lines between them (blank lines the author typed, a visible note, a page
+    /// break marker) minus the one blank line the paginator assumes. Subtracted from the free
+    /// lines so a break is not pushed further than the page really needs.
+    func drift(_ page: ScreenplayPage, isFirstSheetOfText: Bool = false) -> Int {
+        var total = 0
+        var previous: Int?
+        // Blank lines (or hidden-text remains) typed before the very first element are rows too.
+        if isFirstSheetOfText, let first = page.items.first(where: { $0.elementIndex != nil })?.elementIndex {
+            total += displayed(0, elements[first].line)
+        }
+        for item in page.items {
+            guard let e = item.elementIndex else { continue }
+            if let p = previous, p != e {
+                let end = elements[p].line + max(elements[p].lineCount, 1)
+                total += displayed(end, elements[e].line) - item.leadingLines
+            }
+            previous = e
+        }
+        return total
+    }
+
+    // Title page: its own sheet, the first page of text starts on the next one.
+    if hasTitle, let first = pages.first?.items.first(where: { $0.elementIndex != nil }),
+        let e = first.elementIndex
+    {
+        let line = elements[e].line
+        let n = displayed(0, line)
+        plan.lineSpacing[line] = max(0, Double(lpp - n) + gapEm(0))
+    }
+
+    if pages.count > 1 {
+        for k in 0..<(pages.count - 1) {
+            let current = pages[k]
+            let next = pages[k + 1]
+            let d = k + offset
+            plan.endsWithMore[d] = current.items.last?.kind == .more
+            guard let head = next.items.first else { continue }
+            if head.kind == .continued {
+                plan.startsWithContinued[d + 1] = true
+                plan.continuedText[d + 1] = head.text
+            }
+            let real = head.kind == .continued ? next.items.dropFirst().first : head
+            guard let fragment = real, let e = fragment.elementIndex else { continue }
+            // The sheet's last text continues into the next page: TextKit's flow does it.
+            if current.items.contains(where: { $0.elementIndex == e }) {
+                let el = elements[e]
+                for l in el.line..<(el.line + max(el.lineCount, 1)) { plan.splitLines.insert(l) }
+                // The gap goes after the paragraph (source line) that holds the last line of this sheet;
+                // if that line is the last of a paragraph the break is between two paragraphs.
+                // (An element can run over several sheets: count what the sheets up to this one hold.)
+                let onSheet = pages[0...k].reduce(0) { total, page in
+                    total + page.items.filter { $0.elementIndex == e }.reduce(0) { $0 + $1.lines.count }
+                }
+                var cumulative = 0
+                var paragraph = max(el.lineCount, 1) - 1
+                for (index, count) in wrappedLineCounts(el, cellWidth: cellWidth).enumerated() {
+                    cumulative += count
+                    if onSheet <= cumulative { paragraph = index; break }
+                }
+                plan.lineSpacing[el.line + paragraph + 1, default: 0] += gapEm(d)
+                continue
+            }
+            let lastElement = current.items.last(where: { $0.elementIndex != nil })?.elementIndex
+            let endLine = lastElement.map { elements[$0].line + max(elements[$0].lineCount, 1) } ?? 0
+            let line = elements[e].line
+            let between = displayed(endLine, line)
+            let free = lpp - current.usedLines - drift(current, isFirstSheetOfText: k == 0 && !hasTitle)
+            plan.lineSpacing[line] = max(0, Double(free - between) + gapEm(d))
+        }
+    }
+    return plan
+}

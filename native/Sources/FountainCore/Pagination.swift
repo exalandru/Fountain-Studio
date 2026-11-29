@@ -23,12 +23,17 @@ public enum PageFormat: String, Sendable, CaseIterable {
 }
 
 /// Column width of each element kind in 12 pt Courier; 61 for the kinds the table leaves out.
+///
+/// Q-width60 (owner decision D17, 2026-11-29, intentional divergence from the TS, which has 61 for
+/// these five): action, scene headings, centered text, sections and synopses print 60 characters
+/// wide (6 in at 10 characters per inch).
 func pageWidth(_ kind: ElementKind) -> Int {
     switch kind {
     case .character: return 38
     case .dialogue, .lyrics: return 35
     case .parenthetical: return 26
     case .transition: return 16
+    case .action, .sceneHeading, .centered, .section, .synopsis: return 60
     default: return 61
     }
 }
@@ -78,7 +83,7 @@ public func estimateElementLines(_ element: Element) -> Int {
         let length = line.unicodeScalars.count  // `Array.from(value).length`: code points
         wrapped += max(1, (length + width - 1) / width)
     }
-    let leading = [.dialogue, .parenthetical, .lyrics].contains(element.kind) ? 0 : 1
+    let leading = [.dialogue, .parenthetical].contains(element.kind) ? 0 : 1
     return wrapped + leading
 }
 
@@ -220,11 +225,14 @@ public struct PaginationOptions: Sendable {
     public var includeNotes: Bool
     /// Source lines (1-based) that must each open a page, in document order.
     public var lockedPageStarts: [Int]
+    /// Width of a grapheme in cells; nil = one cell each (see `CellWidth`).
+    public var cellWidth: CellWidth?
 
     public init(
         format: PageFormat = .a4, includeSections: Bool = false, includeSynopses: Bool = false,
-        includeNotes: Bool = false, lockedPageStarts: [Int] = []
+        includeNotes: Bool = false, lockedPageStarts: [Int] = [], cellWidth: CellWidth? = nil
     ) {
+        self.cellWidth = cellWidth
         self.format = format
         self.includeSections = includeSections
         self.includeSynopses = includeSynopses
@@ -233,45 +241,96 @@ public struct PaginationOptions: Sendable {
     }
 }
 
-/// `wrapLine`. The boundary is a UTF-16 index (`String.search`) that the TS then uses as a code
-/// point index (`Array.from(rest).slice`): replicated as is (see PARITY-QUIRKS).
-func wrapLine(_ line: String, width: Int) -> [String] {
-    // At least one byte per code point: a line of `width` bytes or fewer cannot be longer.
-    if line.utf8.count <= width { return [line] }
-    var rest = Array(line.unicodeScalars)
-    if rest.count <= width { return [line] }
+/// Width of one grapheme in Courier cells (a printed column is `pageWidth` cells wide). The default,
+/// used when no function is given, is one cell per grapheme. The editor supplies the advance that
+/// CoreText gives the grapheme with the editor's font and its fallbacks, so that the paginator wraps
+/// the way the typesetter that draws (and prints) the text does. Pure given the function.
+public typealias CellWidth = @Sendable (Character) -> Double
 
-    var output: [String] = []
-    while rest.count > width {
-        let candidate = rest[0..<width]
-        var candidateLength = 0
-        var boundary = -1  // UTF-16 index of the last run of whitespace (`/\s+\S*$/`)
-        var inRun = false
-        for s in candidate {
-            if isSpaceScalar(s) {
-                if !inRun { boundary = candidateLength }
-                inRun = true
-            } else {
-                inRun = false
-            }
-            candidateLength += s.value > 0xFFFF ? 2 : 1
-        }
-        let cut = boundary > Int(Double(width) * 0.45) ? boundary : candidateLength
-        let head = min(cut, rest.count)
-        output.append(trimmedEnd(rest[0..<head]))
-        var start = head
-        while start < rest.count, isSpaceScalar(rest[start]) { start += 1 }
-        rest = Array(rest[start...])
+/// A space the typesetter may break at (not the no-break spaces).
+private func isBreakSpace(_ c: Character) -> Bool {
+    for s in c.unicodeScalars {
+        if !isSpaceScalar(s) { return false }
+        if s.value == 0x00A0 || s.value == 0x2007 || s.value == 0x202F { return false }
     }
-    var tail = String.UnicodeScalarView()
-    tail.append(contentsOf: rest)
-    output.append(String(tail))
-    return output
+    return true
 }
 
-public func wrapElement(_ element: Element) -> [String] {
+/// Ideographs, kana, full-width forms and emoji: a line may break between them and their neighbours
+/// (UAX #14 class ID).
+private func breaksAround(_ c: Character) -> Bool {
+    guard let first = c.unicodeScalars.first else { return false }
+    let v = first.value
+    if first.properties.isEmojiPresentation || (v >= 0x1F000 && first.properties.isEmoji) { return true }
+    switch v {
+    case 0x2E80...0x303E, 0x3041...0x33FF, 0x3400...0x4DBF, 0x4E00...0x9FFF, 0xA000...0xA4CF,
+        0xF900...0xFAFF, 0xFE30...0xFE4F, 0xFF00...0xFF60, 0xFFE0...0xFFE6, 0x1F200...0x1F2FF,
+        0x20000...0x3FFFF:
+        return true
+    default: return false
+    }
+}
+
+/// `wrapLine`, following the typesetter (decision D18, Q-wrap-typesetter): the line is filled as far
+/// as it fits, measured in cells per grapheme (trailing white space hangs and does not count); it
+/// breaks at the last white space that fits (or between ideographs), and a word that does not fit on
+/// a line of its own is cut by grapheme. The TS cut mid-word when the last space lay in the first 45 %
+/// of the line (`boundary > width * 0.45`), and counted code points and UTF-16 units, not graphemes.
+func wrapLine(_ line: String, width: Int, cells: CellWidth? = nil) -> [String] {
+    // At least one byte per grapheme: a line of `width` bytes or fewer cannot be longer.
+    if cells == nil && line.utf8.count <= width { return [line] }
+    let chars = Array(line)
+    let n = chars.count
+    if n == 0 { return [line] }
+    let w: [Double] = cells.map { f in chars.map { f($0) } } ?? [Double](repeating: 1, count: n)
+    let limit = Double(width) + 1e-4
+
+    var output: [String] = []
+    var start = 0
+    while true {
+        var content = 0.0
+        var pending = 0.0
+        var lastBreak = -1
+        var hardEnd = start
+        var j = start
+        while j < n {
+            let c = chars[j]
+            if isBreakSpace(c) {
+                if j > start && !isBreakSpace(chars[j - 1]) { lastBreak = j }
+                pending += w[j]
+                j += 1
+                continue
+            }
+            if j > start, !isBreakSpace(chars[j - 1]), breaksAround(c) || breaksAround(chars[j - 1]) { lastBreak = j }
+            if content + pending + w[j] > limit { break }
+            content += pending + w[j]
+            pending = 0
+            hardEnd = j + 1
+            j += 1
+        }
+        if j >= n {
+            output.append(String(chars[start..<n]))
+            return output
+        }
+        let headEnd = lastBreak > start ? lastBreak : max(hardEnd, start + 1)
+        var end = headEnd
+        while end > start, isBreakSpace(chars[end - 1]) { end -= 1 }
+        output.append(String(chars[start..<end]))
+        start = headEnd
+        while start < n, isBreakSpace(chars[start]) { start += 1 }
+        if start >= n { return output }
+    }
+}
+
+/// Wrapped lines per source line of the element (what `wrapElement` flattens).
+public func wrappedLineCounts(_ element: Element, cellWidth: CellWidth? = nil) -> [Int] {
     let width = pageWidth(element.kind)
-    return splitOnLF(printedText(element)).flatMap { wrapLine($0, width: width) }
+    return splitOnLF(printedText(element)).map { wrapLine($0, width: width, cells: cellWidth).count }
+}
+
+public func wrapElement(_ element: Element, cellWidth: CellWidth? = nil) -> [String] {
+    let width = pageWidth(element.kind)
+    return splitOnLF(printedText(element)).flatMap { wrapLine($0, width: width, cells: cellWidth) }
 }
 
 /// Turns locked page starts (source lines) into the elements that must open a page: the first
@@ -410,8 +469,8 @@ public func paginateScreenplay(
         }
 
         let sceneIndex = sceneByElement[ExactString(value: element.id)]
-        let lines = wrapElement(element)
-        let leading = [.dialogue, .parenthetical, .lyrics].contains(element.kind) ? 0 : 1
+        let lines = wrapElement(element, cellWidth: options.cellWidth)
+        let leading = [.dialogue, .parenthetical].contains(element.kind) ? 0 : 1
 
         if element.kind == .sceneHeading {
             // A scene heading keeps at least two rendered lines below it.
@@ -429,7 +488,7 @@ public func paginateScreenplay(
                 index + dialogueOffset < elements.count
                 && elements[index + dialogueOffset].kind == .dialogue
             let required =
-                leading + lines.count + (parenthetical.map { wrapElement($0).count } ?? 0)
+                leading + lines.count + (parenthetical.map { wrapElement($0, cellWidth: options.cellWidth).count } ?? 0)
                 + (hasDialogue ? 1 : 0)
             ensure(required)
             add(.character, element.text, lines, index, element.range, sceneIndex, leading)

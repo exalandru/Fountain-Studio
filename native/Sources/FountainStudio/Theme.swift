@@ -1,3 +1,4 @@
+import FountainEditor
 import SwiftUI
 
 extension Color {
@@ -65,14 +66,19 @@ enum Theme {
     static let shadow = Shadow(color: .black.opacity(0.6), radius: 12, y: 8)       // 0 8px 24px -6px
     static let shadowLg = Shadow(color: .black.opacity(0.75), radius: 32, y: 24)   // 0 24px 64px -12px
 
-    /// Paper colours: Night is the default, White the A/B (`body.white`).
+    /// Paper colours: Night is the default, White the A/B (`body.white`). The values live in ONE
+    /// place, `PaperPalette` in FountainEditor (the editor draws the sheets); these are views of it.
     struct Paper: Sendable {
         let paper: Color, ink: Color, faint: Color, edge: Color, selection: Color
+        init(_ p: PaperPalette) {
+            func c(_ v: PaperPalette.RGBA) -> Color { Color(hex: v.hex, opacity: v.alpha) }
+            paper = c(p.paper)
+            ink = c(p.ink)
+            faint = c(p.faint)
+            edge = c(p.edge)
+            selection = c(p.selection)
+        }
     }
-    static let paperNight = Paper(
-        paper: Color(hex: 0x161c25), ink: Color(hex: 0xdfe5ee), faint: Color(hex: 0x5f6d80),
-        edge: Color(hex: 0x232c3a), selection: Color(hex: 0x5eb8ff, opacity: 0.28))
-    static let paperWhite = Paper(
-        paper: Color(hex: 0xfbfaf7), ink: Color(hex: 0x1b1d21), faint: Color(hex: 0x9aa3af),
-        edge: Color(hex: 0xd9d6cf), selection: Color(hex: 0x1d6fb8, opacity: 0.22))
+    static let paperNight = Paper(.night)
+    static let paperWhite = Paper(.white)
 }

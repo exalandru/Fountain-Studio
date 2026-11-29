@@ -44,6 +44,10 @@ let package = Package(
             resources: [.copy("../Fixtures"), .copy("../Golden")]
         ),
         .testTarget(
+            name: "FountainEditorTests",
+            dependencies: ["FountainEditor", "FountainCore"]
+        ),
+        .testTarget(
             name: "FountainAppModelTests",
             dependencies: ["FountainAppModel"]
         ),

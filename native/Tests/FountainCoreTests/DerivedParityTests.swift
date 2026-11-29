@@ -19,20 +19,110 @@ import FountainCore
         }
     }
 
+    // MARK: Intentional divergences from the frozen TypeScript (owner decisions)
+    //
+    // 1. Q-lyrics (2026-11-29): the TS gives dialogue, parentheticals AND lyrics no leading blank line
+    //    (`['dialogue','parenthetical','lyrics'].includes(kind) ? 0 : 1`, pagination/index.ts:68 and
+    //    :389). The owner fixed it: lyrics get the leading line of every other non-dialogue element.
+    // 2. Q-width60 (D17, 2026-11-29): the TS wraps action, scene headings, centered text, sections and
+    //    synopses at 61 characters; the owner fixed it to 60 (6 in at 10 characters per inch).
+    // 3. Q-wrap-typesetter (D18, 2026-11-29): the paginator wraps the way the typesetter that draws and
+    //    prints the text does (break at the last space that fits, a longer word is cut by grapheme,
+    //    widths in cells per grapheme), not by the TS's 45 % rule over code points and UTF-16 units.
+    //
+    // The goldens (generated from the TS, never edited) therefore differ for exactly the cases listed
+    // BY NAME below: fixture, module and reason. Never a blanket skip: on an excluded case every
+    // element that the divergence cannot touch still has to match its golden estimate, a stale
+    // exclusion fails (the case must still differ from the golden AND contain what the divergence
+    // acts on), and `LyricsLeadingLineTests` / `PrintWidthTests` pin the corrected values.
+    enum Divergence: String, Hashable {
+        case lyrics = "Q-lyrics fixed by owner 2026-11-29"
+        case width60 = "Q-width60 fixed by owner 2026-11-29"
+        case wrap = "Q-wrap-typesetter fixed 2026-11-29"
+    }
+
+    struct Exclusion: Hashable {
+        let fixture: String
+        let module: String
+        let divergence: Divergence
+        var reason: String { divergence.rawValue }
+    }
+
+    static let exclusions: Set<Exclusion> = [
+        .init(fixture: "complet", module: "pagination", divergence: .lyrics),
+        .init(fixture: "pagination-edge", module: "pagination", divergence: .lyrics),
+        .init(fixture: "quirks-body", module: "pagination", divergence: .lyrics),
+        .init(fixture: "complet", module: "stats", divergence: .lyrics),
+        .init(fixture: "quirks-body", module: "stats", divergence: .lyrics),
+        .init(fixture: "pagination-edge", module: "pagination", divergence: .width60),
+        .init(fixture: "pagination-edge", module: "stats", divergence: .width60),
+        .init(fixture: "pagination-edge", module: "pagination", divergence: .wrap),
+        .init(fixture: "pagination-edge", module: "stats", divergence: .wrap),
+    ]
+
+    /// The excluded divergences of a case (empty: compared in full).
+    static func divergences(_ fixture: String, _ module: String) -> [Divergence] {
+        exclusions.filter { $0.fixture == fixture && $0.module == module }.map(\.divergence)
+    }
+
+    /// An element a divergence can change the line count of (a line wider than 60 characters in a
+    /// kind that now wraps at 60; any lyrics).
+    static func affected(_ element: Element, by divergences: [Divergence]) -> Bool {
+        if divergences.contains(.lyrics), element.kind == .lyrics { return true }
+        // (.wrap changes the wrapped lines only, never an estimate: nothing to skip there.)
+        if divergences.contains(.width60) {
+            switch element.kind {
+            case .action, .sceneHeading, .centered, .section, .synopsis:
+                return element.text.split(separator: "\n", omittingEmptySubsequences: false).contains { $0.count > 60 }
+            default: return false
+            }
+        }
+        return false
+    }
+
+    /// An element that wraps onto several lines (what the typesetter rule acts on).
+    static func hasLongLine(_ element: Element) -> Bool { wrapElement(element).count > 1 }
+
+    final class Tally { var differences = 0 }
+
+    /// `same`, except that on an excluded case differences are counted instead of recorded.
+    private func sameQ(_ tally: Tally?, _ label: String, _ expected: JValue?, _ actual: JValue) {
+        guard let tally else { return same(label, expected, actual) }
+        if let expected, firstDifference(expected, actual) != nil { tally.differences += 1 }
+    }
+
+    private func finish(_ tally: Tally?, _ fixture: String, _ module: String, _ screenplay: Screenplay) {
+        guard let tally else { return }
+        for d in Self.divergences(fixture, module) {
+            #expect(
+                screenplay.elements.contains { d == .wrap ? Self.hasLongLine($0) : Self.affected($0, by: [d]) },
+                "\(fixture)/\(module): excluded but contains nothing the divergence acts on (\(d.rawValue))")
+        }
+        #expect(tally.differences > 0, "\(fixture)/\(module): the exclusion is stale, the golden matches (\(Self.divergences(fixture, module).map(\.rawValue)))")
+    }
+
     // MARK: pagination
 
     @Test(arguments: fixtures) func paginationMatchesGolden(_ fixture: String) throws {
         let screenplay = parseScreenplay(try Resources.fixtureText(fixture))
         let golden = try Resources.golden(fixture, "pagination")
         let label = "\(fixture).pagination"
+        let excluded = Self.divergences(fixture, "pagination")
+        let tally: Tally? = excluded.isEmpty ? nil : Tally()
 
-        same("\(label).estimates", golden["estimates"], .array(screenplay.elements.map { num(estimateElementLines($0)) }))
+        // Even where the case is excluded, every element the divergences cannot touch keeps its golden estimate.
+        if tally != nil, let estimates = golden["estimates"]?.array {
+            for (index, element) in screenplay.elements.enumerated() where !Self.affected(element, by: excluded) {
+                same("\(label).estimates[\(index)]", estimates[index], num(estimateElementLines(element)))
+            }
+        }
+        sameQ(tally, "\(label).estimates", golden["estimates"], .array(screenplay.elements.map { num(estimateElementLines($0)) }))
         let previews = try #require(golden["preview"]).array
         for (i, entry) in previews.enumerated() {
             let options = PreviewPaginationOptions(
                 includeSections: entry["options"]?["includeSections"]?.bool ?? false,
                 includeSynopses: entry["options"]?["includeSynopses"]?.bool ?? false)
-            same(
+            sameQ(tally, 
                 "\(label).preview[\(i)]", entry["pages"],
                 .array(paginatePreview(screenplay.elements, options: options).map(json)))
         }
@@ -41,9 +131,10 @@ import FountainCore
         for variant in variants {
             let name = variant["name"]?.text ?? "?"
             let options = paginationOptions(variant["options"] ?? .null)
-            same(
+            sameQ(tally, 
                 "\(label).\(name)", variant["result"], json(paginateScreenplay(screenplay, options: options)))
         }
+        finish(tally, fixture, "pagination", screenplay)
     }
 
     // MARK: stats
@@ -53,19 +144,21 @@ import FountainCore
         let golden = try Resources.golden(fixture, "stats")
         let pagination = try Resources.golden(fixture, "pagination")
         let cases = golden.array
+        let tally: Tally? = Self.divergences(fixture, "stats").isEmpty ? nil : Tally()
         #expect(!cases.isEmpty)
         for (i, entry) in cases.enumerated() {
             let format = try #require(PageFormat(rawValue: entry["format"]?.text ?? ""))
             let minutes = try #require(entry["minutesPerPage"]?.double)
             let result = calculateStatistics(screenplay, format: format, minutesPerPage: minutes)
             let label = "\(fixture).stats[\(i)]"
-            same("\(label).statistics", entry["statistics"], json(result.statistics))
-            same("\(label).csv", entry["csv"], .string(statisticsToCsv(result.statistics)))
-            same("\(label).json", entry["json"], .string(statisticsToJson(result.statistics)))
+            sameQ(tally, "\(label).statistics", entry["statistics"], json(result.statistics))
+            sameQ(tally, "\(label).csv", entry["csv"], .string(statisticsToCsv(result.statistics)))
+            sameQ(tally, "\(label).json", entry["json"], .string(statisticsToJson(result.statistics)))
             // The pagination the statistics are computed from is the pagination module's.
             let variant = pagination["variants"]?.array.first { $0["name"]?.text == format.rawValue }
-            same("\(label).pagination", variant?["result"], json(result.pagination))
+            sameQ(tally, "\(label).pagination", variant?["result"], json(result.pagination))
         }
+        finish(tally, fixture, "stats", screenplay)
     }
 
     // MARK: diff
