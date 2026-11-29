@@ -1,0 +1,96 @@
+{
+ "annotations": [],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "kind": "empty",
+   "line": 0,
+   "raw": "",
+   "text": "",
+   "to": 0
+  },
+  {
+   "forced": false,
+   "from": 1,
+   "kind": "empty",
+   "line": 1,
+   "raw": "",
+   "text": "",
+   "to": 1
+  },
+  {
+   "forced": false,
+   "from": 2,
+   "kind": "action",
+   "line": 2,
+   "raw": "Title: Late title",
+   "text": "Title: Late title",
+   "to": 19
+  },
+  {
+   "forced": false,
+   "from": 20,
+   "kind": "action",
+   "line": 3,
+   "raw": "Author: X",
+   "text": "Author: X",
+   "to": 29
+  },
+  {
+   "forced": false,
+   "from": 30,
+   "kind": "action",
+   "line": 4,
+   "raw": "    indented value",
+   "text": "    indented value",
+   "to": 48
+  },
+  {
+   "forced": false,
+   "from": 49,
+   "kind": "empty",
+   "line": 5,
+   "raw": "",
+   "text": "",
+   "to": 49
+  },
+  {
+   "forced": false,
+   "from": 50,
+   "kind": "scene_heading",
+   "line": 6,
+   "raw": "INT. A - DAY",
+   "text": "INT. A - DAY",
+   "to": 62
+  },
+  {
+   "forced": false,
+   "from": 63,
+   "kind": "empty",
+   "line": 7,
+   "raw": "",
+   "text": "",
+   "to": 63
+  },
+  {
+   "forced": false,
+   "from": 64,
+   "kind": "action",
+   "line": 8,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 71
+  },
+  {
+   "forced": false,
+   "from": 72,
+   "kind": "empty",
+   "line": 9,
+   "raw": "",
+   "text": "",
+   "to": 72
+  }
+ ],
+ "maskedLength": 72
+}

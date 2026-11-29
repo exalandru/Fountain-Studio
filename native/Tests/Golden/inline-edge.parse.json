@@ -1,0 +1,986 @@
+{
+ "annotations": [],
+ "characters": {
+  "$map": []
+ },
+ "diagnostics": [],
+ "elements": [
+  {
+   "forced": false,
+   "id": "el-13mj02g",
+   "inline": [
+    {
+     "bold": false,
+     "from": 0,
+     "italic": false,
+     "text": "Plain text.",
+     "to": 11,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 0,
+   "lineCount": 1,
+   "range": {
+    "from": 0,
+    "to": 11
+   },
+   "text": "Plain text."
+  },
+  {
+   "forced": false,
+   "id": "el-r8zcqv",
+   "inline": [
+    {
+     "bold": false,
+     "from": 14,
+     "italic": true,
+     "text": "italic",
+     "to": 20,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 2,
+   "lineCount": 1,
+   "range": {
+    "from": 13,
+    "to": 21
+   },
+   "text": "*italic*"
+  },
+  {
+   "forced": false,
+   "id": "el-mwmgae",
+   "inline": [
+    {
+     "bold": true,
+     "from": 25,
+     "italic": false,
+     "text": "bold",
+     "to": 29,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 4,
+   "lineCount": 1,
+   "range": {
+    "from": 23,
+    "to": 31
+   },
+   "text": "**bold**"
+  },
+  {
+   "forced": false,
+   "id": "el-1dyq0z4",
+   "inline": [
+    {
+     "bold": true,
+     "from": 36,
+     "italic": true,
+     "text": "bold italic",
+     "to": 47,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 6,
+   "lineCount": 1,
+   "range": {
+    "from": 33,
+    "to": 50
+   },
+   "text": "***bold italic***"
+  },
+  {
+   "forced": false,
+   "id": "el-1edvc91",
+   "inline": [
+    {
+     "bold": false,
+     "from": 53,
+     "italic": false,
+     "text": "underline",
+     "to": 62,
+     "underline": true
+    }
+   ],
+   "kind": "action",
+   "line": 8,
+   "lineCount": 1,
+   "range": {
+    "from": 52,
+    "to": 63
+   },
+   "text": "_underline_"
+  },
+  {
+   "forced": false,
+   "id": "el-177wxi6",
+   "inline": [
+    {
+     "bold": true,
+     "from": 68,
+     "italic": false,
+     "text": "both",
+     "to": 72,
+     "underline": true
+    }
+   ],
+   "kind": "action",
+   "line": 10,
+   "lineCount": 1,
+   "range": {
+    "from": 65,
+    "to": 75
+   },
+   "text": "_**both**_"
+  },
+  {
+   "forced": false,
+   "id": "el-15gseby",
+   "inline": [
+    {
+     "bold": true,
+     "from": 80,
+     "italic": false,
+     "text": "both",
+     "to": 84,
+     "underline": true
+    }
+   ],
+   "kind": "action",
+   "line": 12,
+   "lineCount": 1,
+   "range": {
+    "from": 77,
+    "to": 87
+   },
+   "text": "**_both_**"
+  },
+  {
+   "forced": false,
+   "id": "el-jldf6w",
+   "inline": [
+    {
+     "bold": false,
+     "from": 91,
+     "italic": true,
+     "text": "mixed",
+     "to": 96,
+     "underline": true
+    }
+   ],
+   "kind": "action",
+   "line": 14,
+   "lineCount": 1,
+   "range": {
+    "from": 89,
+    "to": 98
+   },
+   "text": "*_mixed_*"
+  },
+  {
+   "forced": false,
+   "id": "el-1jagkgu",
+   "inline": [
+    {
+     "bold": false,
+     "from": 101,
+     "italic": true,
+     "text": "a",
+     "to": 102,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 103,
+     "italic": false,
+     "text": " and ",
+     "to": 108,
+     "underline": false
+    },
+    {
+     "bold": true,
+     "from": 110,
+     "italic": false,
+     "text": "b",
+     "to": 111,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 113,
+     "italic": false,
+     "text": " and ",
+     "to": 118,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 119,
+     "italic": false,
+     "text": "c",
+     "to": 120,
+     "underline": true
+    },
+    {
+     "bold": false,
+     "from": 121,
+     "italic": false,
+     "text": " and ",
+     "to": 126,
+     "underline": false
+    },
+    {
+     "bold": true,
+     "from": 129,
+     "italic": true,
+     "text": "d",
+     "to": 130,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 16,
+   "lineCount": 1,
+   "range": {
+    "from": 100,
+    "to": 133
+   },
+   "text": "*a* and **b** and _c_ and ***d***"
+  },
+  {
+   "forced": false,
+   "id": "el-13vh4p4",
+   "inline": [
+    {
+     "bold": false,
+     "from": 135,
+     "italic": false,
+     "text": "2 * 3 * 4",
+     "to": 144,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 18,
+   "lineCount": 1,
+   "range": {
+    "from": 135,
+    "to": 144
+   },
+   "text": "2 * 3 * 4"
+  },
+  {
+   "forced": false,
+   "id": "el-9nnw6i",
+   "inline": [
+    {
+     "bold": false,
+     "from": 146,
+     "italic": false,
+     "text": "5 * 3 = 15",
+     "to": 156,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 20,
+   "lineCount": 1,
+   "range": {
+    "from": 146,
+    "to": 156
+   },
+   "text": "5 * 3 = 15"
+  },
+  {
+   "forced": false,
+   "id": "el-9y4t3l",
+   "inline": [
+    {
+     "bold": false,
+     "from": 158,
+     "italic": false,
+     "text": "Note*",
+     "to": 164,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 22,
+   "lineCount": 1,
+   "range": {
+    "from": 158,
+    "to": 164
+   },
+   "text": "Note\\*"
+  },
+  {
+   "forced": false,
+   "id": "el-x48yv6",
+   "inline": [
+    {
+     "bold": false,
+     "from": 167,
+     "italic": false,
+     "text": "*not italic*",
+     "to": 180,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 24,
+   "lineCount": 1,
+   "range": {
+    "from": 166,
+    "to": 180
+   },
+   "text": "\\*not italic\\*"
+  },
+  {
+   "forced": false,
+   "id": "el-1gktx3h",
+   "inline": [
+    {
+     "bold": false,
+     "from": 183,
+     "italic": false,
+     "text": "\\",
+     "to": 184,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 185,
+     "italic": true,
+     "text": "x",
+     "to": 186,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 26,
+   "lineCount": 1,
+   "range": {
+    "from": 182,
+    "to": 187
+   },
+   "text": "\\\\*x*"
+  },
+  {
+   "forced": false,
+   "id": "el-dc0luj",
+   "inline": [
+    {
+     "bold": false,
+     "from": 190,
+     "italic": false,
+     "text": "_x_ and ",
+     "to": 199,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 200,
+     "italic": false,
+     "text": "y",
+     "to": 201,
+     "underline": true
+    }
+   ],
+   "kind": "action",
+   "line": 28,
+   "lineCount": 1,
+   "range": {
+    "from": 189,
+    "to": 202
+   },
+   "text": "\\_x\\_ and _y_"
+  },
+  {
+   "forced": false,
+   "id": "el-1694fe4",
+   "inline": [
+    {
+     "bold": false,
+     "from": 204,
+     "italic": false,
+     "text": "a\\b and a trailing backslash\\",
+     "to": 233,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 30,
+   "lineCount": 1,
+   "range": {
+    "from": 204,
+    "to": 233
+   },
+   "text": "a\\b and a trailing backslash\\"
+  },
+  {
+   "forced": false,
+   "id": "el-k5mdd5",
+   "inline": [
+    {
+     "bold": false,
+     "from": 235,
+     "italic": false,
+     "text": "*unterminated",
+     "to": 248,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 32,
+   "lineCount": 1,
+   "range": {
+    "from": 235,
+    "to": 248
+   },
+   "text": "*unterminated"
+  },
+  {
+   "forced": false,
+   "id": "el-12h07iw",
+   "inline": [
+    {
+     "bold": false,
+     "from": 250,
+     "italic": false,
+     "text": "*",
+     "to": 251,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 252,
+     "italic": true,
+     "text": "un",
+     "to": 254,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 34,
+   "lineCount": 1,
+   "range": {
+    "from": 250,
+    "to": 255
+   },
+   "text": "**un*"
+  },
+  {
+   "forced": false,
+   "id": "el-1goijes",
+   "inline": [
+    {
+     "bold": true,
+     "from": 260,
+     "italic": true,
+     "text": "a",
+     "to": 261,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 263,
+     "italic": true,
+     "text": " b",
+     "to": 265,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 36,
+   "lineCount": 1,
+   "range": {
+    "from": 257,
+    "to": 266
+   },
+   "text": "***a** b*"
+  },
+  {
+   "forced": false,
+   "id": "el-40008d",
+   "inline": [
+    {
+     "bold": false,
+     "from": 268,
+     "italic": false,
+     "text": "* spaced *",
+     "to": 278,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 38,
+   "lineCount": 1,
+   "range": {
+    "from": 268,
+    "to": 278
+   },
+   "text": "* spaced *"
+  },
+  {
+   "forced": false,
+   "id": "el-bks1hr",
+   "inline": [
+    {
+     "bold": false,
+     "from": 280,
+     "italic": false,
+     "text": "*x *",
+     "to": 284,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 40,
+   "lineCount": 1,
+   "range": {
+    "from": 280,
+    "to": 284
+   },
+   "text": "*x *"
+  },
+  {
+   "forced": false,
+   "id": "el-muwdgd",
+   "inline": [
+    {
+     "bold": false,
+     "from": 286,
+     "italic": false,
+     "text": "** **",
+     "to": 291,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 42,
+   "lineCount": 1,
+   "range": {
+    "from": 286,
+    "to": 291
+   },
+   "text": "** **"
+  },
+  {
+   "forced": false,
+   "id": "el-hz0z0f",
+   "inline": [
+    {
+     "bold": false,
+     "from": 293,
+     "italic": false,
+     "text": "****",
+     "to": 297,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 44,
+   "lineCount": 1,
+   "range": {
+    "from": 293,
+    "to": 297
+   },
+   "text": "****"
+  },
+  {
+   "forced": false,
+   "id": "el-cooa2x",
+   "inline": [
+    {
+     "bold": false,
+     "from": 299,
+     "italic": false,
+     "text": "__",
+     "to": 301,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 46,
+   "lineCount": 1,
+   "range": {
+    "from": 299,
+    "to": 301
+   },
+   "text": "__"
+  },
+  {
+   "forced": false,
+   "id": "el-11ycol9",
+   "inline": [
+    {
+     "bold": false,
+     "from": 303,
+     "italic": false,
+     "text": "_ _",
+     "to": 306,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 48,
+   "lineCount": 1,
+   "range": {
+    "from": 303,
+    "to": 306
+   },
+   "text": "_ _"
+  },
+  {
+   "forced": false,
+   "id": "el-yvhxv7",
+   "inline": [],
+   "kind": "action",
+   "line": 50,
+   "lineCount": 1,
+   "range": {
+    "from": 308,
+    "to": 312
+   },
+   "text": "*_*_"
+  },
+  {
+   "forced": false,
+   "id": "el-52dmqt",
+   "inline": [
+    {
+     "bold": false,
+     "from": 314,
+     "italic": false,
+     "text": "snake",
+     "to": 319,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 320,
+     "italic": false,
+     "text": "case",
+     "to": 324,
+     "underline": true
+    },
+    {
+     "bold": false,
+     "from": 325,
+     "italic": false,
+     "text": "name and ",
+     "to": 334,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 335,
+     "italic": false,
+     "text": "real underline",
+     "to": 349,
+     "underline": true
+    }
+   ],
+   "kind": "action",
+   "line": 52,
+   "lineCount": 1,
+   "range": {
+    "from": 314,
+    "to": 350
+   },
+   "text": "snake_case_name and _real underline_"
+  },
+  {
+   "forced": false,
+   "id": "el-s8d9pw",
+   "inline": [
+    {
+     "bold": false,
+     "from": 353,
+     "italic": false,
+     "text": "a b",
+     "to": 356,
+     "underline": true
+    },
+    {
+     "bold": false,
+     "from": 357,
+     "italic": false,
+     "text": " then ",
+     "to": 363,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 364,
+     "italic": true,
+     "text": "c d",
+     "to": 367,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 54,
+   "lineCount": 1,
+   "range": {
+    "from": 352,
+    "to": 368
+   },
+   "text": "_a b_ then *c d*"
+  },
+  {
+   "forced": false,
+   "id": "el-q13s04",
+   "inline": [
+    {
+     "bold": false,
+     "from": 370,
+     "italic": false,
+     "text": "Élodie s’",
+     "to": 379,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 380,
+     "italic": true,
+     "text": "éloigne",
+     "to": 387,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 56,
+   "lineCount": 1,
+   "range": {
+    "from": 370,
+    "to": 388
+   },
+   "text": "Élodie s’*éloigne*"
+  },
+  {
+   "forced": false,
+   "id": "el-npec5v",
+   "inline": [
+    {
+     "bold": false,
+     "from": 390,
+     "italic": false,
+     "text": "É",
+     "to": 392,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 393,
+     "italic": true,
+     "text": "é",
+     "to": 395,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 396,
+     "italic": false,
+     "text": " à ",
+     "to": 400,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 401,
+     "italic": false,
+     "text": "là",
+     "to": 404,
+     "underline": true
+    }
+   ],
+   "kind": "action",
+   "line": 58,
+   "lineCount": 1,
+   "range": {
+    "from": 390,
+    "to": 405
+   },
+   "text": "É*é* à _là_"
+  },
+  {
+   "forced": false,
+   "id": "el-1ry301v",
+   "inline": [
+    {
+     "bold": false,
+     "from": 407,
+     "italic": false,
+     "text": "😀 ",
+     "to": 410,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 411,
+     "italic": true,
+     "text": "😀",
+     "to": 413,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 414,
+     "italic": false,
+     "text": " 𝄞 ",
+     "to": 418,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 419,
+     "italic": false,
+     "text": "𝄞",
+     "to": 421,
+     "underline": true
+    }
+   ],
+   "kind": "action",
+   "line": 60,
+   "lineCount": 1,
+   "range": {
+    "from": 407,
+    "to": 422
+   },
+   "text": "😀 *😀* 𝄞 _𝄞_"
+  },
+  {
+   "forced": false,
+   "id": "el-14gz0jq",
+   "inline": [
+    {
+     "bold": false,
+     "from": 425,
+     "italic": true,
+     "text": "😀",
+     "to": 427,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 429,
+     "italic": false,
+     "text": "𝄞",
+     "to": 431,
+     "underline": true
+    }
+   ],
+   "kind": "action",
+   "line": 62,
+   "lineCount": 1,
+   "range": {
+    "from": 424,
+    "to": 432
+   },
+   "text": "*😀*_𝄞_"
+  },
+  {
+   "forced": false,
+   "id": "el-ofa4jn",
+   "inline": [
+    {
+     "bold": false,
+     "from": 435,
+     "italic": true,
+     "text": "a b",
+     "to": 438,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 439,
+     "italic": false,
+     "text": " * a* *a　* * a*",
+     "to": 454,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 64,
+   "lineCount": 1,
+   "range": {
+    "from": 434,
+    "to": 454
+   },
+   "text": "*a b* * a* *a　* * a*"
+  },
+  {
+   "forced": true,
+   "id": "el-vq53hh",
+   "inline": [
+    {
+     "bold": false,
+     "from": 458,
+     "italic": true,
+     "text": "forced",
+     "to": 464,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 465,
+     "italic": false,
+     "text": " action",
+     "to": 472,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 66,
+   "lineCount": 1,
+   "range": {
+    "from": 456,
+    "to": 472
+   },
+   "text": "*forced* action"
+  },
+  {
+   "forced": true,
+   "id": "el-1pn4wp0",
+   "inline": [
+    {
+     "bold": true,
+     "from": 478,
+     "italic": false,
+     "text": "centered",
+     "to": 486,
+     "underline": false
+    }
+   ],
+   "kind": "centered",
+   "line": 68,
+   "lineCount": 1,
+   "range": {
+    "from": 474,
+    "to": 490
+   },
+   "text": "**centered**"
+  }
+ ],
+ "locations": {
+  "$map": []
+ },
+ "scenes": [],
+ "sections": [],
+ "source": "Plain text.\n\n*italic*\n\n**bold**\n\n***bold italic***\n\n_underline_\n\n_**both**_\n\n**_both_**\n\n*_mixed_*\n\n*a* and **b** and _c_ and ***d***\n\n2 * 3 * 4\n\n5 * 3 = 15\n\nNote\\*\n\n\\*not italic\\*\n\n\\\\*x*\n\n\\_x\\_ and _y_\n\na\\b and a trailing backslash\\\n\n*unterminated\n\n**un*\n\n***a** b*\n\n* spaced *\n\n*x *\n\n** **\n\n****\n\n__\n\n_ _\n\n*_*_\n\nsnake_case_name and _real underline_\n\n_a b_ then *c d*\n\nÉlodie s’*éloigne*\n\nÉ*é* à _là_\n\n😀 *😀* 𝄞 _𝄞_\n\n*😀*_𝄞_\n\n*a b* * a* *a　* * a*\n\n!*forced* action\n\n> **centered** <\n\n",
+ "titlePage": {
+  "fields": {
+   "$map": []
+  },
+  "lineCount": 0,
+  "range": {
+   "from": 0,
+   "to": 0
+  }
+ }
+}

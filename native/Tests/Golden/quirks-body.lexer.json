@@ -1,0 +1,1128 @@
+{
+ "annotations": [
+  {
+   "kind": "note",
+   "line": 91,
+   "range": {
+    "from": 952,
+    "to": 960
+   },
+   "text": "note",
+   "unterminated": false
+  },
+  {
+   "kind": "boneyard",
+   "line": 91,
+   "range": {
+    "from": 971,
+    "to": 985
+   },
+   "text": " boneyard ",
+   "unterminated": false
+  },
+  {
+   "kind": "note",
+   "line": 91,
+   "range": {
+    "from": 991,
+    "to": 1010
+   },
+   "text": "multi\nline note",
+   "unterminated": false
+  },
+  {
+   "kind": "boneyard",
+   "line": 109,
+   "range": {
+    "from": 1245,
+    "to": 1279
+   },
+   "text": " closed boneyard\nJULIE\nhidden ",
+   "unterminated": false
+  },
+  {
+   "kind": "note",
+   "line": 114,
+   "range": {
+    "from": 1305,
+    "to": 1348
+   },
+   "text": " never closed note\nand it runs to the end",
+   "unterminated": true
+  }
+ ],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "kind": "scene_heading",
+   "line": 0,
+   "raw": "int. lower case heading - day",
+   "text": "int. lower case heading - day",
+   "to": 29
+  },
+  {
+   "forced": false,
+   "from": 30,
+   "kind": "empty",
+   "line": 1,
+   "raw": "",
+   "text": "",
+   "to": 30
+  },
+  {
+   "forced": false,
+   "from": 31,
+   "kind": "scene_heading",
+   "line": 2,
+   "raw": "INT./EXT. CAR - DAY #1A#",
+   "sceneNumber": "1A",
+   "text": "INT./EXT. CAR - DAY",
+   "to": 55
+  },
+  {
+   "forced": false,
+   "from": 56,
+   "kind": "empty",
+   "line": 3,
+   "raw": "",
+   "text": "",
+   "to": 56
+  },
+  {
+   "forced": false,
+   "from": 57,
+   "kind": "scene_heading",
+   "line": 4,
+   "raw": "INT/EXT. CAR - NIGHT",
+   "text": "INT/EXT. CAR - NIGHT",
+   "to": 77
+  },
+  {
+   "forced": false,
+   "from": 78,
+   "kind": "empty",
+   "line": 5,
+   "raw": "",
+   "text": "",
+   "to": 78
+  },
+  {
+   "forced": false,
+   "from": 79,
+   "kind": "scene_heading",
+   "line": 6,
+   "raw": "I/E CAR - DAWN #1A#",
+   "sceneNumber": "1A",
+   "text": "I/E CAR - DAWN",
+   "to": 98
+  },
+  {
+   "forced": false,
+   "from": 99,
+   "kind": "empty",
+   "line": 7,
+   "raw": "",
+   "text": "",
+   "to": 99
+  },
+  {
+   "forced": false,
+   "from": 100,
+   "kind": "scene_heading",
+   "line": 8,
+   "raw": "INT.CAR - DUSK",
+   "text": "INT.CAR - DUSK",
+   "to": 114
+  },
+  {
+   "forced": false,
+   "from": 115,
+   "kind": "empty",
+   "line": 9,
+   "raw": "",
+   "text": "",
+   "to": 115
+  },
+  {
+   "forced": false,
+   "from": 116,
+   "kind": "action",
+   "line": 10,
+   "raw": "INTERIOR OF A HOUSE",
+   "text": "INTERIOR OF A HOUSE",
+   "to": 135
+  },
+  {
+   "forced": false,
+   "from": 136,
+   "kind": "empty",
+   "line": 11,
+   "raw": "",
+   "text": "",
+   "to": 136
+  },
+  {
+   "forced": false,
+   "from": 137,
+   "kind": "action",
+   "line": 12,
+   "raw": "EXTRA SCENE",
+   "text": "EXTRA SCENE",
+   "to": 148
+  },
+  {
+   "forced": false,
+   "from": 149,
+   "kind": "empty",
+   "line": 13,
+   "raw": "",
+   "text": "",
+   "to": 149
+  },
+  {
+   "forced": false,
+   "from": 150,
+   "kind": "scene_heading",
+   "line": 14,
+   "raw": "EST. TOWN – AUBE",
+   "text": "EST. TOWN – AUBE",
+   "to": 166
+  },
+  {
+   "forced": false,
+   "from": 167,
+   "kind": "empty",
+   "line": 15,
+   "raw": "",
+   "text": "",
+   "to": 167
+  },
+  {
+   "forced": false,
+   "from": 168,
+   "kind": "scene_heading",
+   "line": 16,
+   "raw": "EXT. PLACE -- CRÉPUSCULE",
+   "text": "EXT. PLACE -- CRÉPUSCULE",
+   "to": 192
+  },
+  {
+   "forced": false,
+   "from": 193,
+   "kind": "empty",
+   "line": 17,
+   "raw": "",
+   "text": "",
+   "to": 193
+  },
+  {
+   "forced": false,
+   "from": 194,
+   "kind": "scene_heading",
+   "line": 18,
+   "raw": "INT. HOUSE-KITCHEN - JOUR",
+   "text": "INT. HOUSE-KITCHEN - JOUR",
+   "to": 219
+  },
+  {
+   "forced": false,
+   "from": 220,
+   "kind": "empty",
+   "line": 19,
+   "raw": "",
+   "text": "",
+   "to": 220
+  },
+  {
+   "forced": false,
+   "from": 221,
+   "kind": "scene_heading",
+   "line": 20,
+   "raw": "INT. HALL — NUIT TOMBÉE",
+   "text": "INT. HALL — NUIT TOMBÉE",
+   "to": 244
+  },
+  {
+   "forced": false,
+   "from": 245,
+   "kind": "empty",
+   "line": 21,
+   "raw": "",
+   "text": "",
+   "to": 245
+  },
+  {
+   "forced": false,
+   "from": 246,
+   "kind": "scene_heading",
+   "line": 22,
+   "raw": "INT. ROOM - SUB - ROOM - FIN DE JOURNÉE",
+   "text": "INT. ROOM - SUB - ROOM - FIN DE JOURNÉE",
+   "to": 285
+  },
+  {
+   "forced": false,
+   "from": 286,
+   "kind": "empty",
+   "line": 23,
+   "raw": "",
+   "text": "",
+   "to": 286
+  },
+  {
+   "forced": true,
+   "from": 287,
+   "kind": "scene_heading",
+   "line": 24,
+   "raw": ".forced heading #7#",
+   "sceneNumber": "7",
+   "text": "forced heading",
+   "to": 306
+  },
+  {
+   "forced": false,
+   "from": 307,
+   "kind": "empty",
+   "line": 25,
+   "raw": "",
+   "text": "",
+   "to": 307
+  },
+  {
+   "forced": false,
+   "from": 308,
+   "kind": "action",
+   "line": 26,
+   "raw": "..not a heading",
+   "text": "..not a heading",
+   "to": 323
+  },
+  {
+   "forced": false,
+   "from": 324,
+   "kind": "empty",
+   "line": 27,
+   "raw": "",
+   "text": "",
+   "to": 324
+  },
+  {
+   "forced": true,
+   "from": 325,
+   "kind": "action",
+   "line": 28,
+   "raw": "!INT. forced action",
+   "text": "INT. forced action",
+   "to": 344
+  },
+  {
+   "forced": false,
+   "from": 345,
+   "kind": "empty",
+   "line": 29,
+   "raw": "",
+   "text": "",
+   "to": 345
+  },
+  {
+   "character": "McCoy",
+   "dual": false,
+   "extensions": "(V.O.) (CONT’D)",
+   "forced": true,
+   "from": 346,
+   "kind": "character",
+   "line": 30,
+   "raw": "@McCoy (V.O.) (CONT’D)",
+   "text": "McCoy (V.O.) (CONT’D)",
+   "to": 368
+  },
+  {
+   "forced": false,
+   "from": 369,
+   "kind": "parenthetical",
+   "line": 31,
+   "raw": "(sotto)",
+   "text": "(sotto)",
+   "to": 376
+  },
+  {
+   "forced": false,
+   "from": 377,
+   "kind": "dialogue",
+   "line": 32,
+   "raw": "Line one.",
+   "text": "Line one.",
+   "to": 386
+  },
+  {
+   "forced": false,
+   "from": 387,
+   "kind": "dialogue",
+   "line": 33,
+   "raw": "Line two with *emphasis*.",
+   "text": "Line two with *emphasis*.",
+   "to": 412
+  },
+  {
+   "forced": false,
+   "from": 413,
+   "kind": "empty",
+   "line": 34,
+   "raw": "",
+   "text": "",
+   "to": 413
+  },
+  {
+   "character": "MÉLANIE",
+   "dual": true,
+   "extensions": "(O.S.)",
+   "forced": false,
+   "from": 414,
+   "kind": "character",
+   "line": 35,
+   "raw": "MÉLANIE (O.S.) ^",
+   "text": "MÉLANIE (O.S.) ^",
+   "to": 430
+  },
+  {
+   "forced": false,
+   "from": 431,
+   "kind": "dialogue",
+   "line": 36,
+   "raw": "Dual.",
+   "text": "Dual.",
+   "to": 436
+  },
+  {
+   "forced": false,
+   "from": 437,
+   "kind": "empty",
+   "line": 37,
+   "raw": "",
+   "text": "",
+   "to": 437
+  },
+  {
+   "forced": false,
+   "from": 438,
+   "kind": "action",
+   "line": 38,
+   "raw": "STRAßE",
+   "text": "STRAßE",
+   "to": 444
+  },
+  {
+   "forced": false,
+   "from": 445,
+   "kind": "action",
+   "line": 39,
+   "raw": "Not a cue: sharp s does not upper-case to itself.",
+   "text": "Not a cue: sharp s does not upper-case to itself.",
+   "to": 494
+  },
+  {
+   "forced": false,
+   "from": 495,
+   "kind": "empty",
+   "line": 40,
+   "raw": "",
+   "text": "",
+   "to": 495
+  },
+  {
+   "forced": false,
+   "from": 496,
+   "kind": "action",
+   "line": 41,
+   "raw": "ǅZE",
+   "text": "ǅZE",
+   "to": 499
+  },
+  {
+   "forced": false,
+   "from": 500,
+   "kind": "action",
+   "line": 42,
+   "raw": "Titlecase letter is not upper case.",
+   "text": "Titlecase letter is not upper case.",
+   "to": 535
+  },
+  {
+   "forced": false,
+   "from": 536,
+   "kind": "empty",
+   "line": 43,
+   "raw": "",
+   "text": "",
+   "to": 536
+  },
+  {
+   "character": "İSTANBUL",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 537,
+   "kind": "character",
+   "line": 44,
+   "raw": "İSTANBUL",
+   "text": "İSTANBUL",
+   "to": 545
+  },
+  {
+   "forced": false,
+   "from": 546,
+   "kind": "dialogue",
+   "line": 45,
+   "raw": "Dotted capital I.",
+   "text": "Dotted capital I.",
+   "to": 563
+  },
+  {
+   "forced": false,
+   "from": 564,
+   "kind": "empty",
+   "line": 46,
+   "raw": "",
+   "text": "",
+   "to": 564
+  },
+  {
+   "character": "ΣAΣ",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 565,
+   "kind": "character",
+   "line": 47,
+   "raw": "ΣAΣ",
+   "text": "ΣAΣ",
+   "to": 568
+  },
+  {
+   "forced": false,
+   "from": 569,
+   "kind": "dialogue",
+   "line": 48,
+   "raw": "Greek capitals.",
+   "text": "Greek capitals.",
+   "to": 584
+  },
+  {
+   "forced": false,
+   "from": 585,
+   "kind": "empty",
+   "line": 49,
+   "raw": "",
+   "text": "",
+   "to": 585
+  },
+  {
+   "character": "R2D2",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 586,
+   "kind": "character",
+   "line": 50,
+   "raw": "R2D2",
+   "text": "R2D2",
+   "to": 590
+  },
+  {
+   "forced": false,
+   "from": 591,
+   "kind": "dialogue",
+   "line": 51,
+   "raw": "Digits and letters.",
+   "text": "Digits and letters.",
+   "to": 610
+  },
+  {
+   "forced": false,
+   "from": 611,
+   "kind": "empty",
+   "line": 52,
+   "raw": "",
+   "text": "",
+   "to": 611
+  },
+  {
+   "forced": false,
+   "from": 612,
+   "kind": "action",
+   "line": 53,
+   "raw": "2001",
+   "text": "2001",
+   "to": 616
+  },
+  {
+   "forced": false,
+   "from": 617,
+   "kind": "action",
+   "line": 54,
+   "raw": "Digits only.",
+   "text": "Digits only.",
+   "to": 629
+  },
+  {
+   "forced": false,
+   "from": 630,
+   "kind": "empty",
+   "line": 55,
+   "raw": "",
+   "text": "",
+   "to": 630
+  },
+  {
+   "forced": false,
+   "from": 631,
+   "kind": "action",
+   "line": 56,
+   "raw": "(parenthetical outside a dialogue)",
+   "text": "(parenthetical outside a dialogue)",
+   "to": 665
+  },
+  {
+   "forced": false,
+   "from": 666,
+   "kind": "empty",
+   "line": 57,
+   "raw": "",
+   "text": "",
+   "to": 666
+  },
+  {
+   "forced": true,
+   "from": 667,
+   "kind": "lyrics",
+   "line": 58,
+   "raw": "~Lyric line one",
+   "text": "Lyric line one",
+   "to": 682
+  },
+  {
+   "forced": true,
+   "from": 683,
+   "kind": "lyrics",
+   "line": 59,
+   "raw": "~Lyric line two",
+   "text": "Lyric line two",
+   "to": 698
+  },
+  {
+   "forced": false,
+   "from": 699,
+   "kind": "empty",
+   "line": 60,
+   "raw": "",
+   "text": "",
+   "to": 699
+  },
+  {
+   "forced": true,
+   "from": 700,
+   "kind": "centered",
+   "line": 61,
+   "raw": "> CENTERED <",
+   "text": "CENTERED",
+   "to": 712
+  },
+  {
+   "forced": true,
+   "from": 713,
+   "kind": "transition",
+   "line": 62,
+   "raw": "> not centered",
+   "text": "not centered",
+   "to": 727
+  },
+  {
+   "forced": true,
+   "from": 728,
+   "kind": "centered",
+   "line": 63,
+   "raw": "><",
+   "text": "",
+   "to": 730
+  },
+  {
+   "forced": false,
+   "from": 731,
+   "kind": "empty",
+   "line": 64,
+   "raw": "",
+   "text": "",
+   "to": 731
+  },
+  {
+   "forced": false,
+   "from": 732,
+   "kind": "page_break",
+   "line": 65,
+   "raw": "===",
+   "text": "===",
+   "to": 735
+  },
+  {
+   "forced": true,
+   "from": 736,
+   "kind": "synopsis",
+   "line": 66,
+   "raw": "==",
+   "text": "=",
+   "to": 738
+  },
+  {
+   "forced": true,
+   "from": 739,
+   "kind": "synopsis",
+   "line": 67,
+   "raw": "= synopsis A",
+   "text": "synopsis A",
+   "to": 751
+  },
+  {
+   "forced": true,
+   "from": 752,
+   "kind": "synopsis",
+   "line": 68,
+   "raw": "=synopsis B",
+   "text": "synopsis B",
+   "to": 763
+  },
+  {
+   "forced": false,
+   "from": 764,
+   "kind": "empty",
+   "line": 69,
+   "raw": "",
+   "text": "",
+   "to": 764
+  },
+  {
+   "depth": 6,
+   "forced": false,
+   "from": 765,
+   "kind": "section",
+   "line": 70,
+   "raw": "#######  seven hashes",
+   "text": "#  seven hashes",
+   "to": 786
+  },
+  {
+   "depth": 1,
+   "forced": false,
+   "from": 787,
+   "kind": "section",
+   "line": 71,
+   "raw": "# Section with *emphasis* #",
+   "text": "Section with *emphasis* #",
+   "to": 814
+  },
+  {
+   "depth": 2,
+   "forced": false,
+   "from": 815,
+   "kind": "section",
+   "line": 72,
+   "raw": "## Sous-section",
+   "text": "Sous-section",
+   "to": 830
+  },
+  {
+   "depth": 1,
+   "forced": false,
+   "from": 831,
+   "kind": "section",
+   "line": 73,
+   "raw": "#",
+   "text": "",
+   "to": 832
+  },
+  {
+   "forced": false,
+   "from": 833,
+   "kind": "empty",
+   "line": 74,
+   "raw": "",
+   "text": "",
+   "to": 833
+  },
+  {
+   "forced": false,
+   "from": 834,
+   "kind": "transition",
+   "line": 75,
+   "raw": "FADE OUT.",
+   "text": "FADE OUT.",
+   "to": 843
+  },
+  {
+   "forced": false,
+   "from": 844,
+   "kind": "empty",
+   "line": 76,
+   "raw": "",
+   "text": "",
+   "to": 844
+  },
+  {
+   "forced": false,
+   "from": 845,
+   "kind": "transition",
+   "line": 77,
+   "raw": "CUT TO BLACK",
+   "text": "CUT TO BLACK",
+   "to": 857
+  },
+  {
+   "forced": false,
+   "from": 858,
+   "kind": "empty",
+   "line": 78,
+   "raw": "",
+   "text": "",
+   "to": 858
+  },
+  {
+   "forced": false,
+   "from": 859,
+   "kind": "transition",
+   "line": 79,
+   "raw": "THE END",
+   "text": "THE END",
+   "to": 866
+  },
+  {
+   "forced": false,
+   "from": 867,
+   "kind": "empty",
+   "line": 80,
+   "raw": "",
+   "text": "",
+   "to": 867
+  },
+  {
+   "forced": false,
+   "from": 868,
+   "kind": "transition",
+   "line": 81,
+   "raw": "GÉNÉRIQUE FIN",
+   "text": "GÉNÉRIQUE FIN",
+   "to": 881
+  },
+  {
+   "forced": false,
+   "from": 882,
+   "kind": "empty",
+   "line": 82,
+   "raw": "",
+   "text": "",
+   "to": 882
+  },
+  {
+   "forced": false,
+   "from": 883,
+   "kind": "transition",
+   "line": 83,
+   "raw": "SMASH CUT TO:",
+   "text": "SMASH CUT TO:",
+   "to": 896
+  },
+  {
+   "forced": false,
+   "from": 897,
+   "kind": "empty",
+   "line": 84,
+   "raw": "",
+   "text": "",
+   "to": 897
+  },
+  {
+   "forced": false,
+   "from": 898,
+   "kind": "action",
+   "line": 85,
+   "raw": "cut to:",
+   "text": "cut to:",
+   "to": 905
+  },
+  {
+   "forced": false,
+   "from": 906,
+   "kind": "empty",
+   "line": 86,
+   "raw": "",
+   "text": "",
+   "to": 906
+  },
+  {
+   "forced": false,
+   "from": 907,
+   "kind": "scene_heading",
+   "line": 87,
+   "raw": "INT. A - DAY #2#",
+   "sceneNumber": "2",
+   "text": "INT. A - DAY",
+   "to": 923
+  },
+  {
+   "forced": false,
+   "from": 924,
+   "kind": "empty",
+   "line": 88,
+   "raw": "",
+   "text": "",
+   "to": 924
+  },
+  {
+   "forced": false,
+   "from": 925,
+   "kind": "scene_heading",
+   "line": 89,
+   "raw": "INT. B - DAY #2#",
+   "sceneNumber": "2",
+   "text": "INT. B - DAY",
+   "to": 941
+  },
+  {
+   "forced": false,
+   "from": 942,
+   "kind": "empty",
+   "line": 90,
+   "raw": "",
+   "text": "",
+   "to": 942
+  },
+  {
+   "forced": false,
+   "from": 943,
+   "kind": "action",
+   "line": 91,
+   "raw": "Notes: a          inside, a                too,        ",
+   "text": "Notes: a          inside, a                too,",
+   "to": 998
+  },
+  {
+   "forced": false,
+   "from": 999,
+   "kind": "action",
+   "line": 92,
+   "raw": "            and more.",
+   "text": "            and more.",
+   "to": 1020
+  },
+  {
+   "forced": false,
+   "from": 1021,
+   "kind": "empty",
+   "line": 93,
+   "raw": "",
+   "text": "",
+   "to": 1021
+  },
+  {
+   "forced": false,
+   "from": 1022,
+   "kind": "action",
+   "line": 94,
+   "raw": "Tab\tseparated and trailing spaces   ",
+   "text": "Tab\tseparated and trailing spaces",
+   "to": 1058
+  },
+  {
+   "forced": false,
+   "from": 1059,
+   "kind": "action",
+   "line": 95,
+   "raw": "   indented action",
+   "text": "   indented action",
+   "to": 1077
+  },
+  {
+   "forced": false,
+   "from": 1078,
+   "kind": "action",
+   "line": 96,
+   "raw": " NBSP-led action",
+   "text": " NBSP-led action",
+   "to": 1094
+  },
+  {
+   "forced": false,
+   "from": 1095,
+   "kind": "action",
+   "line": 97,
+   "raw": "Line with separator and a lone\rCR.",
+   "text": "Line with separator and a lone\rCR.",
+   "to": 1129
+  },
+  {
+   "forced": false,
+   "from": 1130,
+   "kind": "action",
+   "line": 98,
+   "raw": "# Section\rwith CR",
+   "text": "# Section\rwith CR",
+   "to": 1147
+  },
+  {
+   "forced": false,
+   "from": 1148,
+   "kind": "empty",
+   "line": 99,
+   "raw": "",
+   "text": "",
+   "to": 1148
+  },
+  {
+   "forced": false,
+   "from": 1149,
+   "kind": "action",
+   "line": 100,
+   "raw": "JULIE",
+   "text": "JULIE",
+   "to": 1154
+  },
+  {
+   "forced": false,
+   "from": 1155,
+   "kind": "empty",
+   "line": 101,
+   "raw": "",
+   "text": "",
+   "to": 1155
+  },
+  {
+   "forced": false,
+   "from": 1156,
+   "kind": "action",
+   "line": 102,
+   "raw": "Previous cue had no dialogue.",
+   "text": "Previous cue had no dialogue.",
+   "to": 1185
+  },
+  {
+   "forced": false,
+   "from": 1186,
+   "kind": "empty",
+   "line": 103,
+   "raw": "",
+   "text": "",
+   "to": 1186
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 1187,
+   "kind": "character",
+   "line": 104,
+   "raw": "JULIE",
+   "text": "JULIE",
+   "to": 1192
+  },
+  {
+   "forced": false,
+   "from": 1193,
+   "kind": "dialogue",
+   "line": 105,
+   "raw": "A cue followed by a blank-looking line:",
+   "text": "A cue followed by a blank-looking line:",
+   "to": 1232
+  },
+  {
+   "forced": false,
+   "from": 1233,
+   "kind": "empty",
+   "line": 106,
+   "raw": "   ",
+   "text": "",
+   "to": 1236
+  },
+  {
+   "forced": false,
+   "from": 1237,
+   "kind": "action",
+   "line": 107,
+   "raw": "After.",
+   "text": "After.",
+   "to": 1243
+  },
+  {
+   "forced": false,
+   "from": 1244,
+   "kind": "empty",
+   "line": 108,
+   "raw": "",
+   "text": "",
+   "to": 1244
+  },
+  {
+   "forced": false,
+   "from": 1245,
+   "kind": "empty",
+   "line": 109,
+   "raw": "                  ",
+   "text": "",
+   "to": 1263
+  },
+  {
+   "forced": false,
+   "from": 1264,
+   "kind": "empty",
+   "line": 110,
+   "raw": "     ",
+   "text": "",
+   "to": 1269
+  },
+  {
+   "forced": false,
+   "from": 1270,
+   "kind": "empty",
+   "line": 111,
+   "raw": "         ",
+   "text": "",
+   "to": 1279
+  },
+  {
+   "forced": false,
+   "from": 1280,
+   "kind": "action",
+   "line": 112,
+   "raw": "Visible after boneyard.",
+   "text": "Visible after boneyard.",
+   "to": 1303
+  },
+  {
+   "forced": false,
+   "from": 1304,
+   "kind": "empty",
+   "line": 113,
+   "raw": "",
+   "text": "",
+   "to": 1304
+  },
+  {
+   "forced": false,
+   "from": 1305,
+   "kind": "empty",
+   "line": 114,
+   "raw": "                    ",
+   "text": "",
+   "to": 1325
+  },
+  {
+   "forced": false,
+   "from": 1326,
+   "kind": "empty",
+   "line": 115,
+   "raw": "                      ",
+   "text": "",
+   "to": 1348
+  }
+ ],
+ "maskedLength": 1348
+}

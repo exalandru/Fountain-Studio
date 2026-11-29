@@ -1,0 +1,70 @@
+Plain text.
+
+*italic*
+
+**bold**
+
+***bold italic***
+
+_underline_
+
+_**both**_
+
+**_both_**
+
+*_mixed_*
+
+*a* and **b** and _c_ and ***d***
+
+2 * 3 * 4
+
+5 * 3 = 15
+
+Note\*
+
+\*not italic\*
+
+\\*x*
+
+\_x\_ and _y_
+
+a\b and a trailing backslash\
+
+*unterminated
+
+**un*
+
+***a** b*
+
+* spaced *
+
+*x *
+
+** **
+
+****
+
+__
+
+_ _
+
+*_*_
+
+snake_case_name and _real underline_
+
+_a b_ then *c d*
+
+Élodie s’*éloigne*
+
+É*é* à _là_
+
+😀 *😀* 𝄞 _𝄞_
+
+*😀*_𝄞_
+
+*a b* * a* *a　* * a*
+
+!*forced* action
+
+> **centered** <
+

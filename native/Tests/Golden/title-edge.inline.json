@@ -1,0 +1,308 @@
+[
+ {
+  "input": "Ok",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "Ok",
+    "to": 2,
+    "underline": false
+   }
+  ],
+  "stripped": "Ok"
+ },
+ {
+  "input": "Title: Ok",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "Title: Ok",
+    "to": 9,
+    "underline": false
+   }
+  ],
+  "stripped": "Title: Ok"
+ },
+ {
+  "input": "1",
+  "line": 1,
+  "markers": [],
+  "offset": 10,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 10,
+    "italic": false,
+    "text": "1",
+    "to": 11,
+    "underline": false
+   }
+  ],
+  "stripped": "1"
+ },
+ {
+  "input": "Draft date: 1",
+  "line": 1,
+  "markers": [],
+  "offset": 10,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 10,
+    "italic": false,
+    "text": "Draft date: 1",
+    "to": 23,
+    "underline": false
+   }
+  ],
+  "stripped": "Draft date: 1"
+ },
+ {
+  "input": "Credit:",
+  "line": 2,
+  "markers": [],
+  "offset": 24,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 24,
+    "italic": false,
+    "text": "Credit:",
+    "to": 31,
+    "underline": false
+   }
+  ],
+  "stripped": "Credit:"
+ },
+ {
+  "input": "Written by",
+  "line": 3,
+  "markers": [],
+  "offset": 32,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 32,
+    "italic": false,
+    "text": "Written by",
+    "to": 42,
+    "underline": false
+   }
+  ],
+  "stripped": "Written by"
+ },
+ {
+  "input": "\tWritten by",
+  "line": 3,
+  "markers": [],
+  "offset": 32,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 32,
+    "italic": false,
+    "text": "\tWritten by",
+    "to": 43,
+    "underline": false
+   }
+  ],
+  "stripped": "\tWritten by"
+ },
+ {
+  "input": "A B",
+  "line": 4,
+  "markers": [],
+  "offset": 44,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 44,
+    "italic": false,
+    "text": "A B",
+    "to": 47,
+    "underline": false
+   }
+  ],
+  "stripped": "A B"
+ },
+ {
+  "input": "  A B",
+  "line": 4,
+  "markers": [],
+  "offset": 44,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 44,
+    "italic": false,
+    "text": "  A B",
+    "to": 49,
+    "underline": false
+   }
+  ],
+  "stripped": "  A B"
+ },
+ {
+  "input": "Replaced",
+  "line": 5,
+  "markers": [],
+  "offset": 50,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 50,
+    "italic": false,
+    "text": "Replaced",
+    "to": 58,
+    "underline": false
+   }
+  ],
+  "stripped": "Replaced"
+ },
+ {
+  "input": "Title: Replaced",
+  "line": 5,
+  "markers": [],
+  "offset": 50,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 50,
+    "italic": false,
+    "text": "Title: Replaced",
+    "to": 65,
+    "underline": false
+   }
+  ],
+  "stripped": "Title: Replaced"
+ },
+ {
+  "input": "à vous",
+  "line": 6,
+  "markers": [],
+  "offset": 66,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 66,
+    "italic": false,
+    "text": "à vous",
+    "to": 72,
+    "underline": false
+   }
+  ],
+  "stripped": "à vous"
+ },
+ {
+  "input": "Dédicace: à vous",
+  "line": 6,
+  "markers": [],
+  "offset": 66,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 66,
+    "italic": false,
+    "text": "Dédicace: à vous",
+    "to": 82,
+    "underline": false
+   }
+  ],
+  "stripped": "Dédicace: à vous"
+ },
+ {
+  "input": "Bad: line with separator",
+  "line": 7,
+  "markers": [],
+  "offset": 83,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 83,
+    "italic": false,
+    "text": "Bad: line with separator",
+    "to": 107,
+    "underline": false
+   }
+  ],
+  "stripped": "Bad: line with separator"
+ },
+ {
+  "input": "Not a key",
+  "line": 8,
+  "markers": [],
+  "offset": 108,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 108,
+    "italic": false,
+    "text": "Not a key",
+    "to": 117,
+    "underline": false
+   }
+  ],
+  "stripped": "Not a key"
+ },
+ {
+  "input": "INT. A - DAY",
+  "line": 10,
+  "markers": [],
+  "offset": 119,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 119,
+    "italic": false,
+    "text": "INT. A - DAY",
+    "to": 131,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. A - DAY"
+ },
+ {
+  "input": "Action.",
+  "line": 12,
+  "markers": [],
+  "offset": 133,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 133,
+    "italic": false,
+    "text": "Action.",
+    "to": 140,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ }
+]

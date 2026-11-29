@@ -1,0 +1,137 @@
+{
+ "annotations": [],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "key": "title",
+   "kind": "title_page_key",
+   "line": 0,
+   "raw": "Title: Ok",
+   "text": "Ok",
+   "to": 9
+  },
+  {
+   "forced": false,
+   "from": 10,
+   "key": "draft date",
+   "kind": "title_page_key",
+   "line": 1,
+   "raw": "Draft date: 1",
+   "text": "1",
+   "to": 23
+  },
+  {
+   "forced": false,
+   "from": 24,
+   "key": "credit",
+   "kind": "title_page_key",
+   "line": 2,
+   "raw": "Credit:",
+   "text": "",
+   "to": 31
+  },
+  {
+   "forced": false,
+   "from": 32,
+   "kind": "title_page_value",
+   "line": 3,
+   "raw": "\tWritten by",
+   "text": "Written by",
+   "to": 43
+  },
+  {
+   "forced": false,
+   "from": 44,
+   "kind": "title_page_value",
+   "line": 4,
+   "raw": "  A B",
+   "text": "A B",
+   "to": 49
+  },
+  {
+   "forced": false,
+   "from": 50,
+   "key": "title",
+   "kind": "title_page_key",
+   "line": 5,
+   "raw": "Title: Replaced",
+   "text": "Replaced",
+   "to": 65
+  },
+  {
+   "forced": false,
+   "from": 66,
+   "key": "dédicace",
+   "kind": "title_page_key",
+   "line": 6,
+   "raw": "Dédicace: à vous",
+   "text": "à vous",
+   "to": 82
+  },
+  {
+   "forced": false,
+   "from": 83,
+   "kind": "action",
+   "line": 7,
+   "raw": "Bad: line with separator",
+   "text": "Bad: line with separator",
+   "to": 107
+  },
+  {
+   "forced": false,
+   "from": 108,
+   "kind": "action",
+   "line": 8,
+   "raw": "Not a key",
+   "text": "Not a key",
+   "to": 117
+  },
+  {
+   "forced": false,
+   "from": 118,
+   "kind": "empty",
+   "line": 9,
+   "raw": "",
+   "text": "",
+   "to": 118
+  },
+  {
+   "forced": false,
+   "from": 119,
+   "kind": "scene_heading",
+   "line": 10,
+   "raw": "INT. A - DAY",
+   "text": "INT. A - DAY",
+   "to": 131
+  },
+  {
+   "forced": false,
+   "from": 132,
+   "kind": "empty",
+   "line": 11,
+   "raw": "",
+   "text": "",
+   "to": 132
+  },
+  {
+   "forced": false,
+   "from": 133,
+   "kind": "action",
+   "line": 12,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 140
+  },
+  {
+   "forced": false,
+   "from": 141,
+   "kind": "empty",
+   "line": 13,
+   "raw": "",
+   "text": "",
+   "to": 141
+  }
+ ],
+ "maskedLength": 141
+}

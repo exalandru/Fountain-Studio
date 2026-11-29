@@ -1,0 +1,92 @@
+[
+ {
+  "input": "Title: Late title",
+  "line": 2,
+  "markers": [],
+  "offset": 2,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2,
+    "italic": false,
+    "text": "Title: Late title",
+    "to": 19,
+    "underline": false
+   }
+  ],
+  "stripped": "Title: Late title"
+ },
+ {
+  "input": "Author: X",
+  "line": 3,
+  "markers": [],
+  "offset": 20,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 20,
+    "italic": false,
+    "text": "Author: X",
+    "to": 29,
+    "underline": false
+   }
+  ],
+  "stripped": "Author: X"
+ },
+ {
+  "input": "    indented value",
+  "line": 4,
+  "markers": [],
+  "offset": 30,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 30,
+    "italic": false,
+    "text": "    indented value",
+    "to": 48,
+    "underline": false
+   }
+  ],
+  "stripped": "    indented value"
+ },
+ {
+  "input": "INT. A - DAY",
+  "line": 6,
+  "markers": [],
+  "offset": 50,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 50,
+    "italic": false,
+    "text": "INT. A - DAY",
+    "to": 62,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. A - DAY"
+ },
+ {
+  "input": "Action.",
+  "line": 8,
+  "markers": [],
+  "offset": 64,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 64,
+    "italic": false,
+    "text": "Action.",
+    "to": 71,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ }
+]

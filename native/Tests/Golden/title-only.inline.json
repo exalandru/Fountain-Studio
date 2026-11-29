@@ -1,0 +1,146 @@
+[
+ {
+  "input": "Only A Title",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "Only A Title",
+    "to": 12,
+    "underline": false
+   }
+  ],
+  "stripped": "Only A Title"
+ },
+ {
+  "input": "Title: Only A Title",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "Title: Only A Title",
+    "to": 19,
+    "underline": false
+   }
+  ],
+  "stripped": "Title: Only A Title"
+ },
+ {
+  "input": "Written by",
+  "line": 1,
+  "markers": [],
+  "offset": 20,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 20,
+    "italic": false,
+    "text": "Written by",
+    "to": 30,
+    "underline": false
+   }
+  ],
+  "stripped": "Written by"
+ },
+ {
+  "input": "Credit: Written by",
+  "line": 1,
+  "markers": [],
+  "offset": 20,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 20,
+    "italic": false,
+    "text": "Credit: Written by",
+    "to": 38,
+    "underline": false
+   }
+  ],
+  "stripped": "Credit: Written by"
+ },
+ {
+  "input": "Nobody",
+  "line": 2,
+  "markers": [],
+  "offset": 39,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 39,
+    "italic": false,
+    "text": "Nobody",
+    "to": 45,
+    "underline": false
+   }
+  ],
+  "stripped": "Nobody"
+ },
+ {
+  "input": "Author: Nobody",
+  "line": 2,
+  "markers": [],
+  "offset": 39,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 39,
+    "italic": false,
+    "text": "Author: Nobody",
+    "to": 53,
+    "underline": false
+   }
+  ],
+  "stripped": "Author: Nobody"
+ },
+ {
+  "input": "2026-11-29",
+  "line": 3,
+  "markers": [],
+  "offset": 54,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 54,
+    "italic": false,
+    "text": "2026-11-29",
+    "to": 64,
+    "underline": false
+   }
+  ],
+  "stripped": "2026-11-29"
+ },
+ {
+  "input": "Draft date: 2026-11-29",
+  "line": 3,
+  "markers": [],
+  "offset": 54,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 54,
+    "italic": false,
+    "text": "Draft date: 2026-11-29",
+    "to": 76,
+    "underline": false
+   }
+  ],
+  "stripped": "Draft date: 2026-11-29"
+ }
+]

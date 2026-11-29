@@ -1,0 +1,146 @@
+[
+ {
+  "input": "INT. ROOM - DAY",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "INT. ROOM - DAY",
+    "to": 15,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. ROOM - DAY"
+ },
+ {
+  "input": "Visible action.",
+  "line": 2,
+  "markers": [],
+  "offset": 17,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 17,
+    "italic": false,
+    "text": "Visible action.",
+    "to": 32,
+    "underline": false
+   }
+  ],
+  "stripped": "Visible action."
+ },
+ {
+  "input": "                    ",
+  "line": 4,
+  "markers": [],
+  "offset": 34,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 34,
+    "italic": false,
+    "text": "                    ",
+    "to": 54,
+    "underline": false
+   }
+  ],
+  "stripped": "                    "
+ },
+ {
+  "input": "                   ",
+  "line": 6,
+  "markers": [],
+  "offset": 56,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 56,
+    "italic": false,
+    "text": "                   ",
+    "to": 75,
+    "underline": false
+   }
+  ],
+  "stripped": "                   "
+ },
+ {
+  "input": "     ",
+  "line": 8,
+  "markers": [],
+  "offset": 77,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 77,
+    "italic": false,
+    "text": "     ",
+    "to": 82,
+    "underline": false
+   }
+  ],
+  "stripped": "     "
+ },
+ {
+  "input": "                                           ",
+  "line": 9,
+  "markers": [],
+  "offset": 83,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 83,
+    "italic": false,
+    "text": "                                           ",
+    "to": 126,
+    "underline": false
+   }
+  ],
+  "stripped": "                                           "
+ },
+ {
+  "input": "               ",
+  "line": 11,
+  "markers": [],
+  "offset": 128,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 128,
+    "italic": false,
+    "text": "               ",
+    "to": 143,
+    "underline": false
+   }
+  ],
+  "stripped": "               "
+ },
+ {
+  "input": "More action with a                 inline.",
+  "line": 13,
+  "markers": [],
+  "offset": 145,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 145,
+    "italic": false,
+    "text": "More action with a                 inline.",
+    "to": 187,
+    "underline": false
+   }
+  ],
+  "stripped": "More action with a                 inline."
+ }
+]

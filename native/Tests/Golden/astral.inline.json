@@ -1,0 +1,128 @@
+[
+ {
+  "input": "INT. STUDIO - DAY",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "INT. STUDIO - DAY",
+    "to": 17,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. STUDIO - DAY"
+ },
+ {
+  "input": "Julie smiles 😀 and plays 𝄞 twice.",
+  "line": 2,
+  "markers": [],
+  "offset": 19,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 19,
+    "italic": false,
+    "text": "Julie smiles 😀 and plays 𝄞 twice.",
+    "to": 54,
+    "underline": false
+   }
+  ],
+  "stripped": "Julie smiles 😀 and plays 𝄞 twice."
+ },
+ {
+  "input": "JULIE",
+  "line": 4,
+  "markers": [],
+  "offset": 56,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 56,
+    "italic": false,
+    "text": "JULIE",
+    "to": 61,
+    "underline": false
+   }
+  ],
+  "stripped": "JULIE"
+ },
+ {
+  "input": "Quel jour 😀 magnifique!",
+  "line": 5,
+  "markers": [],
+  "offset": 62,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 62,
+    "italic": false,
+    "text": "Quel jour 😀 magnifique!",
+    "to": 86,
+    "underline": false
+   }
+  ],
+  "stripped": "Quel jour 😀 magnifique!"
+ },
+ {
+  "input": "MARC",
+  "line": 7,
+  "markers": [],
+  "offset": 88,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 88,
+    "italic": false,
+    "text": "MARC",
+    "to": 92,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "(👍)",
+  "line": 8,
+  "markers": [],
+  "offset": 93,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 93,
+    "italic": false,
+    "text": "(👍)",
+    "to": 97,
+    "underline": false
+   }
+  ],
+  "stripped": "(👍)"
+ },
+ {
+  "input": "Encore 𝄞 une fois.",
+  "line": 9,
+  "markers": [],
+  "offset": 98,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 98,
+    "italic": false,
+    "text": "Encore 𝄞 une fois.",
+    "to": 117,
+    "underline": false
+   }
+  ],
+  "stripped": "Encore 𝄞 une fois."
+ }
+]

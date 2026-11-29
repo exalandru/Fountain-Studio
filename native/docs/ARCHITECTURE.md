@@ -1,6 +1,6 @@
 # Architecture (native port)
 
-Status: Step 0 scaffold. Targets exist, domain logic does not yet. Decisions: `docs/adr/0002-native-port.md`.
+Status: Step 1 done (FountainCore: lexer, parser, inline, incremental re-lex). Other targets are still empty. Decisions: `docs/adr/0002-native-port.md`.
 
 ## Targets
 
@@ -19,7 +19,7 @@ SwiftPM, Swift 6 language mode, macOS 15, zero external dependencies, no Xcode p
 Dependency direction: `FountainStudio` -> everything; `Store`, `AI`, `PDF`, `Editor`, `AppModel` -> `Core`;
 `Core` -> nothing. Libraries never depend on each other except through Core.
 
-Tests: `FountainCoreTests` (golden presence today, parity tests from Step 1), `FountainAppModelTests`
+Tests: `FountainCoreTests` (golden presence, golden parity, ported vitest cases, incremental re-lex witness, I2 round-trip, recorded timings), `FountainAppModelTests`
 (localization key sets, I9).
 
 ## Localization
@@ -34,7 +34,8 @@ The frozen TypeScript domain (`src/shared`) is the reference, never a source to 
 
     npx tsx scripts/oracle/dump.ts     # from the repository root
 
-writes `native/Tests/Fixtures/*.fountain` (oracle set) and `native/Tests/Golden/<fixture>.<module>.json`.
+writes `native/Tests/Fixtures/*.fountain` (oracle set) and `native/Tests/Golden/<fixture>.<module>.json`
+(modules: `lexer`, `parse`, `inline`).
 Swift tests consume them through SwiftPM resources (`Bundle.module`). Goldens are never edited by hand
 (see `Tests/Golden/README.md`). A missing golden fails the test.
 
@@ -53,6 +54,50 @@ One folder beside the script, `<script name>.fountainstudio`, replaces the Elect
 Created lazily. A newer major `format` is refused (read-only), unknown fields of the current version
 are preserved. The folder is not declared as a package: Finder shows a normal folder.
 Electron companions are imported once, one way, by an isolated module.
+
+## FountainCore (Step 1)
+
+Ports of `src/shared/fountain/*` (frozen TS), proven against the goldens (I1) and the vitest cases.
+
+| File | TS origin | Public API |
+|---|---|---|
+| `Mask.swift` | `mask.ts` | `maskAnnotations(_:)` (boneyard and notes become spaces, same UTF-16 length) |
+| `Lexer.swift` | `lexer.ts` | `lexDocument(masked:)`, `splitLines`, `splitCharacter`, `isUpperCase`, `LexedLine`, `LineKind` |
+| `Inline.swift` | `inline.ts` | `parseInline`, `inlineMarkerRanges`, `stripEmphasis` |
+| `Parse.swift` | `parse.ts` | `parseScreenplay(_:)` (text or `LexDocument`): `Screenplay` with elements, scenes, sections, characters, locations, diagnostics; `parseHeading`, `classifyTimeOfDay`, `countWords`, `tokenizeWords` |
+| `Text.swift` | `text/index.ts` | `foldDiacritics`, `foldedIncludes`, `foldedEquals` |
+| `IncrementalLexer.swift` | new | `LexDocument`, `TextEdit`, `RelexResult` |
+| `Source.swift` | oracle decoding | `decodeFountainText` (UTF-8, BOM kept as U+FEFF, never `String(contentsOf:)`) |
+| `JSSemantics.swift` | n/a | JS `trim`/`\s`/`\b`/`toUpperCase` semantics on UTF-16 units, `OrderedMap` (JS Map), `exactlyEqual` |
+
+Rules the code follows (do not break them in later steps):
+
+- Offsets are UTF-16 code units (JS string indices, `NSString` locations). The lexer works on `[UInt16]`.
+- `String ==` is canonical equivalence ("\u{E9}" == "e\u{301}"). Domain code compares code units
+  (`exactlyEqual`, unit arrays) and keys maps by exact bytes (`OrderedMap`). Tests do the same.
+- Text is never normalised; a BOM stays U+FEFF; CRLF and lone CR are kept (I2).
+- TS behaviour is replicated, quirks included; Unicode predicates follow the Swift runtime's Unicode
+  data (newer than Node's ICU for a few thousand rare scalars, see the step 1 report).
+
+### Incremental re-lex contract
+
+`LexDocument` holds the lexer result (source units, masked units, annotations, lines) plus the per-line
+lexer state. `mutating func apply(_ edit: TextEdit) -> RelexResult` replaces a UTF-16 range
+(scalar boundaries) and updates the result so that it EQUALS `LexDocument(text: newText)` in every field.
+
+- Masking restarts one unit before the edit (or at the start of the annotation containing it) and stops
+  at the first position after the edit where the previous scan was outside an annotation too; old
+  annotations after that point are reused, shifted.
+- Lexing restarts one line before the first changed line and stops at the first later line whose inputs
+  (state before it, emptiness of the previous line) equal the previous version's.
+- `RelexResult.changedLines` (new indices): lines before it are unchanged; lines at or after its upper
+  bound are the previous line `index - lineDelta`, identically lexed, with `from`/`to` shifted by
+  `offsetDelta` and `line` by `lineDelta`. `stats.linesClassified` is the work counter.
+- Cost: classification is local (2 lines for a character typed in an action line); the array splices
+  and offset shifts are O(lines) integer work. Edits that change masking (`/*`, `[[`) re-lex as far as
+  the masking really changes, up to the end of the document.
+- `apply(_:newText:)` verifies a caller-supplied text and returns nil without mutating on mismatch.
+- The parser is not incremental: `parseScreenplay(document)` derives the AST from a lexed document.
 
 ## Build
 

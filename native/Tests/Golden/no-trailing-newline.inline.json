@@ -1,0 +1,74 @@
+[
+ {
+  "input": "INT. ROOM - DAY",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "INT. ROOM - DAY",
+    "to": 15,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. ROOM - DAY"
+ },
+ {
+  "input": "Action without a final newline.",
+  "line": 2,
+  "markers": [],
+  "offset": 17,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 17,
+    "italic": false,
+    "text": "Action without a final newline.",
+    "to": 48,
+    "underline": false
+   }
+  ],
+  "stripped": "Action without a final newline."
+ },
+ {
+  "input": "JULIE",
+  "line": 4,
+  "markers": [],
+  "offset": 50,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 50,
+    "italic": false,
+    "text": "JULIE",
+    "to": 55,
+    "underline": false
+   }
+  ],
+  "stripped": "JULIE"
+ },
+ {
+  "input": "Last line",
+  "line": 5,
+  "markers": [],
+  "offset": 56,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 56,
+    "italic": false,
+    "text": "Last line",
+    "to": 65,
+    "underline": false
+   }
+  ],
+  "stripped": "Last line"
+ }
+]

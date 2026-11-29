@@ -1,0 +1,205 @@
+{
+ "annotations": [],
+ "characters": {
+  "$map": []
+ },
+ "diagnostics": [],
+ "elements": [
+  {
+   "forced": false,
+   "id": "el-7y6n3g",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2,
+     "italic": false,
+     "text": "Title: Late title",
+     "to": 19,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 19,
+     "italic": false,
+     "text": "\n",
+     "to": 20,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 20,
+     "italic": false,
+     "text": "Author: X",
+     "to": 29,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 29,
+     "italic": false,
+     "text": "\n",
+     "to": 30,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 30,
+     "italic": false,
+     "text": "    indented value",
+     "to": 48,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 2,
+   "lineCount": 3,
+   "range": {
+    "from": 2,
+    "to": 48
+   },
+   "text": "Title: Late title\nAuthor: X\n    indented value"
+  },
+  {
+   "forced": false,
+   "id": "el-gj4ehj",
+   "inline": [
+    {
+     "bold": false,
+     "from": 50,
+     "italic": false,
+     "text": "INT. A - DAY",
+     "to": 62,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 6,
+   "lineCount": 1,
+   "range": {
+    "from": 50,
+    "to": 62
+   },
+   "text": "INT. A - DAY"
+  },
+  {
+   "forced": false,
+   "id": "el-1abu8t5",
+   "inline": [
+    {
+     "bold": false,
+     "from": 64,
+     "italic": false,
+     "text": "Action.",
+     "to": 71,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 8,
+   "lineCount": 1,
+   "range": {
+    "from": 64,
+    "to": 71
+   },
+   "text": "Action."
+  }
+ ],
+ "locations": {
+  "$map": [
+   [
+    "A",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      6
+     ],
+     "mixed": false,
+     "name": "A",
+     "sceneIndexes": [
+      0
+     ]
+    }
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-gj4ehj",
+     "inline": [
+      {
+       "bold": false,
+       "from": 50,
+       "italic": false,
+       "text": "INT. A - DAY",
+       "to": 62,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 6,
+     "lineCount": 1,
+     "range": {
+      "from": 50,
+      "to": 62
+     },
+     "text": "INT. A - DAY"
+    },
+    {
+     "forced": false,
+     "id": "el-1abu8t5",
+     "inline": [
+      {
+       "bold": false,
+       "from": 64,
+       "italic": false,
+       "text": "Action.",
+       "to": 71,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 8,
+     "lineCount": 1,
+     "range": {
+      "from": 64,
+      "to": 71
+     },
+     "text": "Action."
+    }
+   ],
+   "heading": "INT. A - DAY",
+   "id": "sc-gj4ehj",
+   "index": 1,
+   "intExt": "INT",
+   "line": 6,
+   "location": "A",
+   "number": "1",
+   "range": {
+    "from": 50,
+    "to": 71
+   },
+   "sectionPath": [],
+   "timeOfDay": "DAY"
+  }
+ ],
+ "sections": [],
+ "source": "\n\nTitle: Late title\nAuthor: X\n    indented value\n\nINT. A - DAY\n\nAction.\n",
+ "titlePage": {
+  "fields": {
+   "$map": []
+  },
+  "lineCount": 0,
+  "range": {
+   "from": 0,
+   "to": 0
+  }
+ }
+}

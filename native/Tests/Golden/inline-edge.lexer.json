@@ -1,0 +1,645 @@
+{
+ "annotations": [],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "kind": "action",
+   "line": 0,
+   "raw": "Plain text.",
+   "text": "Plain text.",
+   "to": 11
+  },
+  {
+   "forced": false,
+   "from": 12,
+   "kind": "empty",
+   "line": 1,
+   "raw": "",
+   "text": "",
+   "to": 12
+  },
+  {
+   "forced": false,
+   "from": 13,
+   "kind": "action",
+   "line": 2,
+   "raw": "*italic*",
+   "text": "*italic*",
+   "to": 21
+  },
+  {
+   "forced": false,
+   "from": 22,
+   "kind": "empty",
+   "line": 3,
+   "raw": "",
+   "text": "",
+   "to": 22
+  },
+  {
+   "forced": false,
+   "from": 23,
+   "kind": "action",
+   "line": 4,
+   "raw": "**bold**",
+   "text": "**bold**",
+   "to": 31
+  },
+  {
+   "forced": false,
+   "from": 32,
+   "kind": "empty",
+   "line": 5,
+   "raw": "",
+   "text": "",
+   "to": 32
+  },
+  {
+   "forced": false,
+   "from": 33,
+   "kind": "action",
+   "line": 6,
+   "raw": "***bold italic***",
+   "text": "***bold italic***",
+   "to": 50
+  },
+  {
+   "forced": false,
+   "from": 51,
+   "kind": "empty",
+   "line": 7,
+   "raw": "",
+   "text": "",
+   "to": 51
+  },
+  {
+   "forced": false,
+   "from": 52,
+   "kind": "action",
+   "line": 8,
+   "raw": "_underline_",
+   "text": "_underline_",
+   "to": 63
+  },
+  {
+   "forced": false,
+   "from": 64,
+   "kind": "empty",
+   "line": 9,
+   "raw": "",
+   "text": "",
+   "to": 64
+  },
+  {
+   "forced": false,
+   "from": 65,
+   "kind": "action",
+   "line": 10,
+   "raw": "_**both**_",
+   "text": "_**both**_",
+   "to": 75
+  },
+  {
+   "forced": false,
+   "from": 76,
+   "kind": "empty",
+   "line": 11,
+   "raw": "",
+   "text": "",
+   "to": 76
+  },
+  {
+   "forced": false,
+   "from": 77,
+   "kind": "action",
+   "line": 12,
+   "raw": "**_both_**",
+   "text": "**_both_**",
+   "to": 87
+  },
+  {
+   "forced": false,
+   "from": 88,
+   "kind": "empty",
+   "line": 13,
+   "raw": "",
+   "text": "",
+   "to": 88
+  },
+  {
+   "forced": false,
+   "from": 89,
+   "kind": "action",
+   "line": 14,
+   "raw": "*_mixed_*",
+   "text": "*_mixed_*",
+   "to": 98
+  },
+  {
+   "forced": false,
+   "from": 99,
+   "kind": "empty",
+   "line": 15,
+   "raw": "",
+   "text": "",
+   "to": 99
+  },
+  {
+   "forced": false,
+   "from": 100,
+   "kind": "action",
+   "line": 16,
+   "raw": "*a* and **b** and _c_ and ***d***",
+   "text": "*a* and **b** and _c_ and ***d***",
+   "to": 133
+  },
+  {
+   "forced": false,
+   "from": 134,
+   "kind": "empty",
+   "line": 17,
+   "raw": "",
+   "text": "",
+   "to": 134
+  },
+  {
+   "forced": false,
+   "from": 135,
+   "kind": "action",
+   "line": 18,
+   "raw": "2 * 3 * 4",
+   "text": "2 * 3 * 4",
+   "to": 144
+  },
+  {
+   "forced": false,
+   "from": 145,
+   "kind": "empty",
+   "line": 19,
+   "raw": "",
+   "text": "",
+   "to": 145
+  },
+  {
+   "forced": false,
+   "from": 146,
+   "kind": "action",
+   "line": 20,
+   "raw": "5 * 3 = 15",
+   "text": "5 * 3 = 15",
+   "to": 156
+  },
+  {
+   "forced": false,
+   "from": 157,
+   "kind": "empty",
+   "line": 21,
+   "raw": "",
+   "text": "",
+   "to": 157
+  },
+  {
+   "forced": false,
+   "from": 158,
+   "kind": "action",
+   "line": 22,
+   "raw": "Note\\*",
+   "text": "Note\\*",
+   "to": 164
+  },
+  {
+   "forced": false,
+   "from": 165,
+   "kind": "empty",
+   "line": 23,
+   "raw": "",
+   "text": "",
+   "to": 165
+  },
+  {
+   "forced": false,
+   "from": 166,
+   "kind": "action",
+   "line": 24,
+   "raw": "\\*not italic\\*",
+   "text": "\\*not italic\\*",
+   "to": 180
+  },
+  {
+   "forced": false,
+   "from": 181,
+   "kind": "empty",
+   "line": 25,
+   "raw": "",
+   "text": "",
+   "to": 181
+  },
+  {
+   "forced": false,
+   "from": 182,
+   "kind": "action",
+   "line": 26,
+   "raw": "\\\\*x*",
+   "text": "\\\\*x*",
+   "to": 187
+  },
+  {
+   "forced": false,
+   "from": 188,
+   "kind": "empty",
+   "line": 27,
+   "raw": "",
+   "text": "",
+   "to": 188
+  },
+  {
+   "forced": false,
+   "from": 189,
+   "kind": "action",
+   "line": 28,
+   "raw": "\\_x\\_ and _y_",
+   "text": "\\_x\\_ and _y_",
+   "to": 202
+  },
+  {
+   "forced": false,
+   "from": 203,
+   "kind": "empty",
+   "line": 29,
+   "raw": "",
+   "text": "",
+   "to": 203
+  },
+  {
+   "forced": false,
+   "from": 204,
+   "kind": "action",
+   "line": 30,
+   "raw": "a\\b and a trailing backslash\\",
+   "text": "a\\b and a trailing backslash\\",
+   "to": 233
+  },
+  {
+   "forced": false,
+   "from": 234,
+   "kind": "empty",
+   "line": 31,
+   "raw": "",
+   "text": "",
+   "to": 234
+  },
+  {
+   "forced": false,
+   "from": 235,
+   "kind": "action",
+   "line": 32,
+   "raw": "*unterminated",
+   "text": "*unterminated",
+   "to": 248
+  },
+  {
+   "forced": false,
+   "from": 249,
+   "kind": "empty",
+   "line": 33,
+   "raw": "",
+   "text": "",
+   "to": 249
+  },
+  {
+   "forced": false,
+   "from": 250,
+   "kind": "action",
+   "line": 34,
+   "raw": "**un*",
+   "text": "**un*",
+   "to": 255
+  },
+  {
+   "forced": false,
+   "from": 256,
+   "kind": "empty",
+   "line": 35,
+   "raw": "",
+   "text": "",
+   "to": 256
+  },
+  {
+   "forced": false,
+   "from": 257,
+   "kind": "action",
+   "line": 36,
+   "raw": "***a** b*",
+   "text": "***a** b*",
+   "to": 266
+  },
+  {
+   "forced": false,
+   "from": 267,
+   "kind": "empty",
+   "line": 37,
+   "raw": "",
+   "text": "",
+   "to": 267
+  },
+  {
+   "forced": false,
+   "from": 268,
+   "kind": "action",
+   "line": 38,
+   "raw": "* spaced *",
+   "text": "* spaced *",
+   "to": 278
+  },
+  {
+   "forced": false,
+   "from": 279,
+   "kind": "empty",
+   "line": 39,
+   "raw": "",
+   "text": "",
+   "to": 279
+  },
+  {
+   "forced": false,
+   "from": 280,
+   "kind": "action",
+   "line": 40,
+   "raw": "*x *",
+   "text": "*x *",
+   "to": 284
+  },
+  {
+   "forced": false,
+   "from": 285,
+   "kind": "empty",
+   "line": 41,
+   "raw": "",
+   "text": "",
+   "to": 285
+  },
+  {
+   "forced": false,
+   "from": 286,
+   "kind": "action",
+   "line": 42,
+   "raw": "** **",
+   "text": "** **",
+   "to": 291
+  },
+  {
+   "forced": false,
+   "from": 292,
+   "kind": "empty",
+   "line": 43,
+   "raw": "",
+   "text": "",
+   "to": 292
+  },
+  {
+   "forced": false,
+   "from": 293,
+   "kind": "action",
+   "line": 44,
+   "raw": "****",
+   "text": "****",
+   "to": 297
+  },
+  {
+   "forced": false,
+   "from": 298,
+   "kind": "empty",
+   "line": 45,
+   "raw": "",
+   "text": "",
+   "to": 298
+  },
+  {
+   "forced": false,
+   "from": 299,
+   "kind": "action",
+   "line": 46,
+   "raw": "__",
+   "text": "__",
+   "to": 301
+  },
+  {
+   "forced": false,
+   "from": 302,
+   "kind": "empty",
+   "line": 47,
+   "raw": "",
+   "text": "",
+   "to": 302
+  },
+  {
+   "forced": false,
+   "from": 303,
+   "kind": "action",
+   "line": 48,
+   "raw": "_ _",
+   "text": "_ _",
+   "to": 306
+  },
+  {
+   "forced": false,
+   "from": 307,
+   "kind": "empty",
+   "line": 49,
+   "raw": "",
+   "text": "",
+   "to": 307
+  },
+  {
+   "forced": false,
+   "from": 308,
+   "kind": "action",
+   "line": 50,
+   "raw": "*_*_",
+   "text": "*_*_",
+   "to": 312
+  },
+  {
+   "forced": false,
+   "from": 313,
+   "kind": "empty",
+   "line": 51,
+   "raw": "",
+   "text": "",
+   "to": 313
+  },
+  {
+   "forced": false,
+   "from": 314,
+   "kind": "action",
+   "line": 52,
+   "raw": "snake_case_name and _real underline_",
+   "text": "snake_case_name and _real underline_",
+   "to": 350
+  },
+  {
+   "forced": false,
+   "from": 351,
+   "kind": "empty",
+   "line": 53,
+   "raw": "",
+   "text": "",
+   "to": 351
+  },
+  {
+   "forced": false,
+   "from": 352,
+   "kind": "action",
+   "line": 54,
+   "raw": "_a b_ then *c d*",
+   "text": "_a b_ then *c d*",
+   "to": 368
+  },
+  {
+   "forced": false,
+   "from": 369,
+   "kind": "empty",
+   "line": 55,
+   "raw": "",
+   "text": "",
+   "to": 369
+  },
+  {
+   "forced": false,
+   "from": 370,
+   "kind": "action",
+   "line": 56,
+   "raw": "Élodie s’*éloigne*",
+   "text": "Élodie s’*éloigne*",
+   "to": 388
+  },
+  {
+   "forced": false,
+   "from": 389,
+   "kind": "empty",
+   "line": 57,
+   "raw": "",
+   "text": "",
+   "to": 389
+  },
+  {
+   "forced": false,
+   "from": 390,
+   "kind": "action",
+   "line": 58,
+   "raw": "É*é* à _là_",
+   "text": "É*é* à _là_",
+   "to": 405
+  },
+  {
+   "forced": false,
+   "from": 406,
+   "kind": "empty",
+   "line": 59,
+   "raw": "",
+   "text": "",
+   "to": 406
+  },
+  {
+   "forced": false,
+   "from": 407,
+   "kind": "action",
+   "line": 60,
+   "raw": "😀 *😀* 𝄞 _𝄞_",
+   "text": "😀 *😀* 𝄞 _𝄞_",
+   "to": 422
+  },
+  {
+   "forced": false,
+   "from": 423,
+   "kind": "empty",
+   "line": 61,
+   "raw": "",
+   "text": "",
+   "to": 423
+  },
+  {
+   "forced": false,
+   "from": 424,
+   "kind": "action",
+   "line": 62,
+   "raw": "*😀*_𝄞_",
+   "text": "*😀*_𝄞_",
+   "to": 432
+  },
+  {
+   "forced": false,
+   "from": 433,
+   "kind": "empty",
+   "line": 63,
+   "raw": "",
+   "text": "",
+   "to": 433
+  },
+  {
+   "forced": false,
+   "from": 434,
+   "kind": "action",
+   "line": 64,
+   "raw": "*a b* * a* *a　* * a*",
+   "text": "*a b* * a* *a　* * a*",
+   "to": 454
+  },
+  {
+   "forced": false,
+   "from": 455,
+   "kind": "empty",
+   "line": 65,
+   "raw": "",
+   "text": "",
+   "to": 455
+  },
+  {
+   "forced": true,
+   "from": 456,
+   "kind": "action",
+   "line": 66,
+   "raw": "!*forced* action",
+   "text": "*forced* action",
+   "to": 472
+  },
+  {
+   "forced": false,
+   "from": 473,
+   "kind": "empty",
+   "line": 67,
+   "raw": "",
+   "text": "",
+   "to": 473
+  },
+  {
+   "forced": true,
+   "from": 474,
+   "kind": "centered",
+   "line": 68,
+   "raw": "> **centered** <",
+   "text": "**centered**",
+   "to": 490
+  },
+  {
+   "forced": false,
+   "from": 491,
+   "kind": "empty",
+   "line": 69,
+   "raw": "",
+   "text": "",
+   "to": 491
+  },
+  {
+   "forced": false,
+   "from": 492,
+   "kind": "empty",
+   "line": 70,
+   "raw": "",
+   "text": "",
+   "to": 492
+  }
+ ],
+ "maskedLength": 492
+}

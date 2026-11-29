@@ -1,0 +1,116 @@
+int. lower case heading - day
+
+INT./EXT. CAR - DAY #1A#
+
+INT/EXT. CAR - NIGHT
+
+I/E CAR - DAWN #1A#
+
+INT.CAR - DUSK
+
+INTERIOR OF A HOUSE
+
+EXTRA SCENE
+
+EST. TOWN – AUBE
+
+EXT. PLACE -- CRÉPUSCULE
+
+INT. HOUSE-KITCHEN - JOUR
+
+INT. HALL — NUIT TOMBÉE
+
+INT. ROOM - SUB - ROOM - FIN DE JOURNÉE
+
+.forced heading #7#
+
+..not a heading
+
+!INT. forced action
+
+@McCoy (V.O.) (CONT’D)
+(sotto)
+Line one.
+Line two with *emphasis*.
+
+MÉLANIE (O.S.) ^
+Dual.
+
+STRAßE
+Not a cue: sharp s does not upper-case to itself.
+
+ǅZE
+Titlecase letter is not upper case.
+
+İSTANBUL
+Dotted capital I.
+
+ΣAΣ
+Greek capitals.
+
+R2D2
+Digits and letters.
+
+2001
+Digits only.
+
+(parenthetical outside a dialogue)
+
+~Lyric line one
+~Lyric line two
+
+> CENTERED <
+> not centered
+><
+
+===
+==
+= synopsis A
+=synopsis B
+
+#######  seven hashes
+# Section with *emphasis* #
+## Sous-section
+#
+
+FADE OUT.
+
+CUT TO BLACK
+
+THE END
+
+GÉNÉRIQUE FIN
+
+SMASH CUT TO:
+
+cut to:
+
+INT. A - DAY #2#
+
+INT. B - DAY #2#
+
+Notes: a [[note]] inside, a /* boneyard */ too, [[multi
+line note]] and more.
+
+Tab	separated and trailing spaces   
+   indented action
+ NBSP-led action
+Line with separator and a loneCR.
+# Sectionwith CR
+
+JULIE
+
+Previous cue had no dialogue.
+
+JULIE
+A cue followed by a blank-looking line:
+   
+After.
+
+/* closed boneyard
+JULIE
+hidden */
+Visible after boneyard.
+
+[[ never closed note
+and it runs to the end

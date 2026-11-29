@@ -1,0 +1,215 @@
+{
+ "annotations": [],
+ "characters": {
+  "$map": []
+ },
+ "diagnostics": [],
+ "elements": [
+  {
+   "forced": false,
+   "id": "el-vbjlow",
+   "inline": [
+    {
+     "bold": false,
+     "from": 83,
+     "italic": false,
+     "text": "Bad: line with separator",
+     "to": 107,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 107,
+     "italic": false,
+     "text": "\n",
+     "to": 108,
+     "underline": false
+    },
+    {
+     "bold": false,
+     "from": 108,
+     "italic": false,
+     "text": "Not a key",
+     "to": 117,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 7,
+   "lineCount": 2,
+   "range": {
+    "from": 83,
+    "to": 117
+   },
+   "text": "Bad: line with separator\nNot a key"
+  },
+  {
+   "forced": false,
+   "id": "el-gj4ehj",
+   "inline": [
+    {
+     "bold": false,
+     "from": 119,
+     "italic": false,
+     "text": "INT. A - DAY",
+     "to": 131,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 10,
+   "lineCount": 1,
+   "range": {
+    "from": 119,
+    "to": 131
+   },
+   "text": "INT. A - DAY"
+  },
+  {
+   "forced": false,
+   "id": "el-1abu8t5",
+   "inline": [
+    {
+     "bold": false,
+     "from": 133,
+     "italic": false,
+     "text": "Action.",
+     "to": 140,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 12,
+   "lineCount": 1,
+   "range": {
+    "from": 133,
+    "to": 140
+   },
+   "text": "Action."
+  }
+ ],
+ "locations": {
+  "$map": [
+   [
+    "A",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      10
+     ],
+     "mixed": false,
+     "name": "A",
+     "sceneIndexes": [
+      0
+     ]
+    }
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-gj4ehj",
+     "inline": [
+      {
+       "bold": false,
+       "from": 119,
+       "italic": false,
+       "text": "INT. A - DAY",
+       "to": 131,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 10,
+     "lineCount": 1,
+     "range": {
+      "from": 119,
+      "to": 131
+     },
+     "text": "INT. A - DAY"
+    },
+    {
+     "forced": false,
+     "id": "el-1abu8t5",
+     "inline": [
+      {
+       "bold": false,
+       "from": 133,
+       "italic": false,
+       "text": "Action.",
+       "to": 140,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 12,
+     "lineCount": 1,
+     "range": {
+      "from": 133,
+      "to": 140
+     },
+     "text": "Action."
+    }
+   ],
+   "heading": "INT. A - DAY",
+   "id": "sc-gj4ehj",
+   "index": 1,
+   "intExt": "INT",
+   "line": 10,
+   "location": "A",
+   "number": "1",
+   "range": {
+    "from": 119,
+    "to": 140
+   },
+   "sectionPath": [],
+   "timeOfDay": "DAY"
+  }
+ ],
+ "sections": [],
+ "source": "Title: Ok\nDraft date: 1\nCredit:\n\tWritten by\n  A B\nTitle: Replaced\nDédicace: à vous\nBad: line with separator\nNot a key\n\nINT. A - DAY\n\nAction.\n",
+ "titlePage": {
+  "fields": {
+   "$map": [
+    [
+     "title",
+     [
+      "Replaced"
+     ]
+    ],
+    [
+     "draft date",
+     [
+      "1"
+     ]
+    ],
+    [
+     "credit",
+     [
+      "Written by",
+      "A B"
+     ]
+    ],
+    [
+     "dédicace",
+     [
+      "à vous"
+     ]
+    ]
+   ]
+  },
+  "lineCount": 7,
+  "range": {
+   "from": 0,
+   "to": 82
+  }
+ }
+}

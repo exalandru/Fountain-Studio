@@ -1,0 +1,1330 @@
+[
+ {
+  "input": "Title:",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "Title:",
+    "to": 6,
+    "underline": false
+   }
+  ],
+  "stripped": "Title:"
+ },
+ {
+  "input": "_**LA DERNIÈRE SÉANCE**_",
+  "line": 1,
+  "markers": [
+   {
+    "from": 7,
+    "to": 10
+   },
+   {
+    "from": 28,
+    "to": 31
+   }
+  ],
+  "offset": 7,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": true,
+    "from": 10,
+    "italic": false,
+    "text": "LA DERNIÈRE SÉANCE",
+    "to": 28,
+    "underline": true
+   }
+  ],
+  "stripped": "LA DERNIÈRE SÉANCE"
+ },
+ {
+  "input": "    _**LA DERNIÈRE SÉANCE**_",
+  "line": 1,
+  "markers": [
+   {
+    "from": 11,
+    "to": 14
+   },
+   {
+    "from": 32,
+    "to": 35
+   }
+  ],
+  "offset": 7,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 7,
+    "italic": false,
+    "text": "    ",
+    "to": 11,
+    "underline": false
+   },
+   {
+    "bold": true,
+    "from": 14,
+    "italic": false,
+    "text": "LA DERNIÈRE SÉANCE",
+    "to": 32,
+    "underline": true
+   }
+  ],
+  "stripped": "    LA DERNIÈRE SÉANCE"
+ },
+ {
+  "input": "Court métrage",
+  "line": 2,
+  "markers": [],
+  "offset": 36,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 36,
+    "italic": false,
+    "text": "Court métrage",
+    "to": 49,
+    "underline": false
+   }
+  ],
+  "stripped": "Court métrage"
+ },
+ {
+  "input": "    Court métrage",
+  "line": 2,
+  "markers": [],
+  "offset": 36,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 36,
+    "italic": false,
+    "text": "    Court métrage",
+    "to": 53,
+    "underline": false
+   }
+  ],
+  "stripped": "    Court métrage"
+ },
+ {
+  "input": "Écrit par",
+  "line": 3,
+  "markers": [],
+  "offset": 54,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 54,
+    "italic": false,
+    "text": "Écrit par",
+    "to": 63,
+    "underline": false
+   }
+  ],
+  "stripped": "Écrit par"
+ },
+ {
+  "input": "Credit: Écrit par",
+  "line": 3,
+  "markers": [],
+  "offset": 54,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 54,
+    "italic": false,
+    "text": "Credit: Écrit par",
+    "to": 71,
+    "underline": false
+   }
+  ],
+  "stripped": "Credit: Écrit par"
+ },
+ {
+  "input": "Claire Vasseur",
+  "line": 4,
+  "markers": [],
+  "offset": 72,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 72,
+    "italic": false,
+    "text": "Claire Vasseur",
+    "to": 86,
+    "underline": false
+   }
+  ],
+  "stripped": "Claire Vasseur"
+ },
+ {
+  "input": "Author: Claire Vasseur",
+  "line": 4,
+  "markers": [],
+  "offset": 72,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 72,
+    "italic": false,
+    "text": "Author: Claire Vasseur",
+    "to": 94,
+    "underline": false
+   }
+  ],
+  "stripped": "Author: Claire Vasseur"
+ },
+ {
+  "input": "12 mars 2026",
+  "line": 5,
+  "markers": [],
+  "offset": 95,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 95,
+    "italic": false,
+    "text": "12 mars 2026",
+    "to": 107,
+    "underline": false
+   }
+  ],
+  "stripped": "12 mars 2026"
+ },
+ {
+  "input": "Draft date: 12 mars 2026",
+  "line": 5,
+  "markers": [],
+  "offset": 95,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 95,
+    "italic": false,
+    "text": "Draft date: 12 mars 2026",
+    "to": 119,
+    "underline": false
+   }
+  ],
+  "stripped": "Draft date: 12 mars 2026"
+ },
+ {
+  "input": "claire.vasseur@example.fr",
+  "line": 6,
+  "markers": [],
+  "offset": 120,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 120,
+    "italic": false,
+    "text": "claire.vasseur@example.fr",
+    "to": 145,
+    "underline": false
+   }
+  ],
+  "stripped": "claire.vasseur@example.fr"
+ },
+ {
+  "input": "Contact: claire.vasseur@example.fr",
+  "line": 6,
+  "markers": [],
+  "offset": 120,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 120,
+    "italic": false,
+    "text": "Contact: claire.vasseur@example.fr",
+    "to": 154,
+    "underline": false
+   }
+  ],
+  "stripped": "Contact: claire.vasseur@example.fr"
+ },
+ {
+  "input": "ACTE I",
+  "line": 8,
+  "markers": [],
+  "offset": 156,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 156,
+    "italic": false,
+    "text": "ACTE I",
+    "to": 162,
+    "underline": false
+   }
+  ],
+  "stripped": "ACTE I"
+ },
+ {
+  "input": "# ACTE I",
+  "line": 8,
+  "markers": [],
+  "offset": 156,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 156,
+    "italic": false,
+    "text": "# ACTE I",
+    "to": 164,
+    "underline": false
+   }
+  ],
+  "stripped": "# ACTE I"
+ },
+ {
+  "input": "L’acte où Julie découvre que le cinéma va fermer.",
+  "line": 10,
+  "markers": [],
+  "offset": 166,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 166,
+    "italic": false,
+    "text": "L’acte où Julie découvre que le cinéma va fermer.",
+    "to": 215,
+    "underline": false
+   }
+  ],
+  "stripped": "L’acte où Julie découvre que le cinéma va fermer."
+ },
+ {
+  "input": "= L’acte où Julie découvre que le cinéma va fermer.",
+  "line": 10,
+  "markers": [],
+  "offset": 166,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 166,
+    "italic": false,
+    "text": "= L’acte où Julie découvre que le cinéma va fermer.",
+    "to": 217,
+    "underline": false
+   }
+  ],
+  "stripped": "= L’acte où Julie découvre que le cinéma va fermer."
+ },
+ {
+  "input": "Séquence 1 — L’annonce",
+  "line": 12,
+  "markers": [],
+  "offset": 219,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 219,
+    "italic": false,
+    "text": "Séquence 1 — L’annonce",
+    "to": 241,
+    "underline": false
+   }
+  ],
+  "stripped": "Séquence 1 — L’annonce"
+ },
+ {
+  "input": "## Séquence 1 — L’annonce",
+  "line": 12,
+  "markers": [],
+  "offset": 219,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 219,
+    "italic": false,
+    "text": "## Séquence 1 — L’annonce",
+    "to": 244,
+    "underline": false
+   }
+  ],
+  "stripped": "## Séquence 1 — L’annonce"
+ },
+ {
+  "input": "INT. CINÉMA LE ROYAL - HALL - JOUR",
+  "line": 14,
+  "markers": [],
+  "offset": 246,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 246,
+    "italic": false,
+    "text": "INT. CINÉMA LE ROYAL - HALL - JOUR",
+    "to": 280,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. CINÉMA LE ROYAL - HALL - JOUR"
+ },
+ {
+  "input": "INT. CINÉMA LE ROYAL - HALL - JOUR #1#",
+  "line": 14,
+  "markers": [],
+  "offset": 246,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 246,
+    "italic": false,
+    "text": "INT. CINÉMA LE ROYAL - HALL - JOUR #1#",
+    "to": 284,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. CINÉMA LE ROYAL - HALL - JOUR #1#"
+ },
+ {
+  "input": "Julie apprend la nouvelle par une affiche.",
+  "line": 16,
+  "markers": [],
+  "offset": 286,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 286,
+    "italic": false,
+    "text": "Julie apprend la nouvelle par une affiche.",
+    "to": 328,
+    "underline": false
+   }
+  ],
+  "stripped": "Julie apprend la nouvelle par une affiche."
+ },
+ {
+  "input": "= Julie apprend la nouvelle par une affiche.",
+  "line": 16,
+  "markers": [],
+  "offset": 286,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 286,
+    "italic": false,
+    "text": "= Julie apprend la nouvelle par une affiche.",
+    "to": 330,
+    "underline": false
+   }
+  ],
+  "stripped": "= Julie apprend la nouvelle par une affiche."
+ },
+ {
+  "input": "Le hall sent la moquette humide. Une affiche jaunie pend au mur.",
+  "line": 18,
+  "markers": [],
+  "offset": 332,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 332,
+    "italic": false,
+    "text": "Le hall sent la moquette humide. Une affiche jaunie pend au mur.",
+    "to": 396,
+    "underline": false
+   }
+  ],
+  "stripped": "Le hall sent la moquette humide. Une affiche jaunie pend au mur."
+ },
+ {
+  "input": "JULIE",
+  "line": 20,
+  "markers": [],
+  "offset": 398,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 398,
+    "italic": false,
+    "text": "JULIE",
+    "to": 403,
+    "underline": false
+   }
+  ],
+  "stripped": "JULIE"
+ },
+ {
+  "input": "C’est une blague ?",
+  "line": 21,
+  "markers": [],
+  "offset": 404,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 404,
+    "italic": false,
+    "text": "C’est une blague ?",
+    "to": 422,
+    "underline": false
+   }
+  ],
+  "stripped": "C’est une blague ?"
+ },
+ {
+  "input": "MARC (V.O.)",
+  "line": 23,
+  "markers": [],
+  "offset": 424,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 424,
+    "italic": false,
+    "text": "MARC (V.O.)",
+    "to": 435,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC (V.O.)"
+ },
+ {
+  "input": "J’aurais préféré te le dire autrement.",
+  "line": 24,
+  "markers": [],
+  "offset": 436,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 436,
+    "italic": false,
+    "text": "J’aurais préféré te le dire autrement.",
+    "to": 474,
+    "underline": false
+   }
+  ],
+  "stripped": "J’aurais préféré te le dire autrement."
+ },
+ {
+  "input": "JULIE",
+  "line": 26,
+  "markers": [],
+  "offset": 476,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 476,
+    "italic": false,
+    "text": "JULIE",
+    "to": 481,
+    "underline": false
+   }
+  ],
+  "stripped": "JULIE"
+ },
+ {
+  "input": "(elle froisse l’affiche)",
+  "line": 27,
+  "markers": [],
+  "offset": 482,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 482,
+    "italic": false,
+    "text": "(elle froisse l’affiche)",
+    "to": 506,
+    "underline": false
+   }
+  ],
+  "stripped": "(elle froisse l’affiche)"
+ },
+ {
+  "input": "Trente ans, Marc. Trente ans.",
+  "line": 28,
+  "markers": [],
+  "offset": 507,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 507,
+    "italic": false,
+    "text": "Trente ans, Marc. Trente ans.",
+    "to": 536,
+    "underline": false
+   }
+  ],
+  "stripped": "Trente ans, Marc. Trente ans."
+ },
+ {
+  "input": "MARC",
+  "line": 30,
+  "markers": [],
+  "offset": 538,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 538,
+    "italic": false,
+    "text": "MARC",
+    "to": 542,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Je sais.",
+  "line": 31,
+  "markers": [],
+  "offset": 543,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 543,
+    "italic": false,
+    "text": "Je sais.",
+    "to": 551,
+    "underline": false
+   }
+  ],
+  "stripped": "Je sais."
+ },
+ {
+  "input": "INT. CINÉMA LE ROYAL - SALLE 2 - NUIT",
+  "line": 33,
+  "markers": [],
+  "offset": 553,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 553,
+    "italic": false,
+    "text": "INT. CINÉMA LE ROYAL - SALLE 2 - NUIT",
+    "to": 590,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. CINÉMA LE ROYAL - SALLE 2 - NUIT"
+ },
+ {
+  "input": "INT. CINÉMA LE ROYAL - SALLE 2 - NUIT #2#",
+  "line": 33,
+  "markers": [],
+  "offset": 553,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 553,
+    "italic": false,
+    "text": "INT. CINÉMA LE ROYAL - SALLE 2 - NUIT #2#",
+    "to": 594,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. CINÉMA LE ROYAL - SALLE 2 - NUIT #2#"
+ },
+ {
+  "input": "Julie s’assoit seule au milieu des fauteuils rouges. Le projecteur *ronronne*.",
+  "line": 35,
+  "markers": [
+   {
+    "from": 663,
+    "to": 664
+   },
+   {
+    "from": 672,
+    "to": 673
+   }
+  ],
+  "offset": 596,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 596,
+    "italic": false,
+    "text": "Julie s’assoit seule au milieu des fauteuils rouges. Le projecteur ",
+    "to": 663,
+    "underline": false
+   },
+   {
+    "bold": false,
+    "from": 664,
+    "italic": true,
+    "text": "ronronne",
+    "to": 672,
+    "underline": false
+   },
+   {
+    "bold": false,
+    "from": 673,
+    "italic": false,
+    "text": ".",
+    "to": 674,
+    "underline": false
+   }
+  ],
+  "stripped": "Julie s’assoit seule au milieu des fauteuils rouges. Le projecteur ronronne."
+ },
+ {
+  "input": "JULIE",
+  "line": 37,
+  "markers": [],
+  "offset": 676,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 676,
+    "italic": false,
+    "text": "JULIE",
+    "to": 681,
+    "underline": false
+   }
+  ],
+  "stripped": "JULIE"
+ },
+ {
+  "input": "Tu te souviens de la première fois ?",
+  "line": 38,
+  "markers": [],
+  "offset": 682,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 682,
+    "italic": false,
+    "text": "Tu te souviens de la première fois ?",
+    "to": 718,
+    "underline": false
+   }
+  ],
+  "stripped": "Tu te souviens de la première fois ?"
+ },
+ {
+  "input": "MARC ^",
+  "line": 40,
+  "markers": [],
+  "offset": 720,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 720,
+    "italic": false,
+    "text": "MARC ^",
+    "to": 726,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC ^"
+ },
+ {
+  "input": "Comment oublier.",
+  "line": 41,
+  "markers": [],
+  "offset": 727,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 727,
+    "italic": false,
+    "text": "Comment oublier.",
+    "to": 743,
+    "underline": false
+   }
+  ],
+  "stripped": "Comment oublier."
+ },
+ {
+  "input": "JULIE ^",
+  "line": 43,
+  "markers": [],
+  "offset": 745,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 745,
+    "italic": false,
+    "text": "JULIE ^",
+    "to": 752,
+    "underline": false
+   }
+  ],
+  "stripped": "JULIE ^"
+ },
+ {
+  "input": "Moi non plus.",
+  "line": 44,
+  "markers": [],
+  "offset": 753,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 753,
+    "italic": false,
+    "text": "Moi non plus.",
+    "to": 766,
+    "underline": false
+   }
+  ],
+  "stripped": "Moi non plus."
+ },
+ {
+  "input": "Nous étions jeunes et le monde était vaste",
+  "line": 46,
+  "markers": [],
+  "offset": 768,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 768,
+    "italic": false,
+    "text": "Nous étions jeunes et le monde était vaste",
+    "to": 810,
+    "underline": false
+   }
+  ],
+  "stripped": "Nous étions jeunes et le monde était vaste"
+ },
+ {
+  "input": "~Nous étions jeunes et le monde était vaste",
+  "line": 46,
+  "markers": [],
+  "offset": 768,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 768,
+    "italic": false,
+    "text": "~Nous étions jeunes et le monde était vaste",
+    "to": 811,
+    "underline": false
+   }
+  ],
+  "stripped": "~Nous étions jeunes et le monde était vaste"
+ },
+ {
+  "input": "EXT. RUE DU ROYAL - AUBE",
+  "line": 48,
+  "markers": [],
+  "offset": 813,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 813,
+    "italic": false,
+    "text": "EXT. RUE DU ROYAL - AUBE",
+    "to": 837,
+    "underline": false
+   }
+  ],
+  "stripped": "EXT. RUE DU ROYAL - AUBE"
+ },
+ {
+  "input": "EXT. RUE DU ROYAL - AUBE #3#",
+  "line": 48,
+  "markers": [],
+  "offset": 813,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 813,
+    "italic": false,
+    "text": "EXT. RUE DU ROYAL - AUBE #3#",
+    "to": 841,
+    "underline": false
+   }
+  ],
+  "stripped": "EXT. RUE DU ROYAL - AUBE #3#"
+ },
+ {
+  "input": "                                                    ",
+  "line": 50,
+  "markers": [],
+  "offset": 843,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 843,
+    "italic": false,
+    "text": "                                                    ",
+    "to": 895,
+    "underline": false
+   }
+  ],
+  "stripped": "                                                    "
+ },
+ {
+  "input": "Le rideau de fer est baissé. Julie fume.",
+  "line": 52,
+  "markers": [],
+  "offset": 897,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 897,
+    "italic": false,
+    "text": "Le rideau de fer est baissé. Julie fume.",
+    "to": 937,
+    "underline": false
+   }
+  ],
+  "stripped": "Le rideau de fer est baissé. Julie fume."
+ },
+ {
+  "input": "  ",
+  "line": 54,
+  "markers": [],
+  "offset": 939,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 939,
+    "italic": false,
+    "text": "  ",
+    "to": 941,
+    "underline": false
+   }
+  ],
+  "stripped": "  "
+ },
+ {
+  "input": "                                            ",
+  "line": 55,
+  "markers": [],
+  "offset": 942,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 942,
+    "italic": false,
+    "text": "                                            ",
+    "to": 986,
+    "underline": false
+   }
+  ],
+  "stripped": "                                            "
+ },
+ {
+  "input": "     ",
+  "line": 57,
+  "markers": [],
+  "offset": 988,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 988,
+    "italic": false,
+    "text": "     ",
+    "to": 993,
+    "underline": false
+   }
+  ],
+  "stripped": "     "
+ },
+ {
+  "input": "                   ",
+  "line": 58,
+  "markers": [],
+  "offset": 994,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 994,
+    "italic": false,
+    "text": "                   ",
+    "to": 1013,
+    "underline": false
+   }
+  ],
+  "stripped": "                   "
+ },
+ {
+  "input": "  ",
+  "line": 59,
+  "markers": [],
+  "offset": 1014,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1014,
+    "italic": false,
+    "text": "  ",
+    "to": 1016,
+    "underline": false
+   }
+  ],
+  "stripped": "  "
+ },
+ {
+  "input": "MARC",
+  "line": 61,
+  "markers": [],
+  "offset": 1018,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1018,
+    "italic": false,
+    "text": "MARC",
+    "to": 1022,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Il faut y aller.",
+  "line": 62,
+  "markers": [],
+  "offset": 1023,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1023,
+    "italic": false,
+    "text": "Il faut y aller.",
+    "to": 1039,
+    "underline": false
+   }
+  ],
+  "stripped": "Il faut y aller."
+ },
+ {
+  "input": "FONDU AU NOIR.",
+  "line": 64,
+  "markers": [],
+  "offset": 1041,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1041,
+    "italic": false,
+    "text": "FONDU AU NOIR.",
+    "to": 1055,
+    "underline": false
+   }
+  ],
+  "stripped": "FONDU AU NOIR."
+ },
+ {
+  "input": "> FONDU AU NOIR. <",
+  "line": 64,
+  "markers": [],
+  "offset": 1041,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1041,
+    "italic": false,
+    "text": "> FONDU AU NOIR. <",
+    "to": 1059,
+    "underline": false
+   }
+  ],
+  "stripped": "> FONDU AU NOIR. <"
+ },
+ {
+  "input": "ACTE II",
+  "line": 66,
+  "markers": [],
+  "offset": 1061,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1061,
+    "italic": false,
+    "text": "ACTE II",
+    "to": 1068,
+    "underline": false
+   }
+  ],
+  "stripped": "ACTE II"
+ },
+ {
+  "input": "# ACTE II",
+  "line": 66,
+  "markers": [],
+  "offset": 1061,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1061,
+    "italic": false,
+    "text": "# ACTE II",
+    "to": 1070,
+    "underline": false
+   }
+  ],
+  "stripped": "# ACTE II"
+ },
+ {
+  "input": "PLUS TARD, DANS UN AUTRE MONDE",
+  "line": 68,
+  "markers": [],
+  "offset": 1072,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1072,
+    "italic": false,
+    "text": "PLUS TARD, DANS UN AUTRE MONDE",
+    "to": 1102,
+    "underline": false
+   }
+  ],
+  "stripped": "PLUS TARD, DANS UN AUTRE MONDE"
+ },
+ {
+  "input": ".PLUS TARD, DANS UN AUTRE MONDE",
+  "line": 68,
+  "markers": [],
+  "offset": 1072,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1072,
+    "italic": false,
+    "text": ".PLUS TARD, DANS UN AUTRE MONDE",
+    "to": 1103,
+    "underline": false
+   }
+  ],
+  "stripped": ".PLUS TARD, DANS UN AUTRE MONDE"
+ },
+ {
+  "input": "Une salle immense, vide, éclairée par un seul projecteur.",
+  "line": 70,
+  "markers": [],
+  "offset": 1105,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1105,
+    "italic": false,
+    "text": "Une salle immense, vide, éclairée par un seul projecteur.",
+    "to": 1162,
+    "underline": false
+   }
+  ],
+  "stripped": "Une salle immense, vide, éclairée par un seul projecteur."
+ },
+ {
+  "input": "CUT TO:",
+  "line": 72,
+  "markers": [],
+  "offset": 1164,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1164,
+    "italic": false,
+    "text": "CUT TO:",
+    "to": 1171,
+    "underline": false
+   }
+  ],
+  "stripped": "CUT TO:"
+ },
+ {
+  "input": "EXT. TOIT DU ROYAL - CRÉPUSCULE",
+  "line": 74,
+  "markers": [],
+  "offset": 1173,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1173,
+    "italic": false,
+    "text": "EXT. TOIT DU ROYAL - CRÉPUSCULE",
+    "to": 1204,
+    "underline": false
+   }
+  ],
+  "stripped": "EXT. TOIT DU ROYAL - CRÉPUSCULE"
+ },
+ {
+  "input": "Julie regarde la ville. **Elle sourit.**",
+  "line": 76,
+  "markers": [
+   {
+    "from": 1230,
+    "to": 1232
+   },
+   {
+    "from": 1244,
+    "to": 1246
+   }
+  ],
+  "offset": 1206,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1206,
+    "italic": false,
+    "text": "Julie regarde la ville. ",
+    "to": 1230,
+    "underline": false
+   },
+   {
+    "bold": true,
+    "from": 1232,
+    "italic": false,
+    "text": "Elle sourit.",
+    "to": 1244,
+    "underline": false
+   }
+  ],
+  "stripped": "Julie regarde la ville. Elle sourit."
+ },
+ {
+  "input": "===",
+  "line": 78,
+  "markers": [],
+  "offset": 1248,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1248,
+    "italic": false,
+    "text": "===",
+    "to": 1251,
+    "underline": false
+   }
+  ],
+  "stripped": "==="
+ },
+ {
+  "input": "EXT. RUE DU ROYAL - JOUR",
+  "line": 80,
+  "markers": [],
+  "offset": 1253,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1253,
+    "italic": false,
+    "text": "EXT. RUE DU ROYAL - JOUR",
+    "to": 1277,
+    "underline": false
+   }
+  ],
+  "stripped": "EXT. RUE DU ROYAL - JOUR"
+ },
+ {
+  "input": "INT. Ceci est une action, pas un décor.",
+  "line": 82,
+  "markers": [],
+  "offset": 1279,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1279,
+    "italic": false,
+    "text": "INT. Ceci est une action, pas un décor.",
+    "to": 1318,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. Ceci est une action, pas un décor."
+ },
+ {
+  "input": "!INT. Ceci est une action, pas un décor.",
+  "line": 82,
+  "markers": [],
+  "offset": 1279,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1279,
+    "italic": false,
+    "text": "!INT. Ceci est une action, pas un décor.",
+    "to": 1319,
+    "underline": false
+   }
+  ],
+  "stripped": "!INT. Ceci est une action, pas un décor."
+ },
+ {
+  "input": "FADE OUT.",
+  "line": 84,
+  "markers": [],
+  "offset": 1321,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1321,
+    "italic": false,
+    "text": "FADE OUT.",
+    "to": 1330,
+    "underline": false
+   }
+  ],
+  "stripped": "FADE OUT."
+ }
+]

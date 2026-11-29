@@ -1,0 +1,182 @@
+[
+ {
+  "input": "Edge",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "Edge",
+    "to": 4,
+    "underline": false
+   }
+  ],
+  "stripped": "Edge"
+ },
+ {
+  "input": "Title: Edge",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "Title: Edge",
+    "to": 11,
+    "underline": false
+   }
+  ],
+  "stripped": "Title: Edge"
+ },
+ {
+  "input": "Oracle",
+  "line": 1,
+  "markers": [],
+  "offset": 13,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 13,
+    "italic": false,
+    "text": "Oracle",
+    "to": 19,
+    "underline": false
+   }
+  ],
+  "stripped": "Oracle"
+ },
+ {
+  "input": "Author: Oracle",
+  "line": 1,
+  "markers": [],
+  "offset": 13,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 13,
+    "italic": false,
+    "text": "Author: Oracle",
+    "to": 27,
+    "underline": false
+   }
+  ],
+  "stripped": "Author: Oracle"
+ },
+ {
+  "input": "INT. KITCHEN - DAY",
+  "line": 3,
+  "markers": [],
+  "offset": 31,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 31,
+    "italic": false,
+    "text": "INT. KITCHEN - DAY",
+    "to": 49,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. KITCHEN - DAY"
+ },
+ {
+  "input": "Julie pours coffee.",
+  "line": 5,
+  "markers": [],
+  "offset": 53,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 53,
+    "italic": false,
+    "text": "Julie pours coffee.",
+    "to": 72,
+    "underline": false
+   }
+  ],
+  "stripped": "Julie pours coffee."
+ },
+ {
+  "input": "JULIE",
+  "line": 7,
+  "markers": [],
+  "offset": 76,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 76,
+    "italic": false,
+    "text": "JULIE",
+    "to": 81,
+    "underline": false
+   }
+  ],
+  "stripped": "JULIE"
+ },
+ {
+  "input": "(softly)",
+  "line": 8,
+  "markers": [],
+  "offset": 83,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 83,
+    "italic": false,
+    "text": "(softly)",
+    "to": 91,
+    "underline": false
+   }
+  ],
+  "stripped": "(softly)"
+ },
+ {
+  "input": "Good morning.",
+  "line": 9,
+  "markers": [],
+  "offset": 93,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 93,
+    "italic": false,
+    "text": "Good morning.",
+    "to": 106,
+    "underline": false
+   }
+  ],
+  "stripped": "Good morning."
+ },
+ {
+  "input": "CUT TO:",
+  "line": 11,
+  "markers": [],
+  "offset": 110,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 110,
+    "italic": false,
+    "text": "CUT TO:",
+    "to": 117,
+    "underline": false
+   }
+  ],
+  "stripped": "CUT TO:"
+ }
+]
