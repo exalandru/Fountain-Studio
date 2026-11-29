@@ -145,6 +145,29 @@ extension DocumentWindowController: NSMenuItemValidation {
         controller.reveal(offset: offset)
     }
 
+    /// A click on a Board card or a Timeline scene: the caret goes to the scene's heading, the view stays
+    /// (the inspector and the status bar follow the caret).
+    func selectScene(offset: Int) {
+        controller.textView.setSelectedRange(NSRange(location: offset, length: 0))
+        session.caretMoved(to: offset)
+    }
+
+    /// A drop on the Board / Timeline (I4): ONE text edit through the editor, undoable with ⌘Z. The
+    /// analysis is refreshed at once so the cards settle without waiting for the typing delay.
+    @discardableResult
+    func moveScene(id: String, relativeTo anchor: String, after: Bool, label: String) -> Bool {
+        guard let caret = controller.moveScene(id: id, relativeTo: anchor, after: after, actionName: Loc.string("board.moveScene"))
+        else { return false }
+        session.caretMoved(to: caret)
+        session.statusMessage = Loc.format("board.moved", label)
+        Task { @MainActor in
+            await session.analyzeNow(controller.lex)
+            try? await Task.sleep(for: .seconds(3))
+            session.statusMessage = nil
+        }
+        return true
+    }
+
     // MARK: Menu bar
 
     @objc func performCommand(_ sender: NSMenuItem) {

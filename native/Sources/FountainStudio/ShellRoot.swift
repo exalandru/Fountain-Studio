@@ -111,7 +111,11 @@ struct MainArea: View {
                     .allowsHitTesting(false)
                 }
             } else {
-                EmptyViewState(view: session.view)
+                switch session.view {
+                case .board: BoardView(session: session, actions: actions)
+                case .timeline: TimelineView(session: session, actions: actions)
+                default: EmptyViewState(view: session.view)
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

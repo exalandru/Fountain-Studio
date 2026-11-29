@@ -114,7 +114,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     guard let wc = doc.shellWindowController else {
                         FileHandle.standardError.write(Data("no window controller: wcs=\(doc.windowControllers) windows=\(NSApp.windows.map { $0.title }) docs=\(NSDocumentController.shared.documents.count)\n".utf8)); return
                     }
-                    if let v = state["view"], let view = ShellView(rawValue: v) { doc.session.view = view }
                     if state["navigator"] == "0" { doc.session.showNavigator = false }
                     if state["inspector"] == "0" { doc.session.showInspector = false }
                     if let n = state["notes"] { doc.controller.options.showNotes = n != "0"; wc.displayChanged() }
@@ -126,6 +125,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         clip.setBoundsOrigin(NSPoint(x: 0, y: max(0, m.pageTop(pg) - m.deskTop)))
                         doc.controller.scrollView.reflectScrolledClipView(clip)
                     }
+                    // Board / Timeline states (`board`, `timeline`, or `view=board`), set after the caret moved
+                    // (goTo returns to the script). `group=act|location|character`, `lanes=colour|characters|locations`,
+                    // `colour=intExt|timeOfDay|none`, `filter=text`.
+                    if let v = state["view"] ?? (state["board"] != nil ? "board" : state["timeline"] != nil ? "timeline" : nil),
+                        let view = ShellView(rawValue: v) { doc.session.view = view }
+                    if let g = state["group"].flatMap(BoardGrouping.init(rawValue:)) { doc.session.boardGrouping = g }
+                    if let l = state["lanes"].flatMap(TimelineLanes.init(rawValue:)) { doc.session.timelineLanes = l }
+                    if let c = state["colour"].flatMap(SceneColourMode.init(rawValue:)) { doc.session.colourMode = c }
+                    if let f = state["filter"] { doc.session.boardFilter = f }
                     if state["display"] != nil { doc.session.displayOptionsOpen = true }
                     if let len = state["select"].flatMap({ Int($0) }) {
                         // The first words of the scene's first action line.
@@ -156,6 +164,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     if state["bench"] != nil {
                         let n = Int(state["bench"] ?? "") ?? 240
                         let report = await ShellBench.run(document: doc, window: wc.window!, keys: n)
+                        print(report); fflush(stdout)
+                        if let file = Self.value(after: "--ready-file") { try? Data(report.utf8).write(to: URL(fileURLWithPath: file)) }
+                        NSApp.terminate(nil)
+                        return
+                    }
+                    if let n = state["openviews"].flatMap({ Int($0) }) {
+                        let report = await ShellBench.openViews(document: doc, window: wc.window!, reps: n)
                         print(report); fflush(stdout)
                         if let file = Self.value(after: "--ready-file") { try? Data(report.utf8).write(to: URL(fileURLWithPath: file)) }
                         NSApp.terminate(nil)

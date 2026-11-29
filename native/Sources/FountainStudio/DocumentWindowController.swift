@@ -112,6 +112,9 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         if session.topInset != before { positionTrafficLights() }
     }
 
+    /// Undo / Redo work from the Board and the Timeline too: their edits live in the editor's undo manager.
+    func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? { controller.undoManager }
+
     func windowDidResize(_ notification: Notification) { positionTrafficLights() }
     func windowDidBecomeKey(_ notification: Notification) { positionTrafficLights() }
     func windowDidEndLiveResize(_ notification: Notification) { positionTrafficLights() }

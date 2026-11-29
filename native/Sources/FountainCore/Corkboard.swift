@@ -78,15 +78,54 @@ public func planSceneMove(source: String, scenes: [SourceRange], from fromIndex:
 
     let text = units(source)
     let blocks = sceneBlocks(text, scenes)
-    let moved = blocks[fromIndex]
     let target = blocks[targetIndex]
+    let insertAt = targetIndex > fromIndex ? target.to : target.from
+    return planMove(text, blocks: blocks, from: fromIndex, insertAt: insertAt)
+}
+
+/// Where a dragged scene lands, in front of or behind a scene (indexes into the scene list).
+/// Unlike a splice index this tells the two sides of a section heading apart: "after the last scene of
+/// Act 1" and "before the first scene of Act 2" are the same gap in a flat list but different text
+/// positions, and a scene dropped in front of the first scene of an act joins that act.
+public enum SceneDropSlot: Sendable, Equatable {
+    case before(Int)
+    case after(Int)
+
+    public var sceneIndex: Int {
+        switch self {
+        case .before(let i), .after(let i): return i
+        }
+    }
+}
+
+/// Moves a scene into a drop slot, as edits on the original text. Nil when the indexes are out of
+/// range or the text would not change.
+public func planSceneDrop(source: String, scenes: [SourceRange], from fromIndex: Int, slot: SceneDropSlot)
+    -> SceneMovePlan?
+{
+    if fromIndex < 0 || fromIndex >= scenes.count { return nil }
+    if slot.sceneIndex < 0 || slot.sceneIndex >= scenes.count { return nil }
+    let text = units(source)
+    let blocks = sceneBlocks(text, scenes)
+    let anchor = blocks[slot.sceneIndex]
+    let insertAt: Int
+    switch slot {
+    case .before: insertAt = anchor.from
+    case .after: insertAt = anchor.to
+    }
+    return planMove(text, blocks: blocks, from: fromIndex, insertAt: insertAt)
+}
+
+private func planMove(_ text: Units, blocks: [SceneBlock], from fromIndex: Int, insertAt: Int) -> SceneMovePlan? {
+    let moved = blocks[fromIndex]
+    // Dropped on itself: inside the block, or against either of its edges.
+    if insertAt >= moved.from && insertAt <= moved.to { return nil }
 
     let eol = lineEnding(text)
     // The scene without its trailing blank lines: the separator is rebuilt at the destination.
     var bodyEnd = moved.to
     while bodyEnd > moved.from, isBlankChar(text[bodyEnd - 1]) { bodyEnd -= 1 }
     let body = decode(text[moved.from..<bodyEnd])
-    let insertAt = targetIndex > fromIndex ? target.to : target.from
 
     let breaksBefore = insertAt == 0 ? 2 : trailingBreaks(text, end: insertAt)
     let prefix = String(repeating: eol, count: max(0, 2 - breaksBefore))

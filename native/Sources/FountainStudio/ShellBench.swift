@@ -1,4 +1,5 @@
 import AppKit
+import FountainAppModel
 import FountainCore
 import FountainEditor
 
@@ -60,6 +61,30 @@ enum ShellBench {
         }
         let scenes = doc.session.analysis.scenes.count
         out.append("SHELLPERF analysis after the keys: \(scenes) scenes, \(doc.session.analysis.stats.pages) pages")
+        return out.joined(separator: "\n")
+    }
+
+    /// Step 6: time from `session.view = .board / .timeline` to the first drawn frame in the real window
+    /// (SwiftUI body, layout and display), from the script view and with the editor underneath.
+    static func openViews(document doc: FountainDocument, window: NSWindow, reps: Int) async -> String {
+        var out: [String] = []
+        let clock = ContinuousClock()
+        try? await Task.sleep(for: .seconds(2))
+        for kind in [ShellView.bible, .board, .timeline] {  // bible = the empty view: the floor of a view switch
+            var t: [Double] = []
+            for _ in 0..<reps {
+                doc.session.view = .script
+                turn(); turn(); window.displayIfNeeded()
+                try? await Task.sleep(for: .milliseconds(150))
+                let a = clock.now
+                doc.session.view = kind
+                turn(); turn()
+                window.contentView?.layoutSubtreeIfNeeded()
+                window.displayIfNeeded()
+                t.append(ms(clock.now - a))
+            }
+            out.append("SHELLPERF open \(kind.rawValue) (\(doc.session.analysis.scenes.count) scenes, \(doc.session.analysis.stats.pages) pages): " + summary(t) + "  first: " + String(format: "%.1f ms", t[0]))
+        }
         return out.joined(separator: "\n")
     }
 }

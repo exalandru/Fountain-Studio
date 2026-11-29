@@ -544,6 +544,46 @@ in the View menu too; the settings are remembered in `UserDefaults` (`display.*`
 cards in the margin) default to ON now that they take no rows in the page. Text size is
 shown disabled: the editor's geometry is a fixed 12 pt sheet (no zoom yet).
 
+## Board and Timeline (Step 6)
+
+Mockup states `board` and `timeline`, in the main area of the shell (`MainArea` swaps the editor for them; the editor stays
+in the tree, hidden). Nothing is stored: every card, band, lane and the playhead is derived from `session.analysis` (I4)
+and recomputed when it changes (off-main, as for the navigator); the views cost the editor nothing while Script is shown.
+
+| File | Role |
+|---|---|
+| `FountainAppModel/BoardModel.swift` | `BoardGrouping` (act / location / character), `BoardModel.groups` (acts = the text's own top-level sections, a scene before the first one gets an untitled group; sub-sections do not split an act; a scene is in every character group it speaks in; filter by heading, synopsis, number, cast), drop resolution (`dropTarget`, `isMove`), tested |
+| `FountainAppModel/TimelineModel.swift` | scene starts/lengths in eighths of a page, act band, lanes (characters by scene count then first appearance, locations, colour classes), playhead = caret position inside its scene, tested |
+| `FountainCore/Corkboard.swift` | `planSceneDrop(…, slot: .before(i) / .after(i))`: same block semantics as `planSceneMove` (a scene moves with its synopsis, notes, boneyard and trailing blank lines; the separator is rebuilt; CRLF kept; section headings never move) but tells the two sides of a section heading apart: "behind the last scene of Act 1" and "in front of the first scene of Act 2" are the same flat gap and two different text positions |
+| `FountainEditor/EditorController+Board.swift` | `moveScene(id:relativeTo:after:)`: resolves the ids against the text AS IT IS (the board can be one analysis behind), applies the plan's edits back to front inside one `UndoManager` group through the text view (`shouldChangeText` / `replaceCharacters` / `didChangeText`), puts the caret on the moved heading, one undo step (`SceneMoveUndoTests`) |
+| `FountainStudio/BoardView.swift`, `TimelineView.swift`, `ViewHeader.swift` | the SwiftUI views |
+
+**Board.** 220 pt-minimum adaptive columns (4 at the mockup's width), `LazyVStack` of acts, `LazyVGrid` per act: only the
+cards in view exist. Card = colour bar (3 pt, automatic colour, D16), number + length tag, title-cased location, synopsis
+(3 lines), setting tag (`INT · day`), up to four avatars; hover shows the "open in script" button, lifts the card by 1 pt and
+swaps the shadow. Click selects (the caret goes to the heading, the inspector and the status bar follow, the view stays);
+double click or the hover button opens the scene in Script. Header: scene / act count tags, Colour (INT / EXT · Time of day ·
+None, the session's `colourMode`, shared with the navigator), grouping, Filter popover. Drag (4 pt threshold, only in the Act
+grouping with no filter, because the other groupings are not the text's structure): the card follows the pointer, the
+nearest card centre and the side of the pointer choose a `SceneDropSlot` (Electron's `dropPointAt`), an accent bar is drawn in
+the gap, release performs ONE text edit. Gaps that change nothing (either side of the card, the neighbouring gap inside the same act)
+draw no bar. Card frames are collected with a preference key into a plain object (scrolling does not re-render).
+
+**Timeline.** Ruler (a page label every N pages so two never touch), act band, scene row, one lane per character /
+location / colour class, legend, playhead (2 pt line with a glow and a dot, x = scene start + caret fraction of the scene). Width =
+page length: the lanes fit the window, but a page is never narrower than 40 pt, so a long script scrolls sideways and
+opens with the playhead centred. Scenes are a `LazyHStack` (contiguous blocks), the lanes are ONE `Canvas`. Click selects,
+double click opens, dragging a scene reorders with the same slot logic (the horizontal position only). Undo / Redo (⌘Z, ⇧⌘Z) from
+these views reach the editor's undo manager through `windowWillReturnUndoManager`.
+
+**Differences from the mockup, on purpose.** "Story time" (Fountain has no story time) and the dashed "New scene" tile are
+drawn dimmed and disabled; the Colour / grouping / lanes choices are session state, not yet in `project.json` (the companion
+view state arrives with the bible step). An empty act (a section with no scene) shows its header and the dimmed tile but has no card to drop on, so a scene cannot be
+dropped into it. No autoscroll while dragging past the edge of the viewport (wheel / trackpad scrolling works during a drag).
+
+**Measured** (release build, 3-page and 139-page generated scripts, `--shell-state openviews=9`, view switch from Script to the
+first drawn frame, `SHELLPERF open …` lines in `build/agents/step6/perf*.log`): see the step report.
+
 ## Autocomplete (Step 3c)
 
 Port of `src/renderer/editor/autocomplete.ts` (the CodeMirror completion source) plus the part of `@codemirror/autocomplete`

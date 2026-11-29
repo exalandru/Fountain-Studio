@@ -58,6 +58,10 @@ public final class SessionModel {
     public var navigatorFilter = ""
     public var inspectorTab: InspectorTab = .scene
     public var focusMode = false
+    /// Board and Timeline view state.
+    public var boardGrouping: BoardGrouping = .act
+    public var boardFilter = ""
+    public var timelineLanes: TimelineLanes = .characters
     public var displayOptionsOpen = false
     public var paletteOpen = false {
         didSet { if paletteOpen != oldValue, paletteOpen { paletteQuery = "" } }
