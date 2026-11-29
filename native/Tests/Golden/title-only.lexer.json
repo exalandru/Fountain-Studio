@@ -1,0 +1,55 @@
+{
+ "annotations": [],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "key": "title",
+   "kind": "title_page_key",
+   "line": 0,
+   "raw": "Title: Only A Title",
+   "text": "Only A Title",
+   "to": 19
+  },
+  {
+   "forced": false,
+   "from": 20,
+   "key": "credit",
+   "kind": "title_page_key",
+   "line": 1,
+   "raw": "Credit: Written by",
+   "text": "Written by",
+   "to": 38
+  },
+  {
+   "forced": false,
+   "from": 39,
+   "key": "author",
+   "kind": "title_page_key",
+   "line": 2,
+   "raw": "Author: Nobody",
+   "text": "Nobody",
+   "to": 53
+  },
+  {
+   "forced": false,
+   "from": 54,
+   "key": "draft date",
+   "kind": "title_page_key",
+   "line": 3,
+   "raw": "Draft date: 2026-11-29",
+   "text": "2026-11-29",
+   "to": 76
+  },
+  {
+   "forced": false,
+   "from": 77,
+   "kind": "empty",
+   "line": 4,
+   "raw": "",
+   "text": "",
+   "to": 77
+  }
+ ],
+ "maskedLength": 77
+}

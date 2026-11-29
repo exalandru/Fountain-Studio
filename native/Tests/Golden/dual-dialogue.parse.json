@@ -1,0 +1,484 @@
+{
+ "annotations": [],
+ "characters": {
+  "$map": [
+   [
+    "BRICK",
+    {
+     "cueLines": [
+      2
+     ],
+     "name": "BRICK",
+     "sceneIndexes": [
+      0
+     ],
+     "speeches": 1,
+     "words": 2
+    }
+   ],
+   [
+    "STEEL",
+    {
+     "cueLines": [
+      5
+     ],
+     "name": "STEEL",
+     "sceneIndexes": [
+      0
+     ],
+     "speeches": 1,
+     "words": 3
+    }
+   ],
+   [
+    "ALICE",
+    {
+     "cueLines": [
+      8
+     ],
+     "name": "ALICE",
+     "sceneIndexes": [
+      0
+     ],
+     "speeches": 1,
+     "words": 1
+    }
+   ]
+  ]
+ },
+ "diagnostics": [],
+ "elements": [
+  {
+   "forced": false,
+   "id": "el-ds45pt",
+   "inline": [
+    {
+     "bold": false,
+     "from": 0,
+     "italic": false,
+     "text": "INT. HALL - DAY",
+     "to": 15,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 0,
+   "lineCount": 1,
+   "range": {
+    "from": 0,
+    "to": 15
+   },
+   "text": "INT. HALL - DAY"
+  },
+  {
+   "character": "BRICK",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-tj41b3",
+   "inline": [
+    {
+     "bold": false,
+     "from": 17,
+     "italic": false,
+     "text": "BRICK",
+     "to": 22,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 2,
+   "lineCount": 1,
+   "range": {
+    "from": 17,
+    "to": 22
+   },
+   "text": "BRICK"
+  },
+  {
+   "forced": false,
+   "id": "el-16ghyjo",
+   "inline": [
+    {
+     "bold": false,
+     "from": 23,
+     "italic": false,
+     "text": "Screw retirement.",
+     "to": 40,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 3,
+   "lineCount": 1,
+   "range": {
+    "from": 23,
+    "to": 40
+   },
+   "speaker": "BRICK",
+   "text": "Screw retirement."
+  },
+  {
+   "character": "STEEL",
+   "dual": true,
+   "extensions": "",
+   "forced": false,
+   "id": "el-f0vafn",
+   "inline": [
+    {
+     "bold": false,
+     "from": 42,
+     "italic": false,
+     "text": "STEEL ^",
+     "to": 49,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 5,
+   "lineCount": 1,
+   "range": {
+    "from": 42,
+    "to": 49
+   },
+   "text": "STEEL ^"
+  },
+  {
+   "forced": false,
+   "id": "el-qwt6dm",
+   "inline": [
+    {
+     "bold": false,
+     "from": 50,
+     "italic": false,
+     "text": "Screw retirement too.",
+     "to": 71,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 6,
+   "lineCount": 1,
+   "range": {
+    "from": 50,
+    "to": 71
+   },
+   "speaker": "STEEL",
+   "text": "Screw retirement too."
+  },
+  {
+   "character": "ALICE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1uqu7co",
+   "inline": [
+    {
+     "bold": false,
+     "from": 73,
+     "italic": false,
+     "text": "ALICE",
+     "to": 78,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 8,
+   "lineCount": 1,
+   "range": {
+    "from": 73,
+    "to": 78
+   },
+   "text": "ALICE"
+  },
+  {
+   "forced": false,
+   "id": "el-uccog0",
+   "inline": [
+    {
+     "bold": false,
+     "from": 79,
+     "italic": false,
+     "text": "(whispering)",
+     "to": 91,
+     "underline": false
+    }
+   ],
+   "kind": "parenthetical",
+   "line": 9,
+   "lineCount": 1,
+   "range": {
+    "from": 79,
+    "to": 91
+   },
+   "speaker": "ALICE",
+   "text": "(whispering)"
+  },
+  {
+   "forced": false,
+   "id": "el-19o38lh",
+   "inline": [
+    {
+     "bold": false,
+     "from": 92,
+     "italic": false,
+     "text": "Quiet.",
+     "to": 98,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 10,
+   "lineCount": 1,
+   "range": {
+    "from": 92,
+    "to": 98
+   },
+   "speaker": "ALICE",
+   "text": "Quiet."
+  }
+ ],
+ "locations": {
+  "$map": [
+   [
+    "HALL",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      0
+     ],
+     "mixed": false,
+     "name": "HALL",
+     "sceneIndexes": [
+      0
+     ]
+    }
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-ds45pt",
+     "inline": [
+      {
+       "bold": false,
+       "from": 0,
+       "italic": false,
+       "text": "INT. HALL - DAY",
+       "to": 15,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 0,
+     "lineCount": 1,
+     "range": {
+      "from": 0,
+      "to": 15
+     },
+     "text": "INT. HALL - DAY"
+    },
+    {
+     "character": "BRICK",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-tj41b3",
+     "inline": [
+      {
+       "bold": false,
+       "from": 17,
+       "italic": false,
+       "text": "BRICK",
+       "to": 22,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 2,
+     "lineCount": 1,
+     "range": {
+      "from": 17,
+      "to": 22
+     },
+     "text": "BRICK"
+    },
+    {
+     "forced": false,
+     "id": "el-16ghyjo",
+     "inline": [
+      {
+       "bold": false,
+       "from": 23,
+       "italic": false,
+       "text": "Screw retirement.",
+       "to": 40,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 3,
+     "lineCount": 1,
+     "range": {
+      "from": 23,
+      "to": 40
+     },
+     "speaker": "BRICK",
+     "text": "Screw retirement."
+    },
+    {
+     "character": "STEEL",
+     "dual": true,
+     "extensions": "",
+     "forced": false,
+     "id": "el-f0vafn",
+     "inline": [
+      {
+       "bold": false,
+       "from": 42,
+       "italic": false,
+       "text": "STEEL ^",
+       "to": 49,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 5,
+     "lineCount": 1,
+     "range": {
+      "from": 42,
+      "to": 49
+     },
+     "text": "STEEL ^"
+    },
+    {
+     "forced": false,
+     "id": "el-qwt6dm",
+     "inline": [
+      {
+       "bold": false,
+       "from": 50,
+       "italic": false,
+       "text": "Screw retirement too.",
+       "to": 71,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 6,
+     "lineCount": 1,
+     "range": {
+      "from": 50,
+      "to": 71
+     },
+     "speaker": "STEEL",
+     "text": "Screw retirement too."
+    },
+    {
+     "character": "ALICE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1uqu7co",
+     "inline": [
+      {
+       "bold": false,
+       "from": 73,
+       "italic": false,
+       "text": "ALICE",
+       "to": 78,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 8,
+     "lineCount": 1,
+     "range": {
+      "from": 73,
+      "to": 78
+     },
+     "text": "ALICE"
+    },
+    {
+     "forced": false,
+     "id": "el-uccog0",
+     "inline": [
+      {
+       "bold": false,
+       "from": 79,
+       "italic": false,
+       "text": "(whispering)",
+       "to": 91,
+       "underline": false
+      }
+     ],
+     "kind": "parenthetical",
+     "line": 9,
+     "lineCount": 1,
+     "range": {
+      "from": 79,
+      "to": 91
+     },
+     "speaker": "ALICE",
+     "text": "(whispering)"
+    },
+    {
+     "forced": false,
+     "id": "el-19o38lh",
+     "inline": [
+      {
+       "bold": false,
+       "from": 92,
+       "italic": false,
+       "text": "Quiet.",
+       "to": 98,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 10,
+     "lineCount": 1,
+     "range": {
+      "from": 92,
+      "to": 98
+     },
+     "speaker": "ALICE",
+     "text": "Quiet."
+    }
+   ],
+   "heading": "INT. HALL - DAY",
+   "id": "sc-ds45pt",
+   "index": 1,
+   "intExt": "INT",
+   "line": 0,
+   "location": "HALL",
+   "number": "1",
+   "range": {
+    "from": 0,
+    "to": 98
+   },
+   "sectionPath": [],
+   "timeOfDay": "DAY"
+  }
+ ],
+ "sections": [],
+ "source": "INT. HALL - DAY\n\nBRICK\nScrew retirement.\n\nSTEEL ^\nScrew retirement too.\n\nALICE\n(whispering)\nQuiet.\n",
+ "titlePage": {
+  "fields": {
+   "$map": []
+  },
+  "lineCount": 0,
+  "range": {
+   "from": 0,
+   "to": 0
+  }
+ }
+}

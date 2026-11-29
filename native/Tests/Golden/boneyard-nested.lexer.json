@@ -1,0 +1,162 @@
+{
+ "annotations": [
+  {
+   "kind": "boneyard",
+   "line": 4,
+   "range": {
+    "from": 34,
+    "to": 143
+   },
+   "text": " This scene is cut\n\nINT. HIDDEN - NIGHT\n\nJULIE\nNever heard. [[a note inside the boneyard]]\n\nstill inside ",
+   "unterminated": false
+  },
+  {
+   "kind": "note",
+   "line": 13,
+   "range": {
+    "from": 164,
+    "to": 179
+   },
+   "text": "margin note",
+   "unterminated": false
+  }
+ ],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "kind": "scene_heading",
+   "line": 0,
+   "raw": "INT. ROOM - DAY",
+   "text": "INT. ROOM - DAY",
+   "to": 15
+  },
+  {
+   "forced": false,
+   "from": 16,
+   "kind": "empty",
+   "line": 1,
+   "raw": "",
+   "text": "",
+   "to": 16
+  },
+  {
+   "forced": false,
+   "from": 17,
+   "kind": "action",
+   "line": 2,
+   "raw": "Visible action.",
+   "text": "Visible action.",
+   "to": 32
+  },
+  {
+   "forced": false,
+   "from": 33,
+   "kind": "empty",
+   "line": 3,
+   "raw": "",
+   "text": "",
+   "to": 33
+  },
+  {
+   "forced": false,
+   "from": 34,
+   "kind": "empty",
+   "line": 4,
+   "raw": "                    ",
+   "text": "",
+   "to": 54
+  },
+  {
+   "forced": false,
+   "from": 55,
+   "kind": "empty",
+   "line": 5,
+   "raw": "",
+   "text": "",
+   "to": 55
+  },
+  {
+   "forced": false,
+   "from": 56,
+   "kind": "empty",
+   "line": 6,
+   "raw": "                   ",
+   "text": "",
+   "to": 75
+  },
+  {
+   "forced": false,
+   "from": 76,
+   "kind": "empty",
+   "line": 7,
+   "raw": "",
+   "text": "",
+   "to": 76
+  },
+  {
+   "forced": false,
+   "from": 77,
+   "kind": "empty",
+   "line": 8,
+   "raw": "     ",
+   "text": "",
+   "to": 82
+  },
+  {
+   "forced": false,
+   "from": 83,
+   "kind": "empty",
+   "line": 9,
+   "raw": "                                           ",
+   "text": "",
+   "to": 126
+  },
+  {
+   "forced": false,
+   "from": 127,
+   "kind": "empty",
+   "line": 10,
+   "raw": "",
+   "text": "",
+   "to": 127
+  },
+  {
+   "forced": false,
+   "from": 128,
+   "kind": "empty",
+   "line": 11,
+   "raw": "               ",
+   "text": "",
+   "to": 143
+  },
+  {
+   "forced": false,
+   "from": 144,
+   "kind": "empty",
+   "line": 12,
+   "raw": "",
+   "text": "",
+   "to": 144
+  },
+  {
+   "forced": false,
+   "from": 145,
+   "kind": "action",
+   "line": 13,
+   "raw": "More action with a                 inline.",
+   "text": "More action with a                 inline.",
+   "to": 187
+  },
+  {
+   "forced": false,
+   "from": 188,
+   "kind": "empty",
+   "line": 14,
+   "raw": "",
+   "text": "",
+   "to": 188
+  }
+ ],
+ "maskedLength": 188
+}

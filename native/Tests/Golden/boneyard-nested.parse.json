@@ -1,0 +1,216 @@
+{
+ "annotations": [
+  {
+   "kind": "boneyard",
+   "line": 4,
+   "range": {
+    "from": 34,
+    "to": 143
+   },
+   "text": " This scene is cut\n\nINT. HIDDEN - NIGHT\n\nJULIE\nNever heard. [[a note inside the boneyard]]\n\nstill inside ",
+   "unterminated": false
+  },
+  {
+   "kind": "note",
+   "line": 13,
+   "range": {
+    "from": 164,
+    "to": 179
+   },
+   "text": "margin note",
+   "unterminated": false
+  }
+ ],
+ "characters": {
+  "$map": []
+ },
+ "diagnostics": [],
+ "elements": [
+  {
+   "forced": false,
+   "id": "el-8sjem9",
+   "inline": [
+    {
+     "bold": false,
+     "from": 0,
+     "italic": false,
+     "text": "INT. ROOM - DAY",
+     "to": 15,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 0,
+   "lineCount": 1,
+   "range": {
+    "from": 0,
+    "to": 15
+   },
+   "text": "INT. ROOM - DAY"
+  },
+  {
+   "forced": false,
+   "id": "el-1humttz",
+   "inline": [
+    {
+     "bold": false,
+     "from": 17,
+     "italic": false,
+     "text": "Visible action.",
+     "to": 32,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 2,
+   "lineCount": 1,
+   "range": {
+    "from": 17,
+    "to": 32
+   },
+   "text": "Visible action."
+  },
+  {
+   "forced": false,
+   "id": "el-1tzpw6g",
+   "inline": [
+    {
+     "bold": false,
+     "from": 145,
+     "italic": false,
+     "text": "More action with a                 inline.",
+     "to": 187,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 13,
+   "lineCount": 1,
+   "range": {
+    "from": 145,
+    "to": 187
+   },
+   "text": "More action with a                 inline."
+  }
+ ],
+ "locations": {
+  "$map": [
+   [
+    "ROOM",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      0
+     ],
+     "mixed": false,
+     "name": "ROOM",
+     "sceneIndexes": [
+      0
+     ]
+    }
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-8sjem9",
+     "inline": [
+      {
+       "bold": false,
+       "from": 0,
+       "italic": false,
+       "text": "INT. ROOM - DAY",
+       "to": 15,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 0,
+     "lineCount": 1,
+     "range": {
+      "from": 0,
+      "to": 15
+     },
+     "text": "INT. ROOM - DAY"
+    },
+    {
+     "forced": false,
+     "id": "el-1humttz",
+     "inline": [
+      {
+       "bold": false,
+       "from": 17,
+       "italic": false,
+       "text": "Visible action.",
+       "to": 32,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 2,
+     "lineCount": 1,
+     "range": {
+      "from": 17,
+      "to": 32
+     },
+     "text": "Visible action."
+    },
+    {
+     "forced": false,
+     "id": "el-1tzpw6g",
+     "inline": [
+      {
+       "bold": false,
+       "from": 145,
+       "italic": false,
+       "text": "More action with a                 inline.",
+       "to": 187,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 13,
+     "lineCount": 1,
+     "range": {
+      "from": 145,
+      "to": 187
+     },
+     "text": "More action with a                 inline."
+    }
+   ],
+   "heading": "INT. ROOM - DAY",
+   "id": "sc-8sjem9",
+   "index": 1,
+   "intExt": "INT",
+   "line": 0,
+   "location": "ROOM",
+   "number": "1",
+   "range": {
+    "from": 0,
+    "to": 187
+   },
+   "sectionPath": [],
+   "timeOfDay": "DAY"
+  }
+ ],
+ "sections": [],
+ "source": "INT. ROOM - DAY\n\nVisible action.\n\n/* This scene is cut\n\nINT. HIDDEN - NIGHT\n\nJULIE\nNever heard. [[a note inside the boneyard]]\n\nstill inside */\n\nMore action with a [[margin note]] inline.\n",
+ "titlePage": {
+  "fields": {
+   "$map": []
+  },
+  "lineCount": 0,
+  "range": {
+   "from": 0,
+   "to": 0
+  }
+ }
+}

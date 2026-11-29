@@ -1,0 +1,128 @@
+{
+ "annotations": [],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "key": "title",
+   "kind": "title_page_key",
+   "line": 0,
+   "raw": "Title: Edge",
+   "text": "Edge",
+   "to": 11
+  },
+  {
+   "forced": false,
+   "from": 13,
+   "key": "author",
+   "kind": "title_page_key",
+   "line": 1,
+   "raw": "Author: Oracle",
+   "text": "Oracle",
+   "to": 27
+  },
+  {
+   "forced": false,
+   "from": 29,
+   "kind": "empty",
+   "line": 2,
+   "raw": "",
+   "text": "",
+   "to": 29
+  },
+  {
+   "forced": false,
+   "from": 31,
+   "kind": "scene_heading",
+   "line": 3,
+   "raw": "INT. KITCHEN - DAY",
+   "text": "INT. KITCHEN - DAY",
+   "to": 49
+  },
+  {
+   "forced": false,
+   "from": 51,
+   "kind": "empty",
+   "line": 4,
+   "raw": "",
+   "text": "",
+   "to": 51
+  },
+  {
+   "forced": false,
+   "from": 53,
+   "kind": "action",
+   "line": 5,
+   "raw": "Julie pours coffee.",
+   "text": "Julie pours coffee.",
+   "to": 72
+  },
+  {
+   "forced": false,
+   "from": 74,
+   "kind": "empty",
+   "line": 6,
+   "raw": "",
+   "text": "",
+   "to": 74
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 76,
+   "kind": "character",
+   "line": 7,
+   "raw": "JULIE",
+   "text": "JULIE",
+   "to": 81
+  },
+  {
+   "forced": false,
+   "from": 83,
+   "kind": "parenthetical",
+   "line": 8,
+   "raw": "(softly)",
+   "text": "(softly)",
+   "to": 91
+  },
+  {
+   "forced": false,
+   "from": 93,
+   "kind": "dialogue",
+   "line": 9,
+   "raw": "Good morning.",
+   "text": "Good morning.",
+   "to": 106
+  },
+  {
+   "forced": false,
+   "from": 108,
+   "kind": "empty",
+   "line": 10,
+   "raw": "",
+   "text": "",
+   "to": 108
+  },
+  {
+   "forced": false,
+   "from": 110,
+   "kind": "transition",
+   "line": 11,
+   "raw": "CUT TO:",
+   "text": "CUT TO:",
+   "to": 117
+  },
+  {
+   "forced": false,
+   "from": 119,
+   "kind": "empty",
+   "line": 12,
+   "raw": "",
+   "text": "",
+   "to": 119
+  }
+ ],
+ "maskedLength": 119
+}

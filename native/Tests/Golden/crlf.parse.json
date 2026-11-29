@@ -1,0 +1,365 @@
+{
+ "annotations": [],
+ "characters": {
+  "$map": [
+   [
+    "JULIE",
+    {
+     "cueLines": [
+      7
+     ],
+     "name": "JULIE",
+     "sceneIndexes": [
+      0
+     ],
+     "speeches": 1,
+     "words": 2
+    }
+   ]
+  ]
+ },
+ "diagnostics": [],
+ "elements": [
+  {
+   "forced": false,
+   "id": "el-8ob9qi",
+   "inline": [
+    {
+     "bold": false,
+     "from": 31,
+     "italic": false,
+     "text": "INT. KITCHEN - DAY",
+     "to": 49,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 3,
+   "lineCount": 1,
+   "range": {
+    "from": 31,
+    "to": 49
+   },
+   "text": "INT. KITCHEN - DAY"
+  },
+  {
+   "forced": false,
+   "id": "el-at36tt",
+   "inline": [
+    {
+     "bold": false,
+     "from": 53,
+     "italic": false,
+     "text": "Julie pours coffee.",
+     "to": 72,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 5,
+   "lineCount": 1,
+   "range": {
+    "from": 53,
+    "to": 72
+   },
+   "text": "Julie pours coffee."
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-17pbz0f",
+   "inline": [
+    {
+     "bold": false,
+     "from": 76,
+     "italic": false,
+     "text": "JULIE",
+     "to": 81,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 7,
+   "lineCount": 1,
+   "range": {
+    "from": 76,
+    "to": 81
+   },
+   "text": "JULIE"
+  },
+  {
+   "forced": false,
+   "id": "el-zzzwmd",
+   "inline": [
+    {
+     "bold": false,
+     "from": 83,
+     "italic": false,
+     "text": "(softly)",
+     "to": 91,
+     "underline": false
+    }
+   ],
+   "kind": "parenthetical",
+   "line": 8,
+   "lineCount": 1,
+   "range": {
+    "from": 83,
+    "to": 91
+   },
+   "speaker": "JULIE",
+   "text": "(softly)"
+  },
+  {
+   "forced": false,
+   "id": "el-1aawn2q",
+   "inline": [
+    {
+     "bold": false,
+     "from": 93,
+     "italic": false,
+     "text": "Good morning.",
+     "to": 106,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 9,
+   "lineCount": 1,
+   "range": {
+    "from": 93,
+    "to": 106
+   },
+   "speaker": "JULIE",
+   "text": "Good morning."
+  },
+  {
+   "forced": false,
+   "id": "el-15kmzol",
+   "inline": [
+    {
+     "bold": false,
+     "from": 110,
+     "italic": false,
+     "text": "CUT TO:",
+     "to": 117,
+     "underline": false
+    }
+   ],
+   "kind": "transition",
+   "line": 11,
+   "lineCount": 1,
+   "range": {
+    "from": 110,
+    "to": 117
+   },
+   "text": "CUT TO:"
+  }
+ ],
+ "locations": {
+  "$map": [
+   [
+    "KITCHEN",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      3
+     ],
+     "mixed": false,
+     "name": "KITCHEN",
+     "sceneIndexes": [
+      0
+     ]
+    }
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-8ob9qi",
+     "inline": [
+      {
+       "bold": false,
+       "from": 31,
+       "italic": false,
+       "text": "INT. KITCHEN - DAY",
+       "to": 49,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 3,
+     "lineCount": 1,
+     "range": {
+      "from": 31,
+      "to": 49
+     },
+     "text": "INT. KITCHEN - DAY"
+    },
+    {
+     "forced": false,
+     "id": "el-at36tt",
+     "inline": [
+      {
+       "bold": false,
+       "from": 53,
+       "italic": false,
+       "text": "Julie pours coffee.",
+       "to": 72,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 5,
+     "lineCount": 1,
+     "range": {
+      "from": 53,
+      "to": 72
+     },
+     "text": "Julie pours coffee."
+    },
+    {
+     "character": "JULIE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-17pbz0f",
+     "inline": [
+      {
+       "bold": false,
+       "from": 76,
+       "italic": false,
+       "text": "JULIE",
+       "to": 81,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 7,
+     "lineCount": 1,
+     "range": {
+      "from": 76,
+      "to": 81
+     },
+     "text": "JULIE"
+    },
+    {
+     "forced": false,
+     "id": "el-zzzwmd",
+     "inline": [
+      {
+       "bold": false,
+       "from": 83,
+       "italic": false,
+       "text": "(softly)",
+       "to": 91,
+       "underline": false
+      }
+     ],
+     "kind": "parenthetical",
+     "line": 8,
+     "lineCount": 1,
+     "range": {
+      "from": 83,
+      "to": 91
+     },
+     "speaker": "JULIE",
+     "text": "(softly)"
+    },
+    {
+     "forced": false,
+     "id": "el-1aawn2q",
+     "inline": [
+      {
+       "bold": false,
+       "from": 93,
+       "italic": false,
+       "text": "Good morning.",
+       "to": 106,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 9,
+     "lineCount": 1,
+     "range": {
+      "from": 93,
+      "to": 106
+     },
+     "speaker": "JULIE",
+     "text": "Good morning."
+    },
+    {
+     "forced": false,
+     "id": "el-15kmzol",
+     "inline": [
+      {
+       "bold": false,
+       "from": 110,
+       "italic": false,
+       "text": "CUT TO:",
+       "to": 117,
+       "underline": false
+      }
+     ],
+     "kind": "transition",
+     "line": 11,
+     "lineCount": 1,
+     "range": {
+      "from": 110,
+      "to": 117
+     },
+     "text": "CUT TO:"
+    }
+   ],
+   "heading": "INT. KITCHEN - DAY",
+   "id": "sc-8ob9qi",
+   "index": 1,
+   "intExt": "INT",
+   "line": 3,
+   "location": "KITCHEN",
+   "number": "1",
+   "range": {
+    "from": 31,
+    "to": 117
+   },
+   "sectionPath": [],
+   "timeOfDay": "DAY"
+  }
+ ],
+ "sections": [],
+ "source": "Title: Edge\r\nAuthor: Oracle\r\n\r\nINT. KITCHEN - DAY\r\n\r\nJulie pours coffee.\r\n\r\nJULIE\r\n(softly)\r\nGood morning.\r\n\r\nCUT TO:\r\n",
+ "titlePage": {
+  "fields": {
+   "$map": [
+    [
+     "title",
+     [
+      "Edge"
+     ]
+    ],
+    [
+     "author",
+     [
+      "Oracle"
+     ]
+    ]
+   ]
+  },
+  "lineCount": 2,
+  "range": {
+   "from": 0,
+   "to": 27
+  }
+ }
+}

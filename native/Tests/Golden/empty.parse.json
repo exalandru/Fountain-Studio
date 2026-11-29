@@ -1,0 +1,24 @@
+{
+ "annotations": [],
+ "characters": {
+  "$map": []
+ },
+ "diagnostics": [],
+ "elements": [],
+ "locations": {
+  "$map": []
+ },
+ "scenes": [],
+ "sections": [],
+ "source": "",
+ "titlePage": {
+  "fields": {
+   "$map": []
+  },
+  "lineCount": 0,
+  "range": {
+   "from": 0,
+   "to": 0
+  }
+ }
+}

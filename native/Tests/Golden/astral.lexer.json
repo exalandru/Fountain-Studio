@@ -1,0 +1,111 @@
+{
+ "annotations": [],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "kind": "scene_heading",
+   "line": 0,
+   "raw": "INT. STUDIO - DAY",
+   "text": "INT. STUDIO - DAY",
+   "to": 17
+  },
+  {
+   "forced": false,
+   "from": 18,
+   "kind": "empty",
+   "line": 1,
+   "raw": "",
+   "text": "",
+   "to": 18
+  },
+  {
+   "forced": false,
+   "from": 19,
+   "kind": "action",
+   "line": 2,
+   "raw": "Julie smiles 😀 and plays 𝄞 twice.",
+   "text": "Julie smiles 😀 and plays 𝄞 twice.",
+   "to": 54
+  },
+  {
+   "forced": false,
+   "from": 55,
+   "kind": "empty",
+   "line": 3,
+   "raw": "",
+   "text": "",
+   "to": 55
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 56,
+   "kind": "character",
+   "line": 4,
+   "raw": "JULIE",
+   "text": "JULIE",
+   "to": 61
+  },
+  {
+   "forced": false,
+   "from": 62,
+   "kind": "dialogue",
+   "line": 5,
+   "raw": "Quel jour 😀 magnifique!",
+   "text": "Quel jour 😀 magnifique!",
+   "to": 86
+  },
+  {
+   "forced": false,
+   "from": 87,
+   "kind": "empty",
+   "line": 6,
+   "raw": "",
+   "text": "",
+   "to": 87
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 88,
+   "kind": "character",
+   "line": 7,
+   "raw": "MARC",
+   "text": "MARC",
+   "to": 92
+  },
+  {
+   "forced": false,
+   "from": 93,
+   "kind": "parenthetical",
+   "line": 8,
+   "raw": "(👍)",
+   "text": "(👍)",
+   "to": 97
+  },
+  {
+   "forced": false,
+   "from": 98,
+   "kind": "dialogue",
+   "line": 9,
+   "raw": "Encore 𝄞 une fois.",
+   "text": "Encore 𝄞 une fois.",
+   "to": 117
+  },
+  {
+   "forced": false,
+   "from": 118,
+   "kind": "empty",
+   "line": 10,
+   "raw": "",
+   "text": "",
+   "to": 118
+  }
+ ],
+ "maskedLength": 118
+}

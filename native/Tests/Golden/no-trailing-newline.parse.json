@@ -1,0 +1,262 @@
+{
+ "annotations": [],
+ "characters": {
+  "$map": [
+   [
+    "JULIE",
+    {
+     "cueLines": [
+      4
+     ],
+     "name": "JULIE",
+     "sceneIndexes": [
+      0
+     ],
+     "speeches": 1,
+     "words": 2
+    }
+   ]
+  ]
+ },
+ "diagnostics": [],
+ "elements": [
+  {
+   "forced": false,
+   "id": "el-8sjem9",
+   "inline": [
+    {
+     "bold": false,
+     "from": 0,
+     "italic": false,
+     "text": "INT. ROOM - DAY",
+     "to": 15,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 0,
+   "lineCount": 1,
+   "range": {
+    "from": 0,
+    "to": 15
+   },
+   "text": "INT. ROOM - DAY"
+  },
+  {
+   "forced": false,
+   "id": "el-1eo83ve",
+   "inline": [
+    {
+     "bold": false,
+     "from": 17,
+     "italic": false,
+     "text": "Action without a final newline.",
+     "to": 48,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 2,
+   "lineCount": 1,
+   "range": {
+    "from": 17,
+    "to": 48
+   },
+   "text": "Action without a final newline."
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-17pbz0f",
+   "inline": [
+    {
+     "bold": false,
+     "from": 50,
+     "italic": false,
+     "text": "JULIE",
+     "to": 55,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 4,
+   "lineCount": 1,
+   "range": {
+    "from": 50,
+    "to": 55
+   },
+   "text": "JULIE"
+  },
+  {
+   "forced": false,
+   "id": "el-r6tynb",
+   "inline": [
+    {
+     "bold": false,
+     "from": 56,
+     "italic": false,
+     "text": "Last line",
+     "to": 65,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 5,
+   "lineCount": 1,
+   "range": {
+    "from": 56,
+    "to": 65
+   },
+   "speaker": "JULIE",
+   "text": "Last line"
+  }
+ ],
+ "locations": {
+  "$map": [
+   [
+    "ROOM",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      0
+     ],
+     "mixed": false,
+     "name": "ROOM",
+     "sceneIndexes": [
+      0
+     ]
+    }
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-8sjem9",
+     "inline": [
+      {
+       "bold": false,
+       "from": 0,
+       "italic": false,
+       "text": "INT. ROOM - DAY",
+       "to": 15,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 0,
+     "lineCount": 1,
+     "range": {
+      "from": 0,
+      "to": 15
+     },
+     "text": "INT. ROOM - DAY"
+    },
+    {
+     "forced": false,
+     "id": "el-1eo83ve",
+     "inline": [
+      {
+       "bold": false,
+       "from": 17,
+       "italic": false,
+       "text": "Action without a final newline.",
+       "to": 48,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 2,
+     "lineCount": 1,
+     "range": {
+      "from": 17,
+      "to": 48
+     },
+     "text": "Action without a final newline."
+    },
+    {
+     "character": "JULIE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-17pbz0f",
+     "inline": [
+      {
+       "bold": false,
+       "from": 50,
+       "italic": false,
+       "text": "JULIE",
+       "to": 55,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 4,
+     "lineCount": 1,
+     "range": {
+      "from": 50,
+      "to": 55
+     },
+     "text": "JULIE"
+    },
+    {
+     "forced": false,
+     "id": "el-r6tynb",
+     "inline": [
+      {
+       "bold": false,
+       "from": 56,
+       "italic": false,
+       "text": "Last line",
+       "to": 65,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 5,
+     "lineCount": 1,
+     "range": {
+      "from": 56,
+      "to": 65
+     },
+     "speaker": "JULIE",
+     "text": "Last line"
+    }
+   ],
+   "heading": "INT. ROOM - DAY",
+   "id": "sc-8sjem9",
+   "index": 1,
+   "intExt": "INT",
+   "line": 0,
+   "location": "ROOM",
+   "number": "1",
+   "range": {
+    "from": 0,
+    "to": 65
+   },
+   "sectionPath": [],
+   "timeOfDay": "DAY"
+  }
+ ],
+ "sections": [],
+ "source": "INT. ROOM - DAY\n\nAction without a final newline.\n\nJULIE\nLast line",
+ "titlePage": {
+  "fields": {
+   "$map": []
+  },
+  "lineCount": 0,
+  "range": {
+   "from": 0,
+   "to": 0
+  }
+ }
+}

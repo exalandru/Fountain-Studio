@@ -1,0 +1,269 @@
+{
+ "annotations": [],
+ "characters": {
+  "$map": [
+   [
+    "ÉLODIE",
+    {
+     "cueLines": [
+      6
+     ],
+     "name": "ÉLODIE",
+     "sceneIndexes": [
+      0
+     ],
+     "speeches": 1,
+     "words": 3
+    }
+   ]
+  ]
+ },
+ "diagnostics": [],
+ "elements": [
+  {
+   "forced": false,
+   "id": "el-1nye2mo",
+   "inline": [
+    {
+     "bold": false,
+     "from": 14,
+     "italic": false,
+     "text": "INT. CAFé - NUIT",
+     "to": 31,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 2,
+   "lineCount": 1,
+   "range": {
+    "from": 14,
+    "to": 31
+   },
+   "text": "INT. CAFé - NUIT"
+  },
+  {
+   "forced": false,
+   "id": "el-zeg7xt",
+   "inline": [
+    {
+     "bold": false,
+     "from": 33,
+     "italic": false,
+     "text": "Élodie sert un café à Marc.",
+     "to": 63,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 4,
+   "lineCount": 1,
+   "range": {
+    "from": 33,
+    "to": 63
+   },
+   "text": "Élodie sert un café à Marc."
+  },
+  {
+   "character": "ÉLODIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-3a961h",
+   "inline": [
+    {
+     "bold": false,
+     "from": 65,
+     "italic": false,
+     "text": "ÉLODIE",
+     "to": 72,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 6,
+   "lineCount": 1,
+   "range": {
+    "from": 65,
+    "to": 72
+   },
+   "text": "ÉLODIE"
+  },
+  {
+   "forced": false,
+   "id": "el-hsod63",
+   "inline": [
+    {
+     "bold": false,
+     "from": 73,
+     "italic": false,
+     "text": "Voilà le thé.",
+     "to": 88,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 7,
+   "lineCount": 1,
+   "range": {
+    "from": 73,
+    "to": 88
+   },
+   "speaker": "ÉLODIE",
+   "text": "Voilà le thé."
+  }
+ ],
+ "locations": {
+  "$map": [
+   [
+    "CAFÉ",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      2
+     ],
+     "mixed": false,
+     "name": "CAFÉ",
+     "sceneIndexes": [
+      0
+     ]
+    }
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-1nye2mo",
+     "inline": [
+      {
+       "bold": false,
+       "from": 14,
+       "italic": false,
+       "text": "INT. CAFé - NUIT",
+       "to": 31,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 2,
+     "lineCount": 1,
+     "range": {
+      "from": 14,
+      "to": 31
+     },
+     "text": "INT. CAFé - NUIT"
+    },
+    {
+     "forced": false,
+     "id": "el-zeg7xt",
+     "inline": [
+      {
+       "bold": false,
+       "from": 33,
+       "italic": false,
+       "text": "Élodie sert un café à Marc.",
+       "to": 63,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 4,
+     "lineCount": 1,
+     "range": {
+      "from": 33,
+      "to": 63
+     },
+     "text": "Élodie sert un café à Marc."
+    },
+    {
+     "character": "ÉLODIE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-3a961h",
+     "inline": [
+      {
+       "bold": false,
+       "from": 65,
+       "italic": false,
+       "text": "ÉLODIE",
+       "to": 72,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 6,
+     "lineCount": 1,
+     "range": {
+      "from": 65,
+      "to": 72
+     },
+     "text": "ÉLODIE"
+    },
+    {
+     "forced": false,
+     "id": "el-hsod63",
+     "inline": [
+      {
+       "bold": false,
+       "from": 73,
+       "italic": false,
+       "text": "Voilà le thé.",
+       "to": 88,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 7,
+     "lineCount": 1,
+     "range": {
+      "from": 73,
+      "to": 88
+     },
+     "speaker": "ÉLODIE",
+     "text": "Voilà le thé."
+    }
+   ],
+   "heading": "INT. CAFé - NUIT",
+   "id": "sc-1nye2mo",
+   "index": 1,
+   "intExt": "INT",
+   "line": 2,
+   "location": "CAFé",
+   "number": "1",
+   "range": {
+    "from": 14,
+    "to": 88
+   },
+   "sectionPath": [],
+   "timeOfDay": "NUIT"
+  }
+ ],
+ "sections": [],
+ "source": "Title: Café\n\nINT. CAFé - NUIT\n\nÉlodie sert un café à Marc.\n\nÉLODIE\nVoilà le thé.\n",
+ "titlePage": {
+  "fields": {
+   "$map": [
+    [
+     "title",
+     [
+      "Café"
+     ]
+    ]
+   ]
+  },
+  "lineCount": 1,
+  "range": {
+   "from": 0,
+   "to": 12
+  }
+ }
+}

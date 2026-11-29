@@ -1,0 +1,418 @@
+{
+ "annotations": [],
+ "characters": {
+  "$map": [
+   [
+    "JULIE",
+    {
+     "cueLines": [
+      4
+     ],
+     "name": "JULIE",
+     "sceneIndexes": [
+      0
+     ],
+     "speeches": 1,
+     "words": 3
+    }
+   ],
+   [
+    "MARC",
+    {
+     "cueLines": [
+      7
+     ],
+     "name": "MARC",
+     "sceneIndexes": [
+      0
+     ],
+     "speeches": 1,
+     "words": 3
+    }
+   ]
+  ]
+ },
+ "diagnostics": [],
+ "elements": [
+  {
+   "forced": false,
+   "id": "el-pwu4gm",
+   "inline": [
+    {
+     "bold": false,
+     "from": 0,
+     "italic": false,
+     "text": "INT. STUDIO - DAY",
+     "to": 17,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 0,
+   "lineCount": 1,
+   "range": {
+    "from": 0,
+    "to": 17
+   },
+   "text": "INT. STUDIO - DAY"
+  },
+  {
+   "forced": false,
+   "id": "el-qqk9oe",
+   "inline": [
+    {
+     "bold": false,
+     "from": 19,
+     "italic": false,
+     "text": "Julie smiles 😀 and plays 𝄞 twice.",
+     "to": 54,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 2,
+   "lineCount": 1,
+   "range": {
+    "from": 19,
+    "to": 54
+   },
+   "text": "Julie smiles 😀 and plays 𝄞 twice."
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-17pbz0f",
+   "inline": [
+    {
+     "bold": false,
+     "from": 56,
+     "italic": false,
+     "text": "JULIE",
+     "to": 61,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 4,
+   "lineCount": 1,
+   "range": {
+    "from": 56,
+    "to": 61
+   },
+   "text": "JULIE"
+  },
+  {
+   "forced": false,
+   "id": "el-bf8qos",
+   "inline": [
+    {
+     "bold": false,
+     "from": 62,
+     "italic": false,
+     "text": "Quel jour 😀 magnifique!",
+     "to": 86,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 5,
+   "lineCount": 1,
+   "range": {
+    "from": 62,
+    "to": 86
+   },
+   "speaker": "JULIE",
+   "text": "Quel jour 😀 magnifique!"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1violsz",
+   "inline": [
+    {
+     "bold": false,
+     "from": 88,
+     "italic": false,
+     "text": "MARC",
+     "to": 92,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 7,
+   "lineCount": 1,
+   "range": {
+    "from": 88,
+    "to": 92
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-1x15d4o",
+   "inline": [
+    {
+     "bold": false,
+     "from": 93,
+     "italic": false,
+     "text": "(👍)",
+     "to": 97,
+     "underline": false
+    }
+   ],
+   "kind": "parenthetical",
+   "line": 8,
+   "lineCount": 1,
+   "range": {
+    "from": 93,
+    "to": 97
+   },
+   "speaker": "MARC",
+   "text": "(👍)"
+  },
+  {
+   "forced": false,
+   "id": "el-1w1x94k",
+   "inline": [
+    {
+     "bold": false,
+     "from": 98,
+     "italic": false,
+     "text": "Encore 𝄞 une fois.",
+     "to": 117,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 9,
+   "lineCount": 1,
+   "range": {
+    "from": 98,
+    "to": 117
+   },
+   "speaker": "MARC",
+   "text": "Encore 𝄞 une fois."
+  }
+ ],
+ "locations": {
+  "$map": [
+   [
+    "STUDIO",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      0
+     ],
+     "mixed": false,
+     "name": "STUDIO",
+     "sceneIndexes": [
+      0
+     ]
+    }
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-pwu4gm",
+     "inline": [
+      {
+       "bold": false,
+       "from": 0,
+       "italic": false,
+       "text": "INT. STUDIO - DAY",
+       "to": 17,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 0,
+     "lineCount": 1,
+     "range": {
+      "from": 0,
+      "to": 17
+     },
+     "text": "INT. STUDIO - DAY"
+    },
+    {
+     "forced": false,
+     "id": "el-qqk9oe",
+     "inline": [
+      {
+       "bold": false,
+       "from": 19,
+       "italic": false,
+       "text": "Julie smiles 😀 and plays 𝄞 twice.",
+       "to": 54,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 2,
+     "lineCount": 1,
+     "range": {
+      "from": 19,
+      "to": 54
+     },
+     "text": "Julie smiles 😀 and plays 𝄞 twice."
+    },
+    {
+     "character": "JULIE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-17pbz0f",
+     "inline": [
+      {
+       "bold": false,
+       "from": 56,
+       "italic": false,
+       "text": "JULIE",
+       "to": 61,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 4,
+     "lineCount": 1,
+     "range": {
+      "from": 56,
+      "to": 61
+     },
+     "text": "JULIE"
+    },
+    {
+     "forced": false,
+     "id": "el-bf8qos",
+     "inline": [
+      {
+       "bold": false,
+       "from": 62,
+       "italic": false,
+       "text": "Quel jour 😀 magnifique!",
+       "to": 86,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 5,
+     "lineCount": 1,
+     "range": {
+      "from": 62,
+      "to": 86
+     },
+     "speaker": "JULIE",
+     "text": "Quel jour 😀 magnifique!"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1violsz",
+     "inline": [
+      {
+       "bold": false,
+       "from": 88,
+       "italic": false,
+       "text": "MARC",
+       "to": 92,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 7,
+     "lineCount": 1,
+     "range": {
+      "from": 88,
+      "to": 92
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-1x15d4o",
+     "inline": [
+      {
+       "bold": false,
+       "from": 93,
+       "italic": false,
+       "text": "(👍)",
+       "to": 97,
+       "underline": false
+      }
+     ],
+     "kind": "parenthetical",
+     "line": 8,
+     "lineCount": 1,
+     "range": {
+      "from": 93,
+      "to": 97
+     },
+     "speaker": "MARC",
+     "text": "(👍)"
+    },
+    {
+     "forced": false,
+     "id": "el-1w1x94k",
+     "inline": [
+      {
+       "bold": false,
+       "from": 98,
+       "italic": false,
+       "text": "Encore 𝄞 une fois.",
+       "to": 117,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 9,
+     "lineCount": 1,
+     "range": {
+      "from": 98,
+      "to": 117
+     },
+     "speaker": "MARC",
+     "text": "Encore 𝄞 une fois."
+    }
+   ],
+   "heading": "INT. STUDIO - DAY",
+   "id": "sc-pwu4gm",
+   "index": 1,
+   "intExt": "INT",
+   "line": 0,
+   "location": "STUDIO",
+   "number": "1",
+   "range": {
+    "from": 0,
+    "to": 117
+   },
+   "sectionPath": [],
+   "timeOfDay": "DAY"
+  }
+ ],
+ "sections": [],
+ "source": "INT. STUDIO - DAY\n\nJulie smiles 😀 and plays 𝄞 twice.\n\nJULIE\nQuel jour 😀 magnifique!\n\nMARC\n(👍)\nEncore 𝄞 une fois.\n",
+ "titlePage": {
+  "fields": {
+   "$map": []
+  },
+  "lineCount": 0,
+  "range": {
+   "from": 0,
+   "to": 0
+  }
+ }
+}

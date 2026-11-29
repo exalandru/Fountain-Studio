@@ -1,0 +1,49 @@
+{
+ "annotations": [],
+ "characters": {
+  "$map": []
+ },
+ "diagnostics": [],
+ "elements": [],
+ "locations": {
+  "$map": []
+ },
+ "scenes": [],
+ "sections": [],
+ "source": "Title: Only A Title\nCredit: Written by\nAuthor: Nobody\nDraft date: 2026-11-29\n",
+ "titlePage": {
+  "fields": {
+   "$map": [
+    [
+     "title",
+     [
+      "Only A Title"
+     ]
+    ],
+    [
+     "credit",
+     [
+      "Written by"
+     ]
+    ],
+    [
+     "author",
+     [
+      "Nobody"
+     ]
+    ],
+    [
+     "draft date",
+     [
+      "2026-11-29"
+     ]
+    ]
+   ]
+  },
+  "lineCount": 4,
+  "range": {
+   "from": 0,
+   "to": 76
+  }
+ }
+}

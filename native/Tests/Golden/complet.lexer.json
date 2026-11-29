@@ -1,0 +1,836 @@
+{
+ "annotations": [
+  {
+   "kind": "note",
+   "line": 50,
+   "range": {
+    "from": 843,
+    "to": 895
+   },
+   "text": "Vérifier si cette scène est vraiment nécessaire.",
+   "unterminated": false
+  },
+  {
+   "kind": "boneyard",
+   "line": 54,
+   "range": {
+    "from": 939,
+    "to": 1016
+   },
+   "text": "\nAncienne version de la scène, mise de côté :\n\nJULIE\nJe ne partirai pas.\n",
+   "unterminated": false
+  }
+ ],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "key": "title",
+   "kind": "title_page_key",
+   "line": 0,
+   "raw": "Title:",
+   "text": "",
+   "to": 6
+  },
+  {
+   "forced": false,
+   "from": 7,
+   "kind": "title_page_value",
+   "line": 1,
+   "raw": "    _**LA DERNIÈRE SÉANCE**_",
+   "text": "_**LA DERNIÈRE SÉANCE**_",
+   "to": 35
+  },
+  {
+   "forced": false,
+   "from": 36,
+   "kind": "title_page_value",
+   "line": 2,
+   "raw": "    Court métrage",
+   "text": "Court métrage",
+   "to": 53
+  },
+  {
+   "forced": false,
+   "from": 54,
+   "key": "credit",
+   "kind": "title_page_key",
+   "line": 3,
+   "raw": "Credit: Écrit par",
+   "text": "Écrit par",
+   "to": 71
+  },
+  {
+   "forced": false,
+   "from": 72,
+   "key": "author",
+   "kind": "title_page_key",
+   "line": 4,
+   "raw": "Author: Claire Vasseur",
+   "text": "Claire Vasseur",
+   "to": 94
+  },
+  {
+   "forced": false,
+   "from": 95,
+   "key": "draft date",
+   "kind": "title_page_key",
+   "line": 5,
+   "raw": "Draft date: 12 mars 2026",
+   "text": "12 mars 2026",
+   "to": 119
+  },
+  {
+   "forced": false,
+   "from": 120,
+   "key": "contact",
+   "kind": "title_page_key",
+   "line": 6,
+   "raw": "Contact: claire.vasseur@example.fr",
+   "text": "claire.vasseur@example.fr",
+   "to": 154
+  },
+  {
+   "forced": false,
+   "from": 155,
+   "kind": "empty",
+   "line": 7,
+   "raw": "",
+   "text": "",
+   "to": 155
+  },
+  {
+   "depth": 1,
+   "forced": false,
+   "from": 156,
+   "kind": "section",
+   "line": 8,
+   "raw": "# ACTE I",
+   "text": "ACTE I",
+   "to": 164
+  },
+  {
+   "forced": false,
+   "from": 165,
+   "kind": "empty",
+   "line": 9,
+   "raw": "",
+   "text": "",
+   "to": 165
+  },
+  {
+   "forced": true,
+   "from": 166,
+   "kind": "synopsis",
+   "line": 10,
+   "raw": "= L’acte où Julie découvre que le cinéma va fermer.",
+   "text": "L’acte où Julie découvre que le cinéma va fermer.",
+   "to": 217
+  },
+  {
+   "forced": false,
+   "from": 218,
+   "kind": "empty",
+   "line": 11,
+   "raw": "",
+   "text": "",
+   "to": 218
+  },
+  {
+   "depth": 2,
+   "forced": false,
+   "from": 219,
+   "kind": "section",
+   "line": 12,
+   "raw": "## Séquence 1 — L’annonce",
+   "text": "Séquence 1 — L’annonce",
+   "to": 244
+  },
+  {
+   "forced": false,
+   "from": 245,
+   "kind": "empty",
+   "line": 13,
+   "raw": "",
+   "text": "",
+   "to": 245
+  },
+  {
+   "forced": false,
+   "from": 246,
+   "kind": "scene_heading",
+   "line": 14,
+   "raw": "INT. CINÉMA LE ROYAL - HALL - JOUR #1#",
+   "sceneNumber": "1",
+   "text": "INT. CINÉMA LE ROYAL - HALL - JOUR",
+   "to": 284
+  },
+  {
+   "forced": false,
+   "from": 285,
+   "kind": "empty",
+   "line": 15,
+   "raw": "",
+   "text": "",
+   "to": 285
+  },
+  {
+   "forced": true,
+   "from": 286,
+   "kind": "synopsis",
+   "line": 16,
+   "raw": "= Julie apprend la nouvelle par une affiche.",
+   "text": "Julie apprend la nouvelle par une affiche.",
+   "to": 330
+  },
+  {
+   "forced": false,
+   "from": 331,
+   "kind": "empty",
+   "line": 17,
+   "raw": "",
+   "text": "",
+   "to": 331
+  },
+  {
+   "forced": false,
+   "from": 332,
+   "kind": "action",
+   "line": 18,
+   "raw": "Le hall sent la moquette humide. Une affiche jaunie pend au mur.",
+   "text": "Le hall sent la moquette humide. Une affiche jaunie pend au mur.",
+   "to": 396
+  },
+  {
+   "forced": false,
+   "from": 397,
+   "kind": "empty",
+   "line": 19,
+   "raw": "",
+   "text": "",
+   "to": 397
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 398,
+   "kind": "character",
+   "line": 20,
+   "raw": "JULIE",
+   "text": "JULIE",
+   "to": 403
+  },
+  {
+   "forced": false,
+   "from": 404,
+   "kind": "dialogue",
+   "line": 21,
+   "raw": "C’est une blague ?",
+   "text": "C’est une blague ?",
+   "to": 422
+  },
+  {
+   "forced": false,
+   "from": 423,
+   "kind": "empty",
+   "line": 22,
+   "raw": "",
+   "text": "",
+   "to": 423
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "(V.O.)",
+   "forced": false,
+   "from": 424,
+   "kind": "character",
+   "line": 23,
+   "raw": "MARC (V.O.)",
+   "text": "MARC (V.O.)",
+   "to": 435
+  },
+  {
+   "forced": false,
+   "from": 436,
+   "kind": "dialogue",
+   "line": 24,
+   "raw": "J’aurais préféré te le dire autrement.",
+   "text": "J’aurais préféré te le dire autrement.",
+   "to": 474
+  },
+  {
+   "forced": false,
+   "from": 475,
+   "kind": "empty",
+   "line": 25,
+   "raw": "",
+   "text": "",
+   "to": 475
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 476,
+   "kind": "character",
+   "line": 26,
+   "raw": "JULIE",
+   "text": "JULIE",
+   "to": 481
+  },
+  {
+   "forced": false,
+   "from": 482,
+   "kind": "parenthetical",
+   "line": 27,
+   "raw": "(elle froisse l’affiche)",
+   "text": "(elle froisse l’affiche)",
+   "to": 506
+  },
+  {
+   "forced": false,
+   "from": 507,
+   "kind": "dialogue",
+   "line": 28,
+   "raw": "Trente ans, Marc. Trente ans.",
+   "text": "Trente ans, Marc. Trente ans.",
+   "to": 536
+  },
+  {
+   "forced": false,
+   "from": 537,
+   "kind": "empty",
+   "line": 29,
+   "raw": "",
+   "text": "",
+   "to": 537
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 538,
+   "kind": "character",
+   "line": 30,
+   "raw": "MARC",
+   "text": "MARC",
+   "to": 542
+  },
+  {
+   "forced": false,
+   "from": 543,
+   "kind": "dialogue",
+   "line": 31,
+   "raw": "Je sais.",
+   "text": "Je sais.",
+   "to": 551
+  },
+  {
+   "forced": false,
+   "from": 552,
+   "kind": "empty",
+   "line": 32,
+   "raw": "",
+   "text": "",
+   "to": 552
+  },
+  {
+   "forced": false,
+   "from": 553,
+   "kind": "scene_heading",
+   "line": 33,
+   "raw": "INT. CINÉMA LE ROYAL - SALLE 2 - NUIT #2#",
+   "sceneNumber": "2",
+   "text": "INT. CINÉMA LE ROYAL - SALLE 2 - NUIT",
+   "to": 594
+  },
+  {
+   "forced": false,
+   "from": 595,
+   "kind": "empty",
+   "line": 34,
+   "raw": "",
+   "text": "",
+   "to": 595
+  },
+  {
+   "forced": false,
+   "from": 596,
+   "kind": "action",
+   "line": 35,
+   "raw": "Julie s’assoit seule au milieu des fauteuils rouges. Le projecteur *ronronne*.",
+   "text": "Julie s’assoit seule au milieu des fauteuils rouges. Le projecteur *ronronne*.",
+   "to": 674
+  },
+  {
+   "forced": false,
+   "from": 675,
+   "kind": "empty",
+   "line": 36,
+   "raw": "",
+   "text": "",
+   "to": 675
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 676,
+   "kind": "character",
+   "line": 37,
+   "raw": "JULIE",
+   "text": "JULIE",
+   "to": 681
+  },
+  {
+   "forced": false,
+   "from": 682,
+   "kind": "dialogue",
+   "line": 38,
+   "raw": "Tu te souviens de la première fois ?",
+   "text": "Tu te souviens de la première fois ?",
+   "to": 718
+  },
+  {
+   "forced": false,
+   "from": 719,
+   "kind": "empty",
+   "line": 39,
+   "raw": "",
+   "text": "",
+   "to": 719
+  },
+  {
+   "character": "MARC",
+   "dual": true,
+   "extensions": "",
+   "forced": false,
+   "from": 720,
+   "kind": "character",
+   "line": 40,
+   "raw": "MARC ^",
+   "text": "MARC ^",
+   "to": 726
+  },
+  {
+   "forced": false,
+   "from": 727,
+   "kind": "dialogue",
+   "line": 41,
+   "raw": "Comment oublier.",
+   "text": "Comment oublier.",
+   "to": 743
+  },
+  {
+   "forced": false,
+   "from": 744,
+   "kind": "empty",
+   "line": 42,
+   "raw": "",
+   "text": "",
+   "to": 744
+  },
+  {
+   "character": "JULIE",
+   "dual": true,
+   "extensions": "",
+   "forced": false,
+   "from": 745,
+   "kind": "character",
+   "line": 43,
+   "raw": "JULIE ^",
+   "text": "JULIE ^",
+   "to": 752
+  },
+  {
+   "forced": false,
+   "from": 753,
+   "kind": "dialogue",
+   "line": 44,
+   "raw": "Moi non plus.",
+   "text": "Moi non plus.",
+   "to": 766
+  },
+  {
+   "forced": false,
+   "from": 767,
+   "kind": "empty",
+   "line": 45,
+   "raw": "",
+   "text": "",
+   "to": 767
+  },
+  {
+   "forced": true,
+   "from": 768,
+   "kind": "lyrics",
+   "line": 46,
+   "raw": "~Nous étions jeunes et le monde était vaste",
+   "text": "Nous étions jeunes et le monde était vaste",
+   "to": 811
+  },
+  {
+   "forced": false,
+   "from": 812,
+   "kind": "empty",
+   "line": 47,
+   "raw": "",
+   "text": "",
+   "to": 812
+  },
+  {
+   "forced": false,
+   "from": 813,
+   "kind": "scene_heading",
+   "line": 48,
+   "raw": "EXT. RUE DU ROYAL - AUBE #3#",
+   "sceneNumber": "3",
+   "text": "EXT. RUE DU ROYAL - AUBE",
+   "to": 841
+  },
+  {
+   "forced": false,
+   "from": 842,
+   "kind": "empty",
+   "line": 49,
+   "raw": "",
+   "text": "",
+   "to": 842
+  },
+  {
+   "forced": false,
+   "from": 843,
+   "kind": "empty",
+   "line": 50,
+   "raw": "                                                    ",
+   "text": "",
+   "to": 895
+  },
+  {
+   "forced": false,
+   "from": 896,
+   "kind": "empty",
+   "line": 51,
+   "raw": "",
+   "text": "",
+   "to": 896
+  },
+  {
+   "forced": false,
+   "from": 897,
+   "kind": "action",
+   "line": 52,
+   "raw": "Le rideau de fer est baissé. Julie fume.",
+   "text": "Le rideau de fer est baissé. Julie fume.",
+   "to": 937
+  },
+  {
+   "forced": false,
+   "from": 938,
+   "kind": "empty",
+   "line": 53,
+   "raw": "",
+   "text": "",
+   "to": 938
+  },
+  {
+   "forced": false,
+   "from": 939,
+   "kind": "empty",
+   "line": 54,
+   "raw": "  ",
+   "text": "",
+   "to": 941
+  },
+  {
+   "forced": false,
+   "from": 942,
+   "kind": "empty",
+   "line": 55,
+   "raw": "                                            ",
+   "text": "",
+   "to": 986
+  },
+  {
+   "forced": false,
+   "from": 987,
+   "kind": "empty",
+   "line": 56,
+   "raw": "",
+   "text": "",
+   "to": 987
+  },
+  {
+   "forced": false,
+   "from": 988,
+   "kind": "empty",
+   "line": 57,
+   "raw": "     ",
+   "text": "",
+   "to": 993
+  },
+  {
+   "forced": false,
+   "from": 994,
+   "kind": "empty",
+   "line": 58,
+   "raw": "                   ",
+   "text": "",
+   "to": 1013
+  },
+  {
+   "forced": false,
+   "from": 1014,
+   "kind": "empty",
+   "line": 59,
+   "raw": "  ",
+   "text": "",
+   "to": 1016
+  },
+  {
+   "forced": false,
+   "from": 1017,
+   "kind": "empty",
+   "line": 60,
+   "raw": "",
+   "text": "",
+   "to": 1017
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 1018,
+   "kind": "character",
+   "line": 61,
+   "raw": "MARC",
+   "text": "MARC",
+   "to": 1022
+  },
+  {
+   "forced": false,
+   "from": 1023,
+   "kind": "dialogue",
+   "line": 62,
+   "raw": "Il faut y aller.",
+   "text": "Il faut y aller.",
+   "to": 1039
+  },
+  {
+   "forced": false,
+   "from": 1040,
+   "kind": "empty",
+   "line": 63,
+   "raw": "",
+   "text": "",
+   "to": 1040
+  },
+  {
+   "forced": true,
+   "from": 1041,
+   "kind": "centered",
+   "line": 64,
+   "raw": "> FONDU AU NOIR. <",
+   "text": "FONDU AU NOIR.",
+   "to": 1059
+  },
+  {
+   "forced": false,
+   "from": 1060,
+   "kind": "empty",
+   "line": 65,
+   "raw": "",
+   "text": "",
+   "to": 1060
+  },
+  {
+   "depth": 1,
+   "forced": false,
+   "from": 1061,
+   "kind": "section",
+   "line": 66,
+   "raw": "# ACTE II",
+   "text": "ACTE II",
+   "to": 1070
+  },
+  {
+   "forced": false,
+   "from": 1071,
+   "kind": "empty",
+   "line": 67,
+   "raw": "",
+   "text": "",
+   "to": 1071
+  },
+  {
+   "forced": true,
+   "from": 1072,
+   "kind": "scene_heading",
+   "line": 68,
+   "raw": ".PLUS TARD, DANS UN AUTRE MONDE",
+   "text": "PLUS TARD, DANS UN AUTRE MONDE",
+   "to": 1103
+  },
+  {
+   "forced": false,
+   "from": 1104,
+   "kind": "empty",
+   "line": 69,
+   "raw": "",
+   "text": "",
+   "to": 1104
+  },
+  {
+   "forced": false,
+   "from": 1105,
+   "kind": "action",
+   "line": 70,
+   "raw": "Une salle immense, vide, éclairée par un seul projecteur.",
+   "text": "Une salle immense, vide, éclairée par un seul projecteur.",
+   "to": 1162
+  },
+  {
+   "forced": false,
+   "from": 1163,
+   "kind": "empty",
+   "line": 71,
+   "raw": "",
+   "text": "",
+   "to": 1163
+  },
+  {
+   "forced": false,
+   "from": 1164,
+   "kind": "transition",
+   "line": 72,
+   "raw": "CUT TO:",
+   "text": "CUT TO:",
+   "to": 1171
+  },
+  {
+   "forced": false,
+   "from": 1172,
+   "kind": "empty",
+   "line": 73,
+   "raw": "",
+   "text": "",
+   "to": 1172
+  },
+  {
+   "forced": false,
+   "from": 1173,
+   "kind": "scene_heading",
+   "line": 74,
+   "raw": "EXT. TOIT DU ROYAL - CRÉPUSCULE",
+   "text": "EXT. TOIT DU ROYAL - CRÉPUSCULE",
+   "to": 1204
+  },
+  {
+   "forced": false,
+   "from": 1205,
+   "kind": "empty",
+   "line": 75,
+   "raw": "",
+   "text": "",
+   "to": 1205
+  },
+  {
+   "forced": false,
+   "from": 1206,
+   "kind": "action",
+   "line": 76,
+   "raw": "Julie regarde la ville. **Elle sourit.**",
+   "text": "Julie regarde la ville. **Elle sourit.**",
+   "to": 1246
+  },
+  {
+   "forced": false,
+   "from": 1247,
+   "kind": "empty",
+   "line": 77,
+   "raw": "",
+   "text": "",
+   "to": 1247
+  },
+  {
+   "forced": false,
+   "from": 1248,
+   "kind": "page_break",
+   "line": 78,
+   "raw": "===",
+   "text": "===",
+   "to": 1251
+  },
+  {
+   "forced": false,
+   "from": 1252,
+   "kind": "empty",
+   "line": 79,
+   "raw": "",
+   "text": "",
+   "to": 1252
+  },
+  {
+   "forced": false,
+   "from": 1253,
+   "kind": "scene_heading",
+   "line": 80,
+   "raw": "EXT. RUE DU ROYAL - JOUR",
+   "text": "EXT. RUE DU ROYAL - JOUR",
+   "to": 1277
+  },
+  {
+   "forced": false,
+   "from": 1278,
+   "kind": "empty",
+   "line": 81,
+   "raw": "",
+   "text": "",
+   "to": 1278
+  },
+  {
+   "forced": true,
+   "from": 1279,
+   "kind": "action",
+   "line": 82,
+   "raw": "!INT. Ceci est une action, pas un décor.",
+   "text": "INT. Ceci est une action, pas un décor.",
+   "to": 1319
+  },
+  {
+   "forced": false,
+   "from": 1320,
+   "kind": "empty",
+   "line": 83,
+   "raw": "",
+   "text": "",
+   "to": 1320
+  },
+  {
+   "forced": false,
+   "from": 1321,
+   "kind": "transition",
+   "line": 84,
+   "raw": "FADE OUT.",
+   "text": "FADE OUT.",
+   "to": 1330
+  },
+  {
+   "forced": false,
+   "from": 1331,
+   "kind": "empty",
+   "line": 85,
+   "raw": "",
+   "text": "",
+   "to": 1331
+  }
+ ],
+ "maskedLength": 1331
+}

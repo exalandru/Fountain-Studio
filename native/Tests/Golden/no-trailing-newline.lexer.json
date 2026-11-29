@@ -1,0 +1,63 @@
+{
+ "annotations": [],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "kind": "scene_heading",
+   "line": 0,
+   "raw": "INT. ROOM - DAY",
+   "text": "INT. ROOM - DAY",
+   "to": 15
+  },
+  {
+   "forced": false,
+   "from": 16,
+   "kind": "empty",
+   "line": 1,
+   "raw": "",
+   "text": "",
+   "to": 16
+  },
+  {
+   "forced": false,
+   "from": 17,
+   "kind": "action",
+   "line": 2,
+   "raw": "Action without a final newline.",
+   "text": "Action without a final newline.",
+   "to": 48
+  },
+  {
+   "forced": false,
+   "from": 49,
+   "kind": "empty",
+   "line": 3,
+   "raw": "",
+   "text": "",
+   "to": 49
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 50,
+   "kind": "character",
+   "line": 4,
+   "raw": "JULIE",
+   "text": "JULIE",
+   "to": 55
+  },
+  {
+   "forced": false,
+   "from": 56,
+   "kind": "dialogue",
+   "line": 5,
+   "raw": "Last line",
+   "text": "Last line",
+   "to": 65
+  }
+ ],
+ "maskedLength": 65
+}

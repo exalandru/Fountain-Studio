@@ -1,0 +1,91 @@
+{
+ "annotations": [],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "key": "title",
+   "kind": "title_page_key",
+   "line": 0,
+   "raw": "Title: Café",
+   "text": "Café",
+   "to": 12
+  },
+  {
+   "forced": false,
+   "from": 13,
+   "kind": "empty",
+   "line": 1,
+   "raw": "",
+   "text": "",
+   "to": 13
+  },
+  {
+   "forced": false,
+   "from": 14,
+   "kind": "scene_heading",
+   "line": 2,
+   "raw": "INT. CAFé - NUIT",
+   "text": "INT. CAFé - NUIT",
+   "to": 31
+  },
+  {
+   "forced": false,
+   "from": 32,
+   "kind": "empty",
+   "line": 3,
+   "raw": "",
+   "text": "",
+   "to": 32
+  },
+  {
+   "forced": false,
+   "from": 33,
+   "kind": "action",
+   "line": 4,
+   "raw": "Élodie sert un café à Marc.",
+   "text": "Élodie sert un café à Marc.",
+   "to": 63
+  },
+  {
+   "forced": false,
+   "from": 64,
+   "kind": "empty",
+   "line": 5,
+   "raw": "",
+   "text": "",
+   "to": 64
+  },
+  {
+   "character": "ÉLODIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 65,
+   "kind": "character",
+   "line": 6,
+   "raw": "ÉLODIE",
+   "text": "ÉLODIE",
+   "to": 72
+  },
+  {
+   "forced": false,
+   "from": 73,
+   "kind": "dialogue",
+   "line": 7,
+   "raw": "Voilà le thé.",
+   "text": "Voilà le thé.",
+   "to": 88
+  },
+  {
+   "forced": false,
+   "from": 89,
+   "kind": "empty",
+   "line": 8,
+   "raw": "",
+   "text": "",
+   "to": 89
+  }
+ ],
+ "maskedLength": 89
+}

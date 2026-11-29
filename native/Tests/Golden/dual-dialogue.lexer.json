@@ -1,0 +1,123 @@
+{
+ "annotations": [],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "kind": "scene_heading",
+   "line": 0,
+   "raw": "INT. HALL - DAY",
+   "text": "INT. HALL - DAY",
+   "to": 15
+  },
+  {
+   "forced": false,
+   "from": 16,
+   "kind": "empty",
+   "line": 1,
+   "raw": "",
+   "text": "",
+   "to": 16
+  },
+  {
+   "character": "BRICK",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 17,
+   "kind": "character",
+   "line": 2,
+   "raw": "BRICK",
+   "text": "BRICK",
+   "to": 22
+  },
+  {
+   "forced": false,
+   "from": 23,
+   "kind": "dialogue",
+   "line": 3,
+   "raw": "Screw retirement.",
+   "text": "Screw retirement.",
+   "to": 40
+  },
+  {
+   "forced": false,
+   "from": 41,
+   "kind": "empty",
+   "line": 4,
+   "raw": "",
+   "text": "",
+   "to": 41
+  },
+  {
+   "character": "STEEL",
+   "dual": true,
+   "extensions": "",
+   "forced": false,
+   "from": 42,
+   "kind": "character",
+   "line": 5,
+   "raw": "STEEL ^",
+   "text": "STEEL ^",
+   "to": 49
+  },
+  {
+   "forced": false,
+   "from": 50,
+   "kind": "dialogue",
+   "line": 6,
+   "raw": "Screw retirement too.",
+   "text": "Screw retirement too.",
+   "to": 71
+  },
+  {
+   "forced": false,
+   "from": 72,
+   "kind": "empty",
+   "line": 7,
+   "raw": "",
+   "text": "",
+   "to": 72
+  },
+  {
+   "character": "ALICE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "from": 73,
+   "kind": "character",
+   "line": 8,
+   "raw": "ALICE",
+   "text": "ALICE",
+   "to": 78
+  },
+  {
+   "forced": false,
+   "from": 79,
+   "kind": "parenthetical",
+   "line": 9,
+   "raw": "(whispering)",
+   "text": "(whispering)",
+   "to": 91
+  },
+  {
+   "forced": false,
+   "from": 92,
+   "kind": "dialogue",
+   "line": 10,
+   "raw": "Quiet.",
+   "text": "Quiet.",
+   "to": 98
+  },
+  {
+   "forced": false,
+   "from": 99,
+   "kind": "empty",
+   "line": 11,
+   "raw": "",
+   "text": "",
+   "to": 99
+  }
+ ],
+ "maskedLength": 99
+}

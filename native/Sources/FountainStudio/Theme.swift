@@ -1,0 +1,78 @@
+import SwiftUI
+
+extension Color {
+    init(hex: UInt32, opacity: Double = 1) {
+        self.init(.sRGB, red: Double((hex >> 16) & 0xff) / 255, green: Double((hex >> 8) & 0xff) / 255, blue: Double(hex & 0xff) / 255, opacity: opacity)
+    }
+}
+
+/// Tokens copied from the :root block (and `body.white`) of .hermes/mockups/fs-main.html.
+/// Nothing here is invented: every value has a counterpart in that block.
+enum Theme {
+    // Colours: --bg … --down
+    static let bg = Color(hex: 0x0d1117)
+    static let panel = Color(hex: 0x151b24)
+    static let raised = Color(hex: 0x1c242f)
+    static let sunken = Color(hex: 0x10151c)
+    static let line = Color(hex: 0x232c3a)
+    static let lineSoft = Color(hex: 0x1a212b)
+    static let fieldset = Color(hex: 0x1b2330)
+    static let text = Color(hex: 0xe8edf5)
+    static let muted = Color(hex: 0x93a1b5)
+    static let faint = Color(hex: 0x5f6d80)
+    static let accent = Color(hex: 0x5eb8ff)
+    static let accentLine = Color(hex: 0x1d6fb8)
+    static let live = Color(hex: 0x4ade80)
+    static let warn = Color(hex: 0xfbbf24)
+    static let down = Color(hex: 0xf87171)
+    // Tints: --live-tint … --accent-tint
+    static let liveTint = Color(hex: 0x4ade80, opacity: 0.15)
+    static let warnTint = Color(hex: 0xfacc15, opacity: 0.15)
+    static let downTint = Color(hex: 0xf87171, opacity: 0.15)
+    static let accentTint = Color(hex: 0x5eb8ff, opacity: 0.16)
+    static let violet = Color(hex: 0xa78bfa)
+
+    // Spacing: --s1 … --s5
+    static let s1: CGFloat = 6, s2: CGFloat = 10, s3: CGFloat = 16, s4: CGFloat = 24, s5: CGFloat = 36
+    // Radii: --radius, --radius-lg, --radius-xl, --radius-pill
+    static let radius: CGFloat = 8, radiusLg: CGFloat = 12, radiusXl: CGFloat = 18, radiusPill: CGFloat = 999
+
+    // Font sizes: --font-xs … --font-lg
+    static let fontXSSize: CGFloat = 12, fontSMSize: CGFloat = 13, fontMDSize: CGFloat = 14, fontLGSize: CGFloat = 17
+    static func fontXS(_ w: Font.Weight = .regular) -> Font { .system(size: fontXSSize, weight: w) }
+    static func fontSM(_ w: Font.Weight = .regular) -> Font { .system(size: fontSMSize, weight: w) }
+    static func fontMD(_ w: Font.Weight = .regular) -> Font { .system(size: fontMDSize, weight: w) }
+    static func fontLG(_ w: Font.Weight = .regular) -> Font { .system(size: fontLGSize, weight: w) }
+    /// --mono: ui-monospace, "SF Mono", Menlo, monospace
+    static func mono(_ size: CGFloat) -> Font { .system(size: size, design: .monospaced) }
+
+    // Size system: --h-l, --h-s, --h-tag, --ico-l, --ico-s
+    static let hL: CGFloat = 32, hS: CGFloat = 28, hTag: CGFloat = 22
+    static let iconL: CGFloat = 16, iconS: CGFloat = 14
+
+    // Layout: --toolbar-h, --status-h, --sidebar-w, --ins-w, --row-h
+    static let toolbarH: CGFloat = 52, statusH: CGFloat = 30
+    static let sidebarW: CGFloat = 272, inspectorW: CGFloat = 340, rowH: CGFloat = 52
+
+    // Paper: --page-fs
+    static let pageFontSize: CGFloat = 14.5
+
+    /// --shadow-sm / --shadow / --shadow-lg. CSS gives a blur and a spread; SwiftUI's
+    /// `shadow(radius:)` takes about half the CSS blur and has no spread, so the radius is
+    /// blur / 2 and the negative spread is dropped (the mockup uses it only to tuck the edge in).
+    struct Shadow: Sendable { let color: Color, radius: CGFloat, y: CGFloat }
+    static let shadowSm = Shadow(color: .black.opacity(0.4), radius: 1.5, y: 1)    // 0 1px 3px
+    static let shadow = Shadow(color: .black.opacity(0.6), radius: 12, y: 8)       // 0 8px 24px -6px
+    static let shadowLg = Shadow(color: .black.opacity(0.75), radius: 32, y: 24)   // 0 24px 64px -12px
+
+    /// Paper colours: Night is the default, White the A/B (`body.white`).
+    struct Paper: Sendable {
+        let paper: Color, ink: Color, faint: Color, edge: Color, selection: Color
+    }
+    static let paperNight = Paper(
+        paper: Color(hex: 0x161c25), ink: Color(hex: 0xdfe5ee), faint: Color(hex: 0x5f6d80),
+        edge: Color(hex: 0x232c3a), selection: Color(hex: 0x5eb8ff, opacity: 0.28))
+    static let paperWhite = Paper(
+        paper: Color(hex: 0xfbfaf7), ink: Color(hex: 0x1b1d21), faint: Color(hex: 0x9aa3af),
+        edge: Color(hex: 0xd9d6cf), selection: Color(hex: 0x1d6fb8, opacity: 0.22))
+}
