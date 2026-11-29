@@ -2753,6 +2753,454 @@
           }
         }
       }
+    },
+    "document.error.companionsReadOnly": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project files beside this script come from a newer Fountain Studio (format %d)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fichiers de projet à côté de ce scénario viennent d’une version plus récente de Fountain Studio (format %d)."
+          }
+        }
+      }
+    },
+    "document.error.companionsReadOnly.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They are read-only here so that nothing is lost. The script itself stays editable."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ils sont en lecture seule ici pour ne rien perdre. Le scénario lui-même reste modifiable."
+          }
+        }
+      }
+    },
+    "document.companions.newer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project files from a newer Fountain Studio (format %d): read-only. The script stays editable."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers de projet d’une version plus récente (format %d) : lecture seule. Le scénario reste modifiable."
+          }
+        }
+      }
+    },
+    "document.companions.reloaded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project files reloaded from disk."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers de projet rechargés depuis le disque."
+          }
+        }
+      }
+    },
+    "document.companions.external.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project files of “%@” were changed by another application."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fichiers de projet de « %@ » ont été modifiés par une autre application."
+          }
+        }
+      }
+    },
+    "document.companions.moveFailed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project folder could not follow the script: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dossier de projet n’a pas pu suivre le scénario : %@"
+          }
+        }
+      }
+    },
+    "document.backup.failed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup copy not rotated: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie de sauvegarde non renouvelée : %@"
+          }
+        }
+      }
+    },
+    "document.import.failed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your earlier project files could not be imported; they are untouched and will be tried again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos anciens fichiers de projet n’ont pas pu être importés ; ils sont intacts et on réessaiera."
+          }
+        }
+      }
+    },
+    "import.summary": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported your earlier project files: %@, %@. The old files were not touched."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anciens fichiers de projet importés : %@, %@. Les anciens fichiers n’ont pas été modifiés."
+          }
+        }
+      }
+    },
+    "import.sheets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d bible sheets"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d fiches de bible"
+          }
+        }
+      }
+    },
+    "import.sheets.one": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d bible sheet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d fiche de bible"
+          }
+        }
+      }
+    },
+    "import.versions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d versions"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d versions"
+          }
+        }
+      }
+    },
+    "import.versions.one": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d version"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d version"
+          }
+        }
+      }
+    },
+    "import.more": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "… and %d more notes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "… et %d autres remarques"
+          }
+        }
+      }
+    },
+    "import.more.one": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "… and %d more note"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "… et %d autre remarque"
+          }
+        }
+      }
+    },
+    "import.notes.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some of your earlier project files could not be carried over"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une partie de vos anciens fichiers de projet n’a pas pu être reprise"
+          }
+        }
+      }
+    },
+    "import.notes.message": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything else was imported. The old files were not touched."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout le reste a été importé. Les anciens fichiers n’ont pas été modifiés."
+          }
+        }
+      }
+    },
+    "import.notes.ok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "import.kind.unreadableFile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File could not be read"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier illisible"
+          }
+        }
+      }
+    },
+    "import.kind.unknownField": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Field not carried over"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Champ non repris"
+          }
+        }
+      }
+    },
+    "import.kind.droppedEntries": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entries the old build already discarded"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éléments que l’ancienne version avait déjà écartés"
+          }
+        }
+      }
+    },
+    "import.kind.droppedAliases": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aliases dropped"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alias écartés"
+          }
+        }
+      }
+    },
+    "import.kind.ignoredImage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture reference ignored"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Référence d’image ignorée"
+          }
+        }
+      }
+    },
+    "import.kind.missingImage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture file missing"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier d’image manquant"
+          }
+        }
+      }
+    },
+    "import.kind.orphanImage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture used by no sheet, not copied"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image sans fiche, non copiée"
+          }
+        }
+      }
+    },
+    "import.kind.missingVersionFile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version file missing"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier de version manquant"
+          }
+        }
+      }
+    },
+    "import.kind.orphanVersionFile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version file not in the index, not copied"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier de version hors index, non copié"
+          }
+        }
+      }
+    },
+    "import.kind.danglingRevisionLock": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The revision lock points at a version that was not imported"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le verrou de révision pointe vers une version non importée"
+          }
+        }
+      }
     }
   }
 }

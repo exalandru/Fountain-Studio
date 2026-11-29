@@ -2,18 +2,23 @@ import AppKit
 import FountainAppModel
 import FountainCore
 import FountainEditor
+import FountainStore
 
 enum DocumentError: LocalizedError {
     case notUTF8
+    /// The companion folder was written by a newer major format (I6): it is read-only.
+    case companionsReadOnly(format: Int)
 
     var errorDescription: String? {
         switch self {
         case .notUTF8: return Loc.string("document.error.notUTF8")
+        case .companionsReadOnly(let n): return Loc.format("document.error.companionsReadOnly", n)
         }
     }
     var recoverySuggestion: String? {
         switch self {
         case .notUTF8: return Loc.string("document.error.notUTF8.hint")
+        case .companionsReadOnly: return Loc.string("document.error.companionsReadOnly.hint")
         }
     }
 }
@@ -32,6 +37,35 @@ final class FountainDocument: NSDocument {
     /// Modification date of the disk version already offered to the author (so one change asks once).
     private var askedAbout: Date?
 
+    // MARK: Companions (Step 4b)
+
+    /// `<script>.fountainstudio/` as loaded; the Store reads and writes it (FORMAT.md).
+    var companions: CompanionSet {
+        syncCompanionsWithFileURL()
+        return companionStorage
+    }
+    private var companionStorage = CompanionSet()
+    /// JSON files with changes not yet on disk, and plain files (portraits, version texts) waiting to go with them.
+    private(set) var companionsDirty: CompanionDirty = []
+    private(set) var companionChanges = CompanionFileChanges()
+    /// The bytes of the three JSON files as last read or written: a different disk state is an external edit.
+    private var companionBaseline = CompanionFingerprint()
+    private var askedAboutCompanions: CompanionFingerprint?
+    private var companionPresenter: CompanionPresenter?
+    /// What the Electron import did, until the shell has shown it.
+    private(set) var importOutcome: ElectronMigration.Outcome?
+    private var importSheetPending = false
+
+    /// The write door. A test seam: fault-injection tests give it a hook.
+    var storeIO = StoreIO()
+    /// Backups kept beside the script (the Electron `backupCount`: 0...20, default 3).
+    var backupCount: Int {
+        get { UserDefaults.standard.object(forKey: "backupCount") as? Int ?? BackupChain.defaultCount }
+        set { UserDefaults.standard.set(BackupChain.clamp(newValue), forKey: "backupCount") }
+    }
+    /// Asked when companion files changed on disk while the document holds unsaved companion changes.
+    var confirmCompanionReload: (FountainDocument) -> Bool = { document in document.askToReloadCompanions() }
+
     override init() {
         // Notes are not laid out in the page (D13; the margin display is Step 3b): hidden unless the author turns them on.
         var options = EditorOptions()
@@ -44,7 +78,15 @@ final class FountainDocument: NSDocument {
         controller.completionTagLabel = { Loc.string("completion.tag." + $0.rawValue) }
         session.format = controller.options.format
         session.display = Self.display(of: controller.options)
+        // Edits by tools that do not coordinate their writes are caught when the app comes back to the front.
+        activationObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.handleExternalCompanionChange() }
+        }
     }
+
+    private var activationObserver: (any NSObjectProtocol)?
 
     static func display(of o: EditorOptions) -> SessionModel.Display {
         var d = SessionModel.Display()
@@ -56,6 +98,33 @@ final class FountainDocument: NSDocument {
         d.formatted = o.formatted
         d.paperWhite = o.paper == .white
         return d
+    }
+
+    /// The script the companions were read from or written for. A recovered document (system relaunch after a
+    /// crash) reads its text from the autosave file and only then gets its real `fileURL`: the companions are
+    /// then read from beside the real script.
+    private var companionsSource: URL?
+
+    /// The text and the companions are read at different moments of NSDocument's own flow (a recovered
+    /// document gets its real `fileURL` after the read): whoever uses the companions first makes them match.
+    private func syncCompanionsWithFileURL() {
+        guard !suppressCompanionReload, let url = fileURL, !Self.sameFile(url, companionsSource) else { return }
+        openCompanions(for: url)
+    }
+
+    static func sameFile(_ a: URL, _ b: URL?) -> Bool {
+        guard let b else { return false }
+        return a.resolvingSymlinksInPath().standardizedFileURL.path == b.resolvingSymlinksInPath().standardizedFileURL.path
+    }
+    private var suppressCompanionReload = false
+
+    override var fileURL: URL? {
+        didSet {
+            MainActor.assumeIsolated {
+                guard !suppressCompanionReload, let url = fileURL, url != oldValue else { return }
+                if !Self.sameFile(url, companionsSource) { openCompanions(for: url) } else { registerCompanionPresenter() }
+            }
+        }
     }
 
     override class var autosavesInPlace: Bool { true }
@@ -78,6 +147,193 @@ final class FountainDocument: NSDocument {
 
     nonisolated override func data(ofType typeName: String) throws -> Data {
         MainActor.assumeIsolated { Data(controller.encodedBytes()) }
+    }
+
+    nonisolated override func read(from url: URL, ofType typeName: String) throws {
+        try super.read(from: url, ofType: typeName)
+        MainActor.assumeIsolated { openCompanions(for: url) }
+    }
+
+    /// Order of one save (the Store explains why companions come before the text): previous text copied aside,
+    /// companions written, text published by NSDocument itself (safe write, metadata kept), backup chain
+    /// rotated. Autosave-elsewhere (untitled documents) writes the text only.
+    nonisolated override func writeSafely(to url: URL, ofType typeName: String, for operation: NSDocument.SaveOperationType) throws {
+        try MainActor.assumeIsolated {
+            guard operation != .autosaveElsewhereOperation else {
+                try super.writeSafely(to: url, ofType: typeName, for: operation)
+                return
+            }
+            syncCompanionsWithFileURL()
+            let copying = operation == .saveAsOperation || operation == .saveToOperation
+            let source = copying ? fileURL.flatMap { Self.sameFile($0, url) ? nil : $0 } : nil
+            let request = DocumentSaveRequest(
+                script: url, newText: Data(controller.encodedBytes()), backupCount: backupCount, set: companionStorage,
+                dirty: companionsDirty, changes: companionChanges, copyCompanionsFrom: source,
+                rotationInterval: operation == .autosaveInPlaceOperation ? BackupChain.autosaveInterval : nil)
+            let result = try DocumentSaver.save(request, io: storeIO) {
+                try super.writeSafely(to: url, ofType: typeName, for: operation)
+            }
+            if operation != .saveToOperation {
+                companionStorage = result.set
+                if result.companionsWritten { companionsDirty = []; companionChanges = CompanionFileChanges() }
+                companionBaseline = CompanionStore.fingerprint(CompanionLayout(script: url))
+                askedAboutCompanions = nil
+                companionsSource = url
+            }
+            if let failure = result.backupError { session.statusMessage = Loc.format("document.backup.failed", failure) }
+            registerCompanionPresenter(for: url)
+        }
+    }
+
+    /// Another place a script is written to by NSDocument itself: a rename or move follows the folder.
+    override func move(to url: URL, completionHandler: (((any Error)?) -> Void)?) {
+        let old = fileURL
+        let io = storeIO
+        suppressCompanionReload = true
+        super.move(to: url) { error in
+            MainActor.assumeIsolated {
+                self.suppressCompanionReload = false
+                if error == nil {
+                    if let old {
+                        do { try CompanionFolder.move(from: old, to: url, io: io) } catch {
+                            self.session.statusMessage = Loc.format("document.companions.moveFailed", "\(error)")
+                        }
+                    }
+                    self.companionsSource = url
+                    self.companionBaseline = CompanionStore.fingerprint(CompanionLayout(script: url))
+                    self.registerCompanionPresenter(for: url)
+                }
+            }
+            completionHandler?(error)
+        }
+    }
+
+    // MARK: Companion state
+
+    /// The one door for changes to companion data (project view state, bible, versions). Refuses while the
+    /// project is read-only (newer format). `change` returns which files it modified.
+    func updateCompanions(
+        _ change: (inout CompanionSet) -> CompanionDirty, files: CompanionFileChanges = CompanionFileChanges()
+    ) throws {
+        syncCompanionsWithFileURL()
+        if let n = companionStorage.newerFormat { throw DocumentError.companionsReadOnly(format: n) }
+        let marked = change(&companionStorage)
+        guard !marked.isEmpty || !files.isEmpty else { return }
+        companionsDirty.formUnion(marked)
+        companionChanges.writes += files.writes
+        companionChanges.removals += files.removals
+        updateChangeCount(.changeDone)
+    }
+
+    /// Reads the folder beside `url`, importing the Electron companions first when there is no folder yet.
+    func openCompanions(for url: URL) {
+        let layout = CompanionLayout(script: url)
+        // NSDocument may set `fileURL` before and after the read: the second pass finds the folder the first
+        // one imported and must not forget the outcome.
+        if !Self.sameFile(url, companionsSource) { importOutcome = nil }
+        companionsSource = url
+        if let outcome = ElectronMigration.importIfNeeded(script: url, io: storeIO) {
+            importOutcome = outcome
+            importSheetPending = !outcome.report.isEmpty
+            session.statusMessage = outcome.writeError == nil
+                ? Self.importSummary(outcome) : Loc.string("document.import.failed")
+        }
+        BackupChain.recover(text: url, keep: backupCount, layout: layout, io: storeIO)
+        let loaded = CompanionStore.load(layout)
+        companionStorage = loaded.set
+        companionBaseline = loaded.fingerprint
+        companionsDirty = []
+        companionChanges = CompanionFileChanges()
+        askedAboutCompanions = nil
+        if let n = companionStorage.newerFormat { session.statusMessage = Loc.format("document.companions.newer", n) }
+        registerCompanionPresenter(for: url)
+    }
+
+    static func importSummary(_ o: ElectronMigration.Outcome) -> String {
+        Loc.format("import.summary", Loc.count("import.sheets", o.sheets), Loc.count("import.versions", o.versions))
+    }
+
+    /// The lines of the notes sheet: what the old files held that the new folder could not carry.
+    static func importNotes(_ report: ImportReport, limit: Int = 12) -> String {
+        var lines = report.items.prefix(limit).map { item -> String in
+            let what = Loc.string("import.kind." + item.kind.rawValue)
+            let count = item.count > 1 ? " ×\(item.count)" : ""
+            return "• \(what): \(item.path)\(count)"
+        }
+        if report.items.count > limit { lines.append(Loc.count("import.more", report.items.count - limit)) }
+        return lines.joined(separator: "\n")
+    }
+
+    private func registerCompanionPresenter(for url: URL? = nil) {
+        let target = url ?? fileURL
+        guard let target else { return }
+        let folder = CompanionLayout(script: target).folder
+        // Kept as it is while it watches the right folder: re-adding a presenter in the middle of an
+        // external replace would miss the events that follow.
+        if let current = companionPresenter, current.presentedItemURL == folder, FileManager.default.fileExists(atPath: folder.path) { return }
+        if let current = companionPresenter { NSFileCoordinator.removeFilePresenter(current); companionPresenter = nil }
+        guard FileManager.default.fileExists(atPath: folder.path) else { return }
+        let presenter = CompanionPresenter(folder: folder, document: self)
+        NSFileCoordinator.addFilePresenter(presenter)
+        companionPresenter = presenter
+    }
+
+    /// Compares the folder on disk with what was loaded or written. Public to the tests.
+    func handleExternalCompanionChange() {
+        syncCompanionsWithFileURL()
+        guard let url = fileURL else { return }
+        let layout = CompanionLayout(script: url)
+        let disk = CompanionStore.fingerprint(layout)
+        guard disk != companionBaseline else { return }
+        if companionsDirty.isEmpty && companionChanges.isEmpty {
+            reloadCompanions(from: layout)
+        } else if askedAboutCompanions != disk {
+            askedAboutCompanions = disk
+            if confirmCompanionReload(self) { reloadCompanions(from: layout) }
+        }
+    }
+
+    private func reloadCompanions(from layout: CompanionLayout) {
+        let loaded = CompanionStore.load(layout)
+        companionStorage = loaded.set
+        companionBaseline = loaded.fingerprint
+        companionsDirty = []
+        companionChanges = CompanionFileChanges()
+        askedAboutCompanions = nil
+        session.statusMessage = loaded.set.newerFormat.map { Loc.format("document.companions.newer", $0) }
+            ?? Loc.string("document.companions.reloaded")
+        registerCompanionPresenter()
+        companionsReloaded += 1
+    }
+
+    /// Counts reloads (tests, and views that must refresh).
+    private(set) var companionsReloaded = 0
+
+    private func askToReloadCompanions() -> Bool {
+        let alert = NSAlert()
+        alert.messageText = Loc.format("document.companions.external.title", displayName ?? "")
+        alert.informativeText = Loc.string("document.external.message")
+        alert.addButton(withTitle: Loc.string("document.external.keep"))
+        alert.addButton(withTitle: Loc.string("document.external.reload"))
+        return alert.runModal() == .alertSecondButtonReturn
+    }
+
+    override func close() {
+        if let activationObserver { NotificationCenter.default.removeObserver(activationObserver); self.activationObserver = nil }
+        if let current = companionPresenter { NSFileCoordinator.removeFilePresenter(current); companionPresenter = nil }
+        super.close()
+    }
+
+    /// The Electron import notes, shown once as a sheet when the window is up.
+    override func showWindows() {
+        super.showWindows()
+        guard importSheetPending, let outcome = importOutcome, let window = shellWindowController?.window else { return }
+        importSheetPending = false
+        let alert = NSAlert()
+        alert.messageText = Loc.string("import.notes.title")
+        alert.informativeText = Loc.string("import.notes.message") + "\n\n" + Self.importNotes(outcome.report)
+        alert.addButton(withTitle: Loc.string("import.notes.ok"))
+        alert.beginSheetModal(for: window)
     }
 
     // MARK: State
@@ -112,6 +368,7 @@ final class FountainDocument: NSDocument {
 
     /// Compares the file on disk with the text held. Public to the tests.
     func handleExternalChange() {
+        handleExternalCompanionChange()
         guard let url = fileURL, let disk = try? Data(contentsOf: url) else { return }
         // (Not `url.resourceValues`: a URL object caches what it read.)
         let modified = (try? FileManager.default.attributesOfItem(atPath: url.path))?[.modificationDate] as? Date
@@ -156,4 +413,27 @@ final class FountainDocumentController: NSDocumentController {
 
 extension FountainDocument {
     static let fountainType = "com.exalandru.fountainstudio.fountain-screenplay"
+}
+
+/// Watches the companion folder for edits by other applications (coordinated writes). Uncoordinated edits
+/// are caught when the app becomes active and before every save (`handleExternalCompanionChange`).
+final class CompanionPresenter: NSObject, NSFilePresenter, @unchecked Sendable {
+    let presentedItemURL: URL?
+    let presentedItemOperationQueue = OperationQueue.main
+    private weak var document: FountainDocument?
+
+    @MainActor init(folder: URL, document: FountainDocument) {
+        presentedItemURL = folder
+        self.document = document
+    }
+
+    private func changed() {
+        Task { @MainActor [weak document] in document?.handleExternalCompanionChange() }
+    }
+    func presentedItemDidChange() { changed() }
+    func presentedSubitemDidChange(at url: URL) { changed() }
+    func presentedSubitemDidAppear(at url: URL) { changed() }
+    func accommodatePresentedSubitemDeletion(at url: URL, completionHandler: @escaping @Sendable ((any Error)?) -> Void) {
+        changed(); completionHandler(nil)
+    }
 }

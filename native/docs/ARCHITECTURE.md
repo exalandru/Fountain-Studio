@@ -362,8 +362,79 @@ imported UTI `com.exalandru.fountainstudio.fountain-screenplay` of `Info.plist` 
 | External edits | `presentedItemDidChange` (NSFilePresenter, replaces NSDocument's own reaction) calls `handleExternalChange`: bytes equal to the held text -> nothing; document not edited -> `revert(toContentsOf:)` (editor reloaded, undo cleared); edited -> `confirmReload` (an alert: Keep My Version / Reload from Disk), once per disk version. Keeping leaves `fileModificationDate` alone, so NSDocument's own conflict alert still guards the next save. |
 | Tabs | `tabbingMode = .preferred`, one `tabbingIdentifier`; the Window menu has the system tab items. With a tab bar the toolbar moves below it (`SessionModel.topInset`). |
 
-Not in 4a (Step 4b): the `.fountainstudio` companion folder, backup rotation, Electron import, crash recovery, I3 fault
-injection. `FountainStore` stays empty.
+## Documents (Step 4b)
+
+`FountainStore` (Foundation + Core only) owns every byte written next to the script:
+
+| Type | Role |
+|---|---|
+| `StoreIO` | The only door to the disk (create dir, write, fsync, rename, fsync dir, remove, copy). An optional hook can fail, truncate (disk full) or "kill" any step: the fault-injection tests enumerate every step of a sequence. |
+| `AtomicFile` | Temp + fsync + rename + dir fsync (the Electron `atomic.ts`). |
+| `CompanionStore` | Reads / writes `project.json`, `bible.json`, `versions/index.json` through the Core models (unknown fields kept, `.damaged` copy, read-only on a newer `format`, lazy creation) and plain files under `bible/`, `versions/`. |
+| `BackupChain` | `backups/backup-N.fountain` rotation with a pending copy (rotation after the publish, recovery after a kill). |
+| `DocumentSaver` | The order of one save around the caller's text publish; Save As folder copy (`CompanionFolder`). |
+| `ElectronMigration` | The one-way import (isolated, deletable). |
+
+`FountainDocument` wires it: `read(from:url)` opens the companions (importing first when needed, recovering a pending
+backup), `writeSafely(to:ofType:for:)` runs `DocumentSaver` with NSDocument's own safe write as the text publish,
+`updateCompanions` is the door for companion changes (marks dirty, counts as an edit, refused read-only),
+`CompanionPresenter` + app activation + pre-save check detect external edits, `move(to:)` renames the folder.
+Untitled documents autosave elsewhere (text only, companions untouched); a recovered document (system relaunch from
+the autosave file) takes the companions from beside its real script. The Electron import shows a status-bar message
+(Theme `warn` colour, as the other status messages) and, when the report is not empty, one native alert sheet
+listing it (no mockup exists for it; `UI-DIRECTION.md` untouched).
+
+### Decision point: order of a save (plan Step 4 STOP)
+
+NSDocument publishes the text itself (`writeSafely`, which keeps metadata and its modification-date bookkeeping), so
+the text and the companion files cannot be one atomic transaction (two paths, two renames). The Store therefore orders
+the steps; this is a persistence decision the plan reserved, implemented provisionally and reported:
+
+    1 recover leftovers   2 copy previous text to .backup-pending   3 companions   4 publish text   5 rotate backups
+
+Why companions BEFORE the text: a step that throws AFTER NSDocument has published leaves NSDocument believing the file
+is unchanged (`fileModificationDate` not advanced, document still edited): its next save meets an unknown change on
+disk and raises its conflict alert. Witness: `SaveOrderEvidenceTests.aStepThatFailsAfterTheTextIsPublished...`. With
+companions first, a failing companion write aborts the save before the text moves (witness:
+`aCompanionWriteThatFailsAbortsTheSaveBeforeTheTextMoves...`), and the only step after the publish (the backup rotation)
+never throws: its pending copy survives and is finished by the next open or save. What a crash between 3 and 4
+leaves: new companions, old text (each file complete, every reference valid; companions never hold a hash or offset of
+the text). Alternative for the owner: text first, companions second (closer to "the script is the authority") at the
+price above. The order lives in `DocumentSaver.save`, one function.
+
+### Backups and the autosave cadence
+
+`autosavesInPlace` writes the file every few seconds of editing; the Electron policy (rotate on every save that changes
+the text, `backupCount` 3) applied literally makes the three backups the last three autosaves, i.e. the last minute.
+Decided (orchestrator, owner may revise): an explicit save (⌘S, close) always rotates; an autosave in place rotates only
+when the last rotation is `BackupChain.autosaveInterval` (10 min) old — slot 1's modification date is stamped with the
+rotation time. Three backups then span at least the last half hour of work, and NSDocument's own versions (Browse All
+Versions) cover the finer grain. Witness: `autosavesRotateAtMostOncePerIntervalAndAnExplicitSaveAlways` (red with the
+interval check removed).
+
+### Crash recovery
+
+- Titled document: `autosavesInPlace`, the file on disk holds the edits after each autosave; a new process opens them
+  (witness `autosaveInPlaceWritesTheEditsAndACrashedSessionReopens...`, which also checks the companion change made
+  before the autosave). The system version store (`NSFileVersion`, the Versions browser) records one version per
+  save (2 after two saves in `saveWritesVersionsInTheSystemVersionStore...`).
+- Untitled document: autosaved elsewhere (`autosavedContentsFileURL`); a document created from that file has the text
+  (`anUntitledDocumentAutosavedElsewhereReopens...`). The document needs a `fileType` (the document controller sets it
+  for a new document; the test does it by hand).
+- Titled document recovered from an autosave file (`init(for:withContentsOf:)`): text from the autosave file,
+  companions from beside the real script.
+- A killed save: `.backup-pending` finished or dropped, temporaries swept (see FORMAT.md).
+
+### Fault injection (I3)
+
+`AtomicFileTests` (fail / kill / disk full at each of the 5 steps), `CompanionStoreTests` (a companion set write killed,
+failed or truncated at every step: each file is the old or the new one, never damaged, every lock / portrait / version
+reference resolves, a plain retry converges), `BackupChainTests` (the whole save, text publish included, killed or failed
+at every step: text is the old or the complete new one, the previous text is still held by the text, the pending copy or
+slot 1, recover + retry converge with slot 1 = the old text), `SaveAsTests` (a Save As killed at every step leaves no
+half folder; the source is intact), `ElectronMigrationTests` (the import killed at every step leaves no half folder and
+the old files intact). `DocumentCompanionTests` covers the NSDocument seams. `OwnerWitnessTests` is the read-only
+witness on copies (runs only with `FS_OWNER_WITNESS=<dir>`).
 
 ## Window shell (Step 5)
 

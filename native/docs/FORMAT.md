@@ -1,8 +1,8 @@
 # Companion folder format
 
 Status: format 1. Implemented in `FountainCore` (`ProjectFile.swift`, `BibleFile.swift`,
-`VersionsIndex.swift`, `JSON.swift`, `CompanionSupport.swift`); written and read from disk by
-`FountainStore` (Step 4). Decision: plan D12.
+`VersionsIndex.swift`, `JSON.swift`, `CompanionSupport.swift`); read and written on disk by
+`FountainStore` (Step 4b: `CompanionStore`, `BackupChain`, `DocumentSaver`, `ElectronMigration`). Decision: plan D12.
 
 Everything the app adds to a screenplay lives in one folder beside it:
 
@@ -12,9 +12,56 @@ Everything the app adds to a screenplay lives in one folder beside it:
       bible.json        the script bible: sheets, aliases, prose fields
       bible/            portraits, one file per sheet, named after the sheet id
       versions/         one plain .fountain per saved version + index.json
-      backups/          rotated copies of the last saves (Store, Step 4; no JSON file)
+      backups/          rotated copies of the last saves (Store, Step 4b; no JSON file)
 
-Each folder item is created lazily, by the first write that needs it.
+Each folder item is created lazily, by the first write that needs it. A script with no companion data has no
+folder; the folder first appears with the first save that CHANGES the text (it needs `backups/`, see below), or
+with the first companion change, or with an Electron import. Opening and saving without edits never creates it.
+
+## On disk (Step 4b)
+
+**Writes.** Every file is written as the Electron build wrote its files (`src/main/files/atomic.ts`): a sibling
+temporary `.<name>.<id>.tmp`, flushed (`fsync`), renamed over the target, the directory flushed. The target is the
+previous file or the complete new one. A failed attempt removes its temporary; a killed process leaves it, and the
+next save removes temporaries older than 60 s. A file is written only when its model changed and, when the file
+does not exist yet, only if the model differs from the default (a default project is never written).
+
+**Order inside one companion write** (every reference valid at every instant, so a kill between two files leaves a
+consistent folder): plain files (portraits, version texts) -> `versions/index.json` -> `bible.json` -> `project.json`
+-> removals. When a version is dropped, the index is first written with old + new entries and rewritten without the
+dropped ones after `project.json` (an old project may still lock on it).
+
+**Order of one save** (decision point, see ARCHITECTURE.md, Documents): previous text copied to
+`backups/.backup-pending` -> companions -> text published (NSDocument) -> backup chain rotated.
+
+**Newer major `format`** in any of the three files: the whole companion folder is read-only (nothing is written
+into it, not the JSON, not the backups), a localized message says so, and edits of companion data are refused with
+`DocumentError.companionsReadOnly`. FORMAT.md did not say whether the *text* stays editable; the implementation
+leaves it editable (the script is the author's, invariant I2; nothing of the folder is touched). Owner to confirm.
+
+**Damaged file** (not JSON, no `format`, a `versions/index.json` without `versions`): read as the default; the first
+write over `project.json` / `bible.json` first keeps the unreadable bytes once in `<file>.damaged` (never
+overwritten later). A damaged `versions/index.json` is never overwritten by the Store (repair is Step 8).
+
+**Backups** (`backups/backup-1.fountain` newest ... `backup-N.fountain`): the Electron policy, `.bak ... .bakN`
+moved inside the folder. `N` = the `backupCount` preference (0...20, default 3; 0 = none). A save that changes the
+text puts the previous text in slot 1 and shifts the others, the oldest falls off; a save that changes nothing
+makes no backup. Interval (differs from Electron, which saved only on ⌘S): an explicit save always rotates; an
+autosave in place rotates only when the last rotation (slot 1's modification date) is at least 10 minutes old. I3: the chain rotates only after the text is
+published; the previous text waits in `backups/.backup-pending` (complete or absent; copied as
+`.backup-pending.partial`, then renamed). A kill after the publish leaves the pending copy; the next open or save
+shifts it into the chain when the text on disk differs from it, and drops it when it is still the same bytes.
+
+**Save As / Save To**: the folder of the source script is copied beside the new script, under a temporary name,
+then renamed into place (never a half folder). The copy includes `backups/` except a pending copy. A folder that
+already exists at the destination is not deleted: it is renamed `<name>.fountainstudio.replaced` (numbered if
+needed). The previous text of a script replaced by Save As is not backed up (the system's replace prompt is the
+consent). Renaming or moving the script through the app renames the folder with it (refused if the target name
+is taken).
+
+**External edits** of `project.json`, `bible.json`, `versions/index.json`: compared by bytes with what was loaded
+or written; unedited companions reload silently, with pending changes the author is asked once per disk version.
+Delivered by a file presenter on the folder (coordinated writes), when the app becomes active, and before a save.
 
 ## Rules common to the three JSON files
 
@@ -212,7 +259,7 @@ them; the report must be empty for every row below).
 | | the file name (derived: stamp, slug, id) | `versions[].file`, same name |
 | `script.fountain.snapshots/<name>.fountain` | the version text | `versions/<name>.fountain` (copied) |
 | `script.fountain.snapshots/index.json.damaged` | forensic copy | not imported (stays beside the old files) |
-| `script.fountain.bak`, `.bak2` … | save backups | not imported: `backups/` starts empty and is the Store's (Step 4) |
+| `script.fountain.bak`, `.bak2` … | save backups | not imported: `backups/` starts empty and is the Store's (Step 4b) |
 | `settings.json` (app-wide) | preferences | not a companion: `UserDefaults` (plan D7) |
 
 **Result: every field of the Electron companion models has a destination in D12; no STOP.** Two
@@ -225,3 +272,17 @@ files, unknown fields of the old files (the Electron sanitizers drop them), bibl
 versions the old sanitizer dropped, aliases dropped, picture references that are not `<id>.webp`,
 pictures or version files missing or unlisted, and a revision lock pointing at a version that was not
 imported.
+
+## The import on open (Step 4b)
+
+`ElectronMigration` (one isolated file in `FountainStore`). When `<script>.fountainstudio` does not exist and at
+least one of `.appdata.json`, `.bible.json`, `.bible.images/`, `.snapshots/` exists beside the script, the
+document runs `ElectronImport` on their text and file names, builds the whole new folder under a hidden temporary
+name (`.<id>.importing`) and renames it into place: a failed or killed import leaves no half folder and the next
+open imports again. Pictures and version texts are copied byte for byte (regular files only, never a link;
+imported pictures are not subject to the 2 MB cap of new ones). The old files are never modified, moved or
+deleted, and are no longer read once the folder exists. The status bar says what was imported (sheets, versions);
+when the `ImportReport` is not empty a sheet lists it (one line per item, the kind in words and the path/id).
+An import that produces nothing to write (no readable file) creates no folder and reports each time.
+The Electron userData folder holds no companion: `settings.json` and the AI profiles are application preferences
+(Step 10), `autosave/` is the Electron crash-recovery record of unsaved tabs; none is imported.
