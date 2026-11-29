@@ -64,6 +64,35 @@ import FountainCore
             bToggle.toggle()
         }
 
+        // Step 2a: the derived models, from the already parsed document (no re-parse).
+        let screenplay = parseScreenplay(doc)
+        let paginationA4 = medianMilliseconds(runs: runs) {
+            _ = paginateScreenplay(screenplay, options: PaginationOptions(format: .a4))
+        }
+        let paginationLetter = medianMilliseconds(runs: runs) {
+            _ = paginateScreenplay(screenplay, options: PaginationOptions(format: .letter))
+        }
+        let pagination = paginateScreenplay(screenplay, options: PaginationOptions(format: .a4))
+        let statsReusing = medianMilliseconds(runs: runs) {
+            _ = calculateStatistics(screenplay, pagination: pagination)
+        }
+        let views = screenplay.scenes.map(SceneView.init)
+        let repetition = medianMilliseconds(runs: 5) { _ = findRepeatedPhrases(views) }
+        let closeVersion = text.replacingOccurrences(
+            of: "and a second line for good measure.", with: "and a rewritten second line.")
+        let diffClose = medianMilliseconds(runs: runs) { _ = diffLines(text, closeVersion) }
+        let distant = text.replacingOccurrences(of: "JULIE", with: "CLARA").replacingOccurrences(
+            of: "INT.", with: "EXT.")
+        let diffDistant = medianMilliseconds(runs: 5) { _ = diffLines(text, distant) }
+        let closeScreenplay = parseScreenplay(closeVersion)
+        let sceneDiff = medianMilliseconds(runs: runs) {
+            _ = diffScenes(before: screenplay, after: closeScreenplay)
+        }
+        let ranges = screenplay.scenes.map(\.range)
+        let move = medianMilliseconds(runs: runs) {
+            _ = planSceneMove(source: text, scenes: ranges, from: 0, to: ranges.count - 1)
+        }
+
         func fmt(_ v: (median: Double, min: Double)) -> String {
             String(format: "median %.3f ms (min %.3f ms)", v.median, v.min)
         }
@@ -75,6 +104,14 @@ import FountainCore
         print("PERF incremental 1-char edit (mid)  \(fmt(incremental))")
         print("PERF incremental 1-char edit (top)  \(fmt(incrementalTop))")
         print("PERF incremental, open boneyard (top, re-lexes the rest) \(fmt(incrementalBoneyard))")
+        print("PERF pagination a4, from parsed screenplay      \(fmt(paginationA4))")
+        print("PERF pagination letter, from parsed screenplay  \(fmt(paginationLetter))")
+        print("PERF statistics reusing a pagination            \(fmt(statsReusing))")
+        print("PERF repetition (worst case: repeated blocks)   \(fmt(repetition))")
+        print("PERF diffLines, close versions                  \(fmt(diffClose))")
+        print("PERF diffLines, almost nothing in common        \(fmt(diffDistant))")
+        print("PERF diffScenes, close versions                 \(fmt(sceneDiff))")
+        print("PERF planSceneMove (first scene to the end)     \(fmt(move))")
         #expect(parse.median > 0)  // recorded, not asserted against a budget
     }
 }

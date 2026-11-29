@@ -1,0 +1,629 @@
+{
+ "annotations": [],
+ "lines": [
+  {
+   "forced": false,
+   "from": 0,
+   "kind": "scene_heading",
+   "line": 0,
+   "raw": "INT. ONE - DAY #1#",
+   "sceneNumber": "1",
+   "text": "INT. ONE - DAY",
+   "to": 18
+  },
+  {
+   "forced": false,
+   "from": 19,
+   "kind": "empty",
+   "line": 1,
+   "raw": "",
+   "text": "",
+   "to": 19
+  },
+  {
+   "forced": false,
+   "from": 20,
+   "kind": "action",
+   "line": 2,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 27
+  },
+  {
+   "forced": false,
+   "from": 28,
+   "kind": "empty",
+   "line": 3,
+   "raw": "",
+   "text": "",
+   "to": 28
+  },
+  {
+   "forced": false,
+   "from": 29,
+   "kind": "scene_heading",
+   "line": 4,
+   "raw": "EXT. TWO - DAY #1.0#",
+   "sceneNumber": "1.0",
+   "text": "EXT. TWO - DAY",
+   "to": 49
+  },
+  {
+   "forced": false,
+   "from": 50,
+   "kind": "empty",
+   "line": 5,
+   "raw": "",
+   "text": "",
+   "to": 50
+  },
+  {
+   "forced": false,
+   "from": 51,
+   "kind": "action",
+   "line": 6,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 58
+  },
+  {
+   "forced": false,
+   "from": 59,
+   "kind": "empty",
+   "line": 7,
+   "raw": "",
+   "text": "",
+   "to": 59
+  },
+  {
+   "forced": false,
+   "from": 60,
+   "kind": "scene_heading",
+   "line": 8,
+   "raw": "INT. THREE - NIGHT #0x10#",
+   "sceneNumber": "0x10",
+   "text": "INT. THREE - NIGHT",
+   "to": 85
+  },
+  {
+   "forced": false,
+   "from": 86,
+   "kind": "empty",
+   "line": 9,
+   "raw": "",
+   "text": "",
+   "to": 86
+  },
+  {
+   "forced": false,
+   "from": 87,
+   "kind": "action",
+   "line": 10,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 94
+  },
+  {
+   "forced": false,
+   "from": 95,
+   "kind": "empty",
+   "line": 11,
+   "raw": "",
+   "text": "",
+   "to": 95
+  },
+  {
+   "forced": false,
+   "from": 96,
+   "kind": "scene_heading",
+   "line": 12,
+   "raw": "INT. FOUR - DAY #1e3#",
+   "sceneNumber": "1e3",
+   "text": "INT. FOUR - DAY",
+   "to": 117
+  },
+  {
+   "forced": false,
+   "from": 118,
+   "kind": "empty",
+   "line": 13,
+   "raw": "",
+   "text": "",
+   "to": 118
+  },
+  {
+   "forced": false,
+   "from": 119,
+   "kind": "action",
+   "line": 14,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 126
+  },
+  {
+   "forced": false,
+   "from": 127,
+   "kind": "empty",
+   "line": 15,
+   "raw": "",
+   "text": "",
+   "to": 127
+  },
+  {
+   "forced": false,
+   "from": 128,
+   "kind": "scene_heading",
+   "line": 16,
+   "raw": "EXT. FIVE - DAY #A5#",
+   "sceneNumber": "A5",
+   "text": "EXT. FIVE - DAY",
+   "to": 148
+  },
+  {
+   "forced": false,
+   "from": 149,
+   "kind": "empty",
+   "line": 17,
+   "raw": "",
+   "text": "",
+   "to": 149
+  },
+  {
+   "forced": false,
+   "from": 150,
+   "kind": "action",
+   "line": 18,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 157
+  },
+  {
+   "forced": false,
+   "from": 158,
+   "kind": "empty",
+   "line": 19,
+   "raw": "",
+   "text": "",
+   "to": 158
+  },
+  {
+   "forced": false,
+   "from": 159,
+   "kind": "scene_heading",
+   "line": 20,
+   "raw": "INT. SIX - DAY #007#",
+   "sceneNumber": "007",
+   "text": "INT. SIX - DAY",
+   "to": 179
+  },
+  {
+   "forced": false,
+   "from": 180,
+   "kind": "empty",
+   "line": 21,
+   "raw": "",
+   "text": "",
+   "to": 180
+  },
+  {
+   "forced": false,
+   "from": 181,
+   "kind": "action",
+   "line": 22,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 188
+  },
+  {
+   "forced": false,
+   "from": 189,
+   "kind": "empty",
+   "line": 23,
+   "raw": "",
+   "text": "",
+   "to": 189
+  },
+  {
+   "forced": false,
+   "from": 190,
+   "kind": "scene_heading",
+   "line": 24,
+   "raw": "INT. SEVEN - DAY",
+   "text": "INT. SEVEN - DAY",
+   "to": 206
+  },
+  {
+   "forced": false,
+   "from": 207,
+   "kind": "empty",
+   "line": 25,
+   "raw": "",
+   "text": "",
+   "to": 207
+  },
+  {
+   "forced": false,
+   "from": 208,
+   "kind": "action",
+   "line": 26,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 215
+  },
+  {
+   "forced": false,
+   "from": 216,
+   "kind": "empty",
+   "line": 27,
+   "raw": "",
+   "text": "",
+   "to": 216
+  },
+  {
+   "forced": false,
+   "from": 217,
+   "kind": "scene_heading",
+   "line": 28,
+   "raw": "INT. EIGHT - DAY #9007199254740993#",
+   "sceneNumber": "9007199254740993",
+   "text": "INT. EIGHT - DAY",
+   "to": 252
+  },
+  {
+   "forced": false,
+   "from": 253,
+   "kind": "empty",
+   "line": 29,
+   "raw": "",
+   "text": "",
+   "to": 253
+  },
+  {
+   "forced": false,
+   "from": 254,
+   "kind": "action",
+   "line": 30,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 261
+  },
+  {
+   "forced": false,
+   "from": 262,
+   "kind": "empty",
+   "line": 31,
+   "raw": "",
+   "text": "",
+   "to": 262
+  },
+  {
+   "forced": false,
+   "from": 263,
+   "kind": "scene_heading",
+   "line": 32,
+   "raw": "INT. NINE - DAY",
+   "text": "INT. NINE - DAY",
+   "to": 278
+  },
+  {
+   "forced": false,
+   "from": 279,
+   "kind": "empty",
+   "line": 33,
+   "raw": "",
+   "text": "",
+   "to": 279
+  },
+  {
+   "forced": false,
+   "from": 280,
+   "kind": "action",
+   "line": 34,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 287
+  },
+  {
+   "forced": false,
+   "from": 288,
+   "kind": "empty",
+   "line": 35,
+   "raw": "",
+   "text": "",
+   "to": 288
+  },
+  {
+   "forced": false,
+   "from": 289,
+   "kind": "scene_heading",
+   "line": 36,
+   "raw": "INT. TEN - DAY #-5#",
+   "sceneNumber": "-5",
+   "text": "INT. TEN - DAY",
+   "to": 308
+  },
+  {
+   "forced": false,
+   "from": 309,
+   "kind": "empty",
+   "line": 37,
+   "raw": "",
+   "text": "",
+   "to": 309
+  },
+  {
+   "forced": false,
+   "from": 310,
+   "kind": "action",
+   "line": 38,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 317
+  },
+  {
+   "forced": false,
+   "from": 318,
+   "kind": "empty",
+   "line": 39,
+   "raw": "",
+   "text": "",
+   "to": 318
+  },
+  {
+   "forced": false,
+   "from": 319,
+   "kind": "scene_heading",
+   "line": 40,
+   "raw": "INT. ELEVEN - DAY  #  7 #  ",
+   "text": "INT. ELEVEN - DAY  #  7 #",
+   "to": 346
+  },
+  {
+   "forced": false,
+   "from": 347,
+   "kind": "empty",
+   "line": 41,
+   "raw": "",
+   "text": "",
+   "to": 347
+  },
+  {
+   "forced": false,
+   "from": 348,
+   "kind": "action",
+   "line": 42,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 355
+  },
+  {
+   "forced": false,
+   "from": 356,
+   "kind": "empty",
+   "line": 43,
+   "raw": "",
+   "text": "",
+   "to": 356
+  },
+  {
+   "forced": false,
+   "from": 357,
+   "kind": "scene_heading",
+   "line": 44,
+   "raw": "INT. TWELVE - DAY #1_000#",
+   "sceneNumber": "1_000",
+   "text": "INT. TWELVE - DAY",
+   "to": 382
+  },
+  {
+   "forced": false,
+   "from": 383,
+   "kind": "empty",
+   "line": 45,
+   "raw": "",
+   "text": "",
+   "to": 383
+  },
+  {
+   "forced": false,
+   "from": 384,
+   "kind": "action",
+   "line": 46,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 391
+  },
+  {
+   "forced": false,
+   "from": 392,
+   "kind": "empty",
+   "line": 47,
+   "raw": "",
+   "text": "",
+   "to": 392
+  },
+  {
+   "forced": false,
+   "from": 393,
+   "kind": "scene_heading",
+   "line": 48,
+   "raw": "INT. THIRTEEN - DAY #Infinity#",
+   "sceneNumber": "Infinity",
+   "text": "INT. THIRTEEN - DAY",
+   "to": 423
+  },
+  {
+   "forced": false,
+   "from": 424,
+   "kind": "empty",
+   "line": 49,
+   "raw": "",
+   "text": "",
+   "to": 424
+  },
+  {
+   "forced": false,
+   "from": 425,
+   "kind": "action",
+   "line": 50,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 432
+  },
+  {
+   "forced": false,
+   "from": 433,
+   "kind": "empty",
+   "line": 51,
+   "raw": "",
+   "text": "",
+   "to": 433
+  },
+  {
+   "forced": false,
+   "from": 434,
+   "kind": "scene_heading",
+   "line": 52,
+   "raw": "INT. FOURTEEN - DAY",
+   "text": "INT. FOURTEEN - DAY",
+   "to": 453
+  },
+  {
+   "forced": false,
+   "from": 454,
+   "kind": "empty",
+   "line": 53,
+   "raw": "",
+   "text": "",
+   "to": 454
+  },
+  {
+   "forced": false,
+   "from": 455,
+   "kind": "action",
+   "line": 54,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 462
+  },
+  {
+   "forced": false,
+   "from": 463,
+   "kind": "empty",
+   "line": 55,
+   "raw": "",
+   "text": "",
+   "to": 463
+  },
+  {
+   "forced": false,
+   "from": 464,
+   "kind": "scene_heading",
+   "line": 56,
+   "raw": "INT. FIFTEEN - DAY",
+   "text": "INT. FIFTEEN - DAY",
+   "to": 482
+  },
+  {
+   "forced": false,
+   "from": 483,
+   "kind": "empty",
+   "line": 57,
+   "raw": "",
+   "text": "",
+   "to": 483
+  },
+  {
+   "forced": false,
+   "from": 484,
+   "kind": "action",
+   "line": 58,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 491
+  },
+  {
+   "forced": false,
+   "from": 492,
+   "kind": "empty",
+   "line": 59,
+   "raw": "",
+   "text": "",
+   "to": 492
+  },
+  {
+   "forced": false,
+   "from": 493,
+   "kind": "scene_heading",
+   "line": 60,
+   "raw": "INT. SIXTEEN - DAY #2# #3#",
+   "sceneNumber": "3",
+   "text": "INT. SIXTEEN - DAY #2#",
+   "to": 519
+  },
+  {
+   "forced": false,
+   "from": 520,
+   "kind": "empty",
+   "line": 61,
+   "raw": "",
+   "text": "",
+   "to": 520
+  },
+  {
+   "forced": false,
+   "from": 521,
+   "kind": "action",
+   "line": 62,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 528
+  },
+  {
+   "forced": false,
+   "from": 529,
+   "kind": "empty",
+   "line": 63,
+   "raw": "",
+   "text": "",
+   "to": 529
+  },
+  {
+   "forced": false,
+   "from": 530,
+   "kind": "scene_heading",
+   "line": 64,
+   "raw": "INT. SEVENTEEN - DAY",
+   "text": "INT. SEVENTEEN - DAY",
+   "to": 550
+  },
+  {
+   "forced": false,
+   "from": 551,
+   "kind": "empty",
+   "line": 65,
+   "raw": "",
+   "text": "",
+   "to": 551
+  },
+  {
+   "forced": false,
+   "from": 552,
+   "kind": "action",
+   "line": 66,
+   "raw": "Action.",
+   "text": "Action.",
+   "to": 559
+  },
+  {
+   "forced": false,
+   "from": 560,
+   "kind": "empty",
+   "line": 67,
+   "raw": "",
+   "text": "",
+   "to": 560
+  }
+ ],
+ "maskedLength": 560
+}

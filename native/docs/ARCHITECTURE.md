@@ -1,6 +1,6 @@
 # Architecture (native port)
 
-Status: Step 1 done (FountainCore: lexer, parser, inline, incremental re-lex). Other targets are still empty. Decisions: `docs/adr/0002-native-port.md`.
+Status: Steps 1 and 2a done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard). Other targets are still empty. Decisions: `docs/adr/0002-native-port.md`.
 
 ## Targets
 
@@ -35,7 +35,8 @@ The frozen TypeScript domain (`src/shared`) is the reference, never a source to 
     npx tsx scripts/oracle/dump.ts     # from the repository root
 
 writes `native/Tests/Fixtures/*.fountain` (oracle set) and `native/Tests/Golden/<fixture>.<module>.json`
-(modules: `lexer`, `parse`, `inline`).
+(modules: `lexer`, `parse`, `inline`, `pagination`, `stats`, `diff`, `repetition`, `revision`, `corkboard`;
+the Step 2a modules are written without indentation, they are large).
 Swift tests consume them through SwiftPM resources (`Bundle.module`). Goldens are never edited by hand
 (see `Tests/Golden/README.md`). A missing golden fails the test.
 
@@ -98,6 +99,35 @@ lexer state. `mutating func apply(_ edit: TextEdit) -> RelexResult` replaces a U
   the masking really changes, up to the end of the document.
 - `apply(_:newText:)` verifies a caller-supplied text and returns nil without mutating on mismatch.
 - The parser is not incremental: `parseScreenplay(document)` derives the AST from a lexed document.
+
+## FountainCore derived models (Step 2a)
+
+Ports of `src/shared/{pagination,stats,diff,repetition,revision,corkboard}`: the vitest cases are ported as
+Swift Testing suites and every module has golden parity (I1) on 18 fixtures.
+
+| File | TS origin | Public API |
+|---|---|---|
+| `Pagination.swift` | `pagination/index.ts` | `paginateScreenplay(_:options:)` and `paginateScreenplay(elements:scenes:options:)`: they take an already parsed document, nothing is re-lexed or re-parsed. `PageFormat` (`letter` 54 lines, `a4` 58), `PaginationOptions` (sections, synopses, notes, `lockedPageStarts`), `PaginationResult` (pages with `number` / `lockIndex`, `scenePages`); `paginatePreview`, `estimateElementLines`, `wrapElement` |
+| `Stats.swift` | `stats/index.ts` | `calculateStatistics(_:format:minutesPerPage:)` or `calculateStatistics(_:pagination:minutesPerPage:)` (reuses a pagination the editor already holds), `statisticsToCsv`, `statisticsToJson` |
+| `Diff.swift` | `diff/index.ts` | `diffLines`, `collapseToHunks`, `diffScenes(before:after:)`; lines are interned by exact code units before the LCS |
+| `Repetition.swift` | `repetition/index.ts` | `findRepeatedPhrases(_:options:)`, `buildSceneDigest`, `SceneView` |
+| `Revision.swift` | `revision/index.ts` | `RevisionColour` (`paper`, `next`), `revisedLines`, `alignLines`, `revisedElements`, `sceneNumbering`, `planSceneNumbering` (returns `[TextEdit]`), `pageLabel` |
+| `Corkboard.swift` | `corkboard/index.ts` | `sceneBlocks`, `planSceneMove` returning a `SceneMovePlan`, `gapToTargetIndex`, `planSynopsisEdit` returning a `TextEdit?` |
+| `Edits.swift` | `apply()` of the TS tests | `[TextEdit].applied(to:)`: reference application of a batch in original coordinates (nil on overlap or out of bounds) |
+| `JSValues.swift` | n/a | `jsNumberString`, `jsParseNumber`, `jsRound`, `jsLocaleCompare`, `stableSorted`, `JSONOut` (`JSON.stringify` key order and number format) |
+
+### Corkboard contract (I4)
+
+A reorder is never a stored scene order. `planSceneMove` returns a `SceneMovePlan`: `changes` is a list of
+`TextEdit` (UTF-16 ranges in the ORIGINAL `.fountain` text, ascending, non-overlapping: one removal and one
+insertion) and `caret` is where the moved heading starts afterwards. The caller applies the whole batch in one
+transaction (one undo step). `planSceneNumbering` and `planSynopsisEdit` follow the same rule.
+Witness: `DerivedParityTests.corkboardMatchesGolden` applies the Swift edits to the fixture and compares the
+text with the TS output, code unit for code unit, for every golden move and synopsis edit.
+`LexDocument.apply` takes one edit at a time, so a batch has to be applied from the last edit to the first
+(or with `applied(to:)` on a plain string).
+
+Pagination timings (120 pages, parsed document) are recorded by `PerformanceRecordTests` (`PERF pagination` lines).
 
 ## Build
 

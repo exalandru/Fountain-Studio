@@ -1,0 +1,1856 @@
+[
+ {
+  "input": "INT. LABO - NUIT",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "INT. LABO - NUIT",
+    "to": 16,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LABO - NUIT"
+ },
+ {
+  "input": "Alice pousse la porte et reste sur le seuil.",
+  "line": 2,
+  "markers": [],
+  "offset": 18,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 18,
+    "italic": false,
+    "text": "Alice pousse la porte et reste sur le seuil.",
+    "to": 62,
+    "underline": false
+   }
+  ],
+  "stripped": "Alice pousse la porte et reste sur le seuil."
+ },
+ {
+  "input": "ALICE",
+  "line": 4,
+  "markers": [],
+  "offset": 64,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 64,
+    "italic": false,
+    "text": "ALICE",
+    "to": 69,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "Je te le dis franchement, ça ne tiendra pas.",
+  "line": 5,
+  "markers": [],
+  "offset": 70,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 70,
+    "italic": false,
+    "text": "Je te le dis franchement, ça ne tiendra pas.",
+    "to": 114,
+    "underline": false
+   }
+  ],
+  "stripped": "Je te le dis franchement, ça ne tiendra pas."
+ },
+ {
+  "input": "BOB",
+  "line": 7,
+  "markers": [],
+  "offset": 116,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 116,
+    "italic": false,
+    "text": "BOB",
+    "to": 119,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB"
+ },
+ {
+  "input": "Les serveurs tiennent depuis six mois.",
+  "line": 8,
+  "markers": [],
+  "offset": 120,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 120,
+    "italic": false,
+    "text": "Les serveurs tiennent depuis six mois.",
+    "to": 158,
+    "underline": false
+   }
+  ],
+  "stripped": "Les serveurs tiennent depuis six mois."
+ },
+ {
+  "input": "CUT TO:",
+  "line": 10,
+  "markers": [],
+  "offset": 160,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 160,
+    "italic": false,
+    "text": "CUT TO:",
+    "to": 167,
+    "underline": false
+   }
+  ],
+  "stripped": "CUT TO:"
+ },
+ {
+  "input": "EXT. RUE - JOUR",
+  "line": 12,
+  "markers": [],
+  "offset": 169,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 169,
+    "italic": false,
+    "text": "EXT. RUE - JOUR",
+    "to": 184,
+    "underline": false
+   }
+  ],
+  "stripped": "EXT. RUE - JOUR"
+ },
+ {
+  "input": "Bob pousse la porte et reste sur le seuil.",
+  "line": 14,
+  "markers": [],
+  "offset": 186,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 186,
+    "italic": false,
+    "text": "Bob pousse la porte et reste sur le seuil.",
+    "to": 228,
+    "underline": false
+   }
+  ],
+  "stripped": "Bob pousse la porte et reste sur le seuil."
+ },
+ {
+  "input": "ALICE",
+  "line": 16,
+  "markers": [],
+  "offset": 230,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 230,
+    "italic": false,
+    "text": "ALICE",
+    "to": 235,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "Je te le dis franchement, il faut tout couper.",
+  "line": 17,
+  "markers": [],
+  "offset": 236,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 236,
+    "italic": false,
+    "text": "Je te le dis franchement, il faut tout couper.",
+    "to": 282,
+    "underline": false
+   }
+  ],
+  "stripped": "Je te le dis franchement, il faut tout couper."
+ },
+ {
+  "input": "CUT TO:",
+  "line": 19,
+  "markers": [],
+  "offset": 284,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 284,
+    "italic": false,
+    "text": "CUT TO:",
+    "to": 291,
+    "underline": false
+   }
+  ],
+  "stripped": "CUT TO:"
+ },
+ {
+  "input": "INT. LABO - NUIT",
+  "line": 21,
+  "markers": [],
+  "offset": 293,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 293,
+    "italic": false,
+    "text": "INT. LABO - NUIT",
+    "to": 309,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LABO - NUIT"
+ },
+ {
+  "input": "Chloé regarde les serveurs sans rien dire.",
+  "line": 23,
+  "markers": [],
+  "offset": 311,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 311,
+    "italic": false,
+    "text": "Chloé regarde les serveurs sans rien dire.",
+    "to": 353,
+    "underline": false
+   }
+  ],
+  "stripped": "Chloé regarde les serveurs sans rien dire."
+ },
+ {
+  "input": "ALICE",
+  "line": 25,
+  "markers": [],
+  "offset": 355,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 355,
+    "italic": false,
+    "text": "ALICE",
+    "to": 360,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "Je te le dis franchement, tu exagères.",
+  "line": 26,
+  "markers": [],
+  "offset": 361,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 361,
+    "italic": false,
+    "text": "Je te le dis franchement, tu exagères.",
+    "to": 399,
+    "underline": false
+   }
+  ],
+  "stripped": "Je te le dis franchement, tu exagères."
+ },
+ {
+  "input": "CHLOE",
+  "line": 28,
+  "markers": [],
+  "offset": 401,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 401,
+    "italic": false,
+    "text": "CHLOE",
+    "to": 406,
+    "underline": false
+   }
+  ],
+  "stripped": "CHLOE"
+ },
+ {
+  "input": "Les serveurs tiennent depuis six mois.",
+  "line": 29,
+  "markers": [],
+  "offset": 407,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 407,
+    "italic": false,
+    "text": "Les serveurs tiennent depuis six mois.",
+    "to": 445,
+    "underline": false
+   }
+  ],
+  "stripped": "Les serveurs tiennent depuis six mois."
+ },
+ {
+  "input": "INT. COULOIR 1 - NUIT",
+  "line": 31,
+  "markers": [],
+  "offset": 447,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 447,
+    "italic": false,
+    "text": "INT. COULOIR 1 - NUIT",
+    "to": 468,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. COULOIR 1 - NUIT"
+ },
+ {
+  "input": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+  "line": 33,
+  "markers": [],
+  "offset": 470,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 470,
+    "italic": false,
+    "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+    "to": 549,
+    "underline": false
+   }
+  ],
+  "stripped": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit."
+ },
+ {
+  "input": "INT. COULOIR 2 - NUIT",
+  "line": 35,
+  "markers": [],
+  "offset": 551,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 551,
+    "italic": false,
+    "text": "INT. COULOIR 2 - NUIT",
+    "to": 572,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. COULOIR 2 - NUIT"
+ },
+ {
+  "input": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+  "line": 37,
+  "markers": [],
+  "offset": 574,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 574,
+    "italic": false,
+    "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+    "to": 653,
+    "underline": false
+   }
+  ],
+  "stripped": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit."
+ },
+ {
+  "input": "INT. COULOIR 3 - NUIT",
+  "line": 39,
+  "markers": [],
+  "offset": 655,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 655,
+    "italic": false,
+    "text": "INT. COULOIR 3 - NUIT",
+    "to": 676,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. COULOIR 3 - NUIT"
+ },
+ {
+  "input": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+  "line": 41,
+  "markers": [],
+  "offset": 678,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 678,
+    "italic": false,
+    "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+    "to": 757,
+    "underline": false
+   }
+  ],
+  "stripped": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit."
+ },
+ {
+  "input": "INT. LIEU 0 - JOUR",
+  "line": 43,
+  "markers": [],
+  "offset": 759,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 759,
+    "italic": false,
+    "text": "INT. LIEU 0 - JOUR",
+    "to": 777,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 0 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 45,
+  "markers": [],
+  "offset": 779,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 779,
+    "italic": false,
+    "text": "MARC",
+    "to": 783,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 46,
+  "markers": [],
+  "offset": 784,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 784,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 817,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. LIEU 1 - JOUR",
+  "line": 48,
+  "markers": [],
+  "offset": 819,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 819,
+    "italic": false,
+    "text": "INT. LIEU 1 - JOUR",
+    "to": 837,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 1 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 50,
+  "markers": [],
+  "offset": 839,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 839,
+    "italic": false,
+    "text": "MARC",
+    "to": 843,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 51,
+  "markers": [],
+  "offset": 844,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 844,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 877,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. LIEU 2 - JOUR",
+  "line": 53,
+  "markers": [],
+  "offset": 879,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 879,
+    "italic": false,
+    "text": "INT. LIEU 2 - JOUR",
+    "to": 897,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 2 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 55,
+  "markers": [],
+  "offset": 899,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 899,
+    "italic": false,
+    "text": "MARC",
+    "to": 903,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 56,
+  "markers": [],
+  "offset": 904,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 904,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 937,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. LIEU 3 - JOUR",
+  "line": 58,
+  "markers": [],
+  "offset": 939,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 939,
+    "italic": false,
+    "text": "INT. LIEU 3 - JOUR",
+    "to": 957,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 3 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 60,
+  "markers": [],
+  "offset": 959,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 959,
+    "italic": false,
+    "text": "MARC",
+    "to": 963,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 61,
+  "markers": [],
+  "offset": 964,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 964,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 997,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. LIEU 4 - JOUR",
+  "line": 63,
+  "markers": [],
+  "offset": 999,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 999,
+    "italic": false,
+    "text": "INT. LIEU 4 - JOUR",
+    "to": 1017,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 4 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 65,
+  "markers": [],
+  "offset": 1019,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1019,
+    "italic": false,
+    "text": "MARC",
+    "to": 1023,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 66,
+  "markers": [],
+  "offset": 1024,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1024,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 1057,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. LIEU 5 - JOUR",
+  "line": 68,
+  "markers": [],
+  "offset": 1059,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1059,
+    "italic": false,
+    "text": "INT. LIEU 5 - JOUR",
+    "to": 1077,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 5 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 70,
+  "markers": [],
+  "offset": 1079,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1079,
+    "italic": false,
+    "text": "MARC",
+    "to": 1083,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 71,
+  "markers": [],
+  "offset": 1084,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1084,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 1117,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. LIEU 6 - JOUR",
+  "line": 73,
+  "markers": [],
+  "offset": 1119,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1119,
+    "italic": false,
+    "text": "INT. LIEU 6 - JOUR",
+    "to": 1137,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 6 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 75,
+  "markers": [],
+  "offset": 1139,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1139,
+    "italic": false,
+    "text": "MARC",
+    "to": 1143,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 76,
+  "markers": [],
+  "offset": 1144,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1144,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 1177,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. LIEU 7 - JOUR",
+  "line": 78,
+  "markers": [],
+  "offset": 1179,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1179,
+    "italic": false,
+    "text": "INT. LIEU 7 - JOUR",
+    "to": 1197,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 7 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 80,
+  "markers": [],
+  "offset": 1199,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1199,
+    "italic": false,
+    "text": "MARC",
+    "to": 1203,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 81,
+  "markers": [],
+  "offset": 1204,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1204,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 1237,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. LIEU 8 - JOUR",
+  "line": 83,
+  "markers": [],
+  "offset": 1239,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1239,
+    "italic": false,
+    "text": "INT. LIEU 8 - JOUR",
+    "to": 1257,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 8 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 85,
+  "markers": [],
+  "offset": 1259,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1259,
+    "italic": false,
+    "text": "MARC",
+    "to": 1263,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 86,
+  "markers": [],
+  "offset": 1264,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1264,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 1297,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. LIEU 9 - JOUR",
+  "line": 88,
+  "markers": [],
+  "offset": 1299,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1299,
+    "italic": false,
+    "text": "INT. LIEU 9 - JOUR",
+    "to": 1317,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 9 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 90,
+  "markers": [],
+  "offset": 1319,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1319,
+    "italic": false,
+    "text": "MARC",
+    "to": 1323,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 91,
+  "markers": [],
+  "offset": 1324,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1324,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 1357,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. LIEU 10 - JOUR",
+  "line": 93,
+  "markers": [],
+  "offset": 1359,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1359,
+    "italic": false,
+    "text": "INT. LIEU 10 - JOUR",
+    "to": 1378,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 10 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 95,
+  "markers": [],
+  "offset": 1380,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1380,
+    "italic": false,
+    "text": "MARC",
+    "to": 1384,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 96,
+  "markers": [],
+  "offset": 1385,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1385,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 1418,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. LIEU 11 - JOUR",
+  "line": 98,
+  "markers": [],
+  "offset": 1420,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1420,
+    "italic": false,
+    "text": "INT. LIEU 11 - JOUR",
+    "to": 1439,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LIEU 11 - JOUR"
+ },
+ {
+  "input": "MARC",
+  "line": 100,
+  "markers": [],
+  "offset": 1441,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1441,
+    "italic": false,
+    "text": "MARC",
+    "to": 1445,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Rien ne se passe comme prévu ici.",
+  "line": 101,
+  "markers": [],
+  "offset": 1446,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1446,
+    "italic": false,
+    "text": "Rien ne se passe comme prévu ici.",
+    "to": 1479,
+    "underline": false
+   }
+  ],
+  "stripped": "Rien ne se passe comme prévu ici."
+ },
+ {
+  "input": "INT. VARIANTES - JOUR",
+  "line": 103,
+  "markers": [],
+  "offset": 1481,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1481,
+    "italic": false,
+    "text": "INT. VARIANTES - JOUR",
+    "to": 1502,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. VARIANTES - JOUR"
+ },
+ {
+  "input": "JULIE",
+  "line": 105,
+  "markers": [],
+  "offset": 1504,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1504,
+    "italic": false,
+    "text": "JULIE",
+    "to": 1509,
+    "underline": false
+   }
+  ],
+  "stripped": "JULIE"
+ },
+ {
+  "input": "L’homme qui marche toujours seul revient demain.",
+  "line": 106,
+  "markers": [],
+  "offset": 1510,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1510,
+    "italic": false,
+    "text": "L’homme qui marche toujours seul revient demain.",
+    "to": 1558,
+    "underline": false
+   }
+  ],
+  "stripped": "L’homme qui marche toujours seul revient demain."
+ },
+ {
+  "input": "MARC",
+  "line": 108,
+  "markers": [],
+  "offset": 1560,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1560,
+    "italic": false,
+    "text": "MARC",
+    "to": 1564,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "L'homme qui marche toujours seul revient demain.",
+  "line": 109,
+  "markers": [],
+  "offset": 1565,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1565,
+    "italic": false,
+    "text": "L'homme qui marche toujours seul revient demain.",
+    "to": 1613,
+    "underline": false
+   }
+  ],
+  "stripped": "L'homme qui marche toujours seul revient demain."
+ },
+ {
+  "input": "JULIE",
+  "line": 111,
+  "markers": [],
+  "offset": 1615,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1615,
+    "italic": false,
+    "text": "JULIE",
+    "to": 1620,
+    "underline": false
+   }
+  ],
+  "stripped": "JULIE"
+ },
+ {
+  "input": "JE NE SAIS PAS QUOI DIRE MAINTENANT.",
+  "line": 112,
+  "markers": [],
+  "offset": 1621,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1621,
+    "italic": false,
+    "text": "JE NE SAIS PAS QUOI DIRE MAINTENANT.",
+    "to": 1657,
+    "underline": false
+   }
+  ],
+  "stripped": "JE NE SAIS PAS QUOI DIRE MAINTENANT."
+ },
+ {
+  "input": "MARC",
+  "line": 114,
+  "markers": [],
+  "offset": 1659,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1659,
+    "italic": false,
+    "text": "MARC",
+    "to": 1663,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "je ne sais pas quoi dire maintenant.",
+  "line": 115,
+  "markers": [],
+  "offset": 1664,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1664,
+    "italic": false,
+    "text": "je ne sais pas quoi dire maintenant.",
+    "to": 1700,
+    "underline": false
+   }
+  ],
+  "stripped": "je ne sais pas quoi dire maintenant."
+ },
+ {
+  "input": "JULIE",
+  "line": 117,
+  "markers": [],
+  "offset": 1702,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1702,
+    "italic": false,
+    "text": "JULIE",
+    "to": 1707,
+    "underline": false
+   }
+  ],
+  "stripped": "JULIE"
+ },
+ {
+  "input": "Café brûlant sur la table basse.",
+  "line": 118,
+  "markers": [],
+  "offset": 1708,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1708,
+    "italic": false,
+    "text": "Café brûlant sur la table basse.",
+    "to": 1740,
+    "underline": false
+   }
+  ],
+  "stripped": "Café brûlant sur la table basse."
+ },
+ {
+  "input": "MARC",
+  "line": 120,
+  "markers": [],
+  "offset": 1742,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1742,
+    "italic": false,
+    "text": "MARC",
+    "to": 1746,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "Café brûlant sur la table basse.",
+  "line": 121,
+  "markers": [],
+  "offset": 1747,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1747,
+    "italic": false,
+    "text": "Café brûlant sur la table basse.",
+    "to": 1781,
+    "underline": false
+   }
+  ],
+  "stripped": "Café brûlant sur la table basse."
+ },
+ {
+  "input": "JULIE",
+  "line": 123,
+  "markers": [],
+  "offset": 1783,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1783,
+    "italic": false,
+    "text": "JULIE",
+    "to": 1788,
+    "underline": false
+   }
+  ],
+  "stripped": "JULIE"
+ },
+ {
+  "input": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ.",
+  "line": 124,
+  "markers": [],
+  "offset": 1789,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1789,
+    "italic": false,
+    "text": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ.",
+    "to": 1819,
+    "underline": false
+   }
+  ],
+  "stripped": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ."
+ },
+ {
+  "input": "MARC",
+  "line": 126,
+  "markers": [],
+  "offset": 1821,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1821,
+    "italic": false,
+    "text": "MARC",
+    "to": 1825,
+    "underline": false
+   }
+  ],
+  "stripped": "MARC"
+ },
+ {
+  "input": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ.",
+  "line": 127,
+  "markers": [],
+  "offset": 1826,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1826,
+    "italic": false,
+    "text": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ.",
+    "to": 1856,
+    "underline": false
+   }
+  ],
+  "stripped": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ."
+ },
+ {
+  "input": "INT. EGAL UN - JOUR",
+  "line": 129,
+  "markers": [],
+  "offset": 1858,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1858,
+    "italic": false,
+    "text": "INT. EGAL UN - JOUR",
+    "to": 1877,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. EGAL UN - JOUR"
+ },
+ {
+  "input": "ALICE",
+  "line": 131,
+  "markers": [],
+  "offset": 1879,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1879,
+    "italic": false,
+    "text": "ALICE",
+    "to": 1884,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "alpha beta gamma delta.",
+  "line": 132,
+  "markers": [],
+  "offset": 1885,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1885,
+    "italic": false,
+    "text": "alpha beta gamma delta.",
+    "to": 1908,
+    "underline": false
+   }
+  ],
+  "stripped": "alpha beta gamma delta."
+ },
+ {
+  "input": "BOB",
+  "line": 134,
+  "markers": [],
+  "offset": 1910,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1910,
+    "italic": false,
+    "text": "BOB",
+    "to": 1913,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB"
+ },
+ {
+  "input": "zebre yack xylophone wombat.",
+  "line": 135,
+  "markers": [],
+  "offset": 1914,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1914,
+    "italic": false,
+    "text": "zebre yack xylophone wombat.",
+    "to": 1942,
+    "underline": false
+   }
+  ],
+  "stripped": "zebre yack xylophone wombat."
+ },
+ {
+  "input": "ALICE",
+  "line": 137,
+  "markers": [],
+  "offset": 1944,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1944,
+    "italic": false,
+    "text": "ALICE",
+    "to": 1949,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "élève école été étoile.",
+  "line": 138,
+  "markers": [],
+  "offset": 1950,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1950,
+    "italic": false,
+    "text": "élève école été étoile.",
+    "to": 1973,
+    "underline": false
+   }
+  ],
+  "stripped": "élève école été étoile."
+ },
+ {
+  "input": "BOB",
+  "line": 140,
+  "markers": [],
+  "offset": 1975,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1975,
+    "italic": false,
+    "text": "BOB",
+    "to": 1978,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB"
+ },
+ {
+  "input": "eleve ecole ete etoile.",
+  "line": 141,
+  "markers": [],
+  "offset": 1979,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1979,
+    "italic": false,
+    "text": "eleve ecole ete etoile.",
+    "to": 2002,
+    "underline": false
+   }
+  ],
+  "stripped": "eleve ecole ete etoile."
+ },
+ {
+  "input": "ALICE",
+  "line": 143,
+  "markers": [],
+  "offset": 2004,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2004,
+    "italic": false,
+    "text": "ALICE",
+    "to": 2009,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "Apple apple Banana banana.",
+  "line": 144,
+  "markers": [],
+  "offset": 2010,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2010,
+    "italic": false,
+    "text": "Apple apple Banana banana.",
+    "to": 2036,
+    "underline": false
+   }
+  ],
+  "stripped": "Apple apple Banana banana."
+ },
+ {
+  "input": "BOB",
+  "line": 146,
+  "markers": [],
+  "offset": 2038,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2038,
+    "italic": false,
+    "text": "BOB",
+    "to": 2041,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB"
+ },
+ {
+  "input": "zèbre zébu zoo zone.",
+  "line": 147,
+  "markers": [],
+  "offset": 2042,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2042,
+    "italic": false,
+    "text": "zèbre zébu zoo zone.",
+    "to": 2062,
+    "underline": false
+   }
+  ],
+  "stripped": "zèbre zébu zoo zone."
+ },
+ {
+  "input": "INT. EGAL DEUX - JOUR",
+  "line": 149,
+  "markers": [],
+  "offset": 2064,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2064,
+    "italic": false,
+    "text": "INT. EGAL DEUX - JOUR",
+    "to": 2085,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. EGAL DEUX - JOUR"
+ },
+ {
+  "input": "ALICE",
+  "line": 151,
+  "markers": [],
+  "offset": 2087,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2087,
+    "italic": false,
+    "text": "ALICE",
+    "to": 2092,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "alpha beta gamma delta.",
+  "line": 152,
+  "markers": [],
+  "offset": 2093,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2093,
+    "italic": false,
+    "text": "alpha beta gamma delta.",
+    "to": 2116,
+    "underline": false
+   }
+  ],
+  "stripped": "alpha beta gamma delta."
+ },
+ {
+  "input": "BOB",
+  "line": 154,
+  "markers": [],
+  "offset": 2118,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2118,
+    "italic": false,
+    "text": "BOB",
+    "to": 2121,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB"
+ },
+ {
+  "input": "zebre yack xylophone wombat.",
+  "line": 155,
+  "markers": [],
+  "offset": 2122,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2122,
+    "italic": false,
+    "text": "zebre yack xylophone wombat.",
+    "to": 2150,
+    "underline": false
+   }
+  ],
+  "stripped": "zebre yack xylophone wombat."
+ },
+ {
+  "input": "ALICE",
+  "line": 157,
+  "markers": [],
+  "offset": 2152,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2152,
+    "italic": false,
+    "text": "ALICE",
+    "to": 2157,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "élève école été étoile.",
+  "line": 158,
+  "markers": [],
+  "offset": 2158,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2158,
+    "italic": false,
+    "text": "élève école été étoile.",
+    "to": 2181,
+    "underline": false
+   }
+  ],
+  "stripped": "élève école été étoile."
+ },
+ {
+  "input": "BOB",
+  "line": 160,
+  "markers": [],
+  "offset": 2183,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2183,
+    "italic": false,
+    "text": "BOB",
+    "to": 2186,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB"
+ },
+ {
+  "input": "eleve ecole ete etoile.",
+  "line": 161,
+  "markers": [],
+  "offset": 2187,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2187,
+    "italic": false,
+    "text": "eleve ecole ete etoile.",
+    "to": 2210,
+    "underline": false
+   }
+  ],
+  "stripped": "eleve ecole ete etoile."
+ },
+ {
+  "input": "ALICE",
+  "line": 163,
+  "markers": [],
+  "offset": 2212,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2212,
+    "italic": false,
+    "text": "ALICE",
+    "to": 2217,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "Apple apple Banana banana.",
+  "line": 164,
+  "markers": [],
+  "offset": 2218,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2218,
+    "italic": false,
+    "text": "Apple apple Banana banana.",
+    "to": 2244,
+    "underline": false
+   }
+  ],
+  "stripped": "Apple apple Banana banana."
+ },
+ {
+  "input": "BOB",
+  "line": 166,
+  "markers": [],
+  "offset": 2246,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2246,
+    "italic": false,
+    "text": "BOB",
+    "to": 2249,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB"
+ },
+ {
+  "input": "zèbre zébu zoo zone.",
+  "line": 167,
+  "markers": [],
+  "offset": 2250,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2250,
+    "italic": false,
+    "text": "zèbre zébu zoo zone.",
+    "to": 2270,
+    "underline": false
+   }
+  ],
+  "stripped": "zèbre zébu zoo zone."
+ }
+]

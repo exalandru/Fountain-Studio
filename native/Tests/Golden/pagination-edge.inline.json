@@ -1,0 +1,7383 @@
+[
+ {
+  "input": "Pagination edge",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "Pagination edge",
+    "to": 15,
+    "underline": false
+   }
+  ],
+  "stripped": "Pagination edge"
+ },
+ {
+  "input": "Title: Pagination edge",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "Title: Pagination edge",
+    "to": 22,
+    "underline": false
+   }
+  ],
+  "stripped": "Title: Pagination edge"
+ },
+ {
+  "input": "Oracle",
+  "line": 1,
+  "markers": [],
+  "offset": 23,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 23,
+    "italic": false,
+    "text": "Oracle",
+    "to": 29,
+    "underline": false
+   }
+  ],
+  "stripped": "Oracle"
+ },
+ {
+  "input": "Author: Oracle",
+  "line": 1,
+  "markers": [],
+  "offset": 23,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 23,
+    "italic": false,
+    "text": "Author: Oracle",
+    "to": 37,
+    "underline": false
+   }
+  ],
+  "stripped": "Author: Oracle"
+ },
+ {
+  "input": "ACT ONE",
+  "line": 3,
+  "markers": [],
+  "offset": 39,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 39,
+    "italic": false,
+    "text": "ACT ONE",
+    "to": 46,
+    "underline": false
+   }
+  ],
+  "stripped": "ACT ONE"
+ },
+ {
+  "input": "# ACT ONE",
+  "line": 3,
+  "markers": [],
+  "offset": 39,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 39,
+    "italic": false,
+    "text": "# ACT ONE",
+    "to": 48,
+    "underline": false
+   }
+  ],
+  "stripped": "# ACT ONE"
+ },
+ {
+  "input": "The act synopsis.",
+  "line": 5,
+  "markers": [],
+  "offset": 50,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 50,
+    "italic": false,
+    "text": "The act synopsis.",
+    "to": 67,
+    "underline": false
+   }
+  ],
+  "stripped": "The act synopsis."
+ },
+ {
+  "input": "= The act synopsis.",
+  "line": 5,
+  "markers": [],
+  "offset": 50,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 50,
+    "italic": false,
+    "text": "= The act synopsis.",
+    "to": 69,
+    "underline": false
+   }
+  ],
+  "stripped": "= The act synopsis."
+ },
+ {
+  "input": "Filler o0 0.",
+  "line": 7,
+  "markers": [],
+  "offset": 71,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 71,
+    "italic": false,
+    "text": "Filler o0 0.",
+    "to": 83,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 0."
+ },
+ {
+  "input": "Filler o0 1.",
+  "line": 9,
+  "markers": [],
+  "offset": 85,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 85,
+    "italic": false,
+    "text": "Filler o0 1.",
+    "to": 97,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 1."
+ },
+ {
+  "input": "Filler o0 2.",
+  "line": 11,
+  "markers": [],
+  "offset": 99,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 99,
+    "italic": false,
+    "text": "Filler o0 2.",
+    "to": 111,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 2."
+ },
+ {
+  "input": "Filler o0 3.",
+  "line": 13,
+  "markers": [],
+  "offset": 113,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 113,
+    "italic": false,
+    "text": "Filler o0 3.",
+    "to": 125,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 3."
+ },
+ {
+  "input": "Filler o0 4.",
+  "line": 15,
+  "markers": [],
+  "offset": 127,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 127,
+    "italic": false,
+    "text": "Filler o0 4.",
+    "to": 139,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 4."
+ },
+ {
+  "input": "Filler o0 5.",
+  "line": 17,
+  "markers": [],
+  "offset": 141,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 141,
+    "italic": false,
+    "text": "Filler o0 5.",
+    "to": 153,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 5."
+ },
+ {
+  "input": "Filler o0 6.",
+  "line": 19,
+  "markers": [],
+  "offset": 155,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 155,
+    "italic": false,
+    "text": "Filler o0 6.",
+    "to": 167,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 6."
+ },
+ {
+  "input": "Filler o0 7.",
+  "line": 21,
+  "markers": [],
+  "offset": 169,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 169,
+    "italic": false,
+    "text": "Filler o0 7.",
+    "to": 181,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 7."
+ },
+ {
+  "input": "Filler o0 8.",
+  "line": 23,
+  "markers": [],
+  "offset": 183,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 183,
+    "italic": false,
+    "text": "Filler o0 8.",
+    "to": 195,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 8."
+ },
+ {
+  "input": "Filler o0 9.",
+  "line": 25,
+  "markers": [],
+  "offset": 197,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 197,
+    "italic": false,
+    "text": "Filler o0 9.",
+    "to": 209,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 9."
+ },
+ {
+  "input": "Filler o0 10.",
+  "line": 27,
+  "markers": [],
+  "offset": 211,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 211,
+    "italic": false,
+    "text": "Filler o0 10.",
+    "to": 224,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 10."
+ },
+ {
+  "input": "Filler o0 11.",
+  "line": 29,
+  "markers": [],
+  "offset": 226,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 226,
+    "italic": false,
+    "text": "Filler o0 11.",
+    "to": 239,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 11."
+ },
+ {
+  "input": "Filler o0 12.",
+  "line": 31,
+  "markers": [],
+  "offset": 241,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 241,
+    "italic": false,
+    "text": "Filler o0 12.",
+    "to": 254,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 12."
+ },
+ {
+  "input": "Filler o0 13.",
+  "line": 33,
+  "markers": [],
+  "offset": 256,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 256,
+    "italic": false,
+    "text": "Filler o0 13.",
+    "to": 269,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 13."
+ },
+ {
+  "input": "Filler o0 14.",
+  "line": 35,
+  "markers": [],
+  "offset": 271,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 271,
+    "italic": false,
+    "text": "Filler o0 14.",
+    "to": 284,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 14."
+ },
+ {
+  "input": "Filler o0 15.",
+  "line": 37,
+  "markers": [],
+  "offset": 286,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 286,
+    "italic": false,
+    "text": "Filler o0 15.",
+    "to": 299,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 15."
+ },
+ {
+  "input": "Filler o0 16.",
+  "line": 39,
+  "markers": [],
+  "offset": 301,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 301,
+    "italic": false,
+    "text": "Filler o0 16.",
+    "to": 314,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 16."
+ },
+ {
+  "input": "Filler o0 17.",
+  "line": 41,
+  "markers": [],
+  "offset": 316,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 316,
+    "italic": false,
+    "text": "Filler o0 17.",
+    "to": 329,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 17."
+ },
+ {
+  "input": "Filler o0 18.",
+  "line": 43,
+  "markers": [],
+  "offset": 331,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 331,
+    "italic": false,
+    "text": "Filler o0 18.",
+    "to": 344,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 18."
+ },
+ {
+  "input": "Filler o0 19.",
+  "line": 45,
+  "markers": [],
+  "offset": 346,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 346,
+    "italic": false,
+    "text": "Filler o0 19.",
+    "to": 359,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o0 19."
+ },
+ {
+  "input": "INT. HEADING AT OFFSET 0 - DAY",
+  "line": 47,
+  "markers": [],
+  "offset": 361,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 361,
+    "italic": false,
+    "text": "INT. HEADING AT OFFSET 0 - DAY",
+    "to": 391,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. HEADING AT OFFSET 0 - DAY"
+ },
+ {
+  "input": "One.",
+  "line": 49,
+  "markers": [],
+  "offset": 393,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 393,
+    "italic": false,
+    "text": "One.",
+    "to": 397,
+    "underline": false
+   }
+  ],
+  "stripped": "One."
+ },
+ {
+  "input": "Two.",
+  "line": 50,
+  "markers": [],
+  "offset": 398,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 398,
+    "italic": false,
+    "text": "Two.",
+    "to": 402,
+    "underline": false
+   }
+  ],
+  "stripped": "Two."
+ },
+ {
+  "input": "ALICE",
+  "line": 52,
+  "markers": [],
+  "offset": 404,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 404,
+    "italic": false,
+    "text": "ALICE",
+    "to": 409,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "(quietly)",
+  "line": 53,
+  "markers": [],
+  "offset": 410,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 410,
+    "italic": false,
+    "text": "(quietly)",
+    "to": 419,
+    "underline": false
+   }
+  ],
+  "stripped": "(quietly)"
+ },
+ {
+  "input": "Hello there.",
+  "line": 54,
+  "markers": [],
+  "offset": 420,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 420,
+    "italic": false,
+    "text": "Hello there.",
+    "to": 432,
+    "underline": false
+   }
+  ],
+  "stripped": "Hello there."
+ },
+ {
+  "input": "BOB (V.O.)",
+  "line": 56,
+  "markers": [],
+  "offset": 434,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 434,
+    "italic": false,
+    "text": "BOB (V.O.)",
+    "to": 444,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB (V.O.)"
+ },
+ {
+  "input": "A cue near the bottom.",
+  "line": 57,
+  "markers": [],
+  "offset": 445,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 445,
+    "italic": false,
+    "text": "A cue near the bottom.",
+    "to": 467,
+    "underline": false
+   }
+  ],
+  "stripped": "A cue near the bottom."
+ },
+ {
+  "input": "Filler o1 0.",
+  "line": 59,
+  "markers": [],
+  "offset": 469,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 469,
+    "italic": false,
+    "text": "Filler o1 0.",
+    "to": 481,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 0."
+ },
+ {
+  "input": "Filler o1 1.",
+  "line": 61,
+  "markers": [],
+  "offset": 483,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 483,
+    "italic": false,
+    "text": "Filler o1 1.",
+    "to": 495,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 1."
+ },
+ {
+  "input": "Filler o1 2.",
+  "line": 63,
+  "markers": [],
+  "offset": 497,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 497,
+    "italic": false,
+    "text": "Filler o1 2.",
+    "to": 509,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 2."
+ },
+ {
+  "input": "Filler o1 3.",
+  "line": 65,
+  "markers": [],
+  "offset": 511,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 511,
+    "italic": false,
+    "text": "Filler o1 3.",
+    "to": 523,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 3."
+ },
+ {
+  "input": "Filler o1 4.",
+  "line": 67,
+  "markers": [],
+  "offset": 525,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 525,
+    "italic": false,
+    "text": "Filler o1 4.",
+    "to": 537,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 4."
+ },
+ {
+  "input": "Filler o1 5.",
+  "line": 69,
+  "markers": [],
+  "offset": 539,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 539,
+    "italic": false,
+    "text": "Filler o1 5.",
+    "to": 551,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 5."
+ },
+ {
+  "input": "Filler o1 6.",
+  "line": 71,
+  "markers": [],
+  "offset": 553,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 553,
+    "italic": false,
+    "text": "Filler o1 6.",
+    "to": 565,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 6."
+ },
+ {
+  "input": "Filler o1 7.",
+  "line": 73,
+  "markers": [],
+  "offset": 567,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 567,
+    "italic": false,
+    "text": "Filler o1 7.",
+    "to": 579,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 7."
+ },
+ {
+  "input": "Filler o1 8.",
+  "line": 75,
+  "markers": [],
+  "offset": 581,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 581,
+    "italic": false,
+    "text": "Filler o1 8.",
+    "to": 593,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 8."
+ },
+ {
+  "input": "Filler o1 9.",
+  "line": 77,
+  "markers": [],
+  "offset": 595,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 595,
+    "italic": false,
+    "text": "Filler o1 9.",
+    "to": 607,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 9."
+ },
+ {
+  "input": "Filler o1 10.",
+  "line": 79,
+  "markers": [],
+  "offset": 609,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 609,
+    "italic": false,
+    "text": "Filler o1 10.",
+    "to": 622,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 10."
+ },
+ {
+  "input": "Filler o1 11.",
+  "line": 81,
+  "markers": [],
+  "offset": 624,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 624,
+    "italic": false,
+    "text": "Filler o1 11.",
+    "to": 637,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 11."
+ },
+ {
+  "input": "Filler o1 12.",
+  "line": 83,
+  "markers": [],
+  "offset": 639,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 639,
+    "italic": false,
+    "text": "Filler o1 12.",
+    "to": 652,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 12."
+ },
+ {
+  "input": "Filler o1 13.",
+  "line": 85,
+  "markers": [],
+  "offset": 654,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 654,
+    "italic": false,
+    "text": "Filler o1 13.",
+    "to": 667,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 13."
+ },
+ {
+  "input": "Filler o1 14.",
+  "line": 87,
+  "markers": [],
+  "offset": 669,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 669,
+    "italic": false,
+    "text": "Filler o1 14.",
+    "to": 682,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 14."
+ },
+ {
+  "input": "Filler o1 15.",
+  "line": 89,
+  "markers": [],
+  "offset": 684,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 684,
+    "italic": false,
+    "text": "Filler o1 15.",
+    "to": 697,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 15."
+ },
+ {
+  "input": "Filler o1 16.",
+  "line": 91,
+  "markers": [],
+  "offset": 699,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 699,
+    "italic": false,
+    "text": "Filler o1 16.",
+    "to": 712,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 16."
+ },
+ {
+  "input": "Filler o1 17.",
+  "line": 93,
+  "markers": [],
+  "offset": 714,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 714,
+    "italic": false,
+    "text": "Filler o1 17.",
+    "to": 727,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 17."
+ },
+ {
+  "input": "Filler o1 18.",
+  "line": 95,
+  "markers": [],
+  "offset": 729,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 729,
+    "italic": false,
+    "text": "Filler o1 18.",
+    "to": 742,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 18."
+ },
+ {
+  "input": "Filler o1 19.",
+  "line": 97,
+  "markers": [],
+  "offset": 744,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 744,
+    "italic": false,
+    "text": "Filler o1 19.",
+    "to": 757,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 19."
+ },
+ {
+  "input": "Filler o1 20.",
+  "line": 99,
+  "markers": [],
+  "offset": 759,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 759,
+    "italic": false,
+    "text": "Filler o1 20.",
+    "to": 772,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o1 20."
+ },
+ {
+  "input": "INT. HEADING AT OFFSET 1 - DAY",
+  "line": 101,
+  "markers": [],
+  "offset": 774,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 774,
+    "italic": false,
+    "text": "INT. HEADING AT OFFSET 1 - DAY",
+    "to": 804,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. HEADING AT OFFSET 1 - DAY"
+ },
+ {
+  "input": "One.",
+  "line": 103,
+  "markers": [],
+  "offset": 806,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 806,
+    "italic": false,
+    "text": "One.",
+    "to": 810,
+    "underline": false
+   }
+  ],
+  "stripped": "One."
+ },
+ {
+  "input": "Two.",
+  "line": 104,
+  "markers": [],
+  "offset": 811,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 811,
+    "italic": false,
+    "text": "Two.",
+    "to": 815,
+    "underline": false
+   }
+  ],
+  "stripped": "Two."
+ },
+ {
+  "input": "ALICE",
+  "line": 106,
+  "markers": [],
+  "offset": 817,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 817,
+    "italic": false,
+    "text": "ALICE",
+    "to": 822,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "(quietly)",
+  "line": 107,
+  "markers": [],
+  "offset": 823,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 823,
+    "italic": false,
+    "text": "(quietly)",
+    "to": 832,
+    "underline": false
+   }
+  ],
+  "stripped": "(quietly)"
+ },
+ {
+  "input": "Hello there.",
+  "line": 108,
+  "markers": [],
+  "offset": 833,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 833,
+    "italic": false,
+    "text": "Hello there.",
+    "to": 845,
+    "underline": false
+   }
+  ],
+  "stripped": "Hello there."
+ },
+ {
+  "input": "BOB (V.O.)",
+  "line": 110,
+  "markers": [],
+  "offset": 847,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 847,
+    "italic": false,
+    "text": "BOB (V.O.)",
+    "to": 857,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB (V.O.)"
+ },
+ {
+  "input": "A cue near the bottom.",
+  "line": 111,
+  "markers": [],
+  "offset": 858,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 858,
+    "italic": false,
+    "text": "A cue near the bottom.",
+    "to": 880,
+    "underline": false
+   }
+  ],
+  "stripped": "A cue near the bottom."
+ },
+ {
+  "input": "Filler o2 0.",
+  "line": 113,
+  "markers": [],
+  "offset": 882,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 882,
+    "italic": false,
+    "text": "Filler o2 0.",
+    "to": 894,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 0."
+ },
+ {
+  "input": "Filler o2 1.",
+  "line": 115,
+  "markers": [],
+  "offset": 896,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 896,
+    "italic": false,
+    "text": "Filler o2 1.",
+    "to": 908,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 1."
+ },
+ {
+  "input": "Filler o2 2.",
+  "line": 117,
+  "markers": [],
+  "offset": 910,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 910,
+    "italic": false,
+    "text": "Filler o2 2.",
+    "to": 922,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 2."
+ },
+ {
+  "input": "Filler o2 3.",
+  "line": 119,
+  "markers": [],
+  "offset": 924,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 924,
+    "italic": false,
+    "text": "Filler o2 3.",
+    "to": 936,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 3."
+ },
+ {
+  "input": "Filler o2 4.",
+  "line": 121,
+  "markers": [],
+  "offset": 938,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 938,
+    "italic": false,
+    "text": "Filler o2 4.",
+    "to": 950,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 4."
+ },
+ {
+  "input": "Filler o2 5.",
+  "line": 123,
+  "markers": [],
+  "offset": 952,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 952,
+    "italic": false,
+    "text": "Filler o2 5.",
+    "to": 964,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 5."
+ },
+ {
+  "input": "Filler o2 6.",
+  "line": 125,
+  "markers": [],
+  "offset": 966,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 966,
+    "italic": false,
+    "text": "Filler o2 6.",
+    "to": 978,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 6."
+ },
+ {
+  "input": "Filler o2 7.",
+  "line": 127,
+  "markers": [],
+  "offset": 980,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 980,
+    "italic": false,
+    "text": "Filler o2 7.",
+    "to": 992,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 7."
+ },
+ {
+  "input": "Filler o2 8.",
+  "line": 129,
+  "markers": [],
+  "offset": 994,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 994,
+    "italic": false,
+    "text": "Filler o2 8.",
+    "to": 1006,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 8."
+ },
+ {
+  "input": "Filler o2 9.",
+  "line": 131,
+  "markers": [],
+  "offset": 1008,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1008,
+    "italic": false,
+    "text": "Filler o2 9.",
+    "to": 1020,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 9."
+ },
+ {
+  "input": "Filler o2 10.",
+  "line": 133,
+  "markers": [],
+  "offset": 1022,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1022,
+    "italic": false,
+    "text": "Filler o2 10.",
+    "to": 1035,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 10."
+ },
+ {
+  "input": "Filler o2 11.",
+  "line": 135,
+  "markers": [],
+  "offset": 1037,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1037,
+    "italic": false,
+    "text": "Filler o2 11.",
+    "to": 1050,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 11."
+ },
+ {
+  "input": "Filler o2 12.",
+  "line": 137,
+  "markers": [],
+  "offset": 1052,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1052,
+    "italic": false,
+    "text": "Filler o2 12.",
+    "to": 1065,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 12."
+ },
+ {
+  "input": "Filler o2 13.",
+  "line": 139,
+  "markers": [],
+  "offset": 1067,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1067,
+    "italic": false,
+    "text": "Filler o2 13.",
+    "to": 1080,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 13."
+ },
+ {
+  "input": "Filler o2 14.",
+  "line": 141,
+  "markers": [],
+  "offset": 1082,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1082,
+    "italic": false,
+    "text": "Filler o2 14.",
+    "to": 1095,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 14."
+ },
+ {
+  "input": "Filler o2 15.",
+  "line": 143,
+  "markers": [],
+  "offset": 1097,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1097,
+    "italic": false,
+    "text": "Filler o2 15.",
+    "to": 1110,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 15."
+ },
+ {
+  "input": "Filler o2 16.",
+  "line": 145,
+  "markers": [],
+  "offset": 1112,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1112,
+    "italic": false,
+    "text": "Filler o2 16.",
+    "to": 1125,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 16."
+ },
+ {
+  "input": "Filler o2 17.",
+  "line": 147,
+  "markers": [],
+  "offset": 1127,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1127,
+    "italic": false,
+    "text": "Filler o2 17.",
+    "to": 1140,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 17."
+ },
+ {
+  "input": "Filler o2 18.",
+  "line": 149,
+  "markers": [],
+  "offset": 1142,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1142,
+    "italic": false,
+    "text": "Filler o2 18.",
+    "to": 1155,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 18."
+ },
+ {
+  "input": "Filler o2 19.",
+  "line": 151,
+  "markers": [],
+  "offset": 1157,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1157,
+    "italic": false,
+    "text": "Filler o2 19.",
+    "to": 1170,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 19."
+ },
+ {
+  "input": "Filler o2 20.",
+  "line": 153,
+  "markers": [],
+  "offset": 1172,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1172,
+    "italic": false,
+    "text": "Filler o2 20.",
+    "to": 1185,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 20."
+ },
+ {
+  "input": "Filler o2 21.",
+  "line": 155,
+  "markers": [],
+  "offset": 1187,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1187,
+    "italic": false,
+    "text": "Filler o2 21.",
+    "to": 1200,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o2 21."
+ },
+ {
+  "input": "INT. HEADING AT OFFSET 2 - DAY",
+  "line": 157,
+  "markers": [],
+  "offset": 1202,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1202,
+    "italic": false,
+    "text": "INT. HEADING AT OFFSET 2 - DAY",
+    "to": 1232,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. HEADING AT OFFSET 2 - DAY"
+ },
+ {
+  "input": "One.",
+  "line": 159,
+  "markers": [],
+  "offset": 1234,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1234,
+    "italic": false,
+    "text": "One.",
+    "to": 1238,
+    "underline": false
+   }
+  ],
+  "stripped": "One."
+ },
+ {
+  "input": "Two.",
+  "line": 160,
+  "markers": [],
+  "offset": 1239,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1239,
+    "italic": false,
+    "text": "Two.",
+    "to": 1243,
+    "underline": false
+   }
+  ],
+  "stripped": "Two."
+ },
+ {
+  "input": "ALICE",
+  "line": 162,
+  "markers": [],
+  "offset": 1245,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1245,
+    "italic": false,
+    "text": "ALICE",
+    "to": 1250,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "(quietly)",
+  "line": 163,
+  "markers": [],
+  "offset": 1251,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1251,
+    "italic": false,
+    "text": "(quietly)",
+    "to": 1260,
+    "underline": false
+   }
+  ],
+  "stripped": "(quietly)"
+ },
+ {
+  "input": "Hello there.",
+  "line": 164,
+  "markers": [],
+  "offset": 1261,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1261,
+    "italic": false,
+    "text": "Hello there.",
+    "to": 1273,
+    "underline": false
+   }
+  ],
+  "stripped": "Hello there."
+ },
+ {
+  "input": "BOB (V.O.)",
+  "line": 166,
+  "markers": [],
+  "offset": 1275,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1275,
+    "italic": false,
+    "text": "BOB (V.O.)",
+    "to": 1285,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB (V.O.)"
+ },
+ {
+  "input": "A cue near the bottom.",
+  "line": 167,
+  "markers": [],
+  "offset": 1286,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1286,
+    "italic": false,
+    "text": "A cue near the bottom.",
+    "to": 1308,
+    "underline": false
+   }
+  ],
+  "stripped": "A cue near the bottom."
+ },
+ {
+  "input": "Filler o3 0.",
+  "line": 169,
+  "markers": [],
+  "offset": 1310,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1310,
+    "italic": false,
+    "text": "Filler o3 0.",
+    "to": 1322,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 0."
+ },
+ {
+  "input": "Filler o3 1.",
+  "line": 171,
+  "markers": [],
+  "offset": 1324,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1324,
+    "italic": false,
+    "text": "Filler o3 1.",
+    "to": 1336,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 1."
+ },
+ {
+  "input": "Filler o3 2.",
+  "line": 173,
+  "markers": [],
+  "offset": 1338,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1338,
+    "italic": false,
+    "text": "Filler o3 2.",
+    "to": 1350,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 2."
+ },
+ {
+  "input": "Filler o3 3.",
+  "line": 175,
+  "markers": [],
+  "offset": 1352,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1352,
+    "italic": false,
+    "text": "Filler o3 3.",
+    "to": 1364,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 3."
+ },
+ {
+  "input": "Filler o3 4.",
+  "line": 177,
+  "markers": [],
+  "offset": 1366,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1366,
+    "italic": false,
+    "text": "Filler o3 4.",
+    "to": 1378,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 4."
+ },
+ {
+  "input": "Filler o3 5.",
+  "line": 179,
+  "markers": [],
+  "offset": 1380,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1380,
+    "italic": false,
+    "text": "Filler o3 5.",
+    "to": 1392,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 5."
+ },
+ {
+  "input": "Filler o3 6.",
+  "line": 181,
+  "markers": [],
+  "offset": 1394,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1394,
+    "italic": false,
+    "text": "Filler o3 6.",
+    "to": 1406,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 6."
+ },
+ {
+  "input": "Filler o3 7.",
+  "line": 183,
+  "markers": [],
+  "offset": 1408,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1408,
+    "italic": false,
+    "text": "Filler o3 7.",
+    "to": 1420,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 7."
+ },
+ {
+  "input": "Filler o3 8.",
+  "line": 185,
+  "markers": [],
+  "offset": 1422,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1422,
+    "italic": false,
+    "text": "Filler o3 8.",
+    "to": 1434,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 8."
+ },
+ {
+  "input": "Filler o3 9.",
+  "line": 187,
+  "markers": [],
+  "offset": 1436,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1436,
+    "italic": false,
+    "text": "Filler o3 9.",
+    "to": 1448,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 9."
+ },
+ {
+  "input": "Filler o3 10.",
+  "line": 189,
+  "markers": [],
+  "offset": 1450,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1450,
+    "italic": false,
+    "text": "Filler o3 10.",
+    "to": 1463,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 10."
+ },
+ {
+  "input": "Filler o3 11.",
+  "line": 191,
+  "markers": [],
+  "offset": 1465,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1465,
+    "italic": false,
+    "text": "Filler o3 11.",
+    "to": 1478,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 11."
+ },
+ {
+  "input": "Filler o3 12.",
+  "line": 193,
+  "markers": [],
+  "offset": 1480,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1480,
+    "italic": false,
+    "text": "Filler o3 12.",
+    "to": 1493,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 12."
+ },
+ {
+  "input": "Filler o3 13.",
+  "line": 195,
+  "markers": [],
+  "offset": 1495,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1495,
+    "italic": false,
+    "text": "Filler o3 13.",
+    "to": 1508,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 13."
+ },
+ {
+  "input": "Filler o3 14.",
+  "line": 197,
+  "markers": [],
+  "offset": 1510,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1510,
+    "italic": false,
+    "text": "Filler o3 14.",
+    "to": 1523,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 14."
+ },
+ {
+  "input": "Filler o3 15.",
+  "line": 199,
+  "markers": [],
+  "offset": 1525,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1525,
+    "italic": false,
+    "text": "Filler o3 15.",
+    "to": 1538,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 15."
+ },
+ {
+  "input": "Filler o3 16.",
+  "line": 201,
+  "markers": [],
+  "offset": 1540,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1540,
+    "italic": false,
+    "text": "Filler o3 16.",
+    "to": 1553,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 16."
+ },
+ {
+  "input": "Filler o3 17.",
+  "line": 203,
+  "markers": [],
+  "offset": 1555,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1555,
+    "italic": false,
+    "text": "Filler o3 17.",
+    "to": 1568,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 17."
+ },
+ {
+  "input": "Filler o3 18.",
+  "line": 205,
+  "markers": [],
+  "offset": 1570,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1570,
+    "italic": false,
+    "text": "Filler o3 18.",
+    "to": 1583,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 18."
+ },
+ {
+  "input": "Filler o3 19.",
+  "line": 207,
+  "markers": [],
+  "offset": 1585,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1585,
+    "italic": false,
+    "text": "Filler o3 19.",
+    "to": 1598,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 19."
+ },
+ {
+  "input": "Filler o3 20.",
+  "line": 209,
+  "markers": [],
+  "offset": 1600,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1600,
+    "italic": false,
+    "text": "Filler o3 20.",
+    "to": 1613,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 20."
+ },
+ {
+  "input": "Filler o3 21.",
+  "line": 211,
+  "markers": [],
+  "offset": 1615,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1615,
+    "italic": false,
+    "text": "Filler o3 21.",
+    "to": 1628,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 21."
+ },
+ {
+  "input": "Filler o3 22.",
+  "line": 213,
+  "markers": [],
+  "offset": 1630,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1630,
+    "italic": false,
+    "text": "Filler o3 22.",
+    "to": 1643,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o3 22."
+ },
+ {
+  "input": "INT. HEADING AT OFFSET 3 - DAY",
+  "line": 215,
+  "markers": [],
+  "offset": 1645,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1645,
+    "italic": false,
+    "text": "INT. HEADING AT OFFSET 3 - DAY",
+    "to": 1675,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. HEADING AT OFFSET 3 - DAY"
+ },
+ {
+  "input": "One.",
+  "line": 217,
+  "markers": [],
+  "offset": 1677,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1677,
+    "italic": false,
+    "text": "One.",
+    "to": 1681,
+    "underline": false
+   }
+  ],
+  "stripped": "One."
+ },
+ {
+  "input": "Two.",
+  "line": 218,
+  "markers": [],
+  "offset": 1682,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1682,
+    "italic": false,
+    "text": "Two.",
+    "to": 1686,
+    "underline": false
+   }
+  ],
+  "stripped": "Two."
+ },
+ {
+  "input": "ALICE",
+  "line": 220,
+  "markers": [],
+  "offset": 1688,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1688,
+    "italic": false,
+    "text": "ALICE",
+    "to": 1693,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "(quietly)",
+  "line": 221,
+  "markers": [],
+  "offset": 1694,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1694,
+    "italic": false,
+    "text": "(quietly)",
+    "to": 1703,
+    "underline": false
+   }
+  ],
+  "stripped": "(quietly)"
+ },
+ {
+  "input": "Hello there.",
+  "line": 222,
+  "markers": [],
+  "offset": 1704,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1704,
+    "italic": false,
+    "text": "Hello there.",
+    "to": 1716,
+    "underline": false
+   }
+  ],
+  "stripped": "Hello there."
+ },
+ {
+  "input": "BOB (V.O.)",
+  "line": 224,
+  "markers": [],
+  "offset": 1718,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1718,
+    "italic": false,
+    "text": "BOB (V.O.)",
+    "to": 1728,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB (V.O.)"
+ },
+ {
+  "input": "A cue near the bottom.",
+  "line": 225,
+  "markers": [],
+  "offset": 1729,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1729,
+    "italic": false,
+    "text": "A cue near the bottom.",
+    "to": 1751,
+    "underline": false
+   }
+  ],
+  "stripped": "A cue near the bottom."
+ },
+ {
+  "input": "Filler o4 0.",
+  "line": 227,
+  "markers": [],
+  "offset": 1753,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1753,
+    "italic": false,
+    "text": "Filler o4 0.",
+    "to": 1765,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 0."
+ },
+ {
+  "input": "Filler o4 1.",
+  "line": 229,
+  "markers": [],
+  "offset": 1767,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1767,
+    "italic": false,
+    "text": "Filler o4 1.",
+    "to": 1779,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 1."
+ },
+ {
+  "input": "Filler o4 2.",
+  "line": 231,
+  "markers": [],
+  "offset": 1781,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1781,
+    "italic": false,
+    "text": "Filler o4 2.",
+    "to": 1793,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 2."
+ },
+ {
+  "input": "Filler o4 3.",
+  "line": 233,
+  "markers": [],
+  "offset": 1795,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1795,
+    "italic": false,
+    "text": "Filler o4 3.",
+    "to": 1807,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 3."
+ },
+ {
+  "input": "Filler o4 4.",
+  "line": 235,
+  "markers": [],
+  "offset": 1809,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1809,
+    "italic": false,
+    "text": "Filler o4 4.",
+    "to": 1821,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 4."
+ },
+ {
+  "input": "Filler o4 5.",
+  "line": 237,
+  "markers": [],
+  "offset": 1823,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1823,
+    "italic": false,
+    "text": "Filler o4 5.",
+    "to": 1835,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 5."
+ },
+ {
+  "input": "Filler o4 6.",
+  "line": 239,
+  "markers": [],
+  "offset": 1837,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1837,
+    "italic": false,
+    "text": "Filler o4 6.",
+    "to": 1849,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 6."
+ },
+ {
+  "input": "Filler o4 7.",
+  "line": 241,
+  "markers": [],
+  "offset": 1851,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1851,
+    "italic": false,
+    "text": "Filler o4 7.",
+    "to": 1863,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 7."
+ },
+ {
+  "input": "Filler o4 8.",
+  "line": 243,
+  "markers": [],
+  "offset": 1865,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1865,
+    "italic": false,
+    "text": "Filler o4 8.",
+    "to": 1877,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 8."
+ },
+ {
+  "input": "Filler o4 9.",
+  "line": 245,
+  "markers": [],
+  "offset": 1879,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1879,
+    "italic": false,
+    "text": "Filler o4 9.",
+    "to": 1891,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 9."
+ },
+ {
+  "input": "Filler o4 10.",
+  "line": 247,
+  "markers": [],
+  "offset": 1893,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1893,
+    "italic": false,
+    "text": "Filler o4 10.",
+    "to": 1906,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 10."
+ },
+ {
+  "input": "Filler o4 11.",
+  "line": 249,
+  "markers": [],
+  "offset": 1908,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1908,
+    "italic": false,
+    "text": "Filler o4 11.",
+    "to": 1921,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 11."
+ },
+ {
+  "input": "Filler o4 12.",
+  "line": 251,
+  "markers": [],
+  "offset": 1923,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1923,
+    "italic": false,
+    "text": "Filler o4 12.",
+    "to": 1936,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 12."
+ },
+ {
+  "input": "Filler o4 13.",
+  "line": 253,
+  "markers": [],
+  "offset": 1938,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1938,
+    "italic": false,
+    "text": "Filler o4 13.",
+    "to": 1951,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 13."
+ },
+ {
+  "input": "Filler o4 14.",
+  "line": 255,
+  "markers": [],
+  "offset": 1953,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1953,
+    "italic": false,
+    "text": "Filler o4 14.",
+    "to": 1966,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 14."
+ },
+ {
+  "input": "Filler o4 15.",
+  "line": 257,
+  "markers": [],
+  "offset": 1968,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1968,
+    "italic": false,
+    "text": "Filler o4 15.",
+    "to": 1981,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 15."
+ },
+ {
+  "input": "Filler o4 16.",
+  "line": 259,
+  "markers": [],
+  "offset": 1983,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1983,
+    "italic": false,
+    "text": "Filler o4 16.",
+    "to": 1996,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 16."
+ },
+ {
+  "input": "Filler o4 17.",
+  "line": 261,
+  "markers": [],
+  "offset": 1998,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 1998,
+    "italic": false,
+    "text": "Filler o4 17.",
+    "to": 2011,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 17."
+ },
+ {
+  "input": "Filler o4 18.",
+  "line": 263,
+  "markers": [],
+  "offset": 2013,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2013,
+    "italic": false,
+    "text": "Filler o4 18.",
+    "to": 2026,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 18."
+ },
+ {
+  "input": "Filler o4 19.",
+  "line": 265,
+  "markers": [],
+  "offset": 2028,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2028,
+    "italic": false,
+    "text": "Filler o4 19.",
+    "to": 2041,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 19."
+ },
+ {
+  "input": "Filler o4 20.",
+  "line": 267,
+  "markers": [],
+  "offset": 2043,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2043,
+    "italic": false,
+    "text": "Filler o4 20.",
+    "to": 2056,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 20."
+ },
+ {
+  "input": "Filler o4 21.",
+  "line": 269,
+  "markers": [],
+  "offset": 2058,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2058,
+    "italic": false,
+    "text": "Filler o4 21.",
+    "to": 2071,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 21."
+ },
+ {
+  "input": "Filler o4 22.",
+  "line": 271,
+  "markers": [],
+  "offset": 2073,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2073,
+    "italic": false,
+    "text": "Filler o4 22.",
+    "to": 2086,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 22."
+ },
+ {
+  "input": "Filler o4 23.",
+  "line": 273,
+  "markers": [],
+  "offset": 2088,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2088,
+    "italic": false,
+    "text": "Filler o4 23.",
+    "to": 2101,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o4 23."
+ },
+ {
+  "input": "INT. HEADING AT OFFSET 4 - DAY",
+  "line": 275,
+  "markers": [],
+  "offset": 2103,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2103,
+    "italic": false,
+    "text": "INT. HEADING AT OFFSET 4 - DAY",
+    "to": 2133,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. HEADING AT OFFSET 4 - DAY"
+ },
+ {
+  "input": "One.",
+  "line": 277,
+  "markers": [],
+  "offset": 2135,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2135,
+    "italic": false,
+    "text": "One.",
+    "to": 2139,
+    "underline": false
+   }
+  ],
+  "stripped": "One."
+ },
+ {
+  "input": "Two.",
+  "line": 278,
+  "markers": [],
+  "offset": 2140,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2140,
+    "italic": false,
+    "text": "Two.",
+    "to": 2144,
+    "underline": false
+   }
+  ],
+  "stripped": "Two."
+ },
+ {
+  "input": "ALICE",
+  "line": 280,
+  "markers": [],
+  "offset": 2146,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2146,
+    "italic": false,
+    "text": "ALICE",
+    "to": 2151,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "(quietly)",
+  "line": 281,
+  "markers": [],
+  "offset": 2152,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2152,
+    "italic": false,
+    "text": "(quietly)",
+    "to": 2161,
+    "underline": false
+   }
+  ],
+  "stripped": "(quietly)"
+ },
+ {
+  "input": "Hello there.",
+  "line": 282,
+  "markers": [],
+  "offset": 2162,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2162,
+    "italic": false,
+    "text": "Hello there.",
+    "to": 2174,
+    "underline": false
+   }
+  ],
+  "stripped": "Hello there."
+ },
+ {
+  "input": "BOB (V.O.)",
+  "line": 284,
+  "markers": [],
+  "offset": 2176,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2176,
+    "italic": false,
+    "text": "BOB (V.O.)",
+    "to": 2186,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB (V.O.)"
+ },
+ {
+  "input": "A cue near the bottom.",
+  "line": 285,
+  "markers": [],
+  "offset": 2187,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2187,
+    "italic": false,
+    "text": "A cue near the bottom.",
+    "to": 2209,
+    "underline": false
+   }
+  ],
+  "stripped": "A cue near the bottom."
+ },
+ {
+  "input": "Filler o5 0.",
+  "line": 287,
+  "markers": [],
+  "offset": 2211,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2211,
+    "italic": false,
+    "text": "Filler o5 0.",
+    "to": 2223,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 0."
+ },
+ {
+  "input": "Filler o5 1.",
+  "line": 289,
+  "markers": [],
+  "offset": 2225,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2225,
+    "italic": false,
+    "text": "Filler o5 1.",
+    "to": 2237,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 1."
+ },
+ {
+  "input": "Filler o5 2.",
+  "line": 291,
+  "markers": [],
+  "offset": 2239,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2239,
+    "italic": false,
+    "text": "Filler o5 2.",
+    "to": 2251,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 2."
+ },
+ {
+  "input": "Filler o5 3.",
+  "line": 293,
+  "markers": [],
+  "offset": 2253,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2253,
+    "italic": false,
+    "text": "Filler o5 3.",
+    "to": 2265,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 3."
+ },
+ {
+  "input": "Filler o5 4.",
+  "line": 295,
+  "markers": [],
+  "offset": 2267,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2267,
+    "italic": false,
+    "text": "Filler o5 4.",
+    "to": 2279,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 4."
+ },
+ {
+  "input": "Filler o5 5.",
+  "line": 297,
+  "markers": [],
+  "offset": 2281,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2281,
+    "italic": false,
+    "text": "Filler o5 5.",
+    "to": 2293,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 5."
+ },
+ {
+  "input": "Filler o5 6.",
+  "line": 299,
+  "markers": [],
+  "offset": 2295,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2295,
+    "italic": false,
+    "text": "Filler o5 6.",
+    "to": 2307,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 6."
+ },
+ {
+  "input": "Filler o5 7.",
+  "line": 301,
+  "markers": [],
+  "offset": 2309,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2309,
+    "italic": false,
+    "text": "Filler o5 7.",
+    "to": 2321,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 7."
+ },
+ {
+  "input": "Filler o5 8.",
+  "line": 303,
+  "markers": [],
+  "offset": 2323,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2323,
+    "italic": false,
+    "text": "Filler o5 8.",
+    "to": 2335,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 8."
+ },
+ {
+  "input": "Filler o5 9.",
+  "line": 305,
+  "markers": [],
+  "offset": 2337,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2337,
+    "italic": false,
+    "text": "Filler o5 9.",
+    "to": 2349,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 9."
+ },
+ {
+  "input": "Filler o5 10.",
+  "line": 307,
+  "markers": [],
+  "offset": 2351,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2351,
+    "italic": false,
+    "text": "Filler o5 10.",
+    "to": 2364,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 10."
+ },
+ {
+  "input": "Filler o5 11.",
+  "line": 309,
+  "markers": [],
+  "offset": 2366,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2366,
+    "italic": false,
+    "text": "Filler o5 11.",
+    "to": 2379,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 11."
+ },
+ {
+  "input": "Filler o5 12.",
+  "line": 311,
+  "markers": [],
+  "offset": 2381,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2381,
+    "italic": false,
+    "text": "Filler o5 12.",
+    "to": 2394,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 12."
+ },
+ {
+  "input": "Filler o5 13.",
+  "line": 313,
+  "markers": [],
+  "offset": 2396,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2396,
+    "italic": false,
+    "text": "Filler o5 13.",
+    "to": 2409,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 13."
+ },
+ {
+  "input": "Filler o5 14.",
+  "line": 315,
+  "markers": [],
+  "offset": 2411,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2411,
+    "italic": false,
+    "text": "Filler o5 14.",
+    "to": 2424,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 14."
+ },
+ {
+  "input": "Filler o5 15.",
+  "line": 317,
+  "markers": [],
+  "offset": 2426,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2426,
+    "italic": false,
+    "text": "Filler o5 15.",
+    "to": 2439,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 15."
+ },
+ {
+  "input": "Filler o5 16.",
+  "line": 319,
+  "markers": [],
+  "offset": 2441,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2441,
+    "italic": false,
+    "text": "Filler o5 16.",
+    "to": 2454,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 16."
+ },
+ {
+  "input": "Filler o5 17.",
+  "line": 321,
+  "markers": [],
+  "offset": 2456,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2456,
+    "italic": false,
+    "text": "Filler o5 17.",
+    "to": 2469,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 17."
+ },
+ {
+  "input": "Filler o5 18.",
+  "line": 323,
+  "markers": [],
+  "offset": 2471,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2471,
+    "italic": false,
+    "text": "Filler o5 18.",
+    "to": 2484,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 18."
+ },
+ {
+  "input": "Filler o5 19.",
+  "line": 325,
+  "markers": [],
+  "offset": 2486,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2486,
+    "italic": false,
+    "text": "Filler o5 19.",
+    "to": 2499,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 19."
+ },
+ {
+  "input": "Filler o5 20.",
+  "line": 327,
+  "markers": [],
+  "offset": 2501,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2501,
+    "italic": false,
+    "text": "Filler o5 20.",
+    "to": 2514,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 20."
+ },
+ {
+  "input": "Filler o5 21.",
+  "line": 329,
+  "markers": [],
+  "offset": 2516,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2516,
+    "italic": false,
+    "text": "Filler o5 21.",
+    "to": 2529,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 21."
+ },
+ {
+  "input": "Filler o5 22.",
+  "line": 331,
+  "markers": [],
+  "offset": 2531,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2531,
+    "italic": false,
+    "text": "Filler o5 22.",
+    "to": 2544,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 22."
+ },
+ {
+  "input": "Filler o5 23.",
+  "line": 333,
+  "markers": [],
+  "offset": 2546,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2546,
+    "italic": false,
+    "text": "Filler o5 23.",
+    "to": 2559,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 23."
+ },
+ {
+  "input": "Filler o5 24.",
+  "line": 335,
+  "markers": [],
+  "offset": 2561,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2561,
+    "italic": false,
+    "text": "Filler o5 24.",
+    "to": 2574,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o5 24."
+ },
+ {
+  "input": "INT. HEADING AT OFFSET 5 - DAY",
+  "line": 337,
+  "markers": [],
+  "offset": 2576,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2576,
+    "italic": false,
+    "text": "INT. HEADING AT OFFSET 5 - DAY",
+    "to": 2606,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. HEADING AT OFFSET 5 - DAY"
+ },
+ {
+  "input": "One.",
+  "line": 339,
+  "markers": [],
+  "offset": 2608,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2608,
+    "italic": false,
+    "text": "One.",
+    "to": 2612,
+    "underline": false
+   }
+  ],
+  "stripped": "One."
+ },
+ {
+  "input": "Two.",
+  "line": 340,
+  "markers": [],
+  "offset": 2613,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2613,
+    "italic": false,
+    "text": "Two.",
+    "to": 2617,
+    "underline": false
+   }
+  ],
+  "stripped": "Two."
+ },
+ {
+  "input": "ALICE",
+  "line": 342,
+  "markers": [],
+  "offset": 2619,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2619,
+    "italic": false,
+    "text": "ALICE",
+    "to": 2624,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "(quietly)",
+  "line": 343,
+  "markers": [],
+  "offset": 2625,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2625,
+    "italic": false,
+    "text": "(quietly)",
+    "to": 2634,
+    "underline": false
+   }
+  ],
+  "stripped": "(quietly)"
+ },
+ {
+  "input": "Hello there.",
+  "line": 344,
+  "markers": [],
+  "offset": 2635,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2635,
+    "italic": false,
+    "text": "Hello there.",
+    "to": 2647,
+    "underline": false
+   }
+  ],
+  "stripped": "Hello there."
+ },
+ {
+  "input": "BOB (V.O.)",
+  "line": 346,
+  "markers": [],
+  "offset": 2649,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2649,
+    "italic": false,
+    "text": "BOB (V.O.)",
+    "to": 2659,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB (V.O.)"
+ },
+ {
+  "input": "A cue near the bottom.",
+  "line": 347,
+  "markers": [],
+  "offset": 2660,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2660,
+    "italic": false,
+    "text": "A cue near the bottom.",
+    "to": 2682,
+    "underline": false
+   }
+  ],
+  "stripped": "A cue near the bottom."
+ },
+ {
+  "input": "Filler o6 0.",
+  "line": 349,
+  "markers": [],
+  "offset": 2684,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2684,
+    "italic": false,
+    "text": "Filler o6 0.",
+    "to": 2696,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 0."
+ },
+ {
+  "input": "Filler o6 1.",
+  "line": 351,
+  "markers": [],
+  "offset": 2698,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2698,
+    "italic": false,
+    "text": "Filler o6 1.",
+    "to": 2710,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 1."
+ },
+ {
+  "input": "Filler o6 2.",
+  "line": 353,
+  "markers": [],
+  "offset": 2712,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2712,
+    "italic": false,
+    "text": "Filler o6 2.",
+    "to": 2724,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 2."
+ },
+ {
+  "input": "Filler o6 3.",
+  "line": 355,
+  "markers": [],
+  "offset": 2726,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2726,
+    "italic": false,
+    "text": "Filler o6 3.",
+    "to": 2738,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 3."
+ },
+ {
+  "input": "Filler o6 4.",
+  "line": 357,
+  "markers": [],
+  "offset": 2740,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2740,
+    "italic": false,
+    "text": "Filler o6 4.",
+    "to": 2752,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 4."
+ },
+ {
+  "input": "Filler o6 5.",
+  "line": 359,
+  "markers": [],
+  "offset": 2754,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2754,
+    "italic": false,
+    "text": "Filler o6 5.",
+    "to": 2766,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 5."
+ },
+ {
+  "input": "Filler o6 6.",
+  "line": 361,
+  "markers": [],
+  "offset": 2768,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2768,
+    "italic": false,
+    "text": "Filler o6 6.",
+    "to": 2780,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 6."
+ },
+ {
+  "input": "Filler o6 7.",
+  "line": 363,
+  "markers": [],
+  "offset": 2782,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2782,
+    "italic": false,
+    "text": "Filler o6 7.",
+    "to": 2794,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 7."
+ },
+ {
+  "input": "Filler o6 8.",
+  "line": 365,
+  "markers": [],
+  "offset": 2796,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2796,
+    "italic": false,
+    "text": "Filler o6 8.",
+    "to": 2808,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 8."
+ },
+ {
+  "input": "Filler o6 9.",
+  "line": 367,
+  "markers": [],
+  "offset": 2810,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2810,
+    "italic": false,
+    "text": "Filler o6 9.",
+    "to": 2822,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 9."
+ },
+ {
+  "input": "Filler o6 10.",
+  "line": 369,
+  "markers": [],
+  "offset": 2824,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2824,
+    "italic": false,
+    "text": "Filler o6 10.",
+    "to": 2837,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 10."
+ },
+ {
+  "input": "Filler o6 11.",
+  "line": 371,
+  "markers": [],
+  "offset": 2839,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2839,
+    "italic": false,
+    "text": "Filler o6 11.",
+    "to": 2852,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 11."
+ },
+ {
+  "input": "Filler o6 12.",
+  "line": 373,
+  "markers": [],
+  "offset": 2854,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2854,
+    "italic": false,
+    "text": "Filler o6 12.",
+    "to": 2867,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 12."
+ },
+ {
+  "input": "Filler o6 13.",
+  "line": 375,
+  "markers": [],
+  "offset": 2869,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2869,
+    "italic": false,
+    "text": "Filler o6 13.",
+    "to": 2882,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 13."
+ },
+ {
+  "input": "Filler o6 14.",
+  "line": 377,
+  "markers": [],
+  "offset": 2884,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2884,
+    "italic": false,
+    "text": "Filler o6 14.",
+    "to": 2897,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 14."
+ },
+ {
+  "input": "Filler o6 15.",
+  "line": 379,
+  "markers": [],
+  "offset": 2899,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2899,
+    "italic": false,
+    "text": "Filler o6 15.",
+    "to": 2912,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 15."
+ },
+ {
+  "input": "Filler o6 16.",
+  "line": 381,
+  "markers": [],
+  "offset": 2914,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2914,
+    "italic": false,
+    "text": "Filler o6 16.",
+    "to": 2927,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 16."
+ },
+ {
+  "input": "Filler o6 17.",
+  "line": 383,
+  "markers": [],
+  "offset": 2929,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2929,
+    "italic": false,
+    "text": "Filler o6 17.",
+    "to": 2942,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 17."
+ },
+ {
+  "input": "Filler o6 18.",
+  "line": 385,
+  "markers": [],
+  "offset": 2944,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2944,
+    "italic": false,
+    "text": "Filler o6 18.",
+    "to": 2957,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 18."
+ },
+ {
+  "input": "Filler o6 19.",
+  "line": 387,
+  "markers": [],
+  "offset": 2959,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2959,
+    "italic": false,
+    "text": "Filler o6 19.",
+    "to": 2972,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 19."
+ },
+ {
+  "input": "Filler o6 20.",
+  "line": 389,
+  "markers": [],
+  "offset": 2974,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2974,
+    "italic": false,
+    "text": "Filler o6 20.",
+    "to": 2987,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 20."
+ },
+ {
+  "input": "Filler o6 21.",
+  "line": 391,
+  "markers": [],
+  "offset": 2989,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 2989,
+    "italic": false,
+    "text": "Filler o6 21.",
+    "to": 3002,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 21."
+ },
+ {
+  "input": "Filler o6 22.",
+  "line": 393,
+  "markers": [],
+  "offset": 3004,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3004,
+    "italic": false,
+    "text": "Filler o6 22.",
+    "to": 3017,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 22."
+ },
+ {
+  "input": "Filler o6 23.",
+  "line": 395,
+  "markers": [],
+  "offset": 3019,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3019,
+    "italic": false,
+    "text": "Filler o6 23.",
+    "to": 3032,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 23."
+ },
+ {
+  "input": "Filler o6 24.",
+  "line": 397,
+  "markers": [],
+  "offset": 3034,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3034,
+    "italic": false,
+    "text": "Filler o6 24.",
+    "to": 3047,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 24."
+ },
+ {
+  "input": "Filler o6 25.",
+  "line": 399,
+  "markers": [],
+  "offset": 3049,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3049,
+    "italic": false,
+    "text": "Filler o6 25.",
+    "to": 3062,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o6 25."
+ },
+ {
+  "input": "INT. HEADING AT OFFSET 6 - DAY",
+  "line": 401,
+  "markers": [],
+  "offset": 3064,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3064,
+    "italic": false,
+    "text": "INT. HEADING AT OFFSET 6 - DAY",
+    "to": 3094,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. HEADING AT OFFSET 6 - DAY"
+ },
+ {
+  "input": "One.",
+  "line": 403,
+  "markers": [],
+  "offset": 3096,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3096,
+    "italic": false,
+    "text": "One.",
+    "to": 3100,
+    "underline": false
+   }
+  ],
+  "stripped": "One."
+ },
+ {
+  "input": "Two.",
+  "line": 404,
+  "markers": [],
+  "offset": 3101,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3101,
+    "italic": false,
+    "text": "Two.",
+    "to": 3105,
+    "underline": false
+   }
+  ],
+  "stripped": "Two."
+ },
+ {
+  "input": "ALICE",
+  "line": 406,
+  "markers": [],
+  "offset": 3107,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3107,
+    "italic": false,
+    "text": "ALICE",
+    "to": 3112,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "(quietly)",
+  "line": 407,
+  "markers": [],
+  "offset": 3113,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3113,
+    "italic": false,
+    "text": "(quietly)",
+    "to": 3122,
+    "underline": false
+   }
+  ],
+  "stripped": "(quietly)"
+ },
+ {
+  "input": "Hello there.",
+  "line": 408,
+  "markers": [],
+  "offset": 3123,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3123,
+    "italic": false,
+    "text": "Hello there.",
+    "to": 3135,
+    "underline": false
+   }
+  ],
+  "stripped": "Hello there."
+ },
+ {
+  "input": "BOB (V.O.)",
+  "line": 410,
+  "markers": [],
+  "offset": 3137,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3137,
+    "italic": false,
+    "text": "BOB (V.O.)",
+    "to": 3147,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB (V.O.)"
+ },
+ {
+  "input": "A cue near the bottom.",
+  "line": 411,
+  "markers": [],
+  "offset": 3148,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3148,
+    "italic": false,
+    "text": "A cue near the bottom.",
+    "to": 3170,
+    "underline": false
+   }
+  ],
+  "stripped": "A cue near the bottom."
+ },
+ {
+  "input": "Filler o7 0.",
+  "line": 413,
+  "markers": [],
+  "offset": 3172,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3172,
+    "italic": false,
+    "text": "Filler o7 0.",
+    "to": 3184,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 0."
+ },
+ {
+  "input": "Filler o7 1.",
+  "line": 415,
+  "markers": [],
+  "offset": 3186,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3186,
+    "italic": false,
+    "text": "Filler o7 1.",
+    "to": 3198,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 1."
+ },
+ {
+  "input": "Filler o7 2.",
+  "line": 417,
+  "markers": [],
+  "offset": 3200,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3200,
+    "italic": false,
+    "text": "Filler o7 2.",
+    "to": 3212,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 2."
+ },
+ {
+  "input": "Filler o7 3.",
+  "line": 419,
+  "markers": [],
+  "offset": 3214,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3214,
+    "italic": false,
+    "text": "Filler o7 3.",
+    "to": 3226,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 3."
+ },
+ {
+  "input": "Filler o7 4.",
+  "line": 421,
+  "markers": [],
+  "offset": 3228,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3228,
+    "italic": false,
+    "text": "Filler o7 4.",
+    "to": 3240,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 4."
+ },
+ {
+  "input": "Filler o7 5.",
+  "line": 423,
+  "markers": [],
+  "offset": 3242,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3242,
+    "italic": false,
+    "text": "Filler o7 5.",
+    "to": 3254,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 5."
+ },
+ {
+  "input": "Filler o7 6.",
+  "line": 425,
+  "markers": [],
+  "offset": 3256,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3256,
+    "italic": false,
+    "text": "Filler o7 6.",
+    "to": 3268,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 6."
+ },
+ {
+  "input": "Filler o7 7.",
+  "line": 427,
+  "markers": [],
+  "offset": 3270,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3270,
+    "italic": false,
+    "text": "Filler o7 7.",
+    "to": 3282,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 7."
+ },
+ {
+  "input": "Filler o7 8.",
+  "line": 429,
+  "markers": [],
+  "offset": 3284,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3284,
+    "italic": false,
+    "text": "Filler o7 8.",
+    "to": 3296,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 8."
+ },
+ {
+  "input": "Filler o7 9.",
+  "line": 431,
+  "markers": [],
+  "offset": 3298,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3298,
+    "italic": false,
+    "text": "Filler o7 9.",
+    "to": 3310,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 9."
+ },
+ {
+  "input": "Filler o7 10.",
+  "line": 433,
+  "markers": [],
+  "offset": 3312,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3312,
+    "italic": false,
+    "text": "Filler o7 10.",
+    "to": 3325,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 10."
+ },
+ {
+  "input": "Filler o7 11.",
+  "line": 435,
+  "markers": [],
+  "offset": 3327,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3327,
+    "italic": false,
+    "text": "Filler o7 11.",
+    "to": 3340,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 11."
+ },
+ {
+  "input": "Filler o7 12.",
+  "line": 437,
+  "markers": [],
+  "offset": 3342,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3342,
+    "italic": false,
+    "text": "Filler o7 12.",
+    "to": 3355,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 12."
+ },
+ {
+  "input": "Filler o7 13.",
+  "line": 439,
+  "markers": [],
+  "offset": 3357,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3357,
+    "italic": false,
+    "text": "Filler o7 13.",
+    "to": 3370,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 13."
+ },
+ {
+  "input": "Filler o7 14.",
+  "line": 441,
+  "markers": [],
+  "offset": 3372,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3372,
+    "italic": false,
+    "text": "Filler o7 14.",
+    "to": 3385,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 14."
+ },
+ {
+  "input": "Filler o7 15.",
+  "line": 443,
+  "markers": [],
+  "offset": 3387,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3387,
+    "italic": false,
+    "text": "Filler o7 15.",
+    "to": 3400,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 15."
+ },
+ {
+  "input": "Filler o7 16.",
+  "line": 445,
+  "markers": [],
+  "offset": 3402,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3402,
+    "italic": false,
+    "text": "Filler o7 16.",
+    "to": 3415,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 16."
+ },
+ {
+  "input": "Filler o7 17.",
+  "line": 447,
+  "markers": [],
+  "offset": 3417,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3417,
+    "italic": false,
+    "text": "Filler o7 17.",
+    "to": 3430,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 17."
+ },
+ {
+  "input": "Filler o7 18.",
+  "line": 449,
+  "markers": [],
+  "offset": 3432,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3432,
+    "italic": false,
+    "text": "Filler o7 18.",
+    "to": 3445,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 18."
+ },
+ {
+  "input": "Filler o7 19.",
+  "line": 451,
+  "markers": [],
+  "offset": 3447,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3447,
+    "italic": false,
+    "text": "Filler o7 19.",
+    "to": 3460,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 19."
+ },
+ {
+  "input": "Filler o7 20.",
+  "line": 453,
+  "markers": [],
+  "offset": 3462,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3462,
+    "italic": false,
+    "text": "Filler o7 20.",
+    "to": 3475,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 20."
+ },
+ {
+  "input": "Filler o7 21.",
+  "line": 455,
+  "markers": [],
+  "offset": 3477,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3477,
+    "italic": false,
+    "text": "Filler o7 21.",
+    "to": 3490,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 21."
+ },
+ {
+  "input": "Filler o7 22.",
+  "line": 457,
+  "markers": [],
+  "offset": 3492,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3492,
+    "italic": false,
+    "text": "Filler o7 22.",
+    "to": 3505,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 22."
+ },
+ {
+  "input": "Filler o7 23.",
+  "line": 459,
+  "markers": [],
+  "offset": 3507,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3507,
+    "italic": false,
+    "text": "Filler o7 23.",
+    "to": 3520,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 23."
+ },
+ {
+  "input": "Filler o7 24.",
+  "line": 461,
+  "markers": [],
+  "offset": 3522,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3522,
+    "italic": false,
+    "text": "Filler o7 24.",
+    "to": 3535,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 24."
+ },
+ {
+  "input": "Filler o7 25.",
+  "line": 463,
+  "markers": [],
+  "offset": 3537,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3537,
+    "italic": false,
+    "text": "Filler o7 25.",
+    "to": 3550,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 25."
+ },
+ {
+  "input": "Filler o7 26.",
+  "line": 465,
+  "markers": [],
+  "offset": 3552,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3552,
+    "italic": false,
+    "text": "Filler o7 26.",
+    "to": 3565,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o7 26."
+ },
+ {
+  "input": "INT. HEADING AT OFFSET 7 - DAY",
+  "line": 467,
+  "markers": [],
+  "offset": 3567,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3567,
+    "italic": false,
+    "text": "INT. HEADING AT OFFSET 7 - DAY",
+    "to": 3597,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. HEADING AT OFFSET 7 - DAY"
+ },
+ {
+  "input": "One.",
+  "line": 469,
+  "markers": [],
+  "offset": 3599,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3599,
+    "italic": false,
+    "text": "One.",
+    "to": 3603,
+    "underline": false
+   }
+  ],
+  "stripped": "One."
+ },
+ {
+  "input": "Two.",
+  "line": 470,
+  "markers": [],
+  "offset": 3604,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3604,
+    "italic": false,
+    "text": "Two.",
+    "to": 3608,
+    "underline": false
+   }
+  ],
+  "stripped": "Two."
+ },
+ {
+  "input": "ALICE",
+  "line": 472,
+  "markers": [],
+  "offset": 3610,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3610,
+    "italic": false,
+    "text": "ALICE",
+    "to": 3615,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "(quietly)",
+  "line": 473,
+  "markers": [],
+  "offset": 3616,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3616,
+    "italic": false,
+    "text": "(quietly)",
+    "to": 3625,
+    "underline": false
+   }
+  ],
+  "stripped": "(quietly)"
+ },
+ {
+  "input": "Hello there.",
+  "line": 474,
+  "markers": [],
+  "offset": 3626,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3626,
+    "italic": false,
+    "text": "Hello there.",
+    "to": 3638,
+    "underline": false
+   }
+  ],
+  "stripped": "Hello there."
+ },
+ {
+  "input": "BOB (V.O.)",
+  "line": 476,
+  "markers": [],
+  "offset": 3640,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3640,
+    "italic": false,
+    "text": "BOB (V.O.)",
+    "to": 3650,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB (V.O.)"
+ },
+ {
+  "input": "A cue near the bottom.",
+  "line": 477,
+  "markers": [],
+  "offset": 3651,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3651,
+    "italic": false,
+    "text": "A cue near the bottom.",
+    "to": 3673,
+    "underline": false
+   }
+  ],
+  "stripped": "A cue near the bottom."
+ },
+ {
+  "input": "Filler o8 0.",
+  "line": 479,
+  "markers": [],
+  "offset": 3675,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3675,
+    "italic": false,
+    "text": "Filler o8 0.",
+    "to": 3687,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 0."
+ },
+ {
+  "input": "Filler o8 1.",
+  "line": 481,
+  "markers": [],
+  "offset": 3689,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3689,
+    "italic": false,
+    "text": "Filler o8 1.",
+    "to": 3701,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 1."
+ },
+ {
+  "input": "Filler o8 2.",
+  "line": 483,
+  "markers": [],
+  "offset": 3703,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3703,
+    "italic": false,
+    "text": "Filler o8 2.",
+    "to": 3715,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 2."
+ },
+ {
+  "input": "Filler o8 3.",
+  "line": 485,
+  "markers": [],
+  "offset": 3717,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3717,
+    "italic": false,
+    "text": "Filler o8 3.",
+    "to": 3729,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 3."
+ },
+ {
+  "input": "Filler o8 4.",
+  "line": 487,
+  "markers": [],
+  "offset": 3731,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3731,
+    "italic": false,
+    "text": "Filler o8 4.",
+    "to": 3743,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 4."
+ },
+ {
+  "input": "Filler o8 5.",
+  "line": 489,
+  "markers": [],
+  "offset": 3745,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3745,
+    "italic": false,
+    "text": "Filler o8 5.",
+    "to": 3757,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 5."
+ },
+ {
+  "input": "Filler o8 6.",
+  "line": 491,
+  "markers": [],
+  "offset": 3759,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3759,
+    "italic": false,
+    "text": "Filler o8 6.",
+    "to": 3771,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 6."
+ },
+ {
+  "input": "Filler o8 7.",
+  "line": 493,
+  "markers": [],
+  "offset": 3773,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3773,
+    "italic": false,
+    "text": "Filler o8 7.",
+    "to": 3785,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 7."
+ },
+ {
+  "input": "Filler o8 8.",
+  "line": 495,
+  "markers": [],
+  "offset": 3787,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3787,
+    "italic": false,
+    "text": "Filler o8 8.",
+    "to": 3799,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 8."
+ },
+ {
+  "input": "Filler o8 9.",
+  "line": 497,
+  "markers": [],
+  "offset": 3801,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3801,
+    "italic": false,
+    "text": "Filler o8 9.",
+    "to": 3813,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 9."
+ },
+ {
+  "input": "Filler o8 10.",
+  "line": 499,
+  "markers": [],
+  "offset": 3815,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3815,
+    "italic": false,
+    "text": "Filler o8 10.",
+    "to": 3828,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 10."
+ },
+ {
+  "input": "Filler o8 11.",
+  "line": 501,
+  "markers": [],
+  "offset": 3830,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3830,
+    "italic": false,
+    "text": "Filler o8 11.",
+    "to": 3843,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 11."
+ },
+ {
+  "input": "Filler o8 12.",
+  "line": 503,
+  "markers": [],
+  "offset": 3845,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3845,
+    "italic": false,
+    "text": "Filler o8 12.",
+    "to": 3858,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 12."
+ },
+ {
+  "input": "Filler o8 13.",
+  "line": 505,
+  "markers": [],
+  "offset": 3860,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3860,
+    "italic": false,
+    "text": "Filler o8 13.",
+    "to": 3873,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 13."
+ },
+ {
+  "input": "Filler o8 14.",
+  "line": 507,
+  "markers": [],
+  "offset": 3875,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3875,
+    "italic": false,
+    "text": "Filler o8 14.",
+    "to": 3888,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 14."
+ },
+ {
+  "input": "Filler o8 15.",
+  "line": 509,
+  "markers": [],
+  "offset": 3890,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3890,
+    "italic": false,
+    "text": "Filler o8 15.",
+    "to": 3903,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 15."
+ },
+ {
+  "input": "Filler o8 16.",
+  "line": 511,
+  "markers": [],
+  "offset": 3905,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3905,
+    "italic": false,
+    "text": "Filler o8 16.",
+    "to": 3918,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 16."
+ },
+ {
+  "input": "Filler o8 17.",
+  "line": 513,
+  "markers": [],
+  "offset": 3920,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3920,
+    "italic": false,
+    "text": "Filler o8 17.",
+    "to": 3933,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 17."
+ },
+ {
+  "input": "Filler o8 18.",
+  "line": 515,
+  "markers": [],
+  "offset": 3935,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3935,
+    "italic": false,
+    "text": "Filler o8 18.",
+    "to": 3948,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 18."
+ },
+ {
+  "input": "Filler o8 19.",
+  "line": 517,
+  "markers": [],
+  "offset": 3950,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3950,
+    "italic": false,
+    "text": "Filler o8 19.",
+    "to": 3963,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 19."
+ },
+ {
+  "input": "Filler o8 20.",
+  "line": 519,
+  "markers": [],
+  "offset": 3965,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3965,
+    "italic": false,
+    "text": "Filler o8 20.",
+    "to": 3978,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 20."
+ },
+ {
+  "input": "Filler o8 21.",
+  "line": 521,
+  "markers": [],
+  "offset": 3980,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3980,
+    "italic": false,
+    "text": "Filler o8 21.",
+    "to": 3993,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 21."
+ },
+ {
+  "input": "Filler o8 22.",
+  "line": 523,
+  "markers": [],
+  "offset": 3995,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 3995,
+    "italic": false,
+    "text": "Filler o8 22.",
+    "to": 4008,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 22."
+ },
+ {
+  "input": "Filler o8 23.",
+  "line": 525,
+  "markers": [],
+  "offset": 4010,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4010,
+    "italic": false,
+    "text": "Filler o8 23.",
+    "to": 4023,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 23."
+ },
+ {
+  "input": "Filler o8 24.",
+  "line": 527,
+  "markers": [],
+  "offset": 4025,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4025,
+    "italic": false,
+    "text": "Filler o8 24.",
+    "to": 4038,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 24."
+ },
+ {
+  "input": "Filler o8 25.",
+  "line": 529,
+  "markers": [],
+  "offset": 4040,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4040,
+    "italic": false,
+    "text": "Filler o8 25.",
+    "to": 4053,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 25."
+ },
+ {
+  "input": "Filler o8 26.",
+  "line": 531,
+  "markers": [],
+  "offset": 4055,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4055,
+    "italic": false,
+    "text": "Filler o8 26.",
+    "to": 4068,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 26."
+ },
+ {
+  "input": "Filler o8 27.",
+  "line": 533,
+  "markers": [],
+  "offset": 4070,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4070,
+    "italic": false,
+    "text": "Filler o8 27.",
+    "to": 4083,
+    "underline": false
+   }
+  ],
+  "stripped": "Filler o8 27."
+ },
+ {
+  "input": "INT. HEADING AT OFFSET 8 - DAY",
+  "line": 535,
+  "markers": [],
+  "offset": 4085,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4085,
+    "italic": false,
+    "text": "INT. HEADING AT OFFSET 8 - DAY",
+    "to": 4115,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. HEADING AT OFFSET 8 - DAY"
+ },
+ {
+  "input": "One.",
+  "line": 537,
+  "markers": [],
+  "offset": 4117,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4117,
+    "italic": false,
+    "text": "One.",
+    "to": 4121,
+    "underline": false
+   }
+  ],
+  "stripped": "One."
+ },
+ {
+  "input": "Two.",
+  "line": 538,
+  "markers": [],
+  "offset": 4122,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4122,
+    "italic": false,
+    "text": "Two.",
+    "to": 4126,
+    "underline": false
+   }
+  ],
+  "stripped": "Two."
+ },
+ {
+  "input": "ALICE",
+  "line": 540,
+  "markers": [],
+  "offset": 4128,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4128,
+    "italic": false,
+    "text": "ALICE",
+    "to": 4133,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "(quietly)",
+  "line": 541,
+  "markers": [],
+  "offset": 4134,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4134,
+    "italic": false,
+    "text": "(quietly)",
+    "to": 4143,
+    "underline": false
+   }
+  ],
+  "stripped": "(quietly)"
+ },
+ {
+  "input": "Hello there.",
+  "line": 542,
+  "markers": [],
+  "offset": 4144,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4144,
+    "italic": false,
+    "text": "Hello there.",
+    "to": 4156,
+    "underline": false
+   }
+  ],
+  "stripped": "Hello there."
+ },
+ {
+  "input": "BOB (V.O.)",
+  "line": 544,
+  "markers": [],
+  "offset": 4158,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4158,
+    "italic": false,
+    "text": "BOB (V.O.)",
+    "to": 4168,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB (V.O.)"
+ },
+ {
+  "input": "A cue near the bottom.",
+  "line": 545,
+  "markers": [],
+  "offset": 4169,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4169,
+    "italic": false,
+    "text": "A cue near the bottom.",
+    "to": 4191,
+    "underline": false
+   }
+  ],
+  "stripped": "A cue near the bottom."
+ },
+ {
+  "input": "EXT. THE LONG SPEECH - NIGHT",
+  "line": 547,
+  "markers": [],
+  "offset": 4193,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4193,
+    "italic": false,
+    "text": "EXT. THE LONG SPEECH - NIGHT",
+    "to": 4221,
+    "underline": false
+   }
+  ],
+  "stripped": "EXT. THE LONG SPEECH - NIGHT"
+ },
+ {
+  "input": "ALICE",
+  "line": 549,
+  "markers": [],
+  "offset": 4223,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4223,
+    "italic": false,
+    "text": "ALICE",
+    "to": 4228,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "spoken line 0 of a very long speech",
+  "line": 550,
+  "markers": [],
+  "offset": 4229,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4229,
+    "italic": false,
+    "text": "spoken line 0 of a very long speech",
+    "to": 4264,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 0 of a very long speech"
+ },
+ {
+  "input": "spoken line 1 of a very long speech",
+  "line": 551,
+  "markers": [],
+  "offset": 4265,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4265,
+    "italic": false,
+    "text": "spoken line 1 of a very long speech",
+    "to": 4300,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 1 of a very long speech"
+ },
+ {
+  "input": "spoken line 2 of a very long speech",
+  "line": 552,
+  "markers": [],
+  "offset": 4301,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4301,
+    "italic": false,
+    "text": "spoken line 2 of a very long speech",
+    "to": 4336,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 2 of a very long speech"
+ },
+ {
+  "input": "spoken line 3 of a very long speech",
+  "line": 553,
+  "markers": [],
+  "offset": 4337,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4337,
+    "italic": false,
+    "text": "spoken line 3 of a very long speech",
+    "to": 4372,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 3 of a very long speech"
+ },
+ {
+  "input": "spoken line 4 of a very long speech",
+  "line": 554,
+  "markers": [],
+  "offset": 4373,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4373,
+    "italic": false,
+    "text": "spoken line 4 of a very long speech",
+    "to": 4408,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 4 of a very long speech"
+ },
+ {
+  "input": "spoken line 5 of a very long speech",
+  "line": 555,
+  "markers": [],
+  "offset": 4409,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4409,
+    "italic": false,
+    "text": "spoken line 5 of a very long speech",
+    "to": 4444,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 5 of a very long speech"
+ },
+ {
+  "input": "spoken line 6 of a very long speech",
+  "line": 556,
+  "markers": [],
+  "offset": 4445,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4445,
+    "italic": false,
+    "text": "spoken line 6 of a very long speech",
+    "to": 4480,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 6 of a very long speech"
+ },
+ {
+  "input": "spoken line 7 of a very long speech",
+  "line": 557,
+  "markers": [],
+  "offset": 4481,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4481,
+    "italic": false,
+    "text": "spoken line 7 of a very long speech",
+    "to": 4516,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 7 of a very long speech"
+ },
+ {
+  "input": "spoken line 8 of a very long speech",
+  "line": 558,
+  "markers": [],
+  "offset": 4517,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4517,
+    "italic": false,
+    "text": "spoken line 8 of a very long speech",
+    "to": 4552,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 8 of a very long speech"
+ },
+ {
+  "input": "spoken line 9 of a very long speech",
+  "line": 559,
+  "markers": [],
+  "offset": 4553,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4553,
+    "italic": false,
+    "text": "spoken line 9 of a very long speech",
+    "to": 4588,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 9 of a very long speech"
+ },
+ {
+  "input": "spoken line 10 of a very long speech",
+  "line": 560,
+  "markers": [],
+  "offset": 4589,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4589,
+    "italic": false,
+    "text": "spoken line 10 of a very long speech",
+    "to": 4625,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 10 of a very long speech"
+ },
+ {
+  "input": "spoken line 11 of a very long speech",
+  "line": 561,
+  "markers": [],
+  "offset": 4626,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4626,
+    "italic": false,
+    "text": "spoken line 11 of a very long speech",
+    "to": 4662,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 11 of a very long speech"
+ },
+ {
+  "input": "spoken line 12 of a very long speech",
+  "line": 562,
+  "markers": [],
+  "offset": 4663,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4663,
+    "italic": false,
+    "text": "spoken line 12 of a very long speech",
+    "to": 4699,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 12 of a very long speech"
+ },
+ {
+  "input": "spoken line 13 of a very long speech",
+  "line": 563,
+  "markers": [],
+  "offset": 4700,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4700,
+    "italic": false,
+    "text": "spoken line 13 of a very long speech",
+    "to": 4736,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 13 of a very long speech"
+ },
+ {
+  "input": "spoken line 14 of a very long speech",
+  "line": 564,
+  "markers": [],
+  "offset": 4737,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4737,
+    "italic": false,
+    "text": "spoken line 14 of a very long speech",
+    "to": 4773,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 14 of a very long speech"
+ },
+ {
+  "input": "spoken line 15 of a very long speech",
+  "line": 565,
+  "markers": [],
+  "offset": 4774,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4774,
+    "italic": false,
+    "text": "spoken line 15 of a very long speech",
+    "to": 4810,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 15 of a very long speech"
+ },
+ {
+  "input": "spoken line 16 of a very long speech",
+  "line": 566,
+  "markers": [],
+  "offset": 4811,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4811,
+    "italic": false,
+    "text": "spoken line 16 of a very long speech",
+    "to": 4847,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 16 of a very long speech"
+ },
+ {
+  "input": "spoken line 17 of a very long speech",
+  "line": 567,
+  "markers": [],
+  "offset": 4848,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4848,
+    "italic": false,
+    "text": "spoken line 17 of a very long speech",
+    "to": 4884,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 17 of a very long speech"
+ },
+ {
+  "input": "spoken line 18 of a very long speech",
+  "line": 568,
+  "markers": [],
+  "offset": 4885,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4885,
+    "italic": false,
+    "text": "spoken line 18 of a very long speech",
+    "to": 4921,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 18 of a very long speech"
+ },
+ {
+  "input": "spoken line 19 of a very long speech",
+  "line": 569,
+  "markers": [],
+  "offset": 4922,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4922,
+    "italic": false,
+    "text": "spoken line 19 of a very long speech",
+    "to": 4958,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 19 of a very long speech"
+ },
+ {
+  "input": "spoken line 20 of a very long speech",
+  "line": 570,
+  "markers": [],
+  "offset": 4959,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4959,
+    "italic": false,
+    "text": "spoken line 20 of a very long speech",
+    "to": 4995,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 20 of a very long speech"
+ },
+ {
+  "input": "spoken line 21 of a very long speech",
+  "line": 571,
+  "markers": [],
+  "offset": 4996,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 4996,
+    "italic": false,
+    "text": "spoken line 21 of a very long speech",
+    "to": 5032,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 21 of a very long speech"
+ },
+ {
+  "input": "spoken line 22 of a very long speech",
+  "line": 572,
+  "markers": [],
+  "offset": 5033,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5033,
+    "italic": false,
+    "text": "spoken line 22 of a very long speech",
+    "to": 5069,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 22 of a very long speech"
+ },
+ {
+  "input": "spoken line 23 of a very long speech",
+  "line": 573,
+  "markers": [],
+  "offset": 5070,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5070,
+    "italic": false,
+    "text": "spoken line 23 of a very long speech",
+    "to": 5106,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 23 of a very long speech"
+ },
+ {
+  "input": "spoken line 24 of a very long speech",
+  "line": 574,
+  "markers": [],
+  "offset": 5107,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5107,
+    "italic": false,
+    "text": "spoken line 24 of a very long speech",
+    "to": 5143,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 24 of a very long speech"
+ },
+ {
+  "input": "spoken line 25 of a very long speech",
+  "line": 575,
+  "markers": [],
+  "offset": 5144,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5144,
+    "italic": false,
+    "text": "spoken line 25 of a very long speech",
+    "to": 5180,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 25 of a very long speech"
+ },
+ {
+  "input": "spoken line 26 of a very long speech",
+  "line": 576,
+  "markers": [],
+  "offset": 5181,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5181,
+    "italic": false,
+    "text": "spoken line 26 of a very long speech",
+    "to": 5217,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 26 of a very long speech"
+ },
+ {
+  "input": "spoken line 27 of a very long speech",
+  "line": 577,
+  "markers": [],
+  "offset": 5218,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5218,
+    "italic": false,
+    "text": "spoken line 27 of a very long speech",
+    "to": 5254,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 27 of a very long speech"
+ },
+ {
+  "input": "spoken line 28 of a very long speech",
+  "line": 578,
+  "markers": [],
+  "offset": 5255,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5255,
+    "italic": false,
+    "text": "spoken line 28 of a very long speech",
+    "to": 5291,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 28 of a very long speech"
+ },
+ {
+  "input": "spoken line 29 of a very long speech",
+  "line": 579,
+  "markers": [],
+  "offset": 5292,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5292,
+    "italic": false,
+    "text": "spoken line 29 of a very long speech",
+    "to": 5328,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 29 of a very long speech"
+ },
+ {
+  "input": "spoken line 30 of a very long speech",
+  "line": 580,
+  "markers": [],
+  "offset": 5329,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5329,
+    "italic": false,
+    "text": "spoken line 30 of a very long speech",
+    "to": 5365,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 30 of a very long speech"
+ },
+ {
+  "input": "spoken line 31 of a very long speech",
+  "line": 581,
+  "markers": [],
+  "offset": 5366,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5366,
+    "italic": false,
+    "text": "spoken line 31 of a very long speech",
+    "to": 5402,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 31 of a very long speech"
+ },
+ {
+  "input": "spoken line 32 of a very long speech",
+  "line": 582,
+  "markers": [],
+  "offset": 5403,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5403,
+    "italic": false,
+    "text": "spoken line 32 of a very long speech",
+    "to": 5439,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 32 of a very long speech"
+ },
+ {
+  "input": "spoken line 33 of a very long speech",
+  "line": 583,
+  "markers": [],
+  "offset": 5440,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5440,
+    "italic": false,
+    "text": "spoken line 33 of a very long speech",
+    "to": 5476,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 33 of a very long speech"
+ },
+ {
+  "input": "spoken line 34 of a very long speech",
+  "line": 584,
+  "markers": [],
+  "offset": 5477,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5477,
+    "italic": false,
+    "text": "spoken line 34 of a very long speech",
+    "to": 5513,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 34 of a very long speech"
+ },
+ {
+  "input": "spoken line 35 of a very long speech",
+  "line": 585,
+  "markers": [],
+  "offset": 5514,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5514,
+    "italic": false,
+    "text": "spoken line 35 of a very long speech",
+    "to": 5550,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 35 of a very long speech"
+ },
+ {
+  "input": "spoken line 36 of a very long speech",
+  "line": 586,
+  "markers": [],
+  "offset": 5551,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5551,
+    "italic": false,
+    "text": "spoken line 36 of a very long speech",
+    "to": 5587,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 36 of a very long speech"
+ },
+ {
+  "input": "spoken line 37 of a very long speech",
+  "line": 587,
+  "markers": [],
+  "offset": 5588,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5588,
+    "italic": false,
+    "text": "spoken line 37 of a very long speech",
+    "to": 5624,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 37 of a very long speech"
+ },
+ {
+  "input": "spoken line 38 of a very long speech",
+  "line": 588,
+  "markers": [],
+  "offset": 5625,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5625,
+    "italic": false,
+    "text": "spoken line 38 of a very long speech",
+    "to": 5661,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 38 of a very long speech"
+ },
+ {
+  "input": "spoken line 39 of a very long speech",
+  "line": 589,
+  "markers": [],
+  "offset": 5662,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5662,
+    "italic": false,
+    "text": "spoken line 39 of a very long speech",
+    "to": 5698,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 39 of a very long speech"
+ },
+ {
+  "input": "spoken line 40 of a very long speech",
+  "line": 590,
+  "markers": [],
+  "offset": 5699,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5699,
+    "italic": false,
+    "text": "spoken line 40 of a very long speech",
+    "to": 5735,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 40 of a very long speech"
+ },
+ {
+  "input": "spoken line 41 of a very long speech",
+  "line": 591,
+  "markers": [],
+  "offset": 5736,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5736,
+    "italic": false,
+    "text": "spoken line 41 of a very long speech",
+    "to": 5772,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 41 of a very long speech"
+ },
+ {
+  "input": "spoken line 42 of a very long speech",
+  "line": 592,
+  "markers": [],
+  "offset": 5773,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5773,
+    "italic": false,
+    "text": "spoken line 42 of a very long speech",
+    "to": 5809,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 42 of a very long speech"
+ },
+ {
+  "input": "spoken line 43 of a very long speech",
+  "line": 593,
+  "markers": [],
+  "offset": 5810,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5810,
+    "italic": false,
+    "text": "spoken line 43 of a very long speech",
+    "to": 5846,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 43 of a very long speech"
+ },
+ {
+  "input": "spoken line 44 of a very long speech",
+  "line": 594,
+  "markers": [],
+  "offset": 5847,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5847,
+    "italic": false,
+    "text": "spoken line 44 of a very long speech",
+    "to": 5883,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 44 of a very long speech"
+ },
+ {
+  "input": "spoken line 45 of a very long speech",
+  "line": 595,
+  "markers": [],
+  "offset": 5884,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5884,
+    "italic": false,
+    "text": "spoken line 45 of a very long speech",
+    "to": 5920,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 45 of a very long speech"
+ },
+ {
+  "input": "spoken line 46 of a very long speech",
+  "line": 596,
+  "markers": [],
+  "offset": 5921,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5921,
+    "italic": false,
+    "text": "spoken line 46 of a very long speech",
+    "to": 5957,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 46 of a very long speech"
+ },
+ {
+  "input": "spoken line 47 of a very long speech",
+  "line": 597,
+  "markers": [],
+  "offset": 5958,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5958,
+    "italic": false,
+    "text": "spoken line 47 of a very long speech",
+    "to": 5994,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 47 of a very long speech"
+ },
+ {
+  "input": "spoken line 48 of a very long speech",
+  "line": 598,
+  "markers": [],
+  "offset": 5995,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 5995,
+    "italic": false,
+    "text": "spoken line 48 of a very long speech",
+    "to": 6031,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 48 of a very long speech"
+ },
+ {
+  "input": "spoken line 49 of a very long speech",
+  "line": 599,
+  "markers": [],
+  "offset": 6032,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6032,
+    "italic": false,
+    "text": "spoken line 49 of a very long speech",
+    "to": 6068,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 49 of a very long speech"
+ },
+ {
+  "input": "spoken line 50 of a very long speech",
+  "line": 600,
+  "markers": [],
+  "offset": 6069,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6069,
+    "italic": false,
+    "text": "spoken line 50 of a very long speech",
+    "to": 6105,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 50 of a very long speech"
+ },
+ {
+  "input": "spoken line 51 of a very long speech",
+  "line": 601,
+  "markers": [],
+  "offset": 6106,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6106,
+    "italic": false,
+    "text": "spoken line 51 of a very long speech",
+    "to": 6142,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 51 of a very long speech"
+ },
+ {
+  "input": "spoken line 52 of a very long speech",
+  "line": 602,
+  "markers": [],
+  "offset": 6143,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6143,
+    "italic": false,
+    "text": "spoken line 52 of a very long speech",
+    "to": 6179,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 52 of a very long speech"
+ },
+ {
+  "input": "spoken line 53 of a very long speech",
+  "line": 603,
+  "markers": [],
+  "offset": 6180,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6180,
+    "italic": false,
+    "text": "spoken line 53 of a very long speech",
+    "to": 6216,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 53 of a very long speech"
+ },
+ {
+  "input": "spoken line 54 of a very long speech",
+  "line": 604,
+  "markers": [],
+  "offset": 6217,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6217,
+    "italic": false,
+    "text": "spoken line 54 of a very long speech",
+    "to": 6253,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 54 of a very long speech"
+ },
+ {
+  "input": "spoken line 55 of a very long speech",
+  "line": 605,
+  "markers": [],
+  "offset": 6254,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6254,
+    "italic": false,
+    "text": "spoken line 55 of a very long speech",
+    "to": 6290,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 55 of a very long speech"
+ },
+ {
+  "input": "spoken line 56 of a very long speech",
+  "line": 606,
+  "markers": [],
+  "offset": 6291,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6291,
+    "italic": false,
+    "text": "spoken line 56 of a very long speech",
+    "to": 6327,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 56 of a very long speech"
+ },
+ {
+  "input": "spoken line 57 of a very long speech",
+  "line": 607,
+  "markers": [],
+  "offset": 6328,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6328,
+    "italic": false,
+    "text": "spoken line 57 of a very long speech",
+    "to": 6364,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 57 of a very long speech"
+ },
+ {
+  "input": "spoken line 58 of a very long speech",
+  "line": 608,
+  "markers": [],
+  "offset": 6365,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6365,
+    "italic": false,
+    "text": "spoken line 58 of a very long speech",
+    "to": 6401,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 58 of a very long speech"
+ },
+ {
+  "input": "spoken line 59 of a very long speech",
+  "line": 609,
+  "markers": [],
+  "offset": 6402,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6402,
+    "italic": false,
+    "text": "spoken line 59 of a very long speech",
+    "to": 6438,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 59 of a very long speech"
+ },
+ {
+  "input": "spoken line 60 of a very long speech",
+  "line": 610,
+  "markers": [],
+  "offset": 6439,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6439,
+    "italic": false,
+    "text": "spoken line 60 of a very long speech",
+    "to": 6475,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 60 of a very long speech"
+ },
+ {
+  "input": "spoken line 61 of a very long speech",
+  "line": 611,
+  "markers": [],
+  "offset": 6476,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6476,
+    "italic": false,
+    "text": "spoken line 61 of a very long speech",
+    "to": 6512,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 61 of a very long speech"
+ },
+ {
+  "input": "spoken line 62 of a very long speech",
+  "line": 612,
+  "markers": [],
+  "offset": 6513,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6513,
+    "italic": false,
+    "text": "spoken line 62 of a very long speech",
+    "to": 6549,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 62 of a very long speech"
+ },
+ {
+  "input": "spoken line 63 of a very long speech",
+  "line": 613,
+  "markers": [],
+  "offset": 6550,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6550,
+    "italic": false,
+    "text": "spoken line 63 of a very long speech",
+    "to": 6586,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 63 of a very long speech"
+ },
+ {
+  "input": "spoken line 64 of a very long speech",
+  "line": 614,
+  "markers": [],
+  "offset": 6587,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6587,
+    "italic": false,
+    "text": "spoken line 64 of a very long speech",
+    "to": 6623,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 64 of a very long speech"
+ },
+ {
+  "input": "spoken line 65 of a very long speech",
+  "line": 615,
+  "markers": [],
+  "offset": 6624,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6624,
+    "italic": false,
+    "text": "spoken line 65 of a very long speech",
+    "to": 6660,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 65 of a very long speech"
+ },
+ {
+  "input": "spoken line 66 of a very long speech",
+  "line": 616,
+  "markers": [],
+  "offset": 6661,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6661,
+    "italic": false,
+    "text": "spoken line 66 of a very long speech",
+    "to": 6697,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 66 of a very long speech"
+ },
+ {
+  "input": "spoken line 67 of a very long speech",
+  "line": 617,
+  "markers": [],
+  "offset": 6698,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6698,
+    "italic": false,
+    "text": "spoken line 67 of a very long speech",
+    "to": 6734,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 67 of a very long speech"
+ },
+ {
+  "input": "spoken line 68 of a very long speech",
+  "line": 618,
+  "markers": [],
+  "offset": 6735,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6735,
+    "italic": false,
+    "text": "spoken line 68 of a very long speech",
+    "to": 6771,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 68 of a very long speech"
+ },
+ {
+  "input": "spoken line 69 of a very long speech",
+  "line": 619,
+  "markers": [],
+  "offset": 6772,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6772,
+    "italic": false,
+    "text": "spoken line 69 of a very long speech",
+    "to": 6808,
+    "underline": false
+   }
+  ],
+  "stripped": "spoken line 69 of a very long speech"
+ },
+ {
+  "input": "BOB ^",
+  "line": 621,
+  "markers": [],
+  "offset": 6810,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6810,
+    "italic": false,
+    "text": "BOB ^",
+    "to": 6815,
+    "underline": false
+   }
+  ],
+  "stripped": "BOB ^"
+ },
+ {
+  "input": "Dual dialogue is not split specially.",
+  "line": 622,
+  "markers": [],
+  "offset": 6816,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6816,
+    "italic": false,
+    "text": "Dual dialogue is not split specially.",
+    "to": 6853,
+    "underline": false
+   }
+  ],
+  "stripped": "Dual dialogue is not split specially."
+ },
+ {
+  "input": "A CHARACTER WITH A VERY LONG NAME INDEED (O.S.)",
+  "line": 624,
+  "markers": [],
+  "offset": 6855,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6855,
+    "italic": false,
+    "text": "A CHARACTER WITH A VERY LONG NAME INDEED (O.S.)",
+    "to": 6902,
+    "underline": false
+   }
+  ],
+  "stripped": "A CHARACTER WITH A VERY LONG NAME INDEED (O.S.)"
+ },
+ {
+  "input": "Short.",
+  "line": 625,
+  "markers": [],
+  "offset": 6903,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6903,
+    "italic": false,
+    "text": "Short.",
+    "to": 6909,
+    "underline": false
+   }
+  ],
+  "stripped": "Short."
+ },
+ {
+  "input": "A synopsis between blocks.",
+  "line": 627,
+  "markers": [],
+  "offset": 6911,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6911,
+    "italic": false,
+    "text": "A synopsis between blocks.",
+    "to": 6937,
+    "underline": false
+   }
+  ],
+  "stripped": "A synopsis between blocks."
+ },
+ {
+  "input": "= A synopsis between blocks.",
+  "line": 627,
+  "markers": [],
+  "offset": 6911,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6911,
+    "italic": false,
+    "text": "= A synopsis between blocks.",
+    "to": 6939,
+    "underline": false
+   }
+  ],
+  "stripped": "= A synopsis between blocks."
+ },
+ {
+  "input": "Sequence two",
+  "line": 629,
+  "markers": [],
+  "offset": 6941,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6941,
+    "italic": false,
+    "text": "Sequence two",
+    "to": 6953,
+    "underline": false
+   }
+  ],
+  "stripped": "Sequence two"
+ },
+ {
+  "input": "## Sequence two",
+  "line": 629,
+  "markers": [],
+  "offset": 6941,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6941,
+    "italic": false,
+    "text": "## Sequence two",
+    "to": 6956,
+    "underline": false
+   }
+  ],
+  "stripped": "## Sequence two"
+ },
+ {
+  "input": "                          ",
+  "line": 631,
+  "markers": [],
+  "offset": 6958,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6958,
+    "italic": false,
+    "text": "                          ",
+    "to": 6984,
+    "underline": false
+   }
+  ],
+  "stripped": "                          "
+ },
+ {
+  "input": "An action with a                and a          inside, and *italic*, **bold**, _underline_.",
+  "line": 633,
+  "markers": [
+   {
+    "from": 7045,
+    "to": 7046
+   },
+   {
+    "from": 7052,
+    "to": 7053
+   },
+   {
+    "from": 7055,
+    "to": 7057
+   },
+   {
+    "from": 7061,
+    "to": 7063
+   },
+   {
+    "from": 7065,
+    "to": 7066
+   },
+   {
+    "from": 7075,
+    "to": 7076
+   }
+  ],
+  "offset": 6986,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 6986,
+    "italic": false,
+    "text": "An action with a                and a          inside, and ",
+    "to": 7045,
+    "underline": false
+   },
+   {
+    "bold": false,
+    "from": 7046,
+    "italic": true,
+    "text": "italic",
+    "to": 7052,
+    "underline": false
+   },
+   {
+    "bold": false,
+    "from": 7053,
+    "italic": false,
+    "text": ", ",
+    "to": 7055,
+    "underline": false
+   },
+   {
+    "bold": true,
+    "from": 7057,
+    "italic": false,
+    "text": "bold",
+    "to": 7061,
+    "underline": false
+   },
+   {
+    "bold": false,
+    "from": 7063,
+    "italic": false,
+    "text": ", ",
+    "to": 7065,
+    "underline": false
+   },
+   {
+    "bold": false,
+    "from": 7066,
+    "italic": false,
+    "text": "underline",
+    "to": 7075,
+    "underline": true
+   },
+   {
+    "bold": false,
+    "from": 7076,
+    "italic": false,
+    "text": ".",
+    "to": 7077,
+    "underline": false
+   }
+  ],
+  "stripped": "An action with a                and a          inside, and italic, bold, underline."
+ },
+ {
+  "input": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end.",
+  "line": 635,
+  "markers": [],
+  "offset": 7079,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 7079,
+    "italic": false,
+    "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end.",
+    "to": 7283,
+    "underline": false
+   }
+  ],
+  "stripped": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end."
+ },
+ {
+  "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "line": 637,
+  "markers": [],
+  "offset": 7285,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 7285,
+    "italic": false,
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "to": 7485,
+    "underline": false
+   }
+  ],
+  "stripped": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "input": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞 tail",
+  "line": 639,
+  "markers": [],
+  "offset": 7487,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 7487,
+    "italic": false,
+    "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞 tail",
+    "to": 7674,
+    "underline": false
+   }
+  ],
+  "stripped": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞 tail"
+ },
+ {
+  "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a b　c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c",
+  "line": 641,
+  "markers": [],
+  "offset": 7676,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 7676,
+    "italic": false,
+    "text": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a b　c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c",
+    "to": 7817,
+    "underline": false
+   }
+  ],
+  "stripped": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a b　c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c"
+ },
+ {
+  "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a b　c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c ",
+  "line": 641,
+  "markers": [],
+  "offset": 7676,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 7676,
+    "italic": false,
+    "text": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a b　c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c ",
+    "to": 7818,
+    "underline": false
+   }
+  ],
+  "stripped": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a b　c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c "
+ },
+ {
+  "input": "café café café café café café café café café café café café café café café café café café café café café café café café café",
+  "line": 643,
+  "markers": [],
+  "offset": 7820,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 7820,
+    "italic": false,
+    "text": "café café café café café café café café café café café café café café café café café café café café café café café café café",
+    "to": 7969,
+    "underline": false
+   }
+  ],
+  "stripped": "café café café café café café café café café café café café café café café café café café café café café café café café café"
+ },
+ {
+  "input": "café café café café café café café café café café café café café café café café café café café café café café café café café ",
+  "line": 643,
+  "markers": [],
+  "offset": 7820,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 7820,
+    "italic": false,
+    "text": "café café café café café café café café café café café café café café café café café café café café café café café café café ",
+    "to": 7970,
+    "underline": false
+   }
+  ],
+  "stripped": "café café café café café café café café café café café café café café café café café café café café café café café café café "
+ },
+ {
+  "input": "   leading  spaces   and\ttabs mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots",
+  "line": 645,
+  "markers": [],
+  "offset": 7972,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 7972,
+    "italic": false,
+    "text": "   leading  spaces   and\ttabs mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots",
+    "to": 8151,
+    "underline": false
+   }
+  ],
+  "stripped": "   leading  spaces   and\ttabs mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots"
+ },
+ {
+  "input": "   leading  spaces   and\ttabs mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots ",
+  "line": 645,
+  "markers": [],
+  "offset": 7972,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 7972,
+    "italic": false,
+    "text": "   leading  spaces   and\ttabs mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots ",
+    "to": 8152,
+    "underline": false
+   }
+  ],
+  "stripped": "   leading  spaces   and\ttabs mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots "
+ },
+ {
+  "input": "Line one of a forced block",
+  "line": 647,
+  "markers": [],
+  "offset": 8154,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8154,
+    "italic": false,
+    "text": "Line one of a forced block",
+    "to": 8180,
+    "underline": false
+   }
+  ],
+  "stripped": "Line one of a forced block"
+ },
+ {
+  "input": "line two of the same block",
+  "line": 648,
+  "markers": [],
+  "offset": 8181,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8181,
+    "italic": false,
+    "text": "line two of the same block",
+    "to": 8207,
+    "underline": false
+   }
+  ],
+  "stripped": "line two of the same block"
+ },
+ {
+  "input": "line three.",
+  "line": 649,
+  "markers": [],
+  "offset": 8208,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8208,
+    "italic": false,
+    "text": "line three.",
+    "to": 8219,
+    "underline": false
+   }
+  ],
+  "stripped": "line three."
+ },
+ {
+  "input": "===",
+  "line": 651,
+  "markers": [],
+  "offset": 8221,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8221,
+    "italic": false,
+    "text": "===",
+    "to": 8224,
+    "underline": false
+   }
+  ],
+  "stripped": "==="
+ },
+ {
+  "input": "Lyric one sung at a length that will need wrapping at thirty-five columns",
+  "line": 653,
+  "markers": [],
+  "offset": 8226,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8226,
+    "italic": false,
+    "text": "Lyric one sung at a length that will need wrapping at thirty-five columns",
+    "to": 8299,
+    "underline": false
+   }
+  ],
+  "stripped": "Lyric one sung at a length that will need wrapping at thirty-five columns"
+ },
+ {
+  "input": "~Lyric one sung at a length that will need wrapping at thirty-five columns",
+  "line": 653,
+  "markers": [],
+  "offset": 8226,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8226,
+    "italic": false,
+    "text": "~Lyric one sung at a length that will need wrapping at thirty-five columns",
+    "to": 8300,
+    "underline": false
+   }
+  ],
+  "stripped": "~Lyric one sung at a length that will need wrapping at thirty-five columns"
+ },
+ {
+  "input": "Lyric two",
+  "line": 654,
+  "markers": [],
+  "offset": 8301,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8301,
+    "italic": false,
+    "text": "Lyric two",
+    "to": 8310,
+    "underline": false
+   }
+  ],
+  "stripped": "Lyric two"
+ },
+ {
+  "input": "~Lyric two",
+  "line": 654,
+  "markers": [],
+  "offset": 8301,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8301,
+    "italic": false,
+    "text": "~Lyric two",
+    "to": 8311,
+    "underline": false
+   }
+  ],
+  "stripped": "~Lyric two"
+ },
+ {
+  "input": "CENTERED TEXT THAT IS RATHER LONG FOR A CENTERED LINE OF THE FOUR-HUNDRED KIND",
+  "line": 656,
+  "markers": [],
+  "offset": 8313,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8313,
+    "italic": false,
+    "text": "CENTERED TEXT THAT IS RATHER LONG FOR A CENTERED LINE OF THE FOUR-HUNDRED KIND",
+    "to": 8391,
+    "underline": false
+   }
+  ],
+  "stripped": "CENTERED TEXT THAT IS RATHER LONG FOR A CENTERED LINE OF THE FOUR-HUNDRED KIND"
+ },
+ {
+  "input": "> CENTERED TEXT THAT IS RATHER LONG FOR A CENTERED LINE OF THE FOUR-HUNDRED KIND <",
+  "line": 656,
+  "markers": [],
+  "offset": 8313,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8313,
+    "italic": false,
+    "text": "> CENTERED TEXT THAT IS RATHER LONG FOR A CENTERED LINE OF THE FOUR-HUNDRED KIND <",
+    "to": 8395,
+    "underline": false
+   }
+  ],
+  "stripped": "> CENTERED TEXT THAT IS RATHER LONG FOR A CENTERED LINE OF THE FOUR-HUNDRED KIND <"
+ },
+ {
+  "input": "CUT TO:",
+  "line": 658,
+  "markers": [],
+  "offset": 8397,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8397,
+    "italic": false,
+    "text": "CUT TO:",
+    "to": 8404,
+    "underline": false
+   }
+  ],
+  "stripped": "CUT TO:"
+ },
+ {
+  "input": "SMASH CUT TO THE NEXT THING THAT IS LONG:",
+  "line": 660,
+  "markers": [],
+  "offset": 8406,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8406,
+    "italic": false,
+    "text": "SMASH CUT TO THE NEXT THING THAT IS LONG:",
+    "to": 8447,
+    "underline": false
+   }
+  ],
+  "stripped": "SMASH CUT TO THE NEXT THING THAT IS LONG:"
+ },
+ {
+  "input": "INT. LAST - DAY",
+  "line": 662,
+  "markers": [],
+  "offset": 8449,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8449,
+    "italic": false,
+    "text": "INT. LAST - DAY",
+    "to": 8464,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. LAST - DAY"
+ },
+ {
+  "input": "ALICE",
+  "line": 664,
+  "markers": [],
+  "offset": 8466,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8466,
+    "italic": false,
+    "text": "ALICE",
+    "to": 8471,
+    "underline": false
+   }
+  ],
+  "stripped": "ALICE"
+ },
+ {
+  "input": "(a very long parenthetical that has to wrap over several lines of the page)",
+  "line": 665,
+  "markers": [],
+  "offset": 8472,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8472,
+    "italic": false,
+    "text": "(a very long parenthetical that has to wrap over several lines of the page)",
+    "to": 8547,
+    "underline": false
+   }
+  ],
+  "stripped": "(a very long parenthetical that has to wrap over several lines of the page)"
+ },
+ {
+  "input": "Done.",
+  "line": 666,
+  "markers": [],
+  "offset": 8548,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8548,
+    "italic": false,
+    "text": "Done.",
+    "to": 8553,
+    "underline": false
+   }
+  ],
+  "stripped": "Done."
+ },
+ {
+  "input": "===",
+  "line": 668,
+  "markers": [],
+  "offset": 8555,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8555,
+    "italic": false,
+    "text": "===",
+    "to": 8558,
+    "underline": false
+   }
+  ],
+  "stripped": "==="
+ },
+ {
+  "input": "===",
+  "line": 669,
+  "markers": [],
+  "offset": 8559,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8559,
+    "italic": false,
+    "text": "===",
+    "to": 8562,
+    "underline": false
+   }
+  ],
+  "stripped": "==="
+ },
+ {
+  "input": "After two breaks.",
+  "line": 671,
+  "markers": [],
+  "offset": 8564,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 8564,
+    "italic": false,
+    "text": "After two breaks.",
+    "to": 8581,
+    "underline": false
+   }
+  ],
+  "stripped": "After two breaks."
+ }
+]

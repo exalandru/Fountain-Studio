@@ -1,0 +1,830 @@
+[
+ {
+  "input": "INT. ONE - DAY",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "INT. ONE - DAY",
+    "to": 14,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. ONE - DAY"
+ },
+ {
+  "input": "INT. ONE - DAY #1#",
+  "line": 0,
+  "markers": [],
+  "offset": 0,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 0,
+    "italic": false,
+    "text": "INT. ONE - DAY #1#",
+    "to": 18,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. ONE - DAY #1#"
+ },
+ {
+  "input": "Action.",
+  "line": 2,
+  "markers": [],
+  "offset": 20,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 20,
+    "italic": false,
+    "text": "Action.",
+    "to": 27,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "EXT. TWO - DAY",
+  "line": 4,
+  "markers": [],
+  "offset": 29,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 29,
+    "italic": false,
+    "text": "EXT. TWO - DAY",
+    "to": 43,
+    "underline": false
+   }
+  ],
+  "stripped": "EXT. TWO - DAY"
+ },
+ {
+  "input": "EXT. TWO - DAY #1.0#",
+  "line": 4,
+  "markers": [],
+  "offset": 29,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 29,
+    "italic": false,
+    "text": "EXT. TWO - DAY #1.0#",
+    "to": 49,
+    "underline": false
+   }
+  ],
+  "stripped": "EXT. TWO - DAY #1.0#"
+ },
+ {
+  "input": "Action.",
+  "line": 6,
+  "markers": [],
+  "offset": 51,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 51,
+    "italic": false,
+    "text": "Action.",
+    "to": 58,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. THREE - NIGHT",
+  "line": 8,
+  "markers": [],
+  "offset": 60,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 60,
+    "italic": false,
+    "text": "INT. THREE - NIGHT",
+    "to": 78,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. THREE - NIGHT"
+ },
+ {
+  "input": "INT. THREE - NIGHT #0x10#",
+  "line": 8,
+  "markers": [],
+  "offset": 60,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 60,
+    "italic": false,
+    "text": "INT. THREE - NIGHT #0x10#",
+    "to": 85,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. THREE - NIGHT #0x10#"
+ },
+ {
+  "input": "Action.",
+  "line": 10,
+  "markers": [],
+  "offset": 87,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 87,
+    "italic": false,
+    "text": "Action.",
+    "to": 94,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. FOUR - DAY",
+  "line": 12,
+  "markers": [],
+  "offset": 96,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 96,
+    "italic": false,
+    "text": "INT. FOUR - DAY",
+    "to": 111,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. FOUR - DAY"
+ },
+ {
+  "input": "INT. FOUR - DAY #1e3#",
+  "line": 12,
+  "markers": [],
+  "offset": 96,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 96,
+    "italic": false,
+    "text": "INT. FOUR - DAY #1e3#",
+    "to": 117,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. FOUR - DAY #1e3#"
+ },
+ {
+  "input": "Action.",
+  "line": 14,
+  "markers": [],
+  "offset": 119,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 119,
+    "italic": false,
+    "text": "Action.",
+    "to": 126,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "EXT. FIVE - DAY",
+  "line": 16,
+  "markers": [],
+  "offset": 128,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 128,
+    "italic": false,
+    "text": "EXT. FIVE - DAY",
+    "to": 143,
+    "underline": false
+   }
+  ],
+  "stripped": "EXT. FIVE - DAY"
+ },
+ {
+  "input": "EXT. FIVE - DAY #A5#",
+  "line": 16,
+  "markers": [],
+  "offset": 128,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 128,
+    "italic": false,
+    "text": "EXT. FIVE - DAY #A5#",
+    "to": 148,
+    "underline": false
+   }
+  ],
+  "stripped": "EXT. FIVE - DAY #A5#"
+ },
+ {
+  "input": "Action.",
+  "line": 18,
+  "markers": [],
+  "offset": 150,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 150,
+    "italic": false,
+    "text": "Action.",
+    "to": 157,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. SIX - DAY",
+  "line": 20,
+  "markers": [],
+  "offset": 159,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 159,
+    "italic": false,
+    "text": "INT. SIX - DAY",
+    "to": 173,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. SIX - DAY"
+ },
+ {
+  "input": "INT. SIX - DAY #007#",
+  "line": 20,
+  "markers": [],
+  "offset": 159,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 159,
+    "italic": false,
+    "text": "INT. SIX - DAY #007#",
+    "to": 179,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. SIX - DAY #007#"
+ },
+ {
+  "input": "Action.",
+  "line": 22,
+  "markers": [],
+  "offset": 181,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 181,
+    "italic": false,
+    "text": "Action.",
+    "to": 188,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. SEVEN - DAY",
+  "line": 24,
+  "markers": [],
+  "offset": 190,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 190,
+    "italic": false,
+    "text": "INT. SEVEN - DAY",
+    "to": 206,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. SEVEN - DAY"
+ },
+ {
+  "input": "Action.",
+  "line": 26,
+  "markers": [],
+  "offset": 208,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 208,
+    "italic": false,
+    "text": "Action.",
+    "to": 215,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. EIGHT - DAY",
+  "line": 28,
+  "markers": [],
+  "offset": 217,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 217,
+    "italic": false,
+    "text": "INT. EIGHT - DAY",
+    "to": 233,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. EIGHT - DAY"
+ },
+ {
+  "input": "INT. EIGHT - DAY #9007199254740993#",
+  "line": 28,
+  "markers": [],
+  "offset": 217,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 217,
+    "italic": false,
+    "text": "INT. EIGHT - DAY #9007199254740993#",
+    "to": 252,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. EIGHT - DAY #9007199254740993#"
+ },
+ {
+  "input": "Action.",
+  "line": 30,
+  "markers": [],
+  "offset": 254,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 254,
+    "italic": false,
+    "text": "Action.",
+    "to": 261,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. NINE - DAY",
+  "line": 32,
+  "markers": [],
+  "offset": 263,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 263,
+    "italic": false,
+    "text": "INT. NINE - DAY",
+    "to": 278,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. NINE - DAY"
+ },
+ {
+  "input": "Action.",
+  "line": 34,
+  "markers": [],
+  "offset": 280,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 280,
+    "italic": false,
+    "text": "Action.",
+    "to": 287,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. TEN - DAY",
+  "line": 36,
+  "markers": [],
+  "offset": 289,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 289,
+    "italic": false,
+    "text": "INT. TEN - DAY",
+    "to": 303,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. TEN - DAY"
+ },
+ {
+  "input": "INT. TEN - DAY #-5#",
+  "line": 36,
+  "markers": [],
+  "offset": 289,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 289,
+    "italic": false,
+    "text": "INT. TEN - DAY #-5#",
+    "to": 308,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. TEN - DAY #-5#"
+ },
+ {
+  "input": "Action.",
+  "line": 38,
+  "markers": [],
+  "offset": 310,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 310,
+    "italic": false,
+    "text": "Action.",
+    "to": 317,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. ELEVEN - DAY  #  7 #",
+  "line": 40,
+  "markers": [],
+  "offset": 319,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 319,
+    "italic": false,
+    "text": "INT. ELEVEN - DAY  #  7 #",
+    "to": 344,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. ELEVEN - DAY  #  7 #"
+ },
+ {
+  "input": "INT. ELEVEN - DAY  #  7 #  ",
+  "line": 40,
+  "markers": [],
+  "offset": 319,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 319,
+    "italic": false,
+    "text": "INT. ELEVEN - DAY  #  7 #  ",
+    "to": 346,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. ELEVEN - DAY  #  7 #  "
+ },
+ {
+  "input": "Action.",
+  "line": 42,
+  "markers": [],
+  "offset": 348,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 348,
+    "italic": false,
+    "text": "Action.",
+    "to": 355,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. TWELVE - DAY",
+  "line": 44,
+  "markers": [],
+  "offset": 357,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 357,
+    "italic": false,
+    "text": "INT. TWELVE - DAY",
+    "to": 374,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. TWELVE - DAY"
+ },
+ {
+  "input": "INT. TWELVE - DAY #1_000#",
+  "line": 44,
+  "markers": [],
+  "offset": 357,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 357,
+    "italic": false,
+    "text": "INT. TWELVE - DAY #1_000#",
+    "to": 382,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. TWELVE - DAY #1_000#"
+ },
+ {
+  "input": "Action.",
+  "line": 46,
+  "markers": [],
+  "offset": 384,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 384,
+    "italic": false,
+    "text": "Action.",
+    "to": 391,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. THIRTEEN - DAY",
+  "line": 48,
+  "markers": [],
+  "offset": 393,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 393,
+    "italic": false,
+    "text": "INT. THIRTEEN - DAY",
+    "to": 412,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. THIRTEEN - DAY"
+ },
+ {
+  "input": "INT. THIRTEEN - DAY #Infinity#",
+  "line": 48,
+  "markers": [],
+  "offset": 393,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 393,
+    "italic": false,
+    "text": "INT. THIRTEEN - DAY #Infinity#",
+    "to": 423,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. THIRTEEN - DAY #Infinity#"
+ },
+ {
+  "input": "Action.",
+  "line": 50,
+  "markers": [],
+  "offset": 425,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 425,
+    "italic": false,
+    "text": "Action.",
+    "to": 432,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. FOURTEEN - DAY",
+  "line": 52,
+  "markers": [],
+  "offset": 434,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 434,
+    "italic": false,
+    "text": "INT. FOURTEEN - DAY",
+    "to": 453,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. FOURTEEN - DAY"
+ },
+ {
+  "input": "Action.",
+  "line": 54,
+  "markers": [],
+  "offset": 455,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 455,
+    "italic": false,
+    "text": "Action.",
+    "to": 462,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. FIFTEEN - DAY",
+  "line": 56,
+  "markers": [],
+  "offset": 464,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 464,
+    "italic": false,
+    "text": "INT. FIFTEEN - DAY",
+    "to": 482,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. FIFTEEN - DAY"
+ },
+ {
+  "input": "Action.",
+  "line": 58,
+  "markers": [],
+  "offset": 484,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 484,
+    "italic": false,
+    "text": "Action.",
+    "to": 491,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. SIXTEEN - DAY #2#",
+  "line": 60,
+  "markers": [],
+  "offset": 493,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 493,
+    "italic": false,
+    "text": "INT. SIXTEEN - DAY #2#",
+    "to": 515,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. SIXTEEN - DAY #2#"
+ },
+ {
+  "input": "INT. SIXTEEN - DAY #2# #3#",
+  "line": 60,
+  "markers": [],
+  "offset": 493,
+  "origin": "raw",
+  "spans": [
+   {
+    "bold": false,
+    "from": 493,
+    "italic": false,
+    "text": "INT. SIXTEEN - DAY #2# #3#",
+    "to": 519,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. SIXTEEN - DAY #2# #3#"
+ },
+ {
+  "input": "Action.",
+  "line": 62,
+  "markers": [],
+  "offset": 521,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 521,
+    "italic": false,
+    "text": "Action.",
+    "to": 528,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ },
+ {
+  "input": "INT. SEVENTEEN - DAY",
+  "line": 64,
+  "markers": [],
+  "offset": 530,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 530,
+    "italic": false,
+    "text": "INT. SEVENTEEN - DAY",
+    "to": 550,
+    "underline": false
+   }
+  ],
+  "stripped": "INT. SEVENTEEN - DAY"
+ },
+ {
+  "input": "Action.",
+  "line": 66,
+  "markers": [],
+  "offset": 552,
+  "origin": "text",
+  "spans": [
+   {
+    "bold": false,
+    "from": 552,
+    "italic": false,
+    "text": "Action.",
+    "to": 559,
+    "underline": false
+   }
+  ],
+  "stripped": "Action."
+ }
+]

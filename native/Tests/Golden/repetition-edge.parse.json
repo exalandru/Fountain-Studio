@@ -1,0 +1,5715 @@
+{
+ "annotations": [],
+ "characters": {
+  "$map": [
+   [
+    "ALICE",
+    {
+     "cueLines": [
+      4,
+      16,
+      25,
+      131,
+      137,
+      143,
+      151,
+      157,
+      163
+     ],
+     "name": "ALICE",
+     "sceneIndexes": [
+      0,
+      1,
+      2,
+      19,
+      20
+     ],
+     "speeches": 9,
+     "words": 49
+    }
+   ],
+   [
+    "BOB",
+    {
+     "cueLines": [
+      7,
+      134,
+      140,
+      146,
+      154,
+      160,
+      166
+     ],
+     "name": "BOB",
+     "sceneIndexes": [
+      0,
+      19,
+      20
+     ],
+     "speeches": 7,
+     "words": 30
+    }
+   ],
+   [
+    "CHLOE",
+    {
+     "cueLines": [
+      28
+     ],
+     "name": "CHLOE",
+     "sceneIndexes": [
+      2
+     ],
+     "speeches": 1,
+     "words": 6
+    }
+   ],
+   [
+    "MARC",
+    {
+     "cueLines": [
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      108,
+      114,
+      120,
+      126
+     ],
+     "name": "MARC",
+     "sceneIndexes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "speeches": 16,
+     "words": 111
+    }
+   ],
+   [
+    "JULIE",
+    {
+     "cueLines": [
+      105,
+      111,
+      117,
+      123
+     ],
+     "name": "JULIE",
+     "sceneIndexes": [
+      18
+     ],
+     "speeches": 4,
+     "words": 26
+    }
+   ]
+  ]
+ },
+ "diagnostics": [],
+ "elements": [
+  {
+   "forced": false,
+   "id": "el-122cre2",
+   "inline": [
+    {
+     "bold": false,
+     "from": 0,
+     "italic": false,
+     "text": "INT. LABO - NUIT",
+     "to": 16,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 0,
+   "lineCount": 1,
+   "range": {
+    "from": 0,
+    "to": 16
+   },
+   "text": "INT. LABO - NUIT"
+  },
+  {
+   "forced": false,
+   "id": "el-1t4u51s",
+   "inline": [
+    {
+     "bold": false,
+     "from": 18,
+     "italic": false,
+     "text": "Alice pousse la porte et reste sur le seuil.",
+     "to": 62,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 2,
+   "lineCount": 1,
+   "range": {
+    "from": 18,
+    "to": 62
+   },
+   "text": "Alice pousse la porte et reste sur le seuil."
+  },
+  {
+   "character": "ALICE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1uqu7co",
+   "inline": [
+    {
+     "bold": false,
+     "from": 64,
+     "italic": false,
+     "text": "ALICE",
+     "to": 69,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 4,
+   "lineCount": 1,
+   "range": {
+    "from": 64,
+    "to": 69
+   },
+   "text": "ALICE"
+  },
+  {
+   "forced": false,
+   "id": "el-72j3tp",
+   "inline": [
+    {
+     "bold": false,
+     "from": 70,
+     "italic": false,
+     "text": "Je te le dis franchement, ça ne tiendra pas.",
+     "to": 114,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 5,
+   "lineCount": 1,
+   "range": {
+    "from": 70,
+    "to": 114
+   },
+   "speaker": "ALICE",
+   "text": "Je te le dis franchement, ça ne tiendra pas."
+  },
+  {
+   "character": "BOB",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1hsks8p",
+   "inline": [
+    {
+     "bold": false,
+     "from": 116,
+     "italic": false,
+     "text": "BOB",
+     "to": 119,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 7,
+   "lineCount": 1,
+   "range": {
+    "from": 116,
+    "to": 119
+   },
+   "text": "BOB"
+  },
+  {
+   "forced": false,
+   "id": "el-1v84jxp",
+   "inline": [
+    {
+     "bold": false,
+     "from": 120,
+     "italic": false,
+     "text": "Les serveurs tiennent depuis six mois.",
+     "to": 158,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 8,
+   "lineCount": 1,
+   "range": {
+    "from": 120,
+    "to": 158
+   },
+   "speaker": "BOB",
+   "text": "Les serveurs tiennent depuis six mois."
+  },
+  {
+   "forced": false,
+   "id": "el-15kmzol",
+   "inline": [
+    {
+     "bold": false,
+     "from": 160,
+     "italic": false,
+     "text": "CUT TO:",
+     "to": 167,
+     "underline": false
+    }
+   ],
+   "kind": "transition",
+   "line": 10,
+   "lineCount": 1,
+   "range": {
+    "from": 160,
+    "to": 167
+   },
+   "text": "CUT TO:"
+  },
+  {
+   "forced": false,
+   "id": "el-4ahnyy",
+   "inline": [
+    {
+     "bold": false,
+     "from": 169,
+     "italic": false,
+     "text": "EXT. RUE - JOUR",
+     "to": 184,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 12,
+   "lineCount": 1,
+   "range": {
+    "from": 169,
+    "to": 184
+   },
+   "text": "EXT. RUE - JOUR"
+  },
+  {
+   "forced": false,
+   "id": "el-g6597b",
+   "inline": [
+    {
+     "bold": false,
+     "from": 186,
+     "italic": false,
+     "text": "Bob pousse la porte et reste sur le seuil.",
+     "to": 228,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 14,
+   "lineCount": 1,
+   "range": {
+    "from": 186,
+    "to": 228
+   },
+   "text": "Bob pousse la porte et reste sur le seuil."
+  },
+  {
+   "character": "ALICE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1v0tt1n",
+   "inline": [
+    {
+     "bold": false,
+     "from": 230,
+     "italic": false,
+     "text": "ALICE",
+     "to": 235,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 16,
+   "lineCount": 1,
+   "range": {
+    "from": 230,
+    "to": 235
+   },
+   "text": "ALICE"
+  },
+  {
+   "forced": false,
+   "id": "el-18b3yfa",
+   "inline": [
+    {
+     "bold": false,
+     "from": 236,
+     "italic": false,
+     "text": "Je te le dis franchement, il faut tout couper.",
+     "to": 282,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 17,
+   "lineCount": 1,
+   "range": {
+    "from": 236,
+    "to": 282
+   },
+   "speaker": "ALICE",
+   "text": "Je te le dis franchement, il faut tout couper."
+  },
+  {
+   "forced": false,
+   "id": "el-15andzm",
+   "inline": [
+    {
+     "bold": false,
+     "from": 284,
+     "italic": false,
+     "text": "CUT TO:",
+     "to": 291,
+     "underline": false
+    }
+   ],
+   "kind": "transition",
+   "line": 19,
+   "lineCount": 1,
+   "range": {
+    "from": 284,
+    "to": 291
+   },
+   "text": "CUT TO:"
+  },
+  {
+   "forced": false,
+   "id": "el-12ccd31",
+   "inline": [
+    {
+     "bold": false,
+     "from": 293,
+     "italic": false,
+     "text": "INT. LABO - NUIT",
+     "to": 309,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 21,
+   "lineCount": 1,
+   "range": {
+    "from": 293,
+    "to": 309
+   },
+   "text": "INT. LABO - NUIT"
+  },
+  {
+   "forced": false,
+   "id": "el-axxdsq",
+   "inline": [
+    {
+     "bold": false,
+     "from": 311,
+     "italic": false,
+     "text": "Chloé regarde les serveurs sans rien dire.",
+     "to": 353,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 23,
+   "lineCount": 1,
+   "range": {
+    "from": 311,
+    "to": 353
+   },
+   "text": "Chloé regarde les serveurs sans rien dire."
+  },
+  {
+   "character": "ALICE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1vateqm",
+   "inline": [
+    {
+     "bold": false,
+     "from": 355,
+     "italic": false,
+     "text": "ALICE",
+     "to": 360,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 25,
+   "lineCount": 1,
+   "range": {
+    "from": 355,
+    "to": 360
+   },
+   "text": "ALICE"
+  },
+  {
+   "forced": false,
+   "id": "el-ythf4v",
+   "inline": [
+    {
+     "bold": false,
+     "from": 361,
+     "italic": false,
+     "text": "Je te le dis franchement, tu exagères.",
+     "to": 399,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 26,
+   "lineCount": 1,
+   "range": {
+    "from": 361,
+    "to": 399
+   },
+   "speaker": "ALICE",
+   "text": "Je te le dis franchement, tu exagères."
+  },
+  {
+   "character": "CHLOE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-tvt19f",
+   "inline": [
+    {
+     "bold": false,
+     "from": 401,
+     "italic": false,
+     "text": "CHLOE",
+     "to": 406,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 28,
+   "lineCount": 1,
+   "range": {
+    "from": 401,
+    "to": 406
+   },
+   "text": "CHLOE"
+  },
+  {
+   "forced": false,
+   "id": "el-1uy4y8q",
+   "inline": [
+    {
+     "bold": false,
+     "from": 407,
+     "italic": false,
+     "text": "Les serveurs tiennent depuis six mois.",
+     "to": 445,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 29,
+   "lineCount": 1,
+   "range": {
+    "from": 407,
+    "to": 445
+   },
+   "speaker": "CHLOE",
+   "text": "Les serveurs tiennent depuis six mois."
+  },
+  {
+   "forced": false,
+   "id": "el-1ag7i9o",
+   "inline": [
+    {
+     "bold": false,
+     "from": 447,
+     "italic": false,
+     "text": "INT. COULOIR 1 - NUIT",
+     "to": 468,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 31,
+   "lineCount": 1,
+   "range": {
+    "from": 447,
+    "to": 468
+   },
+   "text": "INT. COULOIR 1 - NUIT"
+  },
+  {
+   "forced": false,
+   "id": "el-q3129z",
+   "inline": [
+    {
+     "bold": false,
+     "from": 470,
+     "italic": false,
+     "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+     "to": 549,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 33,
+   "lineCount": 1,
+   "range": {
+    "from": 470,
+    "to": 549
+   },
+   "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit."
+  },
+  {
+   "forced": false,
+   "id": "el-e63zwd",
+   "inline": [
+    {
+     "bold": false,
+     "from": 551,
+     "italic": false,
+     "text": "INT. COULOIR 2 - NUIT",
+     "to": 572,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 35,
+   "lineCount": 1,
+   "range": {
+    "from": 551,
+    "to": 572
+   },
+   "text": "INT. COULOIR 2 - NUIT"
+  },
+  {
+   "forced": false,
+   "id": "el-pt1gl0",
+   "inline": [
+    {
+     "bold": false,
+     "from": 574,
+     "italic": false,
+     "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+     "to": 653,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 37,
+   "lineCount": 1,
+   "range": {
+    "from": 574,
+    "to": 653
+   },
+   "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit."
+  },
+  {
+   "forced": false,
+   "id": "el-68eqa6",
+   "inline": [
+    {
+     "bold": false,
+     "from": 655,
+     "italic": false,
+     "text": "INT. COULOIR 3 - NUIT",
+     "to": 676,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 39,
+   "lineCount": 1,
+   "range": {
+    "from": 655,
+    "to": 676
+   },
+   "text": "INT. COULOIR 3 - NUIT"
+  },
+  {
+   "forced": false,
+   "id": "el-qn09nx",
+   "inline": [
+    {
+     "bold": false,
+     "from": 678,
+     "italic": false,
+     "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+     "to": 757,
+     "underline": false
+    }
+   ],
+   "kind": "action",
+   "line": 41,
+   "lineCount": 1,
+   "range": {
+    "from": 678,
+    "to": 757
+   },
+   "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit."
+  },
+  {
+   "forced": false,
+   "id": "el-12uaobv",
+   "inline": [
+    {
+     "bold": false,
+     "from": 759,
+     "italic": false,
+     "text": "INT. LIEU 0 - JOUR",
+     "to": 777,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 43,
+   "lineCount": 1,
+   "range": {
+    "from": 759,
+    "to": 777
+   },
+   "text": "INT. LIEU 0 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1violsz",
+   "inline": [
+    {
+     "bold": false,
+     "from": 779,
+     "italic": false,
+     "text": "MARC",
+     "to": 783,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 45,
+   "lineCount": 1,
+   "range": {
+    "from": 779,
+    "to": 783
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-12puaa6",
+   "inline": [
+    {
+     "bold": false,
+     "from": 784,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 817,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 46,
+   "lineCount": 1,
+   "range": {
+    "from": 784,
+    "to": 817
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-11d3824",
+   "inline": [
+    {
+     "bold": false,
+     "from": 819,
+     "italic": false,
+     "text": "INT. LIEU 1 - JOUR",
+     "to": 837,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 48,
+   "lineCount": 1,
+   "range": {
+    "from": 819,
+    "to": 837
+   },
+   "text": "INT. LIEU 1 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1v8p040",
+   "inline": [
+    {
+     "bold": false,
+     "from": 839,
+     "italic": false,
+     "text": "MARC",
+     "to": 843,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 50,
+   "lineCount": 1,
+   "range": {
+    "from": 839,
+    "to": 843
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-12ztvz5",
+   "inline": [
+    {
+     "bold": false,
+     "from": 844,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 877,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 51,
+   "lineCount": 1,
+   "range": {
+    "from": 844,
+    "to": 877
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-1ubzg51",
+   "inline": [
+    {
+     "bold": false,
+     "from": 879,
+     "italic": false,
+     "text": "INT. LIEU 2 - JOUR",
+     "to": 897,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 53,
+   "lineCount": 1,
+   "range": {
+    "from": 879,
+    "to": 897
+   },
+   "text": "INT. LIEU 2 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1w2nt6x",
+   "inline": [
+    {
+     "bold": false,
+     "from": 899,
+     "italic": false,
+     "text": "MARC",
+     "to": 903,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 55,
+   "lineCount": 1,
+   "range": {
+    "from": 899,
+    "to": 903
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-125v2w8",
+   "inline": [
+    {
+     "bold": false,
+     "from": 904,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 937,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 56,
+   "lineCount": 1,
+   "range": {
+    "from": 904,
+    "to": 937
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-1yjwrby",
+   "inline": [
+    {
+     "bold": false,
+     "from": 939,
+     "italic": false,
+     "text": "INT. LIEU 3 - JOUR",
+     "to": 957,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 58,
+   "lineCount": 1,
+   "range": {
+    "from": 939,
+    "to": 957
+   },
+   "text": "INT. LIEU 3 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1vso7hy",
+   "inline": [
+    {
+     "bold": false,
+     "from": 959,
+     "italic": false,
+     "text": "MARC",
+     "to": 963,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 60,
+   "lineCount": 1,
+   "range": {
+    "from": 959,
+    "to": 963
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-12fuol7",
+   "inline": [
+    {
+     "bold": false,
+     "from": 964,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 997,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 61,
+   "lineCount": 1,
+   "range": {
+    "from": 964,
+    "to": 997
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-1v7v58v",
+   "inline": [
+    {
+     "bold": false,
+     "from": 999,
+     "italic": false,
+     "text": "INT. LIEU 4 - JOUR",
+     "to": 1017,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 63,
+   "lineCount": 1,
+   "range": {
+    "from": 999,
+    "to": 1017
+   },
+   "text": "INT. LIEU 4 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1wmn0kv",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1019,
+     "italic": false,
+     "text": "MARC",
+     "to": 1023,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 65,
+   "lineCount": 1,
+   "range": {
+    "from": 1019,
+    "to": 1023
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-13tsp22",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1024,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 1057,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 66,
+   "lineCount": 1,
+   "range": {
+    "from": 1024,
+    "to": 1057
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-1eboy8",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1059,
+     "italic": false,
+     "text": "INT. LIEU 5 - JOUR",
+     "to": 1077,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 68,
+   "lineCount": 1,
+   "range": {
+    "from": 1059,
+    "to": 1077
+   },
+   "text": "INT. LIEU 5 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1wcnevw",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1079,
+     "italic": false,
+     "text": "MARC",
+     "to": 1083,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 70,
+   "lineCount": 1,
+   "range": {
+    "from": 1079,
+    "to": 1083
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-143sar1",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1084,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 1117,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 71,
+   "lineCount": 1,
+   "range": {
+    "from": 1084,
+    "to": 1117
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-14uhzm1",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1119,
+     "italic": false,
+     "text": "INT. LIEU 6 - JOUR",
+     "to": 1137,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 73,
+   "lineCount": 1,
+   "range": {
+    "from": 1119,
+    "to": 1137
+   },
+   "text": "INT. LIEU 6 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1x6m7yt",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1139,
+     "italic": false,
+     "text": "MARC",
+     "to": 1143,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 75,
+   "lineCount": 1,
+   "range": {
+    "from": 1139,
+    "to": 1143
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-139tho4",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1144,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 1177,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 76,
+   "lineCount": 1,
+   "range": {
+    "from": 1144,
+    "to": 1177
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-lk458y",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1179,
+     "italic": false,
+     "text": "INT. LIEU 7 - JOUR",
+     "to": 1197,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 78,
+   "lineCount": 1,
+   "range": {
+    "from": 1179,
+    "to": 1197
+   },
+   "text": "INT. LIEU 7 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1wwmm9u",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1199,
+     "italic": false,
+     "text": "MARC",
+     "to": 1203,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 80,
+   "lineCount": 1,
+   "range": {
+    "from": 1199,
+    "to": 1203
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-13jt3d3",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1204,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 1237,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 81,
+   "lineCount": 1,
+   "range": {
+    "from": 1204,
+    "to": 1237
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-1wur7xv",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1239,
+     "italic": false,
+     "text": "INT. LIEU 8 - JOUR",
+     "to": 1257,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 83,
+   "lineCount": 1,
+   "range": {
+    "from": 1239,
+    "to": 1257
+   },
+   "text": "INT. LIEU 8 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1xqlfcr",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1259,
+     "italic": false,
+     "text": "MARC",
+     "to": 1263,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 85,
+   "lineCount": 1,
+   "range": {
+    "from": 1259,
+    "to": 1263
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-10hxgqe",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1264,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 1297,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 86,
+   "lineCount": 1,
+   "range": {
+    "from": 1264,
+    "to": 1297
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-5qh14k",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1299,
+     "italic": false,
+     "text": "INT. LIEU 9 - JOUR",
+     "to": 1317,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 88,
+   "lineCount": 1,
+   "range": {
+    "from": 1299,
+    "to": 1317
+   },
+   "text": "INT. LIEU 9 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1xgltns",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1319,
+     "italic": false,
+     "text": "MARC",
+     "to": 1323,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 90,
+   "lineCount": 1,
+   "range": {
+    "from": 1319,
+    "to": 1323
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-10rx2fd",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1324,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 1357,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 91,
+   "lineCount": 1,
+   "range": {
+    "from": 1324,
+    "to": 1357
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-1hw2mpq",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1359,
+     "italic": false,
+     "text": "INT. LIEU 10 - JOUR",
+     "to": 1378,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 93,
+   "lineCount": 1,
+   "range": {
+    "from": 1359,
+    "to": 1378
+   },
+   "text": "INT. LIEU 10 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-qocgww",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1380,
+     "italic": false,
+     "text": "MARC",
+     "to": 1384,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 95,
+   "lineCount": 1,
+   "range": {
+    "from": 1380,
+    "to": 1384
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-lzhscj",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1385,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 1418,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 96,
+   "lineCount": 1,
+   "range": {
+    "from": 1385,
+    "to": 1418
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-1ttmpw5",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1420,
+     "italic": false,
+     "text": "INT. LIEU 11 - JOUR",
+     "to": 1439,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 98,
+   "lineCount": 1,
+   "range": {
+    "from": 1420,
+    "to": 1439
+   },
+   "text": "INT. LIEU 11 - JOUR"
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-qyc2lv",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1441,
+     "italic": false,
+     "text": "MARC",
+     "to": 1445,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 100,
+   "lineCount": 1,
+   "range": {
+    "from": 1441,
+    "to": 1445
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-lpi6nk",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1446,
+     "italic": false,
+     "text": "Rien ne se passe comme prévu ici.",
+     "to": 1479,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 101,
+   "lineCount": 1,
+   "range": {
+    "from": 1446,
+    "to": 1479
+   },
+   "speaker": "MARC",
+   "text": "Rien ne se passe comme prévu ici."
+  },
+  {
+   "forced": false,
+   "id": "el-1r9il1t",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1481,
+     "italic": false,
+     "text": "INT. VARIANTES - JOUR",
+     "to": 1502,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 103,
+   "lineCount": 1,
+   "range": {
+    "from": 1481,
+    "to": 1502
+   },
+   "text": "INT. VARIANTES - JOUR"
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-17pbz0f",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1504,
+     "italic": false,
+     "text": "JULIE",
+     "to": 1509,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 105,
+   "lineCount": 1,
+   "range": {
+    "from": 1504,
+    "to": 1509
+   },
+   "text": "JULIE"
+  },
+  {
+   "forced": false,
+   "id": "el-mxrs96",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1510,
+     "italic": false,
+     "text": "L’homme qui marche toujours seul revient demain.",
+     "to": 1558,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 106,
+   "lineCount": 1,
+   "range": {
+    "from": 1510,
+    "to": 1558
+   },
+   "speaker": "JULIE",
+   "text": "L’homme qui marche toujours seul revient demain."
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-r8boau",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1560,
+     "italic": false,
+     "text": "MARC",
+     "to": 1564,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 108,
+   "lineCount": 1,
+   "range": {
+    "from": 1560,
+    "to": 1564
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-1xv4778",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1565,
+     "italic": false,
+     "text": "L'homme qui marche toujours seul revient demain.",
+     "to": 1613,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 109,
+   "lineCount": 1,
+   "range": {
+    "from": 1565,
+    "to": 1613
+   },
+   "speaker": "MARC",
+   "text": "L'homme qui marche toujours seul revient demain."
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-17fcdbg",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1615,
+     "italic": false,
+     "text": "JULIE",
+     "to": 1620,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 111,
+   "lineCount": 1,
+   "range": {
+    "from": 1615,
+    "to": 1620
+   },
+   "text": "JULIE"
+  },
+  {
+   "forced": false,
+   "id": "el-16admmm",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1621,
+     "italic": false,
+     "text": "JE NE SAIS PAS QUOI DIRE MAINTENANT.",
+     "to": 1657,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 112,
+   "lineCount": 1,
+   "range": {
+    "from": 1621,
+    "to": 1657
+   },
+   "speaker": "JULIE",
+   "text": "JE NE SAIS PAS QUOI DIRE MAINTENANT."
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-rib9zt",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1659,
+     "italic": false,
+     "text": "MARC",
+     "to": 1663,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 114,
+   "lineCount": 1,
+   "range": {
+    "from": 1659,
+    "to": 1663
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-1y1a81a",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1664,
+     "italic": false,
+     "text": "je ne sais pas quoi dire maintenant.",
+     "to": 1700,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 115,
+   "lineCount": 1,
+   "range": {
+    "from": 1664,
+    "to": 1700
+   },
+   "speaker": "MARC",
+   "text": "je ne sais pas quoi dire maintenant."
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-189b6ed",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1702,
+     "italic": false,
+     "text": "JULIE",
+     "to": 1707,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 117,
+   "lineCount": 1,
+   "range": {
+    "from": 1702,
+    "to": 1707
+   },
+   "text": "JULIE"
+  },
+  {
+   "forced": false,
+   "id": "el-1pbbsax",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1708,
+     "italic": false,
+     "text": "Café brûlant sur la table basse.",
+     "to": 1740,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 118,
+   "lineCount": 1,
+   "range": {
+    "from": 1708,
+    "to": 1740
+   },
+   "speaker": "JULIE",
+   "text": "Café brûlant sur la table basse."
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-rsavos",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1742,
+     "italic": false,
+     "text": "MARC",
+     "to": 1746,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 120,
+   "lineCount": 1,
+   "range": {
+    "from": 1742,
+    "to": 1746
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-61luiw",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1747,
+     "italic": false,
+     "text": "Café brûlant sur la table basse.",
+     "to": 1781,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 121,
+   "lineCount": 1,
+   "range": {
+    "from": 1747,
+    "to": 1781
+   },
+   "speaker": "MARC",
+   "text": "Café brûlant sur la table basse."
+  },
+  {
+   "character": "JULIE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-17zbkpe",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1783,
+     "italic": false,
+     "text": "JULIE",
+     "to": 1788,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 123,
+   "lineCount": 1,
+   "range": {
+    "from": 1783,
+    "to": 1788
+   },
+   "text": "JULIE"
+  },
+  {
+   "forced": false,
+   "id": "el-178pcb7",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1789,
+     "italic": false,
+     "text": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ.",
+     "to": 1819,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 124,
+   "lineCount": 1,
+   "range": {
+    "from": 1789,
+    "to": 1819
+   },
+   "speaker": "JULIE",
+   "text": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ."
+  },
+  {
+   "character": "MARC",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-s2ahdr",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1821,
+     "italic": false,
+     "text": "MARC",
+     "to": 1825,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 126,
+   "lineCount": 1,
+   "range": {
+    "from": 1821,
+    "to": 1825
+   },
+   "text": "MARC"
+  },
+  {
+   "forced": false,
+   "id": "el-16ypqm8",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1826,
+     "italic": false,
+     "text": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ.",
+     "to": 1856,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 127,
+   "lineCount": 1,
+   "range": {
+    "from": 1826,
+    "to": 1856
+   },
+   "speaker": "MARC",
+   "text": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ."
+  },
+  {
+   "forced": false,
+   "id": "el-1w6r3tk",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1858,
+     "italic": false,
+     "text": "INT. EGAL UN - JOUR",
+     "to": 1877,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 129,
+   "lineCount": 1,
+   "range": {
+    "from": 1858,
+    "to": 1877
+   },
+   "text": "INT. EGAL UN - JOUR"
+  },
+  {
+   "character": "ALICE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1vkt0fl",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1879,
+     "italic": false,
+     "text": "ALICE",
+     "to": 1884,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 131,
+   "lineCount": 1,
+   "range": {
+    "from": 1879,
+    "to": 1884
+   },
+   "text": "ALICE"
+  },
+  {
+   "forced": false,
+   "id": "el-1ov72em",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1885,
+     "italic": false,
+     "text": "alpha beta gamma delta.",
+     "to": 1908,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 132,
+   "lineCount": 1,
+   "range": {
+    "from": 1885,
+    "to": 1908
+   },
+   "speaker": "ALICE",
+   "text": "alpha beta gamma delta."
+  },
+  {
+   "character": "BOB",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1hil6jq",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1910,
+     "italic": false,
+     "text": "BOB",
+     "to": 1913,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 134,
+   "lineCount": 1,
+   "range": {
+    "from": 1910,
+    "to": 1913
+   },
+   "text": "BOB"
+  },
+  {
+   "forced": false,
+   "id": "el-v50ehf",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1914,
+     "italic": false,
+     "text": "zebre yack xylophone wombat.",
+     "to": 1942,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 135,
+   "lineCount": 1,
+   "range": {
+    "from": 1914,
+    "to": 1942
+   },
+   "speaker": "BOB",
+   "text": "zebre yack xylophone wombat."
+  },
+  {
+   "character": "ALICE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1vusm4k",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1944,
+     "italic": false,
+     "text": "ALICE",
+     "to": 1949,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 137,
+   "lineCount": 1,
+   "range": {
+    "from": 1944,
+    "to": 1949
+   },
+   "text": "ALICE"
+  },
+  {
+   "forced": false,
+   "id": "el-19kp57t",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1950,
+     "italic": false,
+     "text": "élève école été étoile.",
+     "to": 1973,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 138,
+   "lineCount": 1,
+   "range": {
+    "from": 1950,
+    "to": 1973
+   },
+   "speaker": "ALICE",
+   "text": "élève école été étoile."
+  },
+  {
+   "character": "BOB",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1h8lkur",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1975,
+     "italic": false,
+     "text": "BOB",
+     "to": 1978,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 140,
+   "lineCount": 1,
+   "range": {
+    "from": 1975,
+    "to": 1978
+   },
+   "text": "BOB"
+  },
+  {
+   "forced": false,
+   "id": "el-1ku2vzg",
+   "inline": [
+    {
+     "bold": false,
+     "from": 1979,
+     "italic": false,
+     "text": "eleve ecole ete etoile.",
+     "to": 2002,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 141,
+   "lineCount": 1,
+   "range": {
+    "from": 1979,
+    "to": 2002
+   },
+   "speaker": "BOB",
+   "text": "eleve ecole ete etoile."
+  },
+  {
+   "character": "ALICE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1w4s7tj",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2004,
+     "italic": false,
+     "text": "ALICE",
+     "to": 2009,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 143,
+   "lineCount": 1,
+   "range": {
+    "from": 2004,
+    "to": 2009
+   },
+   "text": "ALICE"
+  },
+  {
+   "forced": false,
+   "id": "el-1st93ub",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2010,
+     "italic": false,
+     "text": "Apple apple Banana banana.",
+     "to": 2036,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 144,
+   "lineCount": 1,
+   "range": {
+    "from": 2010,
+    "to": 2036
+   },
+   "speaker": "ALICE",
+   "text": "Apple apple Banana banana."
+  },
+  {
+   "character": "BOB",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1gylz5s",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2038,
+     "italic": false,
+     "text": "BOB",
+     "to": 2041,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 146,
+   "lineCount": 1,
+   "range": {
+    "from": 2038,
+    "to": 2041
+   },
+   "text": "BOB"
+  },
+  {
+   "forced": false,
+   "id": "el-1jnitaq",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2042,
+     "italic": false,
+     "text": "zèbre zébu zoo zone.",
+     "to": 2062,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 147,
+   "lineCount": 1,
+   "range": {
+    "from": 2042,
+    "to": 2062
+   },
+   "speaker": "BOB",
+   "text": "zèbre zébu zoo zone."
+  },
+  {
+   "forced": false,
+   "id": "el-8th7l5",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2064,
+     "italic": false,
+     "text": "INT. EGAL DEUX - JOUR",
+     "to": 2085,
+     "underline": false
+    }
+   ],
+   "kind": "scene_heading",
+   "line": 149,
+   "lineCount": 1,
+   "range": {
+    "from": 2064,
+    "to": 2085
+   },
+   "text": "INT. EGAL DEUX - JOUR"
+  },
+  {
+   "character": "ALICE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1wertii",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2087,
+     "italic": false,
+     "text": "ALICE",
+     "to": 2092,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 151,
+   "lineCount": 1,
+   "range": {
+    "from": 2087,
+    "to": 2092
+   },
+   "text": "ALICE"
+  },
+  {
+   "forced": false,
+   "id": "el-1p56o3l",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2093,
+     "italic": false,
+     "text": "alpha beta gamma delta.",
+     "to": 2116,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 152,
+   "lineCount": 1,
+   "range": {
+    "from": 2093,
+    "to": 2116
+   },
+   "speaker": "ALICE",
+   "text": "alpha beta gamma delta."
+  },
+  {
+   "character": "BOB",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1iwj70l",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2118,
+     "italic": false,
+     "text": "BOB",
+     "to": 2121,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 154,
+   "lineCount": 1,
+   "range": {
+    "from": 2118,
+    "to": 2121
+   },
+   "text": "BOB"
+  },
+  {
+   "forced": false,
+   "id": "el-uv0ssg",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2122,
+     "italic": false,
+     "text": "zebre yack xylophone wombat.",
+     "to": 2150,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 155,
+   "lineCount": 1,
+   "range": {
+    "from": 2122,
+    "to": 2150
+   },
+   "speaker": "BOB",
+   "text": "zebre yack xylophone wombat."
+  },
+  {
+   "character": "ALICE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1worf7h",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2152,
+     "italic": false,
+     "text": "ALICE",
+     "to": 2157,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 157,
+   "lineCount": 1,
+   "range": {
+    "from": 2152,
+    "to": 2157
+   },
+   "text": "ALICE"
+  },
+  {
+   "forced": false,
+   "id": "el-19apjiu",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2158,
+     "italic": false,
+     "text": "élève école été étoile.",
+     "to": 2181,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 158,
+   "lineCount": 1,
+   "range": {
+    "from": 2158,
+    "to": 2181
+   },
+   "speaker": "ALICE",
+   "text": "élève école été étoile."
+  },
+  {
+   "character": "BOB",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1imjlbm",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2183,
+     "italic": false,
+     "text": "BOB",
+     "to": 2186,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 160,
+   "lineCount": 1,
+   "range": {
+    "from": 2183,
+    "to": 2186
+   },
+   "text": "BOB"
+  },
+  {
+   "forced": false,
+   "id": "el-1l42hof",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2187,
+     "italic": false,
+     "text": "eleve ecole ete etoile.",
+     "to": 2210,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 161,
+   "lineCount": 1,
+   "range": {
+    "from": 2187,
+    "to": 2210
+   },
+   "speaker": "BOB",
+   "text": "eleve ecole ete etoile."
+  },
+  {
+   "character": "ALICE",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1sixdsw",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2212,
+     "italic": false,
+     "text": "ALICE",
+     "to": 2217,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 163,
+   "lineCount": 1,
+   "range": {
+    "from": 2212,
+    "to": 2217
+   },
+   "text": "ALICE"
+  },
+  {
+   "forced": false,
+   "id": "el-1sj9i5c",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2218,
+     "italic": false,
+     "text": "Apple apple Banana banana.",
+     "to": 2244,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 164,
+   "lineCount": 1,
+   "range": {
+    "from": 2218,
+    "to": 2244
+   },
+   "speaker": "ALICE",
+   "text": "Apple apple Banana banana."
+  },
+  {
+   "character": "BOB",
+   "dual": false,
+   "extensions": "",
+   "forced": false,
+   "id": "el-1icjzmn",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2246,
+     "italic": false,
+     "text": "BOB",
+     "to": 2249,
+     "underline": false
+    }
+   ],
+   "kind": "character",
+   "line": 166,
+   "lineCount": 1,
+   "range": {
+    "from": 2246,
+    "to": 2249
+   },
+   "text": "BOB"
+  },
+  {
+   "forced": false,
+   "id": "el-1jxiezp",
+   "inline": [
+    {
+     "bold": false,
+     "from": 2250,
+     "italic": false,
+     "text": "zèbre zébu zoo zone.",
+     "to": 2270,
+     "underline": false
+    }
+   ],
+   "kind": "dialogue",
+   "line": 167,
+   "lineCount": 1,
+   "range": {
+    "from": 2250,
+    "to": 2270
+   },
+   "speaker": "BOB",
+   "text": "zèbre zébu zoo zone."
+  }
+ ],
+ "locations": {
+  "$map": [
+   [
+    "LABO",
+    {
+     "count": 2,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      0,
+      21
+     ],
+     "mixed": false,
+     "name": "LABO",
+     "sceneIndexes": [
+      0,
+      2
+     ]
+    }
+   ],
+   [
+    "RUE",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "EXT"
+      ]
+     },
+     "lines": [
+      12
+     ],
+     "mixed": false,
+     "name": "RUE",
+     "sceneIndexes": [
+      1
+     ]
+    }
+   ],
+   [
+    "COULOIR 1",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      31
+     ],
+     "mixed": false,
+     "name": "COULOIR 1",
+     "sceneIndexes": [
+      3
+     ]
+    }
+   ],
+   [
+    "COULOIR 2",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      35
+     ],
+     "mixed": false,
+     "name": "COULOIR 2",
+     "sceneIndexes": [
+      4
+     ]
+    }
+   ],
+   [
+    "COULOIR 3",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      39
+     ],
+     "mixed": false,
+     "name": "COULOIR 3",
+     "sceneIndexes": [
+      5
+     ]
+    }
+   ],
+   [
+    "LIEU 0",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      43
+     ],
+     "mixed": false,
+     "name": "LIEU 0",
+     "sceneIndexes": [
+      6
+     ]
+    }
+   ],
+   [
+    "LIEU 1",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      48
+     ],
+     "mixed": false,
+     "name": "LIEU 1",
+     "sceneIndexes": [
+      7
+     ]
+    }
+   ],
+   [
+    "LIEU 2",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      53
+     ],
+     "mixed": false,
+     "name": "LIEU 2",
+     "sceneIndexes": [
+      8
+     ]
+    }
+   ],
+   [
+    "LIEU 3",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      58
+     ],
+     "mixed": false,
+     "name": "LIEU 3",
+     "sceneIndexes": [
+      9
+     ]
+    }
+   ],
+   [
+    "LIEU 4",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      63
+     ],
+     "mixed": false,
+     "name": "LIEU 4",
+     "sceneIndexes": [
+      10
+     ]
+    }
+   ],
+   [
+    "LIEU 5",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      68
+     ],
+     "mixed": false,
+     "name": "LIEU 5",
+     "sceneIndexes": [
+      11
+     ]
+    }
+   ],
+   [
+    "LIEU 6",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      73
+     ],
+     "mixed": false,
+     "name": "LIEU 6",
+     "sceneIndexes": [
+      12
+     ]
+    }
+   ],
+   [
+    "LIEU 7",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      78
+     ],
+     "mixed": false,
+     "name": "LIEU 7",
+     "sceneIndexes": [
+      13
+     ]
+    }
+   ],
+   [
+    "LIEU 8",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      83
+     ],
+     "mixed": false,
+     "name": "LIEU 8",
+     "sceneIndexes": [
+      14
+     ]
+    }
+   ],
+   [
+    "LIEU 9",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      88
+     ],
+     "mixed": false,
+     "name": "LIEU 9",
+     "sceneIndexes": [
+      15
+     ]
+    }
+   ],
+   [
+    "LIEU 10",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      93
+     ],
+     "mixed": false,
+     "name": "LIEU 10",
+     "sceneIndexes": [
+      16
+     ]
+    }
+   ],
+   [
+    "LIEU 11",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      98
+     ],
+     "mixed": false,
+     "name": "LIEU 11",
+     "sceneIndexes": [
+      17
+     ]
+    }
+   ],
+   [
+    "VARIANTES",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      103
+     ],
+     "mixed": false,
+     "name": "VARIANTES",
+     "sceneIndexes": [
+      18
+     ]
+    }
+   ],
+   [
+    "EGAL UN",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      129
+     ],
+     "mixed": false,
+     "name": "EGAL UN",
+     "sceneIndexes": [
+      19
+     ]
+    }
+   ],
+   [
+    "EGAL DEUX",
+    {
+     "count": 1,
+     "intExt": {
+      "$set": [
+       "INT"
+      ]
+     },
+     "lines": [
+      149
+     ],
+     "mixed": false,
+     "name": "EGAL DEUX",
+     "sceneIndexes": [
+      20
+     ]
+    }
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-122cre2",
+     "inline": [
+      {
+       "bold": false,
+       "from": 0,
+       "italic": false,
+       "text": "INT. LABO - NUIT",
+       "to": 16,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 0,
+     "lineCount": 1,
+     "range": {
+      "from": 0,
+      "to": 16
+     },
+     "text": "INT. LABO - NUIT"
+    },
+    {
+     "forced": false,
+     "id": "el-1t4u51s",
+     "inline": [
+      {
+       "bold": false,
+       "from": 18,
+       "italic": false,
+       "text": "Alice pousse la porte et reste sur le seuil.",
+       "to": 62,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 2,
+     "lineCount": 1,
+     "range": {
+      "from": 18,
+      "to": 62
+     },
+     "text": "Alice pousse la porte et reste sur le seuil."
+    },
+    {
+     "character": "ALICE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1uqu7co",
+     "inline": [
+      {
+       "bold": false,
+       "from": 64,
+       "italic": false,
+       "text": "ALICE",
+       "to": 69,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 4,
+     "lineCount": 1,
+     "range": {
+      "from": 64,
+      "to": 69
+     },
+     "text": "ALICE"
+    },
+    {
+     "forced": false,
+     "id": "el-72j3tp",
+     "inline": [
+      {
+       "bold": false,
+       "from": 70,
+       "italic": false,
+       "text": "Je te le dis franchement, ça ne tiendra pas.",
+       "to": 114,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 5,
+     "lineCount": 1,
+     "range": {
+      "from": 70,
+      "to": 114
+     },
+     "speaker": "ALICE",
+     "text": "Je te le dis franchement, ça ne tiendra pas."
+    },
+    {
+     "character": "BOB",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1hsks8p",
+     "inline": [
+      {
+       "bold": false,
+       "from": 116,
+       "italic": false,
+       "text": "BOB",
+       "to": 119,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 7,
+     "lineCount": 1,
+     "range": {
+      "from": 116,
+      "to": 119
+     },
+     "text": "BOB"
+    },
+    {
+     "forced": false,
+     "id": "el-1v84jxp",
+     "inline": [
+      {
+       "bold": false,
+       "from": 120,
+       "italic": false,
+       "text": "Les serveurs tiennent depuis six mois.",
+       "to": 158,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 8,
+     "lineCount": 1,
+     "range": {
+      "from": 120,
+      "to": 158
+     },
+     "speaker": "BOB",
+     "text": "Les serveurs tiennent depuis six mois."
+    },
+    {
+     "forced": false,
+     "id": "el-15kmzol",
+     "inline": [
+      {
+       "bold": false,
+       "from": 160,
+       "italic": false,
+       "text": "CUT TO:",
+       "to": 167,
+       "underline": false
+      }
+     ],
+     "kind": "transition",
+     "line": 10,
+     "lineCount": 1,
+     "range": {
+      "from": 160,
+      "to": 167
+     },
+     "text": "CUT TO:"
+    }
+   ],
+   "heading": "INT. LABO - NUIT",
+   "id": "sc-122cre2",
+   "index": 1,
+   "intExt": "INT",
+   "line": 0,
+   "location": "LABO",
+   "number": "1",
+   "range": {
+    "from": 0,
+    "to": 167
+   },
+   "sectionPath": [],
+   "timeOfDay": "NUIT"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-4ahnyy",
+     "inline": [
+      {
+       "bold": false,
+       "from": 169,
+       "italic": false,
+       "text": "EXT. RUE - JOUR",
+       "to": 184,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 12,
+     "lineCount": 1,
+     "range": {
+      "from": 169,
+      "to": 184
+     },
+     "text": "EXT. RUE - JOUR"
+    },
+    {
+     "forced": false,
+     "id": "el-g6597b",
+     "inline": [
+      {
+       "bold": false,
+       "from": 186,
+       "italic": false,
+       "text": "Bob pousse la porte et reste sur le seuil.",
+       "to": 228,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 14,
+     "lineCount": 1,
+     "range": {
+      "from": 186,
+      "to": 228
+     },
+     "text": "Bob pousse la porte et reste sur le seuil."
+    },
+    {
+     "character": "ALICE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1v0tt1n",
+     "inline": [
+      {
+       "bold": false,
+       "from": 230,
+       "italic": false,
+       "text": "ALICE",
+       "to": 235,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 16,
+     "lineCount": 1,
+     "range": {
+      "from": 230,
+      "to": 235
+     },
+     "text": "ALICE"
+    },
+    {
+     "forced": false,
+     "id": "el-18b3yfa",
+     "inline": [
+      {
+       "bold": false,
+       "from": 236,
+       "italic": false,
+       "text": "Je te le dis franchement, il faut tout couper.",
+       "to": 282,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 17,
+     "lineCount": 1,
+     "range": {
+      "from": 236,
+      "to": 282
+     },
+     "speaker": "ALICE",
+     "text": "Je te le dis franchement, il faut tout couper."
+    },
+    {
+     "forced": false,
+     "id": "el-15andzm",
+     "inline": [
+      {
+       "bold": false,
+       "from": 284,
+       "italic": false,
+       "text": "CUT TO:",
+       "to": 291,
+       "underline": false
+      }
+     ],
+     "kind": "transition",
+     "line": 19,
+     "lineCount": 1,
+     "range": {
+      "from": 284,
+      "to": 291
+     },
+     "text": "CUT TO:"
+    }
+   ],
+   "heading": "EXT. RUE - JOUR",
+   "id": "sc-4ahnyy",
+   "index": 2,
+   "intExt": "EXT",
+   "line": 12,
+   "location": "RUE",
+   "number": "2",
+   "range": {
+    "from": 169,
+    "to": 291
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-12ccd31",
+     "inline": [
+      {
+       "bold": false,
+       "from": 293,
+       "italic": false,
+       "text": "INT. LABO - NUIT",
+       "to": 309,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 21,
+     "lineCount": 1,
+     "range": {
+      "from": 293,
+      "to": 309
+     },
+     "text": "INT. LABO - NUIT"
+    },
+    {
+     "forced": false,
+     "id": "el-axxdsq",
+     "inline": [
+      {
+       "bold": false,
+       "from": 311,
+       "italic": false,
+       "text": "Chloé regarde les serveurs sans rien dire.",
+       "to": 353,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 23,
+     "lineCount": 1,
+     "range": {
+      "from": 311,
+      "to": 353
+     },
+     "text": "Chloé regarde les serveurs sans rien dire."
+    },
+    {
+     "character": "ALICE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1vateqm",
+     "inline": [
+      {
+       "bold": false,
+       "from": 355,
+       "italic": false,
+       "text": "ALICE",
+       "to": 360,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 25,
+     "lineCount": 1,
+     "range": {
+      "from": 355,
+      "to": 360
+     },
+     "text": "ALICE"
+    },
+    {
+     "forced": false,
+     "id": "el-ythf4v",
+     "inline": [
+      {
+       "bold": false,
+       "from": 361,
+       "italic": false,
+       "text": "Je te le dis franchement, tu exagères.",
+       "to": 399,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 26,
+     "lineCount": 1,
+     "range": {
+      "from": 361,
+      "to": 399
+     },
+     "speaker": "ALICE",
+     "text": "Je te le dis franchement, tu exagères."
+    },
+    {
+     "character": "CHLOE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-tvt19f",
+     "inline": [
+      {
+       "bold": false,
+       "from": 401,
+       "italic": false,
+       "text": "CHLOE",
+       "to": 406,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 28,
+     "lineCount": 1,
+     "range": {
+      "from": 401,
+      "to": 406
+     },
+     "text": "CHLOE"
+    },
+    {
+     "forced": false,
+     "id": "el-1uy4y8q",
+     "inline": [
+      {
+       "bold": false,
+       "from": 407,
+       "italic": false,
+       "text": "Les serveurs tiennent depuis six mois.",
+       "to": 445,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 29,
+     "lineCount": 1,
+     "range": {
+      "from": 407,
+      "to": 445
+     },
+     "speaker": "CHLOE",
+     "text": "Les serveurs tiennent depuis six mois."
+    }
+   ],
+   "heading": "INT. LABO - NUIT",
+   "id": "sc-12ccd31",
+   "index": 3,
+   "intExt": "INT",
+   "line": 21,
+   "location": "LABO",
+   "number": "3",
+   "range": {
+    "from": 293,
+    "to": 445
+   },
+   "sectionPath": [],
+   "timeOfDay": "NUIT"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-1ag7i9o",
+     "inline": [
+      {
+       "bold": false,
+       "from": 447,
+       "italic": false,
+       "text": "INT. COULOIR 1 - NUIT",
+       "to": 468,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 31,
+     "lineCount": 1,
+     "range": {
+      "from": 447,
+      "to": 468
+     },
+     "text": "INT. COULOIR 1 - NUIT"
+    },
+    {
+     "forced": false,
+     "id": "el-q3129z",
+     "inline": [
+      {
+       "bold": false,
+       "from": 470,
+       "italic": false,
+       "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+       "to": 549,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 33,
+     "lineCount": 1,
+     "range": {
+      "from": 470,
+      "to": 549
+     },
+     "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit."
+    }
+   ],
+   "heading": "INT. COULOIR 1 - NUIT",
+   "id": "sc-1ag7i9o",
+   "index": 4,
+   "intExt": "INT",
+   "line": 31,
+   "location": "COULOIR 1",
+   "number": "4",
+   "range": {
+    "from": 447,
+    "to": 549
+   },
+   "sectionPath": [],
+   "timeOfDay": "NUIT"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-e63zwd",
+     "inline": [
+      {
+       "bold": false,
+       "from": 551,
+       "italic": false,
+       "text": "INT. COULOIR 2 - NUIT",
+       "to": 572,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 35,
+     "lineCount": 1,
+     "range": {
+      "from": 551,
+      "to": 572
+     },
+     "text": "INT. COULOIR 2 - NUIT"
+    },
+    {
+     "forced": false,
+     "id": "el-pt1gl0",
+     "inline": [
+      {
+       "bold": false,
+       "from": 574,
+       "italic": false,
+       "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+       "to": 653,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 37,
+     "lineCount": 1,
+     "range": {
+      "from": 574,
+      "to": 653
+     },
+     "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit."
+    }
+   ],
+   "heading": "INT. COULOIR 2 - NUIT",
+   "id": "sc-e63zwd",
+   "index": 5,
+   "intExt": "INT",
+   "line": 35,
+   "location": "COULOIR 2",
+   "number": "5",
+   "range": {
+    "from": 551,
+    "to": 653
+   },
+   "sectionPath": [],
+   "timeOfDay": "NUIT"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-68eqa6",
+     "inline": [
+      {
+       "bold": false,
+       "from": 655,
+       "italic": false,
+       "text": "INT. COULOIR 3 - NUIT",
+       "to": 676,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 39,
+     "lineCount": 1,
+     "range": {
+      "from": 655,
+      "to": 676
+     },
+     "text": "INT. COULOIR 3 - NUIT"
+    },
+    {
+     "forced": false,
+     "id": "el-qn09nx",
+     "inline": [
+      {
+       "bold": false,
+       "from": 678,
+       "italic": false,
+       "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.",
+       "to": 757,
+       "underline": false
+      }
+     ],
+     "kind": "action",
+     "line": 41,
+     "lineCount": 1,
+     "range": {
+      "from": 678,
+      "to": 757
+     },
+     "text": "Il pousse la porte, regarde le couloir vide et referme derrière lui sans bruit."
+    }
+   ],
+   "heading": "INT. COULOIR 3 - NUIT",
+   "id": "sc-68eqa6",
+   "index": 6,
+   "intExt": "INT",
+   "line": 39,
+   "location": "COULOIR 3",
+   "number": "6",
+   "range": {
+    "from": 655,
+    "to": 757
+   },
+   "sectionPath": [],
+   "timeOfDay": "NUIT"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-12uaobv",
+     "inline": [
+      {
+       "bold": false,
+       "from": 759,
+       "italic": false,
+       "text": "INT. LIEU 0 - JOUR",
+       "to": 777,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 43,
+     "lineCount": 1,
+     "range": {
+      "from": 759,
+      "to": 777
+     },
+     "text": "INT. LIEU 0 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1violsz",
+     "inline": [
+      {
+       "bold": false,
+       "from": 779,
+       "italic": false,
+       "text": "MARC",
+       "to": 783,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 45,
+     "lineCount": 1,
+     "range": {
+      "from": 779,
+      "to": 783
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-12puaa6",
+     "inline": [
+      {
+       "bold": false,
+       "from": 784,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 817,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 46,
+     "lineCount": 1,
+     "range": {
+      "from": 784,
+      "to": 817
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 0 - JOUR",
+   "id": "sc-12uaobv",
+   "index": 7,
+   "intExt": "INT",
+   "line": 43,
+   "location": "LIEU 0",
+   "number": "7",
+   "range": {
+    "from": 759,
+    "to": 817
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-11d3824",
+     "inline": [
+      {
+       "bold": false,
+       "from": 819,
+       "italic": false,
+       "text": "INT. LIEU 1 - JOUR",
+       "to": 837,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 48,
+     "lineCount": 1,
+     "range": {
+      "from": 819,
+      "to": 837
+     },
+     "text": "INT. LIEU 1 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1v8p040",
+     "inline": [
+      {
+       "bold": false,
+       "from": 839,
+       "italic": false,
+       "text": "MARC",
+       "to": 843,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 50,
+     "lineCount": 1,
+     "range": {
+      "from": 839,
+      "to": 843
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-12ztvz5",
+     "inline": [
+      {
+       "bold": false,
+       "from": 844,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 877,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 51,
+     "lineCount": 1,
+     "range": {
+      "from": 844,
+      "to": 877
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 1 - JOUR",
+   "id": "sc-11d3824",
+   "index": 8,
+   "intExt": "INT",
+   "line": 48,
+   "location": "LIEU 1",
+   "number": "8",
+   "range": {
+    "from": 819,
+    "to": 877
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-1ubzg51",
+     "inline": [
+      {
+       "bold": false,
+       "from": 879,
+       "italic": false,
+       "text": "INT. LIEU 2 - JOUR",
+       "to": 897,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 53,
+     "lineCount": 1,
+     "range": {
+      "from": 879,
+      "to": 897
+     },
+     "text": "INT. LIEU 2 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1w2nt6x",
+     "inline": [
+      {
+       "bold": false,
+       "from": 899,
+       "italic": false,
+       "text": "MARC",
+       "to": 903,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 55,
+     "lineCount": 1,
+     "range": {
+      "from": 899,
+      "to": 903
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-125v2w8",
+     "inline": [
+      {
+       "bold": false,
+       "from": 904,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 937,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 56,
+     "lineCount": 1,
+     "range": {
+      "from": 904,
+      "to": 937
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 2 - JOUR",
+   "id": "sc-1ubzg51",
+   "index": 9,
+   "intExt": "INT",
+   "line": 53,
+   "location": "LIEU 2",
+   "number": "9",
+   "range": {
+    "from": 879,
+    "to": 937
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-1yjwrby",
+     "inline": [
+      {
+       "bold": false,
+       "from": 939,
+       "italic": false,
+       "text": "INT. LIEU 3 - JOUR",
+       "to": 957,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 58,
+     "lineCount": 1,
+     "range": {
+      "from": 939,
+      "to": 957
+     },
+     "text": "INT. LIEU 3 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1vso7hy",
+     "inline": [
+      {
+       "bold": false,
+       "from": 959,
+       "italic": false,
+       "text": "MARC",
+       "to": 963,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 60,
+     "lineCount": 1,
+     "range": {
+      "from": 959,
+      "to": 963
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-12fuol7",
+     "inline": [
+      {
+       "bold": false,
+       "from": 964,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 997,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 61,
+     "lineCount": 1,
+     "range": {
+      "from": 964,
+      "to": 997
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 3 - JOUR",
+   "id": "sc-1yjwrby",
+   "index": 10,
+   "intExt": "INT",
+   "line": 58,
+   "location": "LIEU 3",
+   "number": "10",
+   "range": {
+    "from": 939,
+    "to": 997
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-1v7v58v",
+     "inline": [
+      {
+       "bold": false,
+       "from": 999,
+       "italic": false,
+       "text": "INT. LIEU 4 - JOUR",
+       "to": 1017,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 63,
+     "lineCount": 1,
+     "range": {
+      "from": 999,
+      "to": 1017
+     },
+     "text": "INT. LIEU 4 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1wmn0kv",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1019,
+       "italic": false,
+       "text": "MARC",
+       "to": 1023,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 65,
+     "lineCount": 1,
+     "range": {
+      "from": 1019,
+      "to": 1023
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-13tsp22",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1024,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 1057,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 66,
+     "lineCount": 1,
+     "range": {
+      "from": 1024,
+      "to": 1057
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 4 - JOUR",
+   "id": "sc-1v7v58v",
+   "index": 11,
+   "intExt": "INT",
+   "line": 63,
+   "location": "LIEU 4",
+   "number": "11",
+   "range": {
+    "from": 999,
+    "to": 1057
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-1eboy8",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1059,
+       "italic": false,
+       "text": "INT. LIEU 5 - JOUR",
+       "to": 1077,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 68,
+     "lineCount": 1,
+     "range": {
+      "from": 1059,
+      "to": 1077
+     },
+     "text": "INT. LIEU 5 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1wcnevw",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1079,
+       "italic": false,
+       "text": "MARC",
+       "to": 1083,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 70,
+     "lineCount": 1,
+     "range": {
+      "from": 1079,
+      "to": 1083
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-143sar1",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1084,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 1117,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 71,
+     "lineCount": 1,
+     "range": {
+      "from": 1084,
+      "to": 1117
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 5 - JOUR",
+   "id": "sc-1eboy8",
+   "index": 12,
+   "intExt": "INT",
+   "line": 68,
+   "location": "LIEU 5",
+   "number": "12",
+   "range": {
+    "from": 1059,
+    "to": 1117
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-14uhzm1",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1119,
+       "italic": false,
+       "text": "INT. LIEU 6 - JOUR",
+       "to": 1137,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 73,
+     "lineCount": 1,
+     "range": {
+      "from": 1119,
+      "to": 1137
+     },
+     "text": "INT. LIEU 6 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1x6m7yt",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1139,
+       "italic": false,
+       "text": "MARC",
+       "to": 1143,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 75,
+     "lineCount": 1,
+     "range": {
+      "from": 1139,
+      "to": 1143
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-139tho4",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1144,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 1177,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 76,
+     "lineCount": 1,
+     "range": {
+      "from": 1144,
+      "to": 1177
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 6 - JOUR",
+   "id": "sc-14uhzm1",
+   "index": 13,
+   "intExt": "INT",
+   "line": 73,
+   "location": "LIEU 6",
+   "number": "13",
+   "range": {
+    "from": 1119,
+    "to": 1177
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-lk458y",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1179,
+       "italic": false,
+       "text": "INT. LIEU 7 - JOUR",
+       "to": 1197,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 78,
+     "lineCount": 1,
+     "range": {
+      "from": 1179,
+      "to": 1197
+     },
+     "text": "INT. LIEU 7 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1wwmm9u",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1199,
+       "italic": false,
+       "text": "MARC",
+       "to": 1203,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 80,
+     "lineCount": 1,
+     "range": {
+      "from": 1199,
+      "to": 1203
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-13jt3d3",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1204,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 1237,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 81,
+     "lineCount": 1,
+     "range": {
+      "from": 1204,
+      "to": 1237
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 7 - JOUR",
+   "id": "sc-lk458y",
+   "index": 14,
+   "intExt": "INT",
+   "line": 78,
+   "location": "LIEU 7",
+   "number": "14",
+   "range": {
+    "from": 1179,
+    "to": 1237
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-1wur7xv",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1239,
+       "italic": false,
+       "text": "INT. LIEU 8 - JOUR",
+       "to": 1257,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 83,
+     "lineCount": 1,
+     "range": {
+      "from": 1239,
+      "to": 1257
+     },
+     "text": "INT. LIEU 8 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1xqlfcr",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1259,
+       "italic": false,
+       "text": "MARC",
+       "to": 1263,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 85,
+     "lineCount": 1,
+     "range": {
+      "from": 1259,
+      "to": 1263
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-10hxgqe",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1264,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 1297,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 86,
+     "lineCount": 1,
+     "range": {
+      "from": 1264,
+      "to": 1297
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 8 - JOUR",
+   "id": "sc-1wur7xv",
+   "index": 15,
+   "intExt": "INT",
+   "line": 83,
+   "location": "LIEU 8",
+   "number": "15",
+   "range": {
+    "from": 1239,
+    "to": 1297
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-5qh14k",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1299,
+       "italic": false,
+       "text": "INT. LIEU 9 - JOUR",
+       "to": 1317,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 88,
+     "lineCount": 1,
+     "range": {
+      "from": 1299,
+      "to": 1317
+     },
+     "text": "INT. LIEU 9 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1xgltns",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1319,
+       "italic": false,
+       "text": "MARC",
+       "to": 1323,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 90,
+     "lineCount": 1,
+     "range": {
+      "from": 1319,
+      "to": 1323
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-10rx2fd",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1324,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 1357,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 91,
+     "lineCount": 1,
+     "range": {
+      "from": 1324,
+      "to": 1357
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 9 - JOUR",
+   "id": "sc-5qh14k",
+   "index": 16,
+   "intExt": "INT",
+   "line": 88,
+   "location": "LIEU 9",
+   "number": "16",
+   "range": {
+    "from": 1299,
+    "to": 1357
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-1hw2mpq",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1359,
+       "italic": false,
+       "text": "INT. LIEU 10 - JOUR",
+       "to": 1378,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 93,
+     "lineCount": 1,
+     "range": {
+      "from": 1359,
+      "to": 1378
+     },
+     "text": "INT. LIEU 10 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-qocgww",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1380,
+       "italic": false,
+       "text": "MARC",
+       "to": 1384,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 95,
+     "lineCount": 1,
+     "range": {
+      "from": 1380,
+      "to": 1384
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-lzhscj",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1385,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 1418,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 96,
+     "lineCount": 1,
+     "range": {
+      "from": 1385,
+      "to": 1418
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 10 - JOUR",
+   "id": "sc-1hw2mpq",
+   "index": 17,
+   "intExt": "INT",
+   "line": 93,
+   "location": "LIEU 10",
+   "number": "17",
+   "range": {
+    "from": 1359,
+    "to": 1418
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-1ttmpw5",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1420,
+       "italic": false,
+       "text": "INT. LIEU 11 - JOUR",
+       "to": 1439,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 98,
+     "lineCount": 1,
+     "range": {
+      "from": 1420,
+      "to": 1439
+     },
+     "text": "INT. LIEU 11 - JOUR"
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-qyc2lv",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1441,
+       "italic": false,
+       "text": "MARC",
+       "to": 1445,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 100,
+     "lineCount": 1,
+     "range": {
+      "from": 1441,
+      "to": 1445
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-lpi6nk",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1446,
+       "italic": false,
+       "text": "Rien ne se passe comme prévu ici.",
+       "to": 1479,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 101,
+     "lineCount": 1,
+     "range": {
+      "from": 1446,
+      "to": 1479
+     },
+     "speaker": "MARC",
+     "text": "Rien ne se passe comme prévu ici."
+    }
+   ],
+   "heading": "INT. LIEU 11 - JOUR",
+   "id": "sc-1ttmpw5",
+   "index": 18,
+   "intExt": "INT",
+   "line": 98,
+   "location": "LIEU 11",
+   "number": "18",
+   "range": {
+    "from": 1420,
+    "to": 1479
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-1r9il1t",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1481,
+       "italic": false,
+       "text": "INT. VARIANTES - JOUR",
+       "to": 1502,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 103,
+     "lineCount": 1,
+     "range": {
+      "from": 1481,
+      "to": 1502
+     },
+     "text": "INT. VARIANTES - JOUR"
+    },
+    {
+     "character": "JULIE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-17pbz0f",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1504,
+       "italic": false,
+       "text": "JULIE",
+       "to": 1509,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 105,
+     "lineCount": 1,
+     "range": {
+      "from": 1504,
+      "to": 1509
+     },
+     "text": "JULIE"
+    },
+    {
+     "forced": false,
+     "id": "el-mxrs96",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1510,
+       "italic": false,
+       "text": "L’homme qui marche toujours seul revient demain.",
+       "to": 1558,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 106,
+     "lineCount": 1,
+     "range": {
+      "from": 1510,
+      "to": 1558
+     },
+     "speaker": "JULIE",
+     "text": "L’homme qui marche toujours seul revient demain."
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-r8boau",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1560,
+       "italic": false,
+       "text": "MARC",
+       "to": 1564,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 108,
+     "lineCount": 1,
+     "range": {
+      "from": 1560,
+      "to": 1564
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-1xv4778",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1565,
+       "italic": false,
+       "text": "L'homme qui marche toujours seul revient demain.",
+       "to": 1613,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 109,
+     "lineCount": 1,
+     "range": {
+      "from": 1565,
+      "to": 1613
+     },
+     "speaker": "MARC",
+     "text": "L'homme qui marche toujours seul revient demain."
+    },
+    {
+     "character": "JULIE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-17fcdbg",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1615,
+       "italic": false,
+       "text": "JULIE",
+       "to": 1620,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 111,
+     "lineCount": 1,
+     "range": {
+      "from": 1615,
+      "to": 1620
+     },
+     "text": "JULIE"
+    },
+    {
+     "forced": false,
+     "id": "el-16admmm",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1621,
+       "italic": false,
+       "text": "JE NE SAIS PAS QUOI DIRE MAINTENANT.",
+       "to": 1657,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 112,
+     "lineCount": 1,
+     "range": {
+      "from": 1621,
+      "to": 1657
+     },
+     "speaker": "JULIE",
+     "text": "JE NE SAIS PAS QUOI DIRE MAINTENANT."
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-rib9zt",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1659,
+       "italic": false,
+       "text": "MARC",
+       "to": 1663,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 114,
+     "lineCount": 1,
+     "range": {
+      "from": 1659,
+      "to": 1663
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-1y1a81a",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1664,
+       "italic": false,
+       "text": "je ne sais pas quoi dire maintenant.",
+       "to": 1700,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 115,
+     "lineCount": 1,
+     "range": {
+      "from": 1664,
+      "to": 1700
+     },
+     "speaker": "MARC",
+     "text": "je ne sais pas quoi dire maintenant."
+    },
+    {
+     "character": "JULIE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-189b6ed",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1702,
+       "italic": false,
+       "text": "JULIE",
+       "to": 1707,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 117,
+     "lineCount": 1,
+     "range": {
+      "from": 1702,
+      "to": 1707
+     },
+     "text": "JULIE"
+    },
+    {
+     "forced": false,
+     "id": "el-1pbbsax",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1708,
+       "italic": false,
+       "text": "Café brûlant sur la table basse.",
+       "to": 1740,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 118,
+     "lineCount": 1,
+     "range": {
+      "from": 1708,
+      "to": 1740
+     },
+     "speaker": "JULIE",
+     "text": "Café brûlant sur la table basse."
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-rsavos",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1742,
+       "italic": false,
+       "text": "MARC",
+       "to": 1746,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 120,
+     "lineCount": 1,
+     "range": {
+      "from": 1742,
+      "to": 1746
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-61luiw",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1747,
+       "italic": false,
+       "text": "Café brûlant sur la table basse.",
+       "to": 1781,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 121,
+     "lineCount": 1,
+     "range": {
+      "from": 1747,
+      "to": 1781
+     },
+     "speaker": "MARC",
+     "text": "Café brûlant sur la table basse."
+    },
+    {
+     "character": "JULIE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-17zbkpe",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1783,
+       "italic": false,
+       "text": "JULIE",
+       "to": 1788,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 123,
+     "lineCount": 1,
+     "range": {
+      "from": 1783,
+      "to": 1788
+     },
+     "text": "JULIE"
+    },
+    {
+     "forced": false,
+     "id": "el-178pcb7",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1789,
+       "italic": false,
+       "text": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ.",
+       "to": 1819,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 124,
+     "lineCount": 1,
+     "range": {
+      "from": 1789,
+      "to": 1819
+     },
+     "speaker": "JULIE",
+     "text": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ."
+    },
+    {
+     "character": "MARC",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-s2ahdr",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1821,
+       "italic": false,
+       "text": "MARC",
+       "to": 1825,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 126,
+     "lineCount": 1,
+     "range": {
+      "from": 1821,
+      "to": 1825
+     },
+     "text": "MARC"
+    },
+    {
+     "forced": false,
+     "id": "el-16ypqm8",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1826,
+       "italic": false,
+       "text": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ.",
+       "to": 1856,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 127,
+     "lineCount": 1,
+     "range": {
+      "from": 1826,
+      "to": 1856
+     },
+     "speaker": "MARC",
+     "text": "ΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ."
+    }
+   ],
+   "heading": "INT. VARIANTES - JOUR",
+   "id": "sc-1r9il1t",
+   "index": 19,
+   "intExt": "INT",
+   "line": 103,
+   "location": "VARIANTES",
+   "number": "19",
+   "range": {
+    "from": 1481,
+    "to": 1856
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-1w6r3tk",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1858,
+       "italic": false,
+       "text": "INT. EGAL UN - JOUR",
+       "to": 1877,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 129,
+     "lineCount": 1,
+     "range": {
+      "from": 1858,
+      "to": 1877
+     },
+     "text": "INT. EGAL UN - JOUR"
+    },
+    {
+     "character": "ALICE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1vkt0fl",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1879,
+       "italic": false,
+       "text": "ALICE",
+       "to": 1884,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 131,
+     "lineCount": 1,
+     "range": {
+      "from": 1879,
+      "to": 1884
+     },
+     "text": "ALICE"
+    },
+    {
+     "forced": false,
+     "id": "el-1ov72em",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1885,
+       "italic": false,
+       "text": "alpha beta gamma delta.",
+       "to": 1908,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 132,
+     "lineCount": 1,
+     "range": {
+      "from": 1885,
+      "to": 1908
+     },
+     "speaker": "ALICE",
+     "text": "alpha beta gamma delta."
+    },
+    {
+     "character": "BOB",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1hil6jq",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1910,
+       "italic": false,
+       "text": "BOB",
+       "to": 1913,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 134,
+     "lineCount": 1,
+     "range": {
+      "from": 1910,
+      "to": 1913
+     },
+     "text": "BOB"
+    },
+    {
+     "forced": false,
+     "id": "el-v50ehf",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1914,
+       "italic": false,
+       "text": "zebre yack xylophone wombat.",
+       "to": 1942,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 135,
+     "lineCount": 1,
+     "range": {
+      "from": 1914,
+      "to": 1942
+     },
+     "speaker": "BOB",
+     "text": "zebre yack xylophone wombat."
+    },
+    {
+     "character": "ALICE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1vusm4k",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1944,
+       "italic": false,
+       "text": "ALICE",
+       "to": 1949,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 137,
+     "lineCount": 1,
+     "range": {
+      "from": 1944,
+      "to": 1949
+     },
+     "text": "ALICE"
+    },
+    {
+     "forced": false,
+     "id": "el-19kp57t",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1950,
+       "italic": false,
+       "text": "élève école été étoile.",
+       "to": 1973,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 138,
+     "lineCount": 1,
+     "range": {
+      "from": 1950,
+      "to": 1973
+     },
+     "speaker": "ALICE",
+     "text": "élève école été étoile."
+    },
+    {
+     "character": "BOB",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1h8lkur",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1975,
+       "italic": false,
+       "text": "BOB",
+       "to": 1978,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 140,
+     "lineCount": 1,
+     "range": {
+      "from": 1975,
+      "to": 1978
+     },
+     "text": "BOB"
+    },
+    {
+     "forced": false,
+     "id": "el-1ku2vzg",
+     "inline": [
+      {
+       "bold": false,
+       "from": 1979,
+       "italic": false,
+       "text": "eleve ecole ete etoile.",
+       "to": 2002,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 141,
+     "lineCount": 1,
+     "range": {
+      "from": 1979,
+      "to": 2002
+     },
+     "speaker": "BOB",
+     "text": "eleve ecole ete etoile."
+    },
+    {
+     "character": "ALICE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1w4s7tj",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2004,
+       "italic": false,
+       "text": "ALICE",
+       "to": 2009,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 143,
+     "lineCount": 1,
+     "range": {
+      "from": 2004,
+      "to": 2009
+     },
+     "text": "ALICE"
+    },
+    {
+     "forced": false,
+     "id": "el-1st93ub",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2010,
+       "italic": false,
+       "text": "Apple apple Banana banana.",
+       "to": 2036,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 144,
+     "lineCount": 1,
+     "range": {
+      "from": 2010,
+      "to": 2036
+     },
+     "speaker": "ALICE",
+     "text": "Apple apple Banana banana."
+    },
+    {
+     "character": "BOB",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1gylz5s",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2038,
+       "italic": false,
+       "text": "BOB",
+       "to": 2041,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 146,
+     "lineCount": 1,
+     "range": {
+      "from": 2038,
+      "to": 2041
+     },
+     "text": "BOB"
+    },
+    {
+     "forced": false,
+     "id": "el-1jnitaq",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2042,
+       "italic": false,
+       "text": "zèbre zébu zoo zone.",
+       "to": 2062,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 147,
+     "lineCount": 1,
+     "range": {
+      "from": 2042,
+      "to": 2062
+     },
+     "speaker": "BOB",
+     "text": "zèbre zébu zoo zone."
+    }
+   ],
+   "heading": "INT. EGAL UN - JOUR",
+   "id": "sc-1w6r3tk",
+   "index": 20,
+   "intExt": "INT",
+   "line": 129,
+   "location": "EGAL UN",
+   "number": "20",
+   "range": {
+    "from": 1858,
+    "to": 2062
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  },
+  {
+   "elements": [
+    {
+     "forced": false,
+     "id": "el-8th7l5",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2064,
+       "italic": false,
+       "text": "INT. EGAL DEUX - JOUR",
+       "to": 2085,
+       "underline": false
+      }
+     ],
+     "kind": "scene_heading",
+     "line": 149,
+     "lineCount": 1,
+     "range": {
+      "from": 2064,
+      "to": 2085
+     },
+     "text": "INT. EGAL DEUX - JOUR"
+    },
+    {
+     "character": "ALICE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1wertii",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2087,
+       "italic": false,
+       "text": "ALICE",
+       "to": 2092,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 151,
+     "lineCount": 1,
+     "range": {
+      "from": 2087,
+      "to": 2092
+     },
+     "text": "ALICE"
+    },
+    {
+     "forced": false,
+     "id": "el-1p56o3l",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2093,
+       "italic": false,
+       "text": "alpha beta gamma delta.",
+       "to": 2116,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 152,
+     "lineCount": 1,
+     "range": {
+      "from": 2093,
+      "to": 2116
+     },
+     "speaker": "ALICE",
+     "text": "alpha beta gamma delta."
+    },
+    {
+     "character": "BOB",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1iwj70l",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2118,
+       "italic": false,
+       "text": "BOB",
+       "to": 2121,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 154,
+     "lineCount": 1,
+     "range": {
+      "from": 2118,
+      "to": 2121
+     },
+     "text": "BOB"
+    },
+    {
+     "forced": false,
+     "id": "el-uv0ssg",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2122,
+       "italic": false,
+       "text": "zebre yack xylophone wombat.",
+       "to": 2150,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 155,
+     "lineCount": 1,
+     "range": {
+      "from": 2122,
+      "to": 2150
+     },
+     "speaker": "BOB",
+     "text": "zebre yack xylophone wombat."
+    },
+    {
+     "character": "ALICE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1worf7h",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2152,
+       "italic": false,
+       "text": "ALICE",
+       "to": 2157,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 157,
+     "lineCount": 1,
+     "range": {
+      "from": 2152,
+      "to": 2157
+     },
+     "text": "ALICE"
+    },
+    {
+     "forced": false,
+     "id": "el-19apjiu",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2158,
+       "italic": false,
+       "text": "élève école été étoile.",
+       "to": 2181,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 158,
+     "lineCount": 1,
+     "range": {
+      "from": 2158,
+      "to": 2181
+     },
+     "speaker": "ALICE",
+     "text": "élève école été étoile."
+    },
+    {
+     "character": "BOB",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1imjlbm",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2183,
+       "italic": false,
+       "text": "BOB",
+       "to": 2186,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 160,
+     "lineCount": 1,
+     "range": {
+      "from": 2183,
+      "to": 2186
+     },
+     "text": "BOB"
+    },
+    {
+     "forced": false,
+     "id": "el-1l42hof",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2187,
+       "italic": false,
+       "text": "eleve ecole ete etoile.",
+       "to": 2210,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 161,
+     "lineCount": 1,
+     "range": {
+      "from": 2187,
+      "to": 2210
+     },
+     "speaker": "BOB",
+     "text": "eleve ecole ete etoile."
+    },
+    {
+     "character": "ALICE",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1sixdsw",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2212,
+       "italic": false,
+       "text": "ALICE",
+       "to": 2217,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 163,
+     "lineCount": 1,
+     "range": {
+      "from": 2212,
+      "to": 2217
+     },
+     "text": "ALICE"
+    },
+    {
+     "forced": false,
+     "id": "el-1sj9i5c",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2218,
+       "italic": false,
+       "text": "Apple apple Banana banana.",
+       "to": 2244,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 164,
+     "lineCount": 1,
+     "range": {
+      "from": 2218,
+      "to": 2244
+     },
+     "speaker": "ALICE",
+     "text": "Apple apple Banana banana."
+    },
+    {
+     "character": "BOB",
+     "dual": false,
+     "extensions": "",
+     "forced": false,
+     "id": "el-1icjzmn",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2246,
+       "italic": false,
+       "text": "BOB",
+       "to": 2249,
+       "underline": false
+      }
+     ],
+     "kind": "character",
+     "line": 166,
+     "lineCount": 1,
+     "range": {
+      "from": 2246,
+      "to": 2249
+     },
+     "text": "BOB"
+    },
+    {
+     "forced": false,
+     "id": "el-1jxiezp",
+     "inline": [
+      {
+       "bold": false,
+       "from": 2250,
+       "italic": false,
+       "text": "zèbre zébu zoo zone.",
+       "to": 2270,
+       "underline": false
+      }
+     ],
+     "kind": "dialogue",
+     "line": 167,
+     "lineCount": 1,
+     "range": {
+      "from": 2250,
+      "to": 2270
+     },
+     "speaker": "BOB",
+     "text": "zèbre zébu zoo zone."
+    }
+   ],
+   "heading": "INT. EGAL DEUX - JOUR",
+   "id": "sc-8th7l5",
+   "index": 21,
+   "intExt": "INT",
+   "line": 149,
+   "location": "EGAL DEUX",
+   "number": "21",
+   "range": {
+    "from": 2064,
+    "to": 2270
+   },
+   "sectionPath": [],
+   "timeOfDay": "JOUR"
+  }
+ ],
+ "sections": [],
+ "source": "INT. LABO - NUIT\n\nAlice pousse la porte et reste sur le seuil.\n\nALICE\nJe te le dis franchement, ça ne tiendra pas.\n\nBOB\nLes serveurs tiennent depuis six mois.\n\nCUT TO:\n\nEXT. RUE - JOUR\n\nBob pousse la porte et reste sur le seuil.\n\nALICE\nJe te le dis franchement, il faut tout couper.\n\nCUT TO:\n\nINT. LABO - NUIT\n\nChloé regarde les serveurs sans rien dire.\n\nALICE\nJe te le dis franchement, tu exagères.\n\nCHLOE\nLes serveurs tiennent depuis six mois.\n\nINT. COULOIR 1 - NUIT\n\nIl pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.\n\nINT. COULOIR 2 - NUIT\n\nIl pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.\n\nINT. COULOIR 3 - NUIT\n\nIl pousse la porte, regarde le couloir vide et referme derrière lui sans bruit.\n\nINT. LIEU 0 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. LIEU 1 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. LIEU 2 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. LIEU 3 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. LIEU 4 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. LIEU 5 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. LIEU 6 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. LIEU 7 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. LIEU 8 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. LIEU 9 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. LIEU 10 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. LIEU 11 - JOUR\n\nMARC\nRien ne se passe comme prévu ici.\n\nINT. VARIANTES - JOUR\n\nJULIE\nL’homme qui marche toujours seul revient demain.\n\nMARC\nL'homme qui marche toujours seul revient demain.\n\nJULIE\nJE NE SAIS PAS QUOI DIRE MAINTENANT.\n\nMARC\nje ne sais pas quoi dire maintenant.\n\nJULIE\nCafé brûlant sur la table basse.\n\nMARC\nCafé brûlant sur la table basse.\n\nJULIE\nΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ.\n\nMARC\nΟΔΟΣ ΜΟΥ ΠΑΛΙ ΚΑΙ ΠΑΛΙ ΣΗΜΕΡΑ.\n\nINT. EGAL UN - JOUR\n\nALICE\nalpha beta gamma delta.\n\nBOB\nzebre yack xylophone wombat.\n\nALICE\nélève école été étoile.\n\nBOB\neleve ecole ete etoile.\n\nALICE\nApple apple Banana banana.\n\nBOB\nzèbre zébu zoo zone.\n\nINT. EGAL DEUX - JOUR\n\nALICE\nalpha beta gamma delta.\n\nBOB\nzebre yack xylophone wombat.\n\nALICE\nélève école été étoile.\n\nBOB\neleve ecole ete etoile.\n\nALICE\nApple apple Banana banana.\n\nBOB\nzèbre zébu zoo zone.\n",
+ "titlePage": {
+  "fields": {
+   "$map": []
+  },
+  "lineCount": 0,
+  "range": {
+   "from": 0,
+   "to": 0
+  }
+ }
+}

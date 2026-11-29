@@ -1,0 +1,672 @@
+Title: Pagination edge
+Author: Oracle
+
+# ACT ONE
+
+= The act synopsis.
+
+Filler o0 0.
+
+Filler o0 1.
+
+Filler o0 2.
+
+Filler o0 3.
+
+Filler o0 4.
+
+Filler o0 5.
+
+Filler o0 6.
+
+Filler o0 7.
+
+Filler o0 8.
+
+Filler o0 9.
+
+Filler o0 10.
+
+Filler o0 11.
+
+Filler o0 12.
+
+Filler o0 13.
+
+Filler o0 14.
+
+Filler o0 15.
+
+Filler o0 16.
+
+Filler o0 17.
+
+Filler o0 18.
+
+Filler o0 19.
+
+INT. HEADING AT OFFSET 0 - DAY
+
+One.
+Two.
+
+ALICE
+(quietly)
+Hello there.
+
+BOB (V.O.)
+A cue near the bottom.
+
+Filler o1 0.
+
+Filler o1 1.
+
+Filler o1 2.
+
+Filler o1 3.
+
+Filler o1 4.
+
+Filler o1 5.
+
+Filler o1 6.
+
+Filler o1 7.
+
+Filler o1 8.
+
+Filler o1 9.
+
+Filler o1 10.
+
+Filler o1 11.
+
+Filler o1 12.
+
+Filler o1 13.
+
+Filler o1 14.
+
+Filler o1 15.
+
+Filler o1 16.
+
+Filler o1 17.
+
+Filler o1 18.
+
+Filler o1 19.
+
+Filler o1 20.
+
+INT. HEADING AT OFFSET 1 - DAY
+
+One.
+Two.
+
+ALICE
+(quietly)
+Hello there.
+
+BOB (V.O.)
+A cue near the bottom.
+
+Filler o2 0.
+
+Filler o2 1.
+
+Filler o2 2.
+
+Filler o2 3.
+
+Filler o2 4.
+
+Filler o2 5.
+
+Filler o2 6.
+
+Filler o2 7.
+
+Filler o2 8.
+
+Filler o2 9.
+
+Filler o2 10.
+
+Filler o2 11.
+
+Filler o2 12.
+
+Filler o2 13.
+
+Filler o2 14.
+
+Filler o2 15.
+
+Filler o2 16.
+
+Filler o2 17.
+
+Filler o2 18.
+
+Filler o2 19.
+
+Filler o2 20.
+
+Filler o2 21.
+
+INT. HEADING AT OFFSET 2 - DAY
+
+One.
+Two.
+
+ALICE
+(quietly)
+Hello there.
+
+BOB (V.O.)
+A cue near the bottom.
+
+Filler o3 0.
+
+Filler o3 1.
+
+Filler o3 2.
+
+Filler o3 3.
+
+Filler o3 4.
+
+Filler o3 5.
+
+Filler o3 6.
+
+Filler o3 7.
+
+Filler o3 8.
+
+Filler o3 9.
+
+Filler o3 10.
+
+Filler o3 11.
+
+Filler o3 12.
+
+Filler o3 13.
+
+Filler o3 14.
+
+Filler o3 15.
+
+Filler o3 16.
+
+Filler o3 17.
+
+Filler o3 18.
+
+Filler o3 19.
+
+Filler o3 20.
+
+Filler o3 21.
+
+Filler o3 22.
+
+INT. HEADING AT OFFSET 3 - DAY
+
+One.
+Two.
+
+ALICE
+(quietly)
+Hello there.
+
+BOB (V.O.)
+A cue near the bottom.
+
+Filler o4 0.
+
+Filler o4 1.
+
+Filler o4 2.
+
+Filler o4 3.
+
+Filler o4 4.
+
+Filler o4 5.
+
+Filler o4 6.
+
+Filler o4 7.
+
+Filler o4 8.
+
+Filler o4 9.
+
+Filler o4 10.
+
+Filler o4 11.
+
+Filler o4 12.
+
+Filler o4 13.
+
+Filler o4 14.
+
+Filler o4 15.
+
+Filler o4 16.
+
+Filler o4 17.
+
+Filler o4 18.
+
+Filler o4 19.
+
+Filler o4 20.
+
+Filler o4 21.
+
+Filler o4 22.
+
+Filler o4 23.
+
+INT. HEADING AT OFFSET 4 - DAY
+
+One.
+Two.
+
+ALICE
+(quietly)
+Hello there.
+
+BOB (V.O.)
+A cue near the bottom.
+
+Filler o5 0.
+
+Filler o5 1.
+
+Filler o5 2.
+
+Filler o5 3.
+
+Filler o5 4.
+
+Filler o5 5.
+
+Filler o5 6.
+
+Filler o5 7.
+
+Filler o5 8.
+
+Filler o5 9.
+
+Filler o5 10.
+
+Filler o5 11.
+
+Filler o5 12.
+
+Filler o5 13.
+
+Filler o5 14.
+
+Filler o5 15.
+
+Filler o5 16.
+
+Filler o5 17.
+
+Filler o5 18.
+
+Filler o5 19.
+
+Filler o5 20.
+
+Filler o5 21.
+
+Filler o5 22.
+
+Filler o5 23.
+
+Filler o5 24.
+
+INT. HEADING AT OFFSET 5 - DAY
+
+One.
+Two.
+
+ALICE
+(quietly)
+Hello there.
+
+BOB (V.O.)
+A cue near the bottom.
+
+Filler o6 0.
+
+Filler o6 1.
+
+Filler o6 2.
+
+Filler o6 3.
+
+Filler o6 4.
+
+Filler o6 5.
+
+Filler o6 6.
+
+Filler o6 7.
+
+Filler o6 8.
+
+Filler o6 9.
+
+Filler o6 10.
+
+Filler o6 11.
+
+Filler o6 12.
+
+Filler o6 13.
+
+Filler o6 14.
+
+Filler o6 15.
+
+Filler o6 16.
+
+Filler o6 17.
+
+Filler o6 18.
+
+Filler o6 19.
+
+Filler o6 20.
+
+Filler o6 21.
+
+Filler o6 22.
+
+Filler o6 23.
+
+Filler o6 24.
+
+Filler o6 25.
+
+INT. HEADING AT OFFSET 6 - DAY
+
+One.
+Two.
+
+ALICE
+(quietly)
+Hello there.
+
+BOB (V.O.)
+A cue near the bottom.
+
+Filler o7 0.
+
+Filler o7 1.
+
+Filler o7 2.
+
+Filler o7 3.
+
+Filler o7 4.
+
+Filler o7 5.
+
+Filler o7 6.
+
+Filler o7 7.
+
+Filler o7 8.
+
+Filler o7 9.
+
+Filler o7 10.
+
+Filler o7 11.
+
+Filler o7 12.
+
+Filler o7 13.
+
+Filler o7 14.
+
+Filler o7 15.
+
+Filler o7 16.
+
+Filler o7 17.
+
+Filler o7 18.
+
+Filler o7 19.
+
+Filler o7 20.
+
+Filler o7 21.
+
+Filler o7 22.
+
+Filler o7 23.
+
+Filler o7 24.
+
+Filler o7 25.
+
+Filler o7 26.
+
+INT. HEADING AT OFFSET 7 - DAY
+
+One.
+Two.
+
+ALICE
+(quietly)
+Hello there.
+
+BOB (V.O.)
+A cue near the bottom.
+
+Filler o8 0.
+
+Filler o8 1.
+
+Filler o8 2.
+
+Filler o8 3.
+
+Filler o8 4.
+
+Filler o8 5.
+
+Filler o8 6.
+
+Filler o8 7.
+
+Filler o8 8.
+
+Filler o8 9.
+
+Filler o8 10.
+
+Filler o8 11.
+
+Filler o8 12.
+
+Filler o8 13.
+
+Filler o8 14.
+
+Filler o8 15.
+
+Filler o8 16.
+
+Filler o8 17.
+
+Filler o8 18.
+
+Filler o8 19.
+
+Filler o8 20.
+
+Filler o8 21.
+
+Filler o8 22.
+
+Filler o8 23.
+
+Filler o8 24.
+
+Filler o8 25.
+
+Filler o8 26.
+
+Filler o8 27.
+
+INT. HEADING AT OFFSET 8 - DAY
+
+One.
+Two.
+
+ALICE
+(quietly)
+Hello there.
+
+BOB (V.O.)
+A cue near the bottom.
+
+EXT. THE LONG SPEECH - NIGHT
+
+ALICE
+spoken line 0 of a very long speech
+spoken line 1 of a very long speech
+spoken line 2 of a very long speech
+spoken line 3 of a very long speech
+spoken line 4 of a very long speech
+spoken line 5 of a very long speech
+spoken line 6 of a very long speech
+spoken line 7 of a very long speech
+spoken line 8 of a very long speech
+spoken line 9 of a very long speech
+spoken line 10 of a very long speech
+spoken line 11 of a very long speech
+spoken line 12 of a very long speech
+spoken line 13 of a very long speech
+spoken line 14 of a very long speech
+spoken line 15 of a very long speech
+spoken line 16 of a very long speech
+spoken line 17 of a very long speech
+spoken line 18 of a very long speech
+spoken line 19 of a very long speech
+spoken line 20 of a very long speech
+spoken line 21 of a very long speech
+spoken line 22 of a very long speech
+spoken line 23 of a very long speech
+spoken line 24 of a very long speech
+spoken line 25 of a very long speech
+spoken line 26 of a very long speech
+spoken line 27 of a very long speech
+spoken line 28 of a very long speech
+spoken line 29 of a very long speech
+spoken line 30 of a very long speech
+spoken line 31 of a very long speech
+spoken line 32 of a very long speech
+spoken line 33 of a very long speech
+spoken line 34 of a very long speech
+spoken line 35 of a very long speech
+spoken line 36 of a very long speech
+spoken line 37 of a very long speech
+spoken line 38 of a very long speech
+spoken line 39 of a very long speech
+spoken line 40 of a very long speech
+spoken line 41 of a very long speech
+spoken line 42 of a very long speech
+spoken line 43 of a very long speech
+spoken line 44 of a very long speech
+spoken line 45 of a very long speech
+spoken line 46 of a very long speech
+spoken line 47 of a very long speech
+spoken line 48 of a very long speech
+spoken line 49 of a very long speech
+spoken line 50 of a very long speech
+spoken line 51 of a very long speech
+spoken line 52 of a very long speech
+spoken line 53 of a very long speech
+spoken line 54 of a very long speech
+spoken line 55 of a very long speech
+spoken line 56 of a very long speech
+spoken line 57 of a very long speech
+spoken line 58 of a very long speech
+spoken line 59 of a very long speech
+spoken line 60 of a very long speech
+spoken line 61 of a very long speech
+spoken line 62 of a very long speech
+spoken line 63 of a very long speech
+spoken line 64 of a very long speech
+spoken line 65 of a very long speech
+spoken line 66 of a very long speech
+spoken line 67 of a very long speech
+spoken line 68 of a very long speech
+spoken line 69 of a very long speech
+
+BOB ^
+Dual dialogue is not split specially.
+
+A CHARACTER WITH A VERY LONG NAME INDEED (O.S.)
+Short.
+
+= A synopsis between blocks.
+
+## Sequence two
+
+[[A note between blocks.]]
+
+An action with a /* boneyard */ and a [[note]] inside, and *italic*, **bold**, _underline_.
+
+word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end.
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀 𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞𝄞 tail
+
+a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a b　c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c 
+
+café café café café café café café café café café café café café café café café café café café café café café café café café 
+
+   leading  spaces   and	tabs mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots mots 
+
+Line one of a forced block
+line two of the same block
+line three.
+
+===
+
+~Lyric one sung at a length that will need wrapping at thirty-five columns
+~Lyric two
+
+> CENTERED TEXT THAT IS RATHER LONG FOR A CENTERED LINE OF THE FOUR-HUNDRED KIND <
+
+CUT TO:
+
+SMASH CUT TO THE NEXT THING THAT IS LONG:
+
+INT. LAST - DAY
+
+ALICE
+(a very long parenthetical that has to wrap over several lines of the page)
+Done.
+
+===
+===
+
+After two breaks.
