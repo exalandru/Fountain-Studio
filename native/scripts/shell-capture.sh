@@ -33,5 +33,11 @@ for _ in $(seq 1 200); do
 done
 WID="$(sed -E 's/.*window=([0-9]+).*/\1/' "$READY")"
 sleep 1
-screencapture -x -o -l"$WID" "$OUT/$NAME.png"
+if [ -n "${CAPTURE_REGION:-}" ]; then
+    # Child windows (the completion popup) are not part of `-l <window>`: capture the screen rectangle instead.
+    FRAME="$(sed -E 's/.*frame=([0-9,-]+).*/\1/' "$READY")"
+    screencapture -x -R"$FRAME" "$OUT/$NAME.png"
+else
+    screencapture -x -o -l"$WID" "$OUT/$NAME.png"
+fi
 echo "captured $OUT/$NAME.png window=$WID pid=$PID"

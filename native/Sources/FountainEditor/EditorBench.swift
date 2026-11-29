@@ -13,6 +13,8 @@ public enum EditorBench {
         Double(d.components.seconds) * 1000 + Double(d.components.attoseconds) / 1e15
     }
 
+    nonisolated static func turn(for seconds: Double) { RunLoop.current.run(mode: .default, before: Date(timeIntervalSinceNow: seconds)) }
+
     nonisolated static func turn() { RunLoop.current.run(mode: .default, before: Date()) }
 
     static func threadCPU() -> Int {
@@ -147,6 +149,82 @@ public enum EditorBench {
         if ProcessInfo.processInfo.environment["BENCH_ONLY"] == nil {
         for (name, line) in positions { await measure("\(name), page gaps on, tight", line: line, gapsOn: true, idle: false) }
         await measure("middle, page gaps on, 30 ms between keys + 250 ms idle every 40th (plan applies)", line: positions[1].1, gapsOn: true, idle: true)
+        }
+        if ProcessInfo.processInfo.environment["BENCH_COMPLETION"] != nil {
+            // Step 3c: what the autocomplete adds to a keystroke. Completion is switched on / off ALTERNATELY inside one
+            // series (per key in (a), per cycle of 5 keys in (b)), so both arms share the document's layout state:
+            //  (a) lower-case action text (the source answers "nothing" at every key),
+            //  (b) a block started with the upper-case letters of a character name (J U L I E: the popup opens,
+            //      narrows and closes; the run loop turns for 4 ms after each key so the popup window follows, as it
+            //      does for a person typing; those turns are outside the timed region).
+            controller.usesSheetGaps = true
+            controller.applyGeometry()
+            for (name, line) in positions {
+                controller.planDelay = .milliseconds(150)
+                controller.schedulePlan(immediately: true)
+                await controller.waitForPlan()
+                controller.planDelay = .seconds(3600)
+                controller.setSelection(NSRange(location: controller.lex.lines[line].to, length: 0))
+                controller.scrollCaretToTypewriterPosition()
+                window.displayIfNeeded()
+                var off: [Double] = []
+                var on: [Double] = []
+                var work: [Double] = []
+                for i in 0..<keystrokes {
+                    let enabled = i % 2 == 1
+                    controller.options.autocomplete = enabled
+                    let n0 = controller.completionStats.nanos
+                    let a = clock.now
+                    controller.type(String(alphabet[i % alphabet.count]))
+                    controller.layoutManager.textViewportLayoutController.layoutViewport()
+                    window.displayIfNeeded()
+                    let t = ms(clock.now - a)
+                    if enabled { on.append(t); work.append(Double(controller.completionStats.nanos - n0) / 1e6) } else { off.append(t) }
+                }
+                log("COMPLETION \(name) (a) action text, per-key alternation, insertText + layoutViewport + displayIfNeeded")
+                log("  off: " + summary(off))
+                log("  on : " + summary(on) + "  | completion work alone: " + summary(work))
+
+                controller.setSelection(NSRange(location: controller.lex.lines[line].to, length: 0))
+                controller.type("\n\n")
+                let start = controller.textView.selectedRange().location
+                var offCue: [Double] = []
+                var onCue: [Double] = []
+                var workCue: [Double] = []
+                var shown = 0
+                let stats0 = controller.completionStats
+                for i in 0..<keystrokes {
+                    let enabled = (i / 5) % 2 == 1
+                    controller.options.autocomplete = enabled
+                    let n0 = controller.completionStats.nanos
+                    let a = clock.now
+                    controller.type(String(Array("JULIE")[i % 5]))
+                    controller.layoutManager.textViewportLayoutController.layoutViewport()
+                    window.displayIfNeeded()
+                    let t = ms(clock.now - a)
+                    if enabled {
+                        onCue.append(t)
+                        workCue.append(Double(controller.completionStats.nanos - n0) / 1e6)
+                        if controller.isCompletionVisible { shown += 1 }
+                    } else { offCue.append(t) }
+                    try? await Task.sleep(for: .milliseconds(4))
+                    if i % 5 == 4 {
+                        let caret = controller.textView.selectedRange().location
+                        controller.setSelection(NSRange(location: start, length: caret - start))
+                        controller.undoManager.beginUndoGrouping()
+                        controller.textView.insertText("", replacementRange: NSRange(location: NSNotFound, length: 0))
+                        controller.undoManager.endUndoGrouping()
+                    }
+                }
+                let stats1 = controller.completionStats
+                log("COMPLETION \(name) (b) cue prefix JULIE, per-cycle alternation (popup shown on \(shown) of \(onCue.count) keys)")
+                log("  off: " + summary(offCue))
+                log("  on : " + summary(onCue) + "  | completion work alone: " + summary(workCue))
+                let passes = stats1.windowPasses - stats0.windowPasses
+                log("  popup window passes between keys: \(passes), \(String(format: "%.3f", Double(stats1.windowNanos - stats0.windowNanos) / Double(max(passes, 1)) / 1e6)) ms each (not part of a keystroke)")
+                controller.options.autocomplete = true
+                controller.dismissCompletion()
+            }
         }
         if ProcessInfo.processInfo.environment["BENCH_AFTER_APPLY"] != nil {
             // D19: keystroke cost right after a plan application that CHANGED the breaks (a paragraph is

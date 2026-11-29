@@ -64,6 +64,7 @@ extension FountainEditorController {
         defer { counters.planApplyNanos += Self.nanos(clock.now - t0) }
         let old = plan
         plan = new
+        completionIndex = new.completions
         applyGaps()
         // Paragraph spacing is the page break. TextKit does not move paragraphs it laid out before when
         // the spacing above them changes, so the contiguous valid layout ends at the first line that
@@ -183,6 +184,7 @@ extension FountainEditorController {
     }
 
     func clipBoundsChanged() {
+        completionReposition()
         let clip = scrollView.contentView.bounds
         prepareLayout(forViewport: CGRect(x: clip.minX, y: clip.minY - textView.textContainerOrigin.y, width: clip.width, height: clip.height))
         // TextKit's own observer of the scroll ran first and laid the viewport out from an estimate:

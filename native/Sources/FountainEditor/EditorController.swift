@@ -113,6 +113,12 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
 
     let signposter = OSSignposter(subsystem: "io.fountainstudio.editor", category: "edit")
 
+    /// Completion values of the last page plan applied (what the parse worker gives CodeMirror), and the popup state.
+    public internal(set) var completionIndex = CompletionIndex()
+    let completion = CompletionSession()
+    /// The words of the tag at the right of a popup row; the app puts its localised catalog here.
+    public var completionTagLabel: (CompletionTag) -> String = { $0.englishLabel }
+
     /// Sheet gaps on or off. Off only for measurements: without them page breaks reduce to the
     /// explicit spacing and long paragraphs flow across the gap between sheets.
     public var usesSheetGaps = true
@@ -187,6 +193,8 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     public func load(text: String) {
         isLoading = true
         defer { isLoading = false }
+        closeCompletion()
+        completionIndex = CompletionIndex()
         textStorage.beginEditing()
         textStorage.setAttributedString(NSAttributedString(string: text))
         textStorage.endEditing()
@@ -411,6 +419,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     func didEditCharacters(editedRange: NSRange, delta: Int) {
         guard !isLoading else { return }
         defer { onTextChanged?() }
+        completionTextChanged()
         if editedRange.location <= layoutValidOffset, layoutValidOffset > 0 { layoutValidOffset = max(layoutValidOffset + delta, editedRange.location) }
         // (From the start of the line above the edit: the edited paragraph is laid out again and may move.)
         let editedFrom = max(editedRange.location - 200, 0)
@@ -581,6 +590,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
 
     func selectionDidChange() {
         guard !isLoading else { return }
+        completionSelectionChanged()
         updateTitleReveal()
         if options.focus {
             let block = currentBlock()

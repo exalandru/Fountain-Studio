@@ -1128,7 +1128,10 @@ function main(): void {
   mkdirSync(fixturesDir, { recursive: true });
   mkdirSync(goldenDir, { recursive: true });
   // Only generated files go: the README beside them is hand-written.
-  for (const stale of readdirSync(goldenDir).filter((name) => name.endsWith('.json'))) {
+  // (`completion-*` belong to scripts/oracle/completion.ts, which needs the tsconfig aliases.)
+  for (const stale of readdirSync(goldenDir).filter(
+    (name) => name.endsWith('.json') && !name.startsWith('completion-'),
+  )) {
     rmSync(join(goldenDir, stale));
   }
 

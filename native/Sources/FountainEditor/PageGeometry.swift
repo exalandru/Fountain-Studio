@@ -87,6 +87,8 @@ public struct EditorOptions: Sendable, Equatable {
     public var typewriter = false
     /// ⇥ and ↩ rewrite the line (the line bar rules).
     public var elementCycling = true
+    /// Context-aware completion popup (Better Fountain parity, autocomplete.ts).
+    public var autocomplete = true
 
     public init() {}
 }

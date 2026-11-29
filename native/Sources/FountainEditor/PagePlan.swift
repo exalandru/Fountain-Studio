@@ -37,6 +37,8 @@ public struct PagePlan: Sendable, Equatable {
     public var splitLines: Set<Int> = []
     /// The title block as the Electron PDF lays it out (nil when the script has none). Display only.
     public var title: TitleBlock?
+    /// Completion values of the parse (characters, locations, times of day), most frequent first.
+    public var completions = CompletionIndex()
 
     public init() {}
 }
@@ -96,7 +98,9 @@ public func makePagePlan(document: LexDocument, hidden: [Bool], options: PlanOpt
             format: options.format, includeSections: options.showSections,
             includeSynopses: options.showSynopses, includeNotes: options.showNotes,
             cellWidth: cells))
-    return makePagePlan(screenplay: screenplay, pagination: pagination, hidden: hidden, cellWidth: cells)
+    var plan = makePagePlan(screenplay: screenplay, pagination: pagination, hidden: hidden, cellWidth: cells)
+    plan.completions = buildCompletionIndex(screenplay)
+    return plan
 }
 
 func makePagePlan(

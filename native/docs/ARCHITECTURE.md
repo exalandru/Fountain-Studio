@@ -42,6 +42,8 @@ the Step 2a modules and `ai` are written without indentation, they are large). S
 (`electron-<kind>-<name>.sanitized.json`, `electron-snapshot-names.names.json`,
 `ai-response-<name>.parsers.json`, `ai-constants.static.json`, `ai-contract.cases.json`); the code is in
 `scripts/oracle/{electron,ai}.ts`.
+Step 3c adds `scripts/oracle/completion.ts` (run apart, with `--tsconfig tsconfig.base.json`): `Golden/completion-<name>.cases.json`,
+which `dump.ts` leaves in place.
 Swift tests consume them through SwiftPM resources (`Bundle.module`). Goldens are never edited by hand
 (see `Tests/Golden/README.md`). A missing golden fails the test.
 
@@ -175,6 +177,7 @@ attributes, view drawing or layout geometry, never characters.
 | `LineBarModel.swift` | pure line bar rules (current element, ⇥ cycle, ↩ next element, click on a segment) |
 | `EditorHost.swift` | scroll view + floating line bar + bare window |
 | `MarginNotes.swift` | margin notes (D13): note list, marker / card / popover views over the text view, card edits, page shift for the cards |
+| `EditorCompletion.swift` | The autocomplete popup and its keys (Step 3c, see "Autocomplete") |
 | `EditorDemo.swift`, `EditorBench.swift` | `--editor-demo <file>` / `--editor-bench <file>` debug entries (also `make editor-demo`, `make editor-bench`) |
 | `PaperPalette.swift`, `EditorFonts.swift` | the single definition of the paper tokens (the app's `Theme.Paper` is built from it); Courier Prime lookup |
 
@@ -469,6 +472,58 @@ scrolling ⌥⌘T, Scene numbers, Sections & synopses, Notes, Boneyard, Paper Ni
 in the View menu too; the settings are remembered in `UserDefaults` (`display.*`; Focus is a mode and is not). Notes (markers and
 cards in the margin) default to ON now that they take no rows in the page. Text size is
 shown disabled: the editor's geometry is a fixed 12 pt sheet (no zoom yet).
+
+## Autocomplete (Step 3c)
+
+Port of `src/renderer/editor/autocomplete.ts` (the CodeMirror completion source) plus the part of `@codemirror/autocomplete`
+that decides what the author sees. Suggestions come from the document itself, offered by context.
+
+**Core (`FountainCore/Completion.swift`, pure).** `CompletionIndex` (characters, locations, times of day, most frequent
+first, ties by `localeCompare`) is `buildCompletionIndex(screenplay)`, the same function as `src/shared/analysis`. It is
+built in the page plan's detached task (`makePagePlan`), i.e. off the main thread, from the parse the plan already makes:
+no second parse, and the editor takes it with the plan (`completionIndex`). `completionSource(lines:lineIndex:textBefore:index:)`
+is the TS source, rule by rule and in the same order (title-page key at the top; inside a heading, a time of day after a
+` - `, a location after `INT.`/`EXT.`/`EST.`/`INT./EXT.`/`I/E.`/`.`; `@` forced character; start of a block: characters +
+`INT.` `EXT.` `EST.` `INT./EXT.` `I/E.` + transitions; anything else: nothing), with its `from`, its option list (label, type,
+boost `base - index`) and its `validFor` pattern. `rankCompletions` is CodeMirror's `sortOptions` + `FuzzyMatcher` (score + boost,
+ties by `localeCompare`, equal neighbours collapsed), including the quirk that the by-word buffer outlives a word.
+Differences from the TS, all deliberate: none in the rules; the index of the editor is the one of the LAST APPLIED PLAN (the TS
+index is the parse worker's last answer: both lag a keystroke or two behind the text).
+
+**Witness.** `scripts/oracle/completion.ts` (run with `npx tsx --tsconfig tsconfig.base.json scripts/oracle/completion.ts`, apart
+from `dump.ts` because it imports the renderer module through the path aliases) runs the REAL `fountainCompletion` source at
+every caret position of 20 documents (13 fixtures, 7 synthetic ones covering every branch) and writes
+`Golden/completion-<name>.cases.json` (8 678 probes: `from`, option labels / types / boosts in order, `validFor`).
+`CompletionParityTests` compares Swift to it at every probe; `CompletionContextTests` is the table of every branch with the TS
+line numbers; `CompletionRankingTests` works the scores out from `FuzzyMatcher`.
+
+**Editor (`FountainEditor/EditorCompletion.swift`).** A Theme-styled child window (blurred `.popover` material tinted `--panel`,
+1 px `--line`, radius 12, rows 28 pt = the S size, selection `--accent-tint` radius 8, the typed prefix in `--accent`, the kind
+tag muted at the right: Title page / Time / Location / Character / Scene / Transition, from the EN + FR catalog), at most 8 rows
+(it scrolls past them), under the start of the replaced text (above when the screen has no room). It is never key or main: the text
+view keeps the keyboard. NSTextView's stock `complete:` is not used (the F5 / ⌥⎋ key calls our own `startCompletion`).
+- *Opens* as in Electron (`activateOnTyping`): after text typed through `insertText`, a result stays while the typed text still
+  matches its `validFor` (only the filtering changes), is asked again when it no longer does, and closes on anything that is not
+  typing (caret moved, undo, paste, focus lost, Esc, a line break). Backspace keeps an open popup and never opens one. Nothing is
+  offered when the best option is already what is typed. `EditorOptions.autocomplete` (default on) switches it off.
+- *Keys, precedence:* popup visible -> the popup wins: ↑ ↓ ⇞ ⇟ move (wrap), ↩ and ⇥ accept, Esc closes, ⇧⇥ closes and then cycles
+  back as before. No popup -> every key is exactly what it was: Final Draft ↩ / ⇥ element cycling (D14), the anticipated-cue ↩,
+  the plain edit. A fully typed name leaves nothing to complete, so ↩ after `JULIE` is the anticipated-cue rule, not a held key.
+- *Accept* replaces `[from, caret)` by the label through `shouldChangeText` / `replaceCharacters` / `didChangeText`: ONE undo step
+  ("Complete"); the file keeps only that text (I2). A click on a row accepts it.
+- *Cost:* the model (rank, selection) is updated in the key; creating, moving and ordering the window out are posted to the next
+  run loop turn (`flushCompletionPanel`), because ordering a window out cost 2-6 ms inside the key.
+
+**Latency (I5, recorded, not asserted).** `BENCH_COMPLETION=1 BENCH_ONLY=1 make editor-bench` (release, generated-120pages,
+n = 240 per position, completion switched on and off ALTERNATELY inside one series so both arms share the document's layout
+state), insertText + layoutViewport + displayIfNeeded, median / p95 ms, off vs on: (a) lower-case action text, where the source
+answers "nothing" every time: top 7.2 / 8.1 vs 7.2 / 8.3, middle 9.6 / 10.1 vs 9.6 / 10.1, end 5.4 / 5.6 vs 5.4 / 5.5; (b) the
+letters J U L I E at the start of a block (popup opens, narrows, closes; 4 ms between keys): top 14.8 / 15.8 vs 14.6 / 15.7,
+middle 10.8 / 12.5 vs 10.3 / 12.2, end 9.6 / 12.8 vs 10.1 / 13.1. The completion work inside the key is 0.002-0.014 ms median
+(p95 <= 0.03, max 0.08); the popup window passes between keys cost 0.15-0.21 ms each. The paced series (b) is at its level
+because of the idle-wake state described under "Keystroke cost" (the same keys with no pause are the (a) level); the machine was
+not in the state of the D21 figures above (tight top 20.1 / 20.6 there, 7.2 here), so the figures compare on / off in one run,
+not with D21's.
 
 ## Build
 

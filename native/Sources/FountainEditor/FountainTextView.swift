@@ -52,6 +52,7 @@ public final class FountainTextView: NSTextView {
         super.setFrameSize(newSize)
         needsDisplay = true
         controller?.refreshNoteViews()
+        controller?.completionReposition()
     }
 
     /// In typewriter mode the caret line stays where the mode puts it, whatever AppKit's own
@@ -101,19 +102,94 @@ public final class FountainTextView: NSTextView {
 
     // MARK: Keys
 
+    // A visible completion popup wins ↩ and ⇥ (and ↑ ↓ ⇞ ⇟ Esc); with none, every key is what it was:
+    // the Final Draft element cycling and the anticipated-cue ↩ below, the plain edit otherwise.
+
     public override func insertTab(_ sender: Any?) {
+        if controller?.acceptCompletion() == true { return }
         if controller?.cycleElement() == true { return }
         super.insertTab(sender)
     }
 
     public override func insertNewline(_ sender: Any?) {
+        if controller?.acceptCompletion() == true { return }
         if controller?.openNextElement() == true { return }
         super.insertNewline(sender)
     }
 
     public override func insertBacktab(_ sender: Any?) {
+        controller?.dismissCompletion()
         if controller?.cycleElement(backwards: true) == true { return }
         super.insertBacktab(sender)
+    }
+
+    public override func moveUp(_ sender: Any?) {
+        if controller?.completionMove(-1) == true { return }
+        super.moveUp(sender)
+    }
+
+    public override func moveDown(_ sender: Any?) {
+        if controller?.completionMove(1) == true { return }
+        super.moveDown(sender)
+    }
+
+    public override func pageUp(_ sender: Any?) {
+        if controller?.completionMove(-FountainEditorController.completionMaxRows, page: true) == true { return }
+        super.pageUp(sender)
+    }
+
+    public override func pageDown(_ sender: Any?) {
+        if controller?.completionMove(FountainEditorController.completionMaxRows, page: true) == true { return }
+        super.pageDown(sender)
+    }
+
+    public override func cancelOperation(_ sender: Any?) {
+        if controller?.dismissCompletion() == true { return }
+        super.cancelOperation(sender)
+    }
+
+    /// F5 / ⌥⎋: ask for suggestions at the caret.
+    public override func complete(_ sender: Any?) {
+        controller?.startCompletion()
+    }
+
+    /// Typing opens / updates the popup (CodeMirror's `activateOnTyping`).
+    public override func insertText(_ insertString: Any, replacementRange: NSRange) {
+        guard let controller else {
+            super.insertText(insertString, replacementRange: replacementRange)
+            return
+        }
+        let text = (insertString as? String) ?? (insertString as? NSAttributedString)?.string ?? ""
+        controller.completion.inEdit = true
+        super.insertText(insertString, replacementRange: replacementRange)
+        controller.completion.inEdit = false
+        controller.completionDidInsert(text)
+    }
+
+    public override func deleteBackward(_ sender: Any?) {
+        guard let controller else {
+            super.deleteBackward(sender)
+            return
+        }
+        controller.completion.inEdit = true
+        super.deleteBackward(sender)
+        controller.completion.inEdit = false
+        controller.completionDidDelete()
+    }
+
+    public override func paste(_ sender: Any?) {
+        guard let controller else { super.paste(sender); return }
+        controller.completionAroundPaste { super.paste(sender) }
+    }
+
+    public override func pasteAsPlainText(_ sender: Any?) {
+        guard let controller else { super.pasteAsPlainText(sender); return }
+        controller.completionAroundPaste { super.pasteAsPlainText(sender) }
+    }
+
+    public override func resignFirstResponder() -> Bool {
+        controller?.dismissCompletion()
+        return super.resignFirstResponder()
     }
 
     // MARK: Viewport layout

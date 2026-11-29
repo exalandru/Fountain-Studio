@@ -40,6 +40,8 @@ final class FountainDocument: NSDocument {
         super.init()
         undoManager = controller.undoManager
         controller.onTextChanged = { [weak self] in self?.textDidChange() }
+        // The words at the right of the completion rows come from the UI catalog (EN + FR, I9).
+        controller.completionTagLabel = { Loc.string("completion.tag." + $0.rawValue) }
         session.format = controller.options.format
         session.display = Self.display(of: controller.options)
     }

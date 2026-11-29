@@ -135,6 +135,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         if r.location != NSNotFound { doc.controller.setSelection(NSRange(location: r.location + 3, length: len)) }
                     }
                     if let t = state["type"] { doc.controller.type(t) }
+                    if let prefix = state["autocomplete"] {
+                        try? await Task.sleep(for: .milliseconds(700))  // the panels have settled
+                        // The popup as an author meets it: the caret on a new line after a blank one, a prefix typed.
+                        let c = doc.controller
+                        c.computePlanNow()
+                        c.setSelection(NSRange(location: c.text.utf16.count, length: 0))
+                        let gap = c.text.hasSuffix("\n\n") ? "" : (c.text.hasSuffix("\n") ? "\n" : "\n\n")
+                        if !gap.isEmpty { c.type(gap) }
+                        c.type(prefix)
+                        c.textView.window?.makeFirstResponder(c.textView)
+                        c.scrollCaretToTypewriterPosition()
+                    }
                     if state["popover"] != nil {
                         // The first note of the page shown: its marker's popover (the inspector is open).
                         try? await Task.sleep(for: .milliseconds(500))
@@ -176,7 +188,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func report(_ window: NSWindow) {
-        let line = "SHELL_READY pid=\(ProcessInfo.processInfo.processIdentifier) window=\(window.windowNumber)"
+        // `frame`: the window on screen, origin at the top left (for a capture that must include child windows: screencapture -R).
+        let top = NSScreen.screens.first?.frame.height ?? window.frame.maxY
+        let f = window.frame
+        let line = "SHELL_READY pid=\(ProcessInfo.processInfo.processIdentifier) window=\(window.windowNumber) frame=\(Int(f.minX)),\(Int(top - f.maxY)),\(Int(f.width)),\(Int(f.height))"
         print(line)
         fflush(stdout)
         if let file = Self.value(after: "--ready-file") { try? Data((line + "\n").utf8).write(to: URL(fileURLWithPath: file)) }

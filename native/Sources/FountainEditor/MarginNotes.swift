@@ -119,6 +119,7 @@ extension FountainEditorController {
         if geometry != lastSheetGeometry {
             lastSheetGeometry = geometry
             onSheetGeometryChanged?(geometry.0, geometry.1)
+            completionReposition()
         }
         if cards != layer.cardsShown {
             layer.cardsShown = cards

@@ -15,6 +15,8 @@ tests (invariant I1).
   sanitizers run on `../Fixtures/electron/<kind>/<name>.json`), `electron-snapshot-names.names.json` (version file
   names in four time zones), `ai-response-<name>.parsers.json` (parsers on `../Fixtures/ai/<name>.txt`),
   `ai-constants.static.json`, `ai-contract.cases.json`; and the per-fixture module `ai` (prompts).
+- `completion-<name>.cases.json` (Step 3c) come from `scripts/oracle/completion.ts` (`npx tsx --tsconfig tsconfig.base.json scripts/oracle/completion.ts`),
+  not from `dump.ts` (which leaves them in place): the REAL completion source of the editor answering at every caret position of a document.
 - Deterministic: sorted keys, no timestamps; two runs give identical bytes.
 - Encoding: `Map` → `{"$map": [[key, value], …]}` in insertion order, `Set` → sorted `{"$set": […]}`.
   Offsets are UTF-16 code units (JavaScript string indices).
