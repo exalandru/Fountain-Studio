@@ -175,6 +175,15 @@ export interface AppSettings {
   spellcheckLanguage: 'system' | 'en-US';
   /** Interface language. English is the fallback for every unknown locale. */
   language: Locale;
+  /**
+   * Kept placement of each tool popover, by tool id, for the tools the author has pinned.
+   * Absent until something is pinned, and absent per tool: pinning the rewrite popover
+   * says nothing about where the character-rename one should open.
+   *
+   * Optional rather than defaulted because a stored position is not a preference with a
+   * sensible default — there is no position that means "wherever the selection is".
+   */
+  toolPopoverPositions?: Record<string, { x: number; y: number; width: number; height: number }>;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {

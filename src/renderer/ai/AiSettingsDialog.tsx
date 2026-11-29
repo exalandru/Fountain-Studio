@@ -388,7 +388,7 @@ export function AiSettingsDialog({ onClose, onSaved }: AiSettingsDialogProps) {
                 >
                   <Select
                     value={activeProfile.provider}
-                    onChange={(event) => changeProvider(event.target.value as AiProviderKind)}
+                    onChange={(next) => changeProvider(next as AiProviderKind)}
                   >
                     {PROVIDER_KINDS.map((kind) => (
                       <option key={kind} value={kind}>
@@ -537,9 +537,7 @@ export function AiSettingsDialog({ onClose, onSaved }: AiSettingsDialogProps) {
                   <Select
                     disabled={!activeProfile.reasoningEnabled}
                     value={activeProfile.reasoningEffort}
-                    onChange={(event) =>
-                      patchProfile('reasoningEffort', event.target.value as AiReasoningEffort)
-                    }
+                    onChange={(next) => patchProfile('reasoningEffort', next as AiReasoningEffort)}
                   >
                     {AI_REASONING_EFFORTS.map((effort) => (
                       <option key={effort} value={effort}>

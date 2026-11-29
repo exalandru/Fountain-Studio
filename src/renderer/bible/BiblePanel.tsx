@@ -715,10 +715,7 @@ export function BiblePanel({
             >
               <div className="bible-compose-row">
                 <Field label={t('bible.addKind')} labelHidden>
-                  <Select
-                    value={newKind}
-                    onChange={(event) => setNewKind(event.target.value as BibleEntryKind)}
-                  >
+                  <Select value={newKind} onChange={(next) => setNewKind(next as BibleEntryKind)}>
                     {BIBLE_ENTRY_KINDS.map((kind) => (
                       <option key={kind} value={kind}>
                         {t(`bible.kind.${kind}`)}
@@ -794,7 +791,9 @@ export function BiblePanel({
                     setListOpen((current) => !current);
                   }}
                 >
-                  <span aria-hidden="true">▾</span>
+                  <svg className="bible-compose-caret" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
                 </button>
                 <button
                   type="submit"
@@ -850,9 +849,9 @@ export function BiblePanel({
                       <Field label={t('bible.orphanReattach')} labelHidden>
                         <Select
                           value=""
-                          onChange={(event) => {
-                            if (event.target.value === '') return;
-                            void reattach(selected.id, event.target.value);
+                          onChange={(next) => {
+                            if (next === '') return;
+                            void reattach(selected.id, next);
                           }}
                         >
                           <option value="">{t('bible.orphanReattach')}</option>

@@ -415,6 +415,11 @@ export const en = {
   'ai.error.unknown': 'The AI request failed.',
   'ai.tools.contextual': 'Contextual tools',
 
+  // ── Tool popover chassis ─────────────────────────────────────────────────
+  'toolPopover.move': 'Move this panel — arrow keys nudge it',
+  'toolPopover.pin': 'Keep this position for next time',
+  'toolPopover.closes': 'closes this panel',
+
   // ── M6 rewriting and consistency ─────────────────────────────────────────
   'rewrite.title': 'Rewrite selection',
   'rewrite.synonymsTitle': 'Find synonyms',
@@ -435,6 +440,8 @@ export const en = {
   'rewrite.regenerate': 'Regenerate',
   'rewrite.generating': 'Generating three variants…',
   'rewrite.invalidResponse': 'The model did not return three valid variants.',
+  'rewrite.hint': 'Click a variant to replace the selection',
+  'rewrite.synonymsHint': 'Click a word to replace the selection',
   'characterName.title': 'Rename character',
   'characterName.close': 'Close character renaming',
   'characterName.newName': 'New name',
@@ -452,6 +459,8 @@ export const en = {
   'characterName.invalidResponse': 'The model did not return valid character names.',
   'characterName.selectCharacter': 'Place the cursor on a character cue first.',
   'characterName.renamed': '{count} cues renamed to {name}.',
+  'characterName.source': 'Renaming',
+  'characterName.hint': 'Click a name to rename every cue',
   'formatting.title': 'Text formatting',
   'formatting.bold': 'Bold',
   'formatting.italic': 'Italic',
@@ -593,6 +602,12 @@ export const en = {
     'Reads every line a character speaks, looking for register shifts and lines that do not sound like them.',
   'voice.close': 'Close voice analysis',
   'voice.selectCharacter': 'Choose a character…',
+  'voice.characters': 'Characters',
+  /* Beside a name in the rail, where the column is narrow and the unit is already implied
+     by the heading above it. */
+  'voice.speeches': { one: '{count} speech', other: '{count} speeches' },
+  'voice.analysed': 'Voice analysed',
+  'voice.notAnalysedShort': 'Not analysed yet',
   'voice.analyse': 'Analyse this voice',
   'voice.analysing': 'Analysing {character}’s voice…',
   'voice.selectFirst': 'Choose a character to analyse their voice.',
@@ -620,9 +635,14 @@ export const en = {
   'consistency.type.repetition': 'Narrative repetition',
   'consistency.type.voice': 'Character voice',
   'consistency.severity.all': 'All severities',
+  /* The segmented control shows all four side by side, where the full name of the "all"
+     row would be three times the width of the others and read as a heading. */
+  'consistency.severity.allShort': 'All',
   'consistency.severity.info': 'Info',
   'consistency.severity.minor': 'Minor',
   'consistency.severity.major': 'Major',
+  'consistency.filterKind': 'Kind',
+  'consistency.filterSeverity': 'Severity',
   'consistency.statusLabel': 'Status of this finding',
   'consistency.status.open': 'To address',
   'consistency.status.ignored': 'Ignored',
@@ -632,6 +652,9 @@ export const en = {
   'status.exportFailed': 'Export failed: {error}',
   'pdf.title': 'Export PDF',
   'pdf.preview': 'PDF preview',
+  'pdf.groupPaper': 'Paper',
+  'pdf.groupContents': 'Contents',
+  'pdf.groupRange': 'Range',
   'pdf.format': 'Paper format',
   'pdf.sceneNumbers': 'Scene numbers',
   'pdf.sceneNumbers.none': 'None',

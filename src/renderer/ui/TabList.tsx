@@ -19,6 +19,14 @@ interface TabListProps<Id extends string> {
   className: string;
   /** `sidebar-tab` or `right-panel-tab`. */
   tabClassName: string;
+  /**
+   * A rail rather than a strip.
+   *
+   * Vertical tabs move with Up and Down: the pattern says so, and it is what a reader tries
+   * first when the tabs are stacked. `aria-orientation` is what tells a screen reader which
+   * pair of arrows to announce, so the two have to be set together.
+   */
+  orientation?: 'horizontal' | 'vertical';
   onChange: (id: Id) => void;
 }
 
@@ -38,12 +46,15 @@ export function TabList<Id extends string>({
   panelId,
   className,
   tabClassName,
+  orientation = 'horizontal',
   onChange,
 }: TabListProps<Id>) {
   const listRef = useRef<HTMLDivElement | null>(null);
+  const previousKey = orientation === 'vertical' ? 'ArrowUp' : 'ArrowLeft';
+  const nextKey = orientation === 'vertical' ? 'ArrowDown' : 'ArrowRight';
 
   return (
-    <div className={className} role="tablist" ref={listRef}>
+    <div className={className} role="tablist" aria-orientation={orientation} ref={listRef}>
       {tabs.map((tab, index) => (
         <button
           key={tab}
@@ -57,9 +68,9 @@ export function TabList<Id extends string>({
           onClick={() => onChange(tab)}
           onKeyDown={(event) => {
             const nextIndex =
-              event.key === 'ArrowRight'
+              event.key === nextKey
                 ? (index + 1) % tabs.length
-                : event.key === 'ArrowLeft'
+                : event.key === previousKey
                   ? (index - 1 + tabs.length) % tabs.length
                   : event.key === 'Home'
                     ? 0

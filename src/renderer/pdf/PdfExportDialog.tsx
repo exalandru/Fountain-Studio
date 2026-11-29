@@ -378,10 +378,11 @@ export function PdfExportDialog({
     >
       <div className="pdf-dialog-body">
         <form className="pdf-options" onSubmit={(event) => event.preventDefault()}>
+          <h3 className="dialog-group">{t('pdf.groupPaper')}</h3>
           <Field label={t('pdf.format')}>
             <Select
               value={options.format}
-              onChange={(event) => patch('format', event.target.value as 'letter' | 'a4')}
+              onChange={(next) => patch('format', next as 'letter' | 'a4')}
             >
               <option value="letter">Letter</option>
               <option value="a4">A4</option>
@@ -390,9 +391,7 @@ export function PdfExportDialog({
           <Field label={t('pdf.sceneNumbers')}>
             <Select
               value={options.sceneNumbers}
-              onChange={(event) =>
-                patch('sceneNumbers', event.target.value as PdfExportOptions['sceneNumbers'])
-              }
+              onChange={(next) => patch('sceneNumbers', next as PdfExportOptions['sceneNumbers'])}
             >
               <option value="none">{t('pdf.sceneNumbers.none')}</option>
               <option value="left">{t('pdf.sceneNumbers.left')}</option>
@@ -400,6 +399,7 @@ export function PdfExportDialog({
               <option value="both">{t('pdf.sceneNumbers.both')}</option>
             </Select>
           </Field>
+          <h3 className="dialog-group">{t('pdf.groupContents')}</h3>
           <Checkbox
             className="pdf-check"
             label={t('pdf.includeNotes')}
@@ -440,10 +440,10 @@ export function PdfExportDialog({
               <Field label={t('pdf.revisionColourMode')}>
                 <Select
                   value={choices.colourMode}
-                  onChange={(event) =>
+                  onChange={(next) =>
                     setChoices((current) => ({
                       ...current,
-                      colourMode: event.target.value as RevisionChoices['colourMode'],
+                      colourMode: next as RevisionChoices['colourMode'],
                     }))
                   }
                 >
@@ -487,6 +487,7 @@ export function PdfExportDialog({
               <p className="pdf-revision-note">{t('pdf.revisionNote')}</p>
             </fieldset>
           ) : null}
+          <h3 className="dialog-group">{t('pdf.groupRange')}</h3>
           <div className="pdf-range">
             <Field label={t('pdf.pageFrom')}>
               <TextInput

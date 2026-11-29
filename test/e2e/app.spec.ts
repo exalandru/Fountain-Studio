@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { _electron as electron } from '@playwright/test';
 import type { ElectronApplication, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { chooseOption, chooser } from './helpers/select.js';
 
 /**
  * Main journey: the application starts, the editor highlights Fountain, the analysis
@@ -402,7 +403,7 @@ test('the timeline navigates, persists its controls and can be collapsed', async
   await timeline.getByRole('button', { name: /INT. GARAGE - NIGHT/ }).click();
   await expect(page.locator('.cm-activeLine')).toContainText('INT. GARAGE - NIGHT');
 
-  await timeline.getByLabel('Colours').selectOption('timeOfDay');
+  await chooseOption(page, chooser(timeline, 'Colours'), 'Day / Night');
   await timeline.getByLabel('Uniform width').check();
   await timeline.getByLabel('Zoom').fill('1.5');
 
@@ -551,8 +552,10 @@ test('PDF options render an integrated preview and export a real PDF', async () 
   await runCommand('file.exportPdf');
   const dialog = page.getByRole('dialog', { name: 'Export PDF' });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByLabel('Paper format')).toHaveValue('a4');
-  await expect(dialog.getByLabel('Scene numbers')).toHaveValue('both');
+  // The chooser names its value rather than carrying one: `toHaveValue` reads an input, and
+  // there is no input here any more. The row the trigger names is the chosen row.
+  await expect(chooser(dialog, 'Paper format')).toHaveText('A4');
+  await expect(chooser(dialog, 'Scene numbers')).toHaveText('Both sides');
   await expect(dialog.getByLabel('Bold scene headings')).toBeChecked();
   await expect(dialog).toHaveAttribute('data-page-count', /[1-9]/);
   await expect(dialog.locator('canvas')).toBeVisible();

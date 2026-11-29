@@ -200,7 +200,15 @@ export function RepetitionPanel({
       closeLabel={t('repetition.close')}
       onClose={onClose}
     >
-      <div className="consistency-pane">
+      {/*
+       * The two analyses are a left rail, not a strip above the results — the same grammar as
+       * the AI settings sheet, so the two settings-class surfaces read alike.
+       *
+       * They stay `role="tab"` rather than becoming the mockup's `aria-current` nav items.
+       * They are tabs: two mutually exclusive panels, both mounted, one shown. Moving them to
+       * the left changes where they are, not what they are.
+       */}
+      <div className="consistency-pane repetition-layout">
         <div className="repetition-tab-bar">
           <TabList
             tabs={TABS}
@@ -210,6 +218,7 @@ export function RepetitionPanel({
             panelId={tab === 'text' ? textPanelId : structuralPanelId}
             className="repetition-tabs"
             tabClassName="repetition-tab"
+            orientation="vertical"
             onChange={setTab}
           />
         </div>
@@ -229,10 +238,7 @@ export function RepetitionPanel({
           >
             <div className="repetition-controls">
               <Field label={t('repetition.scope')} labelHidden>
-                <Select
-                  value={filter}
-                  onChange={(event) => setFilter(event.target.value as Filter)}
-                >
+                <Select value={filter} onChange={(next) => setFilter(next as Filter)}>
                   {FILTERS.map((candidate) => (
                     <option key={candidate} value={candidate}>
                       {t(`repetition.scope.${candidate}`)}
@@ -363,9 +369,7 @@ export function RepetitionPanel({
                       <Select
                         scale="compact"
                         value={item.status}
-                        onChange={(event) =>
-                          setStatus(item.id, event.target.value as InconsistencyStatus)
-                        }
+                        onChange={(next) => setStatus(item.id, next as InconsistencyStatus)}
                       >
                         <option value="open">{t('consistency.status.open')}</option>
                         <option value="ignored">{t('consistency.status.ignored')}</option>

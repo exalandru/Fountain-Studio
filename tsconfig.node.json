@@ -5,6 +5,7 @@
     "src/preload/**/*.ts",
     "src/shared/**/*.ts",
     "src/renderer/store/documents.ts",
+    "src/renderer/ui/toolPopoverPosition.ts",
     "scripts/**/*.ts",
     "test/unit/**/*.ts",
     "electron.vite.config.ts",

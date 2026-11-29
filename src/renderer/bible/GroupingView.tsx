@@ -176,8 +176,7 @@ export function GroupingView({
                         <Select
                           value=""
                           disabled={busy}
-                          onChange={(event) => {
-                            const choice = event.target.value;
+                          onChange={(choice) => {
                             if (choice === '') return;
                             if (choice === 'own') onCreate(group.kind, name);
                             else onAttach(choice, name);

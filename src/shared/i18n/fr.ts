@@ -426,6 +426,11 @@ export const fr: Catalog = {
   'ai.error.unknown': 'La requête IA a échoué.',
   'ai.tools.contextual': 'Outils contextuels',
 
+  // ── Châssis des panneaux d’outil ──────────────────────────────────────────
+  'toolPopover.move': 'Déplacer ce panneau — les flèches le décalent',
+  'toolPopover.pin': 'Conserver cette position pour la prochaine fois',
+  'toolPopover.closes': 'ferme ce panneau',
+
   // ── M6 reformulation et cohérence ─────────────────────────────────────────
   'rewrite.title': 'Reformuler la sélection',
   'rewrite.synonymsTitle': 'Trouver des synonymes',
@@ -446,6 +451,8 @@ export const fr: Catalog = {
   'rewrite.regenerate': 'Régénérer',
   'rewrite.generating': 'Génération de trois variantes…',
   'rewrite.invalidResponse': 'Le modèle n’a pas renvoyé trois variantes valides.',
+  'rewrite.hint': 'Cliquez sur une variante pour remplacer la sélection',
+  'rewrite.synonymsHint': 'Cliquez sur un mot pour remplacer la sélection',
   'characterName.title': 'Renommer le personnage',
   'characterName.close': 'Fermer le renommage du personnage',
   'characterName.newName': 'Nouveau nom',
@@ -463,6 +470,8 @@ export const fr: Catalog = {
   'characterName.invalidResponse': 'Le modèle n’a pas renvoyé de noms valides.',
   'characterName.selectCharacter': 'Placez d’abord le curseur sur le nom d’un personnage.',
   'characterName.renamed': '{count} occurrences renommées en {name}.',
+  'characterName.source': 'Renommage de',
+  'characterName.hint': 'Cliquez sur un nom pour renommer toutes les occurrences',
   'formatting.title': 'Mise en forme du texte',
   'formatting.bold': 'Gras',
   'formatting.italic': 'Italique',
@@ -604,6 +613,12 @@ export const fr: Catalog = {
     'Relit toutes les répliques d’un personnage pour repérer les ruptures de registre et les répliques qui ne lui ressemblent pas.',
   'voice.close': 'Fermer l’analyse de voix',
   'voice.selectCharacter': 'Choisir un personnage…',
+  'voice.characters': 'Personnages',
+  /* À côté d’un nom dans le rail, où la colonne est étroite et où l’unité est déjà donnée
+     par le titre au-dessus. */
+  'voice.speeches': { one: '{count} réplique', other: '{count} répliques' },
+  'voice.analysed': 'Voix analysée',
+  'voice.notAnalysedShort': 'Pas encore analysée',
   'voice.analyse': 'Analyser cette voix',
   'voice.analysing': 'Analyse de la voix de {character}…',
   'voice.selectFirst': 'Choisissez un personnage pour analyser sa voix.',
@@ -631,9 +646,14 @@ export const fr: Catalog = {
   'consistency.type.voice': 'Voix du personnage',
   'consistency.type.dialogue': 'Dialogue contradictoire',
   'consistency.severity.all': 'Toutes les gravités',
+  /* Le contrôle segmenté affiche les quatre côte à côte : le libellé complet de « toutes »
+     y serait trois fois plus large que les autres et se lirait comme un titre. */
+  'consistency.severity.allShort': 'Toutes',
   'consistency.severity.info': 'Information',
   'consistency.severity.minor': 'Mineure',
   'consistency.severity.major': 'Majeure',
+  'consistency.filterKind': 'Type',
+  'consistency.filterSeverity': 'Gravité',
   'consistency.statusLabel': 'État de ce constat',
   'consistency.status.open': 'À traiter',
   'consistency.status.ignored': 'Ignoré',
@@ -643,6 +663,9 @@ export const fr: Catalog = {
   'status.exportFailed': 'Échec de l’export : {error}',
   'pdf.title': 'Exporter en PDF',
   'pdf.preview': 'Aperçu PDF',
+  'pdf.groupPaper': 'Papier',
+  'pdf.groupContents': 'Contenu',
+  'pdf.groupRange': 'Étendue',
   'pdf.format': 'Format du papier',
   'pdf.sceneNumbers': 'Numéros de scène',
   'pdf.sceneNumbers.none': 'Aucun',

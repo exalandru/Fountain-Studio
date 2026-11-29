@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { _electron as electron } from '@playwright/test';
 import type { ElectronApplication, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { chooseAction, chooseOption, chooser } from './helpers/select.js';
 import { openTrustedScreenplays } from './helpers/open.js';
 
 /**
@@ -171,7 +172,9 @@ test('a renamed character is orphaned, not erased, and can be re-attached', asyn
   // With nothing to measure, no measurement is shown rather than a row of zeros.
   await expect(dialog.locator('.bible-facts')).toContainText('Nothing to measure');
 
-  await dialog.getByLabel('Attach this sheet to…').selectOption('EVE');
+  // An action chooser, not a value one: re-attaching consumes the whole orphan panel, so
+  // the effect below is the assertion and there is no trigger left to read a value from.
+  await chooseAction(page, chooser(dialog, 'Attach this sheet to…'), 'EVE');
   await expect(dialog.locator('.bible-orphan')).toBeHidden();
   await expect(dialog.locator('.rail-name')).toHaveText('EVE');
   await expect(dialog.getByLabel('Role in the story')).toHaveValue(/Ingénieure système/);
@@ -186,7 +189,7 @@ test('finds a name typed without its accents, and adopts the screenplay’s spel
   const dialog = page.locator('.bible-dialog');
   await expect(dialog).toBeVisible();
 
-  await dialog.getByLabel('Kind of sheet').selectOption('location');
+  await chooseOption(page, chooser(dialog, 'Kind of sheet'), 'Place');
   // The screenplay says MÉGALOPOLE; the author types what is on the keyboard.
   await dialog.getByLabel('Name of the new sheet').fill('megalopole');
   // The two sub-locations are offered; the exact match is not, because there is nothing left

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { _electron as electron } from '@playwright/test';
 import type { ElectronApplication, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+import { chooseOption, chooser } from './helpers/select.js';
 import { openTrustedScreenplays } from './helpers/open.js';
 
 /**
@@ -145,7 +146,8 @@ test('the export dialog offers the revision only once the screenplay is locked',
   const section = dialog.locator('.pdf-revision');
   await expect(section).toBeVisible();
   await expect(section).toContainText('Blue');
-  await expect(section.getByLabel('Colour')).toHaveValue('header');
+  // The chooser names its value: 'header' is the key, 'Named header' is what it reads as.
+  await expect(chooser(section, 'Colour')).toHaveText('Named header');
   await expect(section.getByLabel('Revision marks (*)')).toBeChecked();
   await expect(section.getByLabel('Locked page numbers')).toBeChecked();
 
@@ -167,7 +169,7 @@ test('the export dialog offers the revision only once the screenplay is locked',
 
 test('a tinted page really is tinted, in the colour the swatch promised', async () => {
   const dialog = page.getByRole('dialog', { name: 'Export PDF' });
-  await dialog.locator('.pdf-revision').getByLabel('Colour').selectOption('page');
+  await chooseOption(page, chooser(dialog.locator('.pdf-revision'), 'Colour'), 'Tinted page');
   await expect(dialog.locator('canvas')).toBeVisible();
 
   // A fill colour cannot be extracted from a PDF's text, but the dialog draws the real bytes to
@@ -193,7 +195,7 @@ test('a tinted page really is tinted, in the colour the swatch promised', async 
     )
     .toBe('blue paper');
 
-  await dialog.locator('.pdf-revision').getByLabel('Colour').selectOption('header');
+  await chooseOption(page, chooser(dialog.locator('.pdf-revision'), 'Colour'), 'Named header');
   await dialog.getByRole('button', { name: 'Close PDF export' }).click();
   await expect(dialog).toBeHidden();
 });

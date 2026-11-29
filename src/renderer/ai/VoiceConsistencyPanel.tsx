@@ -64,8 +64,11 @@ export function VoiceConsistencyPanel({
   const [error, setError] = useState<string | null>(null);
   const [selectedCharacter, setSelectedCharacter] = useState<string | null>(null);
 
-  // Speaking characters only, and the busiest first: that is the order in which a writer
-  // wonders whether a voice holds together.
+  // Speaking characters only, busiest first. `ParseResponse.characters` arrives in order of
+  // appearance — `parse.worker.ts` maps the parser's own Map without sorting it, and only
+  // `buildCompletionIndex` sorts by frequency, for a different consumer. The order is
+  // established here rather than assumed: it is what makes the rail readable, since the
+  // voices worth checking are the ones that carry the picture.
   const parsed = useMemo(
     () => (analysis === null ? parse(screenplay) : null),
     [analysis, screenplay],
@@ -74,7 +77,10 @@ export function VoiceConsistencyPanel({
     () =>
       (analysis?.characters ?? [...(parsed?.characters.values() ?? [])])
         .filter((character) => character.speeches > 0)
-        .map((character) => character.name),
+        .map((character) => ({ name: character.name, speeches: character.speeches }))
+        // Ties keep a stable, readable order rather than whichever the parser happened to
+        // reach first: a rail with six two-speech parts should not reshuffle between runs.
+        .sort((a, b) => b.speeches - a.speeches || a.name.localeCompare(b.name)),
     [analysis, parsed],
   );
 
@@ -207,101 +213,143 @@ export function VoiceConsistencyPanel({
       closeLabel={t('voice.close')}
       onClose={onClose}
     >
-      <div className="consistency-pane">
-        <div className="voice-controls">
-          <Select
-            aria-label={t('voice.selectCharacter')}
-            value={selectedCharacter || ''}
-            onChange={(event) => setSelectedCharacter(event.target.value || null)}
-            disabled={running}
-          >
-            <option value="">{t('voice.selectCharacter')}</option>
-            {characters.map((char) => (
-              <option key={char} value={char}>
-                {char}
-              </option>
-            ))}
-          </Select>
-
-          {selectedCharacter && !running && (
-            <Button variant="primary" onClick={() => void analyse()}>
-              {t('voice.analyse')}
-            </Button>
-          )}
-
-          {running && (
-            <div className="consistency-running" role="status">
-              <div className="consistency-orbit" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div>
-                <strong>{phase || t('ai.request.reasoning')}</strong>
-                <small>
-                  {t('consistency.elapsed', {
-                    minutes: Math.floor(elapsedSeconds / 60),
-                    seconds: String(elapsedSeconds % 60).padStart(2, '0'),
-                  })}
-                </small>
-              </div>
-              <Button onClick={() => void stop()}>{t('ai.request.stop')}</Button>
-            </div>
-          )}
-          {error ? (
-            <p className="ai-warning" role="alert">
-              {error}
-            </p>
-          ) : null}
-        </div>
-
-        <div className="consistency-results">
-          {!selectedCharacter ? (
-            <div className="panel-placeholder">{t('voice.selectFirst')}</div>
-          ) : currentItems.length === 0 ? (
-            <div className="panel-placeholder">
-              {state[selectedCharacter]?.analyzedAt
-                ? t('consistency.empty')
-                : t('voice.notAnalysed')}
-            </div>
-          ) : (
-            currentItems.map((item: AiInconsistency) => (
-              <article key={item.id} className={`consistency-item severity-${item.severity}`}>
-                <div className="consistency-item-heading">
-                  <strong>{t('consistency.type.voice')}</strong>
-                  <span>{t(`consistency.severity.${item.severity}`)}</span>
-                </div>
-                <p>{item.description}</p>
-                {item.references.map((reference, index) => (
+      <div className="consistency-pane voice-layout">
+        {/*
+         * The character choice is a rail, not a chooser.
+         *
+         * A screenplay has ten to thirty speaking parts, and a chooser shows one of them at a
+         * time. Three things a writer needs before picking are already known here and were
+         * being thrown away: which voices exist, which have been analysed already — `state`
+         * is keyed by character, so that was always readable — and who carries the picture,
+         * which is the order the list is already in.
+         */}
+        <nav className="rail voice-rail">
+          <p className="rail-heading">{t('voice.characters')}</p>
+          <ul className="rail-list" aria-label={t('voice.selectCharacter')}>
+            {characters.map((character) => {
+              const analysed = Boolean(state[character.name]?.analyzedAt);
+              const current = character.name === selectedCharacter;
+              return (
+                <li key={character.name}>
                   <button
                     type="button"
-                    className="consistency-reference"
-                    key={`${reference.sceneNumber}-${index}`}
-                    onClick={() => onSelectReference(reference)}
+                    className={`rail-row voice-row${current ? ' is-current' : ''}`}
+                    aria-current={current ? 'true' : undefined}
+                    disabled={running}
+                    onClick={() => setSelectedCharacter(character.name)}
                   >
-                    {reference.sceneNumber} · {reference.heading}
-                    <small>{reference.quote}</small>
+                    {/* The dot states a fact the panel already held and never showed: this
+                        voice has a report waiting. Never colour alone — it carries a title
+                        as well, because a dot is not readable. */}
+                    <span
+                      className={`voice-analysed${analysed ? ' is-analysed' : ''}`}
+                      title={analysed ? t('voice.analysed') : t('voice.notAnalysedShort')}
+                    >
+                      <span className="sr-only">
+                        {analysed ? t('voice.analysed') : t('voice.notAnalysedShort')}
+                      </span>
+                    </span>
+                    <span className="rail-identity">
+                      <span className="rail-name">{character.name}</span>
+                    </span>
+                    {/*
+                     * The bare count, in a tag. The unit is carried by the accessible name
+                     * rather than drawn twenty-five times down a narrow column — the mockup
+                     * shows "18", not "18 speeches", and on a full cast the word is noise.
+                     */}
+                    <span
+                      className="voice-speeches"
+                      aria-label={t('voice.speeches', { count: character.speeches })}
+                    >
+                      {character.speeches}
+                    </span>
                   </button>
-                ))}
-                {item.suggestion ? (
-                  <p className="consistency-suggestion">{item.suggestion}</p>
-                ) : null}
-                <Field label={t('consistency.statusLabel')} labelHidden>
-                  <Select
-                    scale="compact"
-                    value={item.status}
-                    onChange={(event) =>
-                      setStatus(item.id, event.target.value as InconsistencyStatus)
-                    }
-                  >
-                    <option value="open">{t('consistency.status.open')}</option>
-                    <option value="ignored">{t('consistency.status.ignored')}</option>
-                    <option value="resolved">{t('consistency.status.resolved')}</option>
-                  </Select>
-                </Field>
-              </article>
-            ))
-          )}
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="voice-body">
+          <div className="voice-controls">
+            {selectedCharacter && !running && (
+              <Button variant="primary" onClick={() => void analyse()}>
+                {t('voice.analyse')}
+              </Button>
+            )}
+
+            {running && (
+              <div className="consistency-running" role="status">
+                <div className="consistency-orbit" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div>
+                  <strong>{phase || t('ai.request.reasoning')}</strong>
+                  <small>
+                    {t('consistency.elapsed', {
+                      minutes: Math.floor(elapsedSeconds / 60),
+                      seconds: String(elapsedSeconds % 60).padStart(2, '0'),
+                    })}
+                  </small>
+                </div>
+                <Button onClick={() => void stop()}>{t('ai.request.stop')}</Button>
+              </div>
+            )}
+            {error ? (
+              <p className="ai-warning" role="alert">
+                {error}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="consistency-results">
+            {!selectedCharacter ? (
+              <div className="panel-placeholder">{t('voice.selectFirst')}</div>
+            ) : currentItems.length === 0 ? (
+              <div className="panel-placeholder">
+                {state[selectedCharacter]?.analyzedAt
+                  ? t('consistency.empty')
+                  : t('voice.notAnalysed')}
+              </div>
+            ) : (
+              currentItems.map((item: AiInconsistency) => (
+                <article key={item.id} className={`consistency-item severity-${item.severity}`}>
+                  <div className="consistency-item-heading">
+                    <strong>{t('consistency.type.voice')}</strong>
+                    <span>{t(`consistency.severity.${item.severity}`)}</span>
+                  </div>
+                  <p>{item.description}</p>
+                  {item.references.map((reference, index) => (
+                    <button
+                      type="button"
+                      className="consistency-reference"
+                      key={`${reference.sceneNumber}-${index}`}
+                      onClick={() => onSelectReference(reference)}
+                    >
+                      {reference.sceneNumber} · {reference.heading}
+                      <small>{reference.quote}</small>
+                    </button>
+                  ))}
+                  {item.suggestion ? (
+                    <p className="consistency-suggestion">{item.suggestion}</p>
+                  ) : null}
+                  <Field label={t('consistency.statusLabel')} labelHidden>
+                    <Select
+                      scale="compact"
+                      value={item.status}
+                      onChange={(next) => setStatus(item.id, next as InconsistencyStatus)}
+                    >
+                      <option value="open">{t('consistency.status.open')}</option>
+                      <option value="ignored">{t('consistency.status.ignored')}</option>
+                      <option value="resolved">{t('consistency.status.resolved')}</option>
+                    </Select>
+                  </Field>
+                </article>
+              ))
+            )}
+          </div>
         </div>
       </div>
     </Dialog>

@@ -19,8 +19,24 @@ interface DialogProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'child
   onClose: () => void;
 }
 
-const FOCUSABLE =
-  'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+/*
+ * `:not([aria-hidden='true'] *)` is load-bearing, not defensive.
+ *
+ * The chooser is built on react-aria-components, which renders an inert mirror of itself for
+ * browser autofill: an `aria-hidden` container holding a real `<select tabindex="-1">`. That
+ * select matches `select:not([disabled])`, so without this exclusion the trap's first or last
+ * element could be the mirror, and Tab at the end of a settings dialog focused something with
+ * no on-screen position at all.
+ */
+const FOCUSABLE = [
+  'button:not([disabled])',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+]
+  .map((one) => `${one}:not([aria-hidden='true'] *)`)
+  .join(', ');
 
 /**
  * The modal frame: a scrim, a surface, a header, the body, and an optional footer.

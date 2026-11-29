@@ -97,6 +97,13 @@ export function useAiEditorActions(
         (candidate) =>
           selection.from >= candidate.range.from && selection.from <= candidate.range.to,
       );
+      /*
+       * The rest of the line the selection sits on, so the popover can show the phrase in
+       * its own sentence (I3). `sceneContext` cannot serve: it is sliced from the scene, so
+       * the document offsets below do not index into it.
+       */
+      const firstLine = view.state.doc.lineAt(selection.from);
+      const lastLine = view.state.doc.lineAt(selection.to);
       const coordinates = view.coordsAtPos(selection.from);
       setRewriteSelection({
         operation: beginDocumentOperation(current, 'rewrite-selection'),
@@ -112,6 +119,10 @@ export function useAiEditorActions(
               Math.max(0, selection.from - 1_000),
               Math.min(source.length, selection.to + 1_000),
             ),
+        lineContext: {
+          before: source.slice(firstLine.from, selection.from),
+          after: source.slice(selection.to, lastLine.to),
+        },
         anchor: coordinates ? { x: coordinates.left, y: coordinates.bottom + 8 } : null,
         initialTool,
       });

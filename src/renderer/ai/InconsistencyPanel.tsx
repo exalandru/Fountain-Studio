@@ -246,28 +246,44 @@ export function InconsistencyPanel({
           ) : null}
         </div>
         <div className="consistency-filters">
-          <Select
-            scale="compact"
-            value={typeFilter}
-            onChange={(event) => setTypeFilter(event.target.value as typeof typeFilter)}
-          >
-            {TYPES.map((value) => (
-              <option key={value} value={value}>
-                {t(`consistency.type.${value}`)}
-              </option>
-            ))}
-          </Select>
-          <Select
-            scale="compact"
-            value={severityFilter}
-            onChange={(event) => setSeverityFilter(event.target.value as typeof severityFilter)}
-          >
-            {SEVERITIES.map((value) => (
-              <option key={value} value={value}>
-                {t(`consistency.severity.${value}`)}
-              </option>
-            ))}
-          </Select>
+          <Field label={t('consistency.filterKind')}>
+            <Select
+              scale="compact"
+              value={typeFilter}
+              onChange={(next) => setTypeFilter(next as typeof typeFilter)}
+            >
+              {TYPES.map((value) => (
+                <option key={value} value={value}>
+                  {t(`consistency.type.${value}`)}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          {/*
+           * Severity is a segmented control rather than a chooser: four values, all of them
+           * short, and the one a writer reaches for most is "major". A chooser hides three
+           * of the four behind a click and tells a screen reader only the current value.
+           */}
+          <div className="consistency-severity">
+            <span id="consistency-severity-label">{t('consistency.filterSeverity')}</span>
+            <div className="segmented" role="group" aria-labelledby="consistency-severity-label">
+              {SEVERITIES.map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={`segmented-option${value === severityFilter ? ' is-current' : ''}`}
+                  aria-pressed={value === severityFilter}
+                  onClick={() => setSeverityFilter(value)}
+                >
+                  {t(
+                    value === 'all'
+                      ? 'consistency.severity.allShort'
+                      : `consistency.severity.${value}`,
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
         <div className="consistency-results">
           {filtered.length === 0 ? (
@@ -300,9 +316,7 @@ export function InconsistencyPanel({
                   <Select
                     scale="compact"
                     value={item.status}
-                    onChange={(event) =>
-                      setStatus(item.id, event.target.value as InconsistencyStatus)
-                    }
+                    onChange={(next) => setStatus(item.id, next as InconsistencyStatus)}
                   >
                     <option value="open">{t('consistency.status.open')}</option>
                     <option value="ignored">{t('consistency.status.ignored')}</option>

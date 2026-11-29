@@ -12,8 +12,9 @@ import {
 } from '@shared/documents/operations.js';
 import type { AiRequestHandle } from './request.js';
 import { startCollectedAiRequest } from './request.js';
-import { CloseButton } from '../ui/CloseButton.js';
 import { Button } from '../ui/Button.js';
+import { ToolPopover } from '../ui/ToolPopover.js';
+import { useToolPopoverPin } from '../ui/useToolPopoverPin.js';
 
 export interface CharacterNameSelection {
   operation: DocumentOperationContext;
@@ -37,6 +38,7 @@ export function CharacterNameDialog({ selection, onRename, onClose }: CharacterN
   const { t } = useTranslator();
   const requestRef = useRef<AiRequestHandle | null>(null);
   const latestOperation = useRef<DocumentOperationContext | null>(null);
+  const [pinned, setPinned] = useToolPopoverPin('characterName');
   const [name, setName] = useState(selection.name);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [style, setStyle] = useState<CharacterNameStyle>('common');
@@ -51,25 +53,6 @@ export function CharacterNameDialog({ selection, onRename, onClose }: CharacterN
     },
     [],
   );
-
-  /*
-   * Hands the focus back on close. Stored as-is for the same reason as in the rewrite
-   * popover: the opener is CodeMirror's contenteditable, which no control selector matches.
-   * The input below claims the focus itself with `autoFocus`.
-   */
-  useEffect(() => {
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    return () => opener?.focus();
-  }, []);
-
-  // Ensure Escape key closes the dialog even when focus is elsewhere.
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
 
   const suggest = async () => {
     await requestRef.current?.cancel();
@@ -142,21 +125,31 @@ export function CharacterNameDialog({ selection, onRename, onClose }: CharacterN
     if (onRename(selection, normalized)) onClose();
   };
 
-  const top = Math.min(window.innerHeight - 480, Math.max(60, selection.anchor?.y ?? 110));
-  const left = Math.min(window.innerWidth - 480, Math.max(16, selection.anchor?.x ?? 180));
-
   return (
-    <section
+    <ToolPopover
       className="rewrite-popover character-name-popover"
-      role="dialog"
-      aria-modal="false"
-      aria-label={t('characterName.title')}
-      style={{ top, left }}
+      tool="characterName"
+      title={t('characterName.title')}
+      closeLabel={t('characterName.close')}
+      moveLabel={t('toolPopover.move')}
+      pinLabel={t('toolPopover.pin')}
+      anchor={selection.anchor}
+      pinned={pinned}
+      onPinnedChange={setPinned}
+      // The thing this tool operates on is the cue itself, which is why the strip names it
+      // rather than quoting a phrase around it.
+      source={
+        <>
+          {t('characterName.source')} <b>{selection.name}</b>
+        </>
+      }
+      footer={
+        <span className="tool-popover-hint">
+          {t('characterName.hint')} · <kbd>Esc</kbd> {t('toolPopover.closes')}
+        </span>
+      }
+      onClose={onClose}
     >
-      <header>
-        <strong>{t('characterName.title')}</strong>
-        <CloseButton label={t('characterName.close')} onClick={onClose} />
-      </header>
       <div className="character-name-manual">
         <label>
           <span>{t('characterName.newName')}</span>
@@ -215,6 +208,6 @@ export function CharacterNameDialog({ selection, onRename, onClose }: CharacterN
           </button>
         ))}
       </div>
-    </section>
+    </ToolPopover>
   );
 }

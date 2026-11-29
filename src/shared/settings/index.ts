@@ -78,5 +78,28 @@ export function sanitizeSettings(raw: unknown): AppSettings {
     target.spellcheckLanguage = 'system';
   }
 
+  /*
+   * Kept tool-popover placements come off disk, so they are untrusted: a hand-edited or
+   * truncated store must not put a NaN into an inline `style`. Only finite numbers survive,
+   * and an entry missing any of the four is dropped whole rather than half-kept.
+   *
+   * No range check here on purpose. A placement from a larger monitor is legitimately out
+   * of range for the current window, and the popover clamps it into the viewport at open
+   * time; rejecting it here would silently forget the author's position instead.
+   */
+  const positions = settings['toolPopoverPositions'];
+  if (typeof positions === 'object' && positions !== null && !Array.isArray(positions)) {
+    const kept: NonNullable<AppSettings['toolPopoverPositions']> = {};
+    for (const [tool, value] of Object.entries(positions as Record<string, unknown>)) {
+      if (typeof value !== 'object' || value === null) continue;
+      const placement = value as Record<string, unknown>;
+      const numbers = (['x', 'y', 'width', 'height'] as const).map((key) => placement[key]);
+      if (!numbers.every((one) => typeof one === 'number' && Number.isFinite(one))) continue;
+      const [x, y, width, height] = numbers as [number, number, number, number];
+      kept[tool] = { x, y, width, height };
+    }
+    if (Object.keys(kept).length > 0) target.toolPopoverPositions = kept;
+  }
+
   return target;
 }

@@ -8,6 +8,7 @@ import { _electron as electron } from '@playwright/test';
 import type { ElectronApplication, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { openTrustedScreenplays } from './helpers/open.js';
+import { chooseOption, chooser } from './helpers/select.js';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -618,7 +619,7 @@ test('configures, tests and falls back on an OpenAI-compatible endpoint securely
   // Reasoning is off on a fresh profile, so the setting is switched on here — both to
   // exercise the new controls and so the probe below has a level to negotiate.
   await dialog.getByLabel('Let the model reason before answering').check();
-  await dialog.getByLabel('Depth').selectOption('high');
+  await chooseOption(page, chooser(dialog, 'Depth'), 'High');
 
   await dialog.getByRole('button', { name: 'Test connection' }).click();
   await expect(dialog.locator('.ai-feedback')).toContainText('Connection successful');
@@ -667,6 +668,10 @@ test('offers fast synonyms, renames a character and persists an inconsistency re
   await expect(rewrite).toBeVisible();
   await expect(rewrite.getByRole('button', { name: 'Rewrite', exact: true })).toHaveCount(0);
   await expect(rewrite.locator('.rewrite-variant')).toHaveCount(10);
+  // Ten short words are chips, three rows wide, not ten stacked rows — which is what used
+  // to force this popover to 620px tall. The counted class is the same either way.
+  await expect(rewrite.locator('.rewrite-chips .rewrite-variant')).toHaveCount(10);
+  await expect(rewrite.locator('.rewrite-results')).toHaveCount(0);
   const synonymRequest = requests.find(({ body }) =>
     JSON.stringify(body?.['messages']).includes('Suggest up to ten synonyms'),
   );
@@ -681,6 +686,9 @@ test('offers fast synonyms, renames a character and persists an inconsistency re
   await runCommand('ai.rewrite');
   await expect(rewrite.getByRole('button', { name: 'Synonyms', exact: true })).toHaveCount(0);
   await expect(rewrite.locator('.rewrite-variant')).toHaveCount(3);
+  // Rewrites are three sentences, so they stay numbered rows.
+  await expect(rewrite.locator('.rewrite-results .rewrite-variant')).toHaveCount(3);
+  await expect(rewrite.locator('.rewrite-chips')).toHaveCount(0);
   const rewriteRequest = requests.find(({ body }) =>
     JSON.stringify(body?.['messages']).includes('Rewrite the selected passage'),
   );
@@ -730,8 +738,36 @@ test('offers fast synonyms, renames a character and persists an inconsistency re
   // already degraded away by the probe — so neither hint is on the wire.
   expect(inconsistencyRequest?.body?.['reasoning_effort']).toBeUndefined();
   expect(inconsistencyRequest?.body?.['chat_template_kwargs']).toBeUndefined();
-  await panel.locator('.consistency-item select').selectOption('resolved');
-  await expect(panel.locator('.consistency-item select')).toHaveValue('resolved');
+  /*
+   * Both filters carry a visible name.
+   *
+   * They were two unnamed choosers side by side. Once `ui/Select` stopped being a native
+   * element, an unnamed chooser announced only its own current value — "All types, button" —
+   * with nothing saying what it filtered. `getByLabel` is the assertion that fails if the
+   * name is ever dropped again; `getByRole` on the group does the same for severity, which
+   * is a segmented control rather than a chooser and so has no label element of its own.
+   */
+  await expect(panel.getByLabel('Kind')).toBeVisible();
+  const severity = panel.getByRole('group', { name: 'Severity' });
+  await expect(severity).toBeVisible();
+  await expect(severity.getByRole('button')).toHaveCount(4);
+
+  // Filtering to a severity the single finding does not carry empties the list, and coming
+  // back restores it. A segmented control that only painted itself would pass neither.
+  await expect(panel.locator('.consistency-item')).toHaveCount(1);
+  await severity.getByRole('button', { name: 'Info' }).click();
+  await expect(panel.locator('.consistency-item')).toHaveCount(0);
+  await severity.getByRole('button', { name: 'All' }).click();
+  await expect(panel.locator('.consistency-item')).toHaveCount(1);
+
+  /*
+   * The chooser inside the finding, addressed by its trigger rather than by `select`. The
+   * stored value itself is asserted below, straight out of the companion file, so the
+   * contract this used to check with `toHaveValue` is still checked — and now against disk
+   * rather than against the control's own mirror of itself.
+   */
+  const statusChooser = panel.locator('.consistency-item .select-trigger');
+  await chooseOption(page, statusChooser, 'Resolved');
 
   await panel.locator('.consistency-reference').click();
   await expect(page.locator('.cm-activeLine')).toContainText('INT. LAB - NIGHT');
@@ -761,17 +797,39 @@ test('analyses a character’s voice, and keeps the finding in the companion fil
   // Nothing to show until a character is chosen — the analysis is per voice.
   await expect(panel.locator('.panel-placeholder')).toContainText('Choose a character');
 
-  // Earlier tests in this file rename the character, so the name is read from the chooser
+  // Earlier tests in this file rename the character, so the name is read from the rail
   // rather than assumed: what matters is that speaking characters are offered at all.
-  const chooser = panel.locator('.voice-controls select');
-  const speaker = await chooser.locator('option:not([value=""])').first().getAttribute('value');
+  // The rail states three things the chooser it replaced could not, and the assertions
+  // below are what keeps them: every speaking voice is listed, each carries its speech
+  // count, and the one already analysed is marked as such.
+  const voices = panel.locator('.voice-rail .rail-row');
+  await expect(voices.first()).toBeVisible();
+  const speaker = (await voices.first().locator('.rail-name').textContent())?.trim();
   expect(speaker).toBeTruthy();
-  await chooser.selectOption(speaker ?? '');
+  // The tag shows the bare number, as the mockup does; the unit lives in the accessible
+  // name, so both are asserted — a tag that dropped the label would leave a screen reader
+  // reading "18" with nothing saying 18 of what.
+  await expect(voices.first().locator('.voice-speeches')).toHaveText(/^\d+$/);
+  await expect(voices.first().locator('.voice-speeches')).toHaveAccessibleName(/\d+ speech/);
+  // Busiest first — the order a writer wonders about a voice in. A rail that lost the sort
+  // would still show every name, so the order is asserted rather than assumed.
+  const speechCounts = await voices.locator('.voice-speeches').allInnerTexts();
+  const counts = speechCounts.map((text) => Number.parseInt(text, 10));
+  expect(counts).toEqual([...counts].sort((a, b) => b - a));
+
+  await voices.first().click();
+  await expect(voices.first()).toHaveAttribute('aria-current', 'true');
 
   await panel.getByRole('button', { name: 'Analyse this voice' }).click();
   const finding = panel.locator('.consistency-item');
   await expect(finding).toHaveCount(1);
   await expect(finding).toContainText('formal register');
+  // The dot is the fact the panel always held and never showed: this voice has a report
+  // waiting. It is asserted against the count of rows rather than against a second row,
+  // because the screenplay this suite carries does not always have two speaking parts —
+  // exactly one row is marked, and it is the one that was analysed.
+  await expect(voices.first().locator('.voice-analysed')).toHaveClass(/is-analysed/);
+  await expect(panel.locator('.voice-analysed.is-analysed')).toHaveCount(1);
   // The type label comes from the shared consistency namespace, and the guard in
   // parseInconsistencies must accept 'voice' or the finding never arrives at all.
   await expect(finding.locator('.consistency-item-heading strong')).toHaveText('Character voice');
@@ -816,9 +874,16 @@ test('asks for reports in the interface language, and never for rewrites', async
   await runCommand('ai.openVoiceConsistency');
   const panel = page.locator('.consistency-dialog');
   await expect(panel).toBeVisible();
-  const chooser = panel.locator('.voice-controls select');
-  const speaker = await chooser.locator('option:not([value=""])').first().getAttribute('value');
-  await chooser.selectOption(speaker ?? '');
+  // Addressed by class, not by label: the interface is in French for the length of this test.
+  const voices = panel.locator('.voice-rail .rail-row');
+  await expect(voices.first()).toBeVisible();
+  const speaker = (await voices.first().locator('.rail-name').textContent())?.trim();
+  expect(speaker).toBeTruthy();
+  // The count is translated too: "réplique(s)", not "speech(es)". It reads from the
+  // accessible name, since the tag itself now shows the bare number. A rail that hardcoded
+  // the English plural would pass every assertion above and fail this one.
+  await expect(voices.first().locator('.voice-speeches')).toHaveAccessibleName(/\d+ réplique/);
+  await voices.first().click();
   // Located by class, not by label: the interface is in French for the length of this test.
   await panel.locator('.button-primary').click();
   await expect(panel.locator('.consistency-item')).toHaveCount(1);
@@ -956,7 +1021,7 @@ test('drafts a bible sheet into the empty fields only', async () => {
 
   // Earlier tests in this file rename the character, so the sheet is named after what the
   // screenplay says by now.
-  await dialog.getByLabel('Kind of sheet').selectOption('character');
+  await chooseOption(page, chooser(dialog, 'Kind of sheet'), 'Character');
   // The repetition test rewrote the document; ALICE is who it holds now.
   await dialog.getByLabel('Name of the new sheet').fill('ALICE');
   await dialog.getByRole('button', { name: 'New sheet' }).click();
@@ -1050,7 +1115,7 @@ test('speaks the Anthropic protocol, degrading temperature and remembering it', 
   await runCommand('ai.openSettings');
   const dialog = page.locator('.ai-settings-dialog');
   await expect(dialog).toBeVisible();
-  await dialog.getByLabel('Provider').selectOption('anthropic');
+  await chooseOption(page, chooser(dialog, 'Provider'), 'Anthropic (Claude)');
   await expect(dialog.getByLabel('Base URL')).toHaveValue(baseUrl);
 
   await dialog.getByRole('button', { name: 'List models' }).click();
@@ -1095,7 +1160,7 @@ test('speaks the native Gemini protocol', async () => {
   await runCommand('ai.openSettings');
   const dialog = page.locator('.ai-settings-dialog');
   await expect(dialog).toBeVisible();
-  await dialog.getByLabel('Provider').selectOption('google');
+  await chooseOption(page, chooser(dialog, 'Provider'), 'Google (Gemini)');
   await expect(dialog.getByLabel('Base URL')).toHaveValue(baseUrl);
 
   await dialog.getByRole('button', { name: 'List models' }).click();
@@ -1132,7 +1197,7 @@ test('speaks the native Ollama protocol over newline-delimited JSON', async () =
   await runCommand('ai.openSettings');
   const dialog = page.locator('.ai-settings-dialog');
   await expect(dialog).toBeVisible();
-  await dialog.getByLabel('Provider').selectOption('ollama');
+  await chooseOption(page, chooser(dialog, 'Provider'), 'Ollama (local)');
   await expect(dialog.getByLabel('API key (optional)')).toBeVisible();
 
   await dialog.getByRole('button', { name: 'List models' }).click();
@@ -1157,4 +1222,502 @@ test('speaks the native Ollama protocol over newline-delimited JSON', async () =
     { role: 'system', content: 'Plain text only.' },
     { role: 'user', content: 'Ollama native check' },
   ]);
+});
+
+/**
+ * Invariant I5, the half no other assertion covers: the chooser is fully operable without a
+ * pointer.
+ *
+ * Not one mouse event is issued. `focus()` is a programmatic focus, not a click, and every
+ * subsequent step is a key — so a chooser that only responded to pointer events, or that
+ * opened on a key but committed on a click, fails here. The listbox is also required to close
+ * on Escape without committing, which is the case a "press Enter and see if it changed" test
+ * would miss.
+ */
+test('drives a chooser with the keyboard alone', async () => {
+  await runCommand('ai.openSettings');
+  const dialog = page.locator('.ai-settings-dialog');
+  await expect(dialog).toBeVisible();
+
+  const provider = chooser(dialog, 'Provider');
+  await expect(provider).toHaveText('Ollama (local)');
+
+  const list = page.getByRole('listbox');
+  /*
+   * Opens the chooser and waits for the list.
+   *
+   * The wait on the trigger regaining focus is not padding: closing the list restores focus
+   * asynchronously, so a key pressed the instant the list disappears can land on nothing at
+   * all. It is also the assertion that dismissing a chooser hands the keyboard back.
+   */
+  const open = async () => {
+    await expect(provider).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(list).toBeVisible();
+  };
+
+  // Escape leaves the value alone: a dismissed chooser has not chosen anything.
+  await provider.focus();
+  await open();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Escape');
+  await expect(list).toBeHidden();
+  await expect(provider).toHaveText('Ollama (local)');
+
+  // Home goes to the first row, and Enter commits it.
+  await open();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Enter');
+  await expect(list).toBeHidden();
+  await expect(provider).toHaveText('OpenAI');
+
+  // Down from the first row lands on the second, whatever the list's length.
+  await open();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(list).toBeHidden();
+  await expect(provider).toHaveText('Anthropic (Claude)');
+
+  // End goes to the last row.
+  await open();
+  await page.keyboard.press('End');
+  await page.keyboard.press('Enter');
+  await expect(list).toBeHidden();
+  await expect(provider).toHaveText('Mistral');
+
+  // Typeahead: the listbox pattern's own affordance, and the reason this is a library
+  // listbox rather than a div with a click handler.
+  await open();
+  await page.keyboard.type('Google');
+  await page.keyboard.press('Enter');
+  await expect(list).toBeHidden();
+  await expect(provider).toHaveText('Google (Gemini)');
+
+  await chooseOption(page, provider, 'Ollama (local)');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+});
+
+/**
+ * Invariants I2, I3 and I4 for the tool-class chassis.
+ *
+ * The window is deliberately shortened to 600px before the popover opens. The placement
+ * this replaces was `Math.min(window.innerHeight - 520, …)`, which in a 600px window puts
+ * the top edge at 80px and the 440px-tall popover's bottom edge at 520px — inside, but only
+ * because the content happened to be shorter than the constant. Any content taller than
+ * 520px broke it. The assertions below are about the rendered box, so an implementation
+ * that guesses a height cannot satisfy them.
+ */
+test('keeps a tool popover inside a short window, through drag, resize and reopen', async () => {
+  /*
+   * Two different numbers, deliberately.
+   *
+   * `MARGIN` is the containment floor invariant I2 states — "inside the viewport with a ≥8px
+   * margin". Every containment assertion uses it, so the test does not become an assertion
+   * about the implementation's taste.
+   *
+   * `CLAMP` is the margin the chassis actually keeps, from mockup 007 and from
+   * `VIEWPORT_MARGIN` in `ui/toolPopoverPosition.ts`. Only the "where did it land" assertions
+   * use it, because a corner has to be a specific place for "it moved" to be distinguishable
+   * from "it never moved".
+   */
+  const MARGIN = 8;
+  const CLAMP = 16;
+  /** Shrinks the window and waits until the renderer has observed the new height. */
+  const shrinkWindow = async (width: number, height: number) => {
+    await app.evaluate(
+      ({ BrowserWindow }, size) => {
+        BrowserWindow.getAllWindows()[0]?.setContentSize(size.width, size.height);
+      },
+      { width, height },
+    );
+    await expect
+      .poll(async () => (await page.evaluate(() => window.innerHeight)) <= height + 1)
+      .toBe(true);
+  };
+  const viewport = () => page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+  const popover = page.locator('.rewrite-popover');
+  const handle = popover.locator('.tool-popover-drag');
+
+  const assertContained = async (what: string) => {
+    const box = await popover.boundingBox();
+    const view = await viewport();
+    expect(box, `${what}: popover has no box`).not.toBeNull();
+    if (!box) return;
+    expect(box.x, `${what}: left edge`).toBeGreaterThanOrEqual(MARGIN);
+    expect(box.y, `${what}: top edge`).toBeGreaterThanOrEqual(MARGIN);
+    expect(box.x + box.width, `${what}: right edge`).toBeLessThanOrEqual(view.width - MARGIN);
+    expect(box.y + box.height, `${what}: bottom edge`).toBeLessThanOrEqual(view.height - MARGIN);
+  };
+
+  /*
+   * Its own screenplay. Earlier specs in this serial file replace the document wholesale, so
+   * a phrase from the fixture is not there by the time this runs.
+   */
+  const editor = page.locator('.cm-content');
+  const openRewrite = async () => {
+    await editor.click();
+    await page.getByText('TELEMETRY_PHRASE').first().dblclick();
+    await runCommand('ai.rewrite');
+    await expect(popover).toBeVisible();
+  };
+
+  const original = await viewport();
+  try {
+    await shrinkWindow(1000, 600);
+    await editor.click();
+    await page.keyboard.press('ControlOrMeta+a');
+    await page.keyboard.insertText(
+      'INT. INSIDE THE TELEMETRY - NIGHT\n\nNARRATOR\nI ended up in the TELEMETRY_PHRASE without ever meaning to.\n',
+    );
+    await expect(editor).toContainText('TELEMETRY_PHRASE');
+
+    await openRewrite();
+    await assertContained('on open');
+
+    // I3 — the phrase the tool operates on is inside the popover, not merely behind it, and
+    // it is shown in the sentence it came from.
+    const strip = popover.locator('.tool-popover-source');
+    await expect(strip).toContainText('TELEMETRY_PHRASE');
+    await expect(strip.locator('b')).toHaveText('TELEMETRY_PHRASE');
+    await expect(strip).toContainText('without ever meaning to');
+
+    /*
+     * I2 under pointer drag.
+     *
+     * Each throw asserts where the box *landed*, not merely that it is still inside. The box
+     * is already contained before the loop starts, so a popover whose pointer drag is inert —
+     * `moveProps` not spread, `onMove` never firing — satisfies containment at every step
+     * without moving a pixel. The corner it is thrown at is the corner it has to end up in.
+     */
+    const view = await viewport();
+    const far = (box: { width: number; height: number }) => ({
+      x: view.width - box.width - CLAMP,
+      y: view.height - box.height - CLAMP,
+    });
+    const targets = [
+      { x: -600, y: -600, name: 'top left', corner: () => ({ x: CLAMP, y: CLAMP }) },
+      {
+        x: view.width + 600,
+        y: -600,
+        name: 'top right',
+        corner: (box: { width: number; height: number }) => ({ x: far(box).x, y: CLAMP }),
+      },
+      {
+        x: -600,
+        y: view.height + 600,
+        name: 'bottom left',
+        corner: (box: { width: number; height: number }) => ({ x: CLAMP, y: far(box).y }),
+      },
+      {
+        x: view.width + 600,
+        y: view.height + 600,
+        name: 'bottom right',
+        corner: (box: { width: number; height: number }) => far(box),
+      },
+    ];
+    for (const target of targets) {
+      const grip = await handle.boundingBox();
+      expect(grip).not.toBeNull();
+      if (!grip) return;
+      await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(target.x, target.y, { steps: 8 });
+      await page.mouse.up();
+      await assertContained(`after dragging toward ${target.name}`);
+      const landed = await popover.boundingBox();
+      expect(landed).not.toBeNull();
+      if (!landed) return;
+      const wanted = target.corner(landed);
+      expect(Math.round(landed.x), `${target.name}: left edge`).toBe(Math.round(wanted.x));
+      expect(Math.round(landed.y), `${target.name}: top edge`).toBe(Math.round(wanted.y));
+    }
+
+    // The drag handle is keyboard-operable, which is the whole reason the chassis uses
+    // react-aria's useMove rather than a hand-rolled pointer listener.
+    const beforeKeys = await popover.boundingBox();
+    await handle.focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowUp');
+    const afterKeys = await popover.boundingBox();
+    expect(beforeKeys).not.toBeNull();
+    expect(afterKeys).not.toBeNull();
+    if (!beforeKeys || !afterKeys) return;
+    expect(afterKeys.x).toBeLessThan(beforeKeys.x);
+    expect(afterKeys.y).toBeLessThan(beforeKeys.y);
+    await assertContained('after arrow keys');
+
+    /*
+     * I2 under resize, one handle at a time.
+     *
+     * The three handles map to three different edges in the chassis, and nothing else in the
+     * suite distinguishes them: an implementation that passed `corner` for all three, or that
+     * swapped `right` and `bottom`, or that left two of them unwired, would satisfy a
+     * containment-only assertion. So each handle is pulled on its own and the axis it is *not*
+     * supposed to move is required not to move.
+     */
+    const drag = async (from: { x: number; y: number }, to: { x: number; y: number }) => {
+      await page.mouse.move(from.x, from.y);
+      await page.mouse.down();
+      await page.mouse.move(to.x, to.y, { steps: 8 });
+      await page.mouse.up();
+    };
+    const centreOf = async (selector: string) => {
+      const box = await popover.locator(selector).boundingBox();
+      expect(box, selector).not.toBeNull();
+      return box === null
+        ? { x: 0, y: 0 }
+        : { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+
+    // Back to a corner with room in both directions, so a resize has somewhere to grow.
+    const grip = await handle.boundingBox();
+    expect(grip).not.toBeNull();
+    if (!grip) return;
+    await drag({ x: grip.x + grip.width / 2, y: grip.y + grip.height / 2 }, { x: -600, y: -600 });
+
+    const rightBefore = await popover.boundingBox();
+    await drag(await centreOf('.tool-popover-resize-right'), {
+      x: view.width + 800,
+      y: (rightBefore?.y ?? 0) + 40,
+    });
+    const rightAfter = await popover.boundingBox();
+    expect(rightBefore).not.toBeNull();
+    expect(rightAfter).not.toBeNull();
+    if (!rightBefore || !rightAfter) return;
+    expect(rightAfter.width, 'right edge grows the width').toBeGreaterThan(rightBefore.width);
+    expect(Math.round(rightAfter.height), 'right edge leaves the height alone').toBe(
+      Math.round(rightBefore.height),
+    );
+    await assertContained('after resizing from the right edge');
+
+    const bottomBefore = await popover.boundingBox();
+    await drag(await centreOf('.tool-popover-resize-bottom'), {
+      x: (bottomBefore?.x ?? 0) + 40,
+      y: view.height + 800,
+    });
+    const bottomAfter = await popover.boundingBox();
+    expect(bottomBefore).not.toBeNull();
+    expect(bottomAfter).not.toBeNull();
+    if (!bottomBefore || !bottomAfter) return;
+    expect(bottomAfter.height, 'bottom edge grows the height').toBeGreaterThan(bottomBefore.height);
+    expect(Math.round(bottomAfter.width), 'bottom edge leaves the width alone').toBe(
+      Math.round(bottomBefore.width),
+    );
+    await assertContained('after resizing from the bottom edge');
+
+    // The corner shrinks both, so it cannot pass by doing nothing after the two edges above
+    // have already grown the box to the far margins.
+    const cornerBefore = await popover.boundingBox();
+    await drag(await centreOf('.tool-popover-resize-corner'), {
+      x: (cornerBefore?.x ?? 0) + 380,
+      y: (cornerBefore?.y ?? 0) + 260,
+    });
+    const cornerAfter = await popover.boundingBox();
+    expect(cornerBefore).not.toBeNull();
+    expect(cornerAfter).not.toBeNull();
+    if (!cornerBefore || !cornerAfter) return;
+    expect(cornerAfter.width, 'corner shrinks the width').toBeLessThan(cornerBefore.width);
+    expect(cornerAfter.height, 'corner shrinks the height').toBeLessThan(cornerBefore.height);
+    await assertContained('after resizing from the corner');
+
+    /*
+     * I2 after a *window* resize, with the popover open.
+     *
+     * This is the only ordering that exercises the chassis's `resize` listener: shrinking the
+     * window while nothing is on screen only ever tests the opening placement. The popover is
+     * first thrown into the bottom-right corner so that the shrink is guaranteed to cut it.
+     */
+    const bottomRight = await handle.boundingBox();
+    expect(bottomRight).not.toBeNull();
+    if (!bottomRight) return;
+    await drag(
+      { x: bottomRight.x + bottomRight.width / 2, y: bottomRight.y + bottomRight.height / 2 },
+      { x: view.width + 600, y: view.height + 600 },
+    );
+    const beforeShrink = await popover.boundingBox();
+    expect(beforeShrink).not.toBeNull();
+    if (!beforeShrink) return;
+    await shrinkWindow(920, 570);
+    await expect(popover).toBeVisible();
+    await assertContained('after the window shrank under an open popover');
+    const afterShrink = await popover.boundingBox();
+    expect(afterShrink).not.toBeNull();
+    if (!afterShrink) return;
+    // Not merely contained: it had to be pulled back, because it was at the old far margin.
+    expect(afterShrink.y).toBeLessThan(beforeShrink.y);
+
+    // I4 — pinning keeps the placement for the next opening of this tool, and only of this
+    // tool. Unpinned, the popover goes back to following the selection.
+    const pin = popover.getByRole('button', { name: 'Keep this position for next time' });
+    await expect(pin).toHaveAttribute('aria-pressed', 'false');
+    await handle.focus();
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowUp');
+    await pin.click();
+    await expect(pin).toHaveAttribute('aria-pressed', 'true');
+    const pinnedBox = await popover.boundingBox();
+    expect(pinnedBox).not.toBeNull();
+    if (!pinnedBox) return;
+
+    /*
+     * The placement reaches disk on a short trailing delay, so a held arrow key is not one
+     * write per repeat. Waiting on the file rather than on a timeout also makes this the
+     * witness that the position really is persisted rather than merely held in memory.
+     */
+    const settingsFile = join(userData, 'settings.json');
+    const storedPositions = async (): Promise<Record<string, { x: number; y: number }> | null> => {
+      try {
+        const data = JSON.parse(await readFile(settingsFile, 'utf8')) as {
+          settings?: { toolPopoverPositions?: Record<string, { x: number; y: number }> };
+        };
+        return data.settings?.toolPopoverPositions ?? null;
+      } catch {
+        return null;
+      }
+    };
+    await expect
+      .poll(async () => (await storedPositions())?.['rewrite']?.x ?? null)
+      .toBe(Math.round(pinnedBox.x));
+    // Per-tool, as I4 requires: pinning the rewrite popover said nothing about any other tool.
+    expect(Object.keys((await storedPositions()) ?? {})).toEqual(['rewrite']);
+
+    await page.keyboard.press('Escape');
+    await expect(popover).toBeHidden();
+    await openRewrite();
+    const reopened = await popover.boundingBox();
+    expect(reopened).not.toBeNull();
+    if (!reopened) return;
+    expect(Math.round(reopened.x)).toBe(Math.round(pinnedBox.x));
+    expect(Math.round(reopened.y)).toBe(Math.round(pinnedBox.y));
+    await expect(
+      popover.getByRole('button', { name: 'Keep this position for next time' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+
+    /*
+     * I4 yields to I2: a placement kept in a 1000px-wide window must not open off-screen in
+     * an 880px one. 880×560 is the smallest the main window permits (`minWidth`/`minHeight`
+     * in `src/main/index.ts`), so it is the strongest form of this case the app can be put
+     * into — the pinned left edge of ~452 has no room at all for a 520px-wide popover.
+     */
+    await page.keyboard.press('Escape');
+    await expect(popover).toBeHidden();
+    await shrinkWindow(880, 560);
+    await openRewrite();
+    await assertContained('reopened in a smaller window');
+    const clamped = await popover.boundingBox();
+    expect(clamped).not.toBeNull();
+    if (!clamped) return;
+    // Not merely inside: the stored left edge was actually overridden.
+    expect(Math.round(clamped.x)).toBeLessThan(Math.round(pinnedBox.x));
+
+    /*
+     * Unpinning, and closing straight afterwards.
+     *
+     * The close is the point. The write is debounced, and cancelling it on unmount instead of
+     * flushing it meant this exact sequence — one click, one Escape — discarded the unpin and
+     * left the tool reopening at a position the author had abandoned. Only an assertion on
+     * disk *after* the popover is gone can see that.
+     */
+    await popover.getByRole('button', { name: 'Keep this position for next time' }).click();
+    await page.keyboard.press('Escape');
+    await expect(popover).toBeHidden();
+    await expect.poll(async () => (await storedPositions())?.['rewrite'] ?? null).toBeNull();
+
+    // And the tool follows the selection again rather than the position it used to keep.
+    await openRewrite();
+    await assertContained('reopened unpinned');
+    await expect(
+      popover.getByRole('button', { name: 'Keep this position for next time' }),
+    ).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('Escape');
+    await expect(popover).toBeHidden();
+  } finally {
+    // Best effort: the platform may refuse to grow the window back past its work area, and
+    // this spec is the last in the file, so a residual size cannot affect another test.
+    await app.evaluate(({ BrowserWindow }, size) => {
+      BrowserWindow.getAllWindows()[0]?.setContentSize(size.width, size.height);
+    }, original);
+  }
+});
+
+/**
+ * Invariant I4's "per-tool" clause, under the only conditions that can break it.
+ *
+ * `settings:patch` replaces the whole `toolPopoverPositions` object, so a writer has to send the
+ * other tools' entries back along with its own. The renderer's copy of the settings is refreshed
+ * by a broadcast that arrives *after* a patch resolves, so two tools pinned closer together than
+ * that round trip would both build their patch from the same stale record and the second would
+ * silently drop the first. Both tool popovers can be mounted at once, so this is reachable by
+ * hand, not only in theory.
+ *
+ * The assertion is therefore that the record holds *both* keys. A last-write-wins implementation
+ * leaves exactly one.
+ */
+test('two tools pinned at once each keep their own position', async () => {
+  const settingsFile = join(userData, 'settings.json');
+  const storedPositions = async (): Promise<Record<string, unknown> | null> => {
+    try {
+      const data = JSON.parse(await readFile(settingsFile, 'utf8')) as {
+        settings?: { toolPopoverPositions?: Record<string, unknown> };
+      };
+      return data.settings?.toolPopoverPositions ?? null;
+    } catch {
+      return null;
+    }
+  };
+  const pinOf = (surface: string) =>
+    page.locator(surface).getByRole('button', { name: 'Keep this position for next time' });
+
+  const editor = page.locator('.cm-content');
+  await editor.click();
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.keyboard.insertText(
+    'INT. TWO TOOLS - DAY\n\nNARRATOR\nPIN_TOKEN sits in this line.\n',
+  );
+  await expect(editor).toContainText('PIN_TOKEN');
+
+  // Both surfaces open together: nothing closes one when the other appears.
+  await editor.click();
+  await page.getByText('PIN_TOKEN').first().dblclick();
+  await runCommand('ai.rewrite');
+  await expect(page.locator('.rewrite-popover')).toBeVisible();
+  await page
+    .locator('.cm-line')
+    .filter({ hasText: /^NARRATOR$/ })
+    .first()
+    .click();
+  await runCommand('ai.renameCharacter');
+  await expect(page.locator('.character-name-popover')).toBeVisible();
+
+  /*
+   * Both pins in one task, not two round trips.
+   *
+   * Two `click()` calls are ~100ms apart, which is longer than the patch takes to resolve and
+   * broadcast on a fast machine — so the second writer would read an already-refreshed record
+   * and the race would not reproduce. Dispatched together, both debounce timers are scheduled in
+   * the same tick and fire in the same tick, which is the case a stale read actually loses.
+   */
+  await page.evaluate(() => {
+    for (const pin of document.querySelectorAll<HTMLButtonElement>('.tool-popover-pin')) {
+      pin.click();
+    }
+  });
+  await expect(pinOf('.character-name-popover')).toHaveAttribute('aria-pressed', 'true');
+  await expect(pinOf('.rewrite-popover:not(.character-name-popover)')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+
+  await expect
+    .poll(async () => Object.keys((await storedPositions()) ?? {}).sort())
+    .toEqual(['characterName', 'rewrite']);
+
+  // And unpinning one leaves the other alone.
+  await pinOf('.character-name-popover').click();
+  await expect.poll(async () => Object.keys((await storedPositions()) ?? {})).toEqual(['rewrite']);
+  await pinOf('.rewrite-popover:not(.character-name-popover)').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.rewrite-popover')).toBeHidden();
+  await expect.poll(async () => await storedPositions()).toBeNull();
 });

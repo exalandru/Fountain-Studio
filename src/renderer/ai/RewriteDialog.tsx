@@ -16,11 +16,12 @@ import {
 } from '@shared/documents/operations.js';
 import type { AiRequestHandle } from './request.js';
 import { startCollectedAiRequest } from './request.js';
-import { CloseButton } from '../ui/CloseButton.js';
 import { Button } from '../ui/Button.js';
 import { Field } from '../ui/Field.js';
 import { Select } from '../ui/Select.js';
 import { TextInput } from '../ui/TextInput.js';
+import { ToolPopover } from '../ui/ToolPopover.js';
+import { useToolPopoverPin } from '../ui/useToolPopoverPin.js';
 
 export interface RewriteSelection {
   operation: DocumentOperationContext;
@@ -31,6 +32,11 @@ export interface RewriteSelection {
   speaker: string | null;
   sceneHeading: string | null;
   sceneContext: string;
+  /**
+   * What surrounds the selection on its own line, so the popover can show the phrase in
+   * context (I3) without depending on the editor still being visible behind it.
+   */
+  lineContext: { before: string; after: string };
   anchor: { x: number; y: number } | null;
   initialTool?: 'rewrite' | 'synonyms';
 }
@@ -63,6 +69,23 @@ const SYNONYM_REPAIR_INSTRUCTION = `Your previous reply was not valid for this t
 Return only a JSON object {"suggestions":["..."]} with at most ten synonym words or short phrases and no commentary.
 No Markdown fences.`;
 
+/*
+ * The source strip is one line tall and scrolls to three at most, so the surrounding line
+ * is cut rather than wrapped. The ellipsis marks the cut so nobody reads the strip as the
+ * whole sentence.
+ */
+const CONTEXT_CHARACTERS = 90;
+
+function trimTail(before: string): string {
+  return before.length <= CONTEXT_CHARACTERS
+    ? before
+    : `…${before.slice(before.length - CONTEXT_CHARACTERS)}`;
+}
+
+function trimHead(after: string): string {
+  return after.length <= CONTEXT_CHARACTERS ? after : `${after.slice(0, CONTEXT_CHARACTERS)}…`;
+}
+
 export function RewriteDialog({
   selection,
   state,
@@ -73,8 +96,8 @@ export function RewriteDialog({
   const { t } = useTranslator();
   const requestRef = useRef<AiRequestHandle | null>(null);
   const latestOperation = useRef<DocumentOperationContext | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
   const tool = selection.initialTool ?? 'rewrite';
+  const [pinned, setPinned] = useToolPopoverPin(tool);
   const [variants, setVariants] = useState<string[]>([]);
   const [phase, setPhase] = useState<'idle' | 'waiting' | 'reasoning' | 'answering'>('idle');
   const [error, setError] = useState<string | null>(null);
@@ -87,20 +110,6 @@ export function RewriteDialog({
     },
     [],
   );
-
-  /*
-   * Takes the focus on open and hands it back on close.
-   *
-   * The opener is stored as-is rather than filtered through a `button, input, select` list:
-   * this popover is opened from the editor, whose focused element is CodeMirror's
-   * contenteditable, which matches none of those — so the filtered form always yielded null
-   * and the focus was dropped on `document.body`.
-   */
-  useEffect(() => {
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    containerRef.current?.querySelector<HTMLElement>('button, input, select, textarea')?.focus();
-    return () => opener?.focus();
-  }, []);
 
   const generate = async () => {
     await requestRef.current?.cancel();
@@ -196,41 +205,58 @@ export function RewriteDialog({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Window-level Escape: the popover does not steal focus, so a key handler on the
-  // section itself would never see Escape once the user has clicked elsewhere.
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
-
   const busy = phase !== 'idle';
-  const top = Math.min(window.innerHeight - 520, Math.max(60, selection.anchor?.y ?? 110));
-  const left = Math.min(window.innerWidth - 540, Math.max(16, selection.anchor?.x ?? 180));
+  const title = t(tool === 'synonyms' ? 'rewrite.synonymsTitle' : 'rewrite.title');
+  // Synonyms are ten short words, so they read as chips. Rewrites are three sentences and
+  // read as numbered rows. The class the E2E suite counts rides on the button either way.
+  const chips = tool === 'synonyms';
+
+  const variantButtons = variants.map((variant, index) => (
+    <button
+      key={`${index}-${variant}`}
+      type="button"
+      className="rewrite-variant"
+      onClick={() => {
+        if (onReplace(selection, variant)) onClose();
+      }}
+    >
+      {chips ? null : <span>{index + 1}</span>}
+      <p>{variant}</p>
+    </button>
+  ));
 
   return (
-    <section
+    <ToolPopover
       className="rewrite-popover"
-      role="dialog"
-      aria-modal="false"
-      aria-label={t(tool === 'synonyms' ? 'rewrite.synonymsTitle' : 'rewrite.title')}
-      style={{ top, left }}
-      ref={containerRef}
+      tool={tool}
+      title={title}
+      closeLabel={t('rewrite.close')}
+      moveLabel={t('toolPopover.move')}
+      pinLabel={t('toolPopover.pin')}
+      anchor={selection.anchor}
+      pinned={pinned}
+      onPinnedChange={setPinned}
+      source={
+        <>
+          {trimTail(selection.lineContext.before)}
+          <b>{selection.text}</b>
+          {trimHead(selection.lineContext.after)}
+        </>
+      }
+      footer={
+        <span className="tool-popover-hint">
+          {t(chips ? 'rewrite.synonymsHint' : 'rewrite.hint')} · <kbd>Esc</kbd>{' '}
+          {t('toolPopover.closes')}
+        </span>
+      }
+      onClose={onClose}
     >
-      <header>
-        <strong>{t(tool === 'synonyms' ? 'rewrite.synonymsTitle' : 'rewrite.title')}</strong>
-        <CloseButton label={t('rewrite.close')} onClick={onClose} />
-      </header>
       <div className="rewrite-controls">
         {tool === 'rewrite' ? (
           <Field label={t('rewrite.tone')}>
             <Select
               value={state.lastTone}
-              onChange={(event) =>
-                onStateChange({ ...state, lastTone: event.target.value as RewriteTone })
-              }
+              onChange={(next) => onStateChange({ ...state, lastTone: next as RewriteTone })}
             >
               {TONES.map((tone) => (
                 <option key={tone} value={tone}>
@@ -253,7 +279,7 @@ export function RewriteDialog({
           {t('rewrite.regenerate')}
         </Button>
       </div>
-      <div className="rewrite-results">
+      <div className={chips ? 'rewrite-chips' : 'rewrite-results'}>
         {busy ? (
           <div className="rewrite-loading">
             <span className="ai-thinking-dot" />
@@ -265,20 +291,8 @@ export function RewriteDialog({
             {error}
           </p>
         ) : null}
-        {variants.map((variant, index) => (
-          <button
-            key={`${index}-${variant}`}
-            type="button"
-            className="rewrite-variant"
-            onClick={() => {
-              if (onReplace(selection, variant)) onClose();
-            }}
-          >
-            <span>{index + 1}</span>
-            <p>{variant}</p>
-          </button>
-        ))}
+        {variantButtons}
       </div>
-    </section>
+    </ToolPopover>
   );
 }

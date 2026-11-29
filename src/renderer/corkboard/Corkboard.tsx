@@ -205,9 +205,7 @@ export const Corkboard = memo(function Corkboard({
           <Select
             scale="compact"
             value={state.colorMode}
-            onChange={(event) =>
-              onStateChange({ colorMode: event.target.value as CorkboardState['colorMode'] })
-            }
+            onChange={(next) => onStateChange({ colorMode: next as CorkboardState['colorMode'] })}
           >
             <option value="intExt">{t('timeline.intExt')}</option>
             <option value="timeOfDay">{t('timeline.dayNight')}</option>

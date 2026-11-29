@@ -53,11 +53,7 @@ export const Timeline = memo(function Timeline({
           <Select
             scale="compact"
             value={state.colorMode}
-            onChange={(event) =>
-              onStateChange({
-                colorMode: event.target.value as TimelineState['colorMode'],
-              })
-            }
+            onChange={(next) => onStateChange({ colorMode: next as TimelineState['colorMode'] })}
           >
             <option value="intExt">{t('timeline.intExt')}</option>
             <option value="timeOfDay">{t('timeline.dayNight')}</option>

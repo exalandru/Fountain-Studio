@@ -117,11 +117,59 @@
   --control-radius: var(--radius-md);
   --control-inner-gap: 6px;
 
-  /* The select caret. --select-caret is its height and the side of each of the two tiles
-     that draw it, so the caret is twice as wide as it is tall: 12×6 standard, 10×5 compact.
-     It was 8×4, which read as a speck rather than as an affordance. */
-  --select-caret: 6px;
-  --select-gap: 10px;
+  /*
+   * Form labels. A label names a control and has to be read, so it takes the body colour at
+   * near-body size; the hint underneath is the muted, smaller thing. Before these tokens each
+   * dialog stylesheet declared its own 10px or 11px `--text-muted` label, which is the
+   * measurable half of "the forms are not legible".
+   *
+   * The two colours are restated in the dark block, and have to be. A `var()` inside a
+   * custom property is substituted where the property is *declared*, not where it is used:
+   * declared only here, `--label-color: var(--text)` freezes the light `#1a1a19` and stays
+   * black-on-charcoal in the dark theme. Measured, not assumed — `getComputedStyle` on
+   * `body[data-theme="dark"]` returned `#1a1a19` before this was split.
+   */
+  --label-fs: 12.5px;
+  --label-color: var(--text);
+  --label-fw: 550;
+  --hint-fs: 11.5px;
+  --hint-color: var(--text-muted);
+
+  /*
+   * ── Settings-class dialog geometry ────────────────────────────────────────
+   *
+   * The frame of a settings dialog, in one place. Mockup B is built on a rhythm the port
+   * carried only half of: the label tokens above landed, the spacing did not, so every
+   * surface kept the padding it happened to have — a 48px header where the mockup draws 75,
+   * a 16px body gutter against 22, a 10px button against 16. Measured side by side, the same
+   * six discrepancies repeated on all seven dialogs, which is what makes them one decision
+   * rather than seven.
+   *
+   * The header is asymmetric on purpose: the title needs room above it, the rule below it
+   * sits closer, so the eye reads title-then-content rather than a centred band.
+   */
+  --dialog-header-pad: 20px 22px 14px;
+  --dialog-body-pad: 8px 22px 22px;
+  --dialog-footer-pad: 14px 22px;
+  --dialog-gutter: 22px;
+  --dialog-title-fs: 15px;
+  --dialog-subtitle-fs: 12px;
+  --dialog-head-gap: 12px;
+  /* A rail row is a navigation target, not a control: it does not take --control-h. */
+  --rail-row-pad: 9px 10px;
+  --rail-row-gap: 10px;
+
+  /*
+   * Width of the label column in a settings-class dialog. 190px from mockup B; a surface too
+   * narrow for it says so by redefining the token in its own scope rather than by opting out
+   * of the grammar.
+   */
+  --label-col: 190px;
+
+  /* The chooser's chevron. It used to be two background gradients on a native `<select>`,
+     sized in tiles; it is now an inline `<svg>` stroked with `currentColor`, so only its box
+     needs a token. 13px standard, 11px in a compact band. */
+  --select-caret: 13px;
 
   /* Referenced by the repetition report and never defined, so the repeated phrase fell back
      to whatever generic monospace the platform chose rather than the screenplay's own face. */
@@ -176,6 +224,10 @@ body[data-theme='dark'] {
   --elev-1: 0 2px 8px #00000052;
   --elev-2: 0 6px 20px #00000066;
   --elev-3: 0 20px 56px #0000008a;
+
+  /* Restated, not inherited: see the note on `--label-color` in `:root`. */
+  --label-color: #e2e0e4;
+  --hint-color: #9c9ba4;
 }
 
 * {
@@ -271,9 +323,13 @@ body {
  * which is how the file ended up with `button:not(.rail-row):not(.ai-danger):not(.panel-close)`
  * and forty-two `!important`s that only existed to escape it.
  *
- *   0  reset      `:where(#root) button|input|select`   (0,0,1)   native chrome, ink, type
+ *   0  reset      `:where(#root) button|input`           (0,0,1)   native chrome, ink, type
  *   1  primitives `.button`, `.field`, variants          (0,1,0)   the box
- *   2  scopes     `.voice-controls > select`             (0,1,1)   placement only
+ *   2  scopes     `.ai-field-grid .select-field`          (0,2,0)   placement only
+ *
+ * Layer 2 reads `.select-field` rather than `select` because the chooser is no longer a
+ * native element (see `ui/Select.tsx`). That lifts the six scope rules that size it from
+ * (0,1,1) to (0,2,0) — still above the primitives, which is all the ladder requires.
  *
  * Two decisions carry the rest of it.
  *
@@ -298,7 +354,6 @@ body {
 }
 
 :where(#root) input,
-:where(#root) select,
 :where(#root) textarea {
   height: var(--control-h);
   min-width: 0;
@@ -319,7 +374,6 @@ body {
    to the global `:focus-visible`, so the field ended up with the outline and this inset ring
    at once. This selector is (0,1,1) and settles it — the inset ring is the field's own. */
 :where(#root) input:focus-visible,
-:where(#root) select:focus-visible,
 :where(#root) textarea:focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 2px var(--accent);
@@ -359,27 +413,141 @@ body {
 }
 
 /*
- * The caret has to survive the theme switch, and a data-URI SVG cannot: its fill is frozen
- * at whichever theme it was authored in. Two gradients draw it out of `--text-muted` itself,
- * so it re-resolves like any other token. That was already the technique here; the defect
- * was only that the tiles were 4px, giving an 8×4 speck inside a 30px control.
+ * ── The chooser ───────────────────────────────────────────────────────────
  *
- * One shorthand, colour included — a later `background:` on a select would otherwise drop
- * the caret without a word. Nothing after this may set the `background` shorthand on one.
+ * A wrapper, a trigger and a list, all the application's own markup. The native `<select>`
+ * this replaces drew its option list with the platform, which no stylesheet can reach: in
+ * the dark theme it opened light-on-light, and it could not carry a detail beside an option.
+ *
+ * The wrapper is what the six scope rules further down size. It has no box of its own beyond
+ * being the positioning context for the list, so a scope can set `width: 100%` or a flex
+ * basis on it exactly as it used to on the element.
  */
-/* `select.field` is (0,1,1) so it also beats `.field` below, whose `padding` shorthand would
-   otherwise reclaim the room reserved here and drop the caret on top of the option text. */
-:where(#root) select,
-select.field {
-  appearance: none;
-  padding-right: calc(var(--select-gap) + var(--select-caret) * 2 + 4px);
+.select-field {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+/* The box comes from `.field`, which the trigger also carries. What is added here is the
+   room for the chevron and the fact that a trigger fills its wrapper. */
+.select-trigger {
+  width: 100%;
+  gap: var(--control-inner-gap);
+  justify-content: space-between;
+  color: var(--text);
+  font-size: var(--control-fs);
+  text-align: left;
   cursor: default;
-  background:
-    linear-gradient(45deg, transparent 50%, var(--text-muted) 50%) no-repeat right
-      calc(var(--select-gap) + var(--select-caret)) center / var(--select-caret) var(--select-caret),
-    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%) no-repeat right
-      var(--select-gap) center / var(--select-caret) var(--select-caret),
-    var(--field);
+}
+
+.select-value {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * `currentcolor`, not a token, and not a data-URI: the fill of an encoded SVG is frozen at
+ * authoring time and cannot follow the theme, which is the whole reason the native control
+ * needed two background gradients. Real markup inherits.
+ */
+.select-caret {
+  width: var(--select-caret);
+  height: var(--select-caret);
+  flex: 0 0 auto;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.select-trigger[data-pressed] .select-caret,
+.select-field[data-open] .select-caret {
+  stroke: var(--text);
+}
+
+/* The list is a step above the surface it covers, like every other overlay in this file. */
+.select-popover {
+  z-index: 120;
+  min-width: var(--trigger-width);
+  max-height: 240px;
+  padding: 5px;
+  overflow-y: auto;
+  border-radius: var(--control-radius);
+  background: var(--surface-raised);
+  box-shadow: var(--elev-3);
+}
+
+.select-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  outline: none;
+}
+
+.select-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: var(--control-fs);
+  cursor: default;
+  outline: none;
+}
+
+/* `data-focused` covers both the pointer and the arrow keys, which is the point of using a
+   listbox implementation rather than `:hover`: a keyboard-only user sees the same row light
+   up that a pointer user does. */
+.select-option[data-focused] {
+  background: var(--fill-hover);
+}
+
+.select-option[data-selected] {
+  background: var(--tint-accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.select-option[data-disabled] {
+  opacity: 0.45;
+}
+
+/* Reserved, not conditional: a tick that appears and disappears would shift every label. */
+.select-tick {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+  opacity: 0;
+}
+
+.select-option[data-selected] .select-tick {
+  opacity: 1;
+}
+
+.select-option-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* A detail beside the name — "8.5 × 11 in" beside "US Letter". The native control had no
+   place to put this at all. */
+.select-option-label small {
+  margin-left: auto;
+  color: var(--hint-color);
+  font-size: var(--hint-fs);
 }
 
 /* A checkbox needs a visible empty state, so this outline stays — it is the control itself,
@@ -447,14 +615,21 @@ select.field {
   --control-px: var(--control-px-compact);
   --control-fs: var(--control-fs-compact);
   --control-radius: var(--radius-sm);
-  --select-caret: 5px;
-  --select-gap: 8px;
+  --select-caret: 11px;
 }
 
+/*
+ * The default rank.
+ *
+ * Deliberately empty of the three sizing tokens. `control-standard` is on every control that
+ * did not ask for a rank — `Button`, `Select` and `TextInput` all emit `control-${scale}` —
+ * so declaring `--control-h` here would set it on the element itself and beat any scope that
+ * contains it. A settings dialog raising its controls to 32px could then never be heard.
+ *
+ * The compact rank above still declares, and must: it is an explicit opt-out, chosen by the
+ * caller against whatever the surface says.
+ */
 .control-standard {
-  --control-h: var(--control-h-standard);
-  --control-px: var(--control-px-standard);
-  --control-fs: var(--control-fs-standard);
   --control-radius: var(--radius-md);
 }
 
@@ -477,7 +652,10 @@ select.field {
   gap: var(--control-inner-gap);
   height: var(--control-h);
   min-width: 0;
-  padding: 0 var(--control-px);
+  /* `--button-px` falls back to the field padding, so a button in a plain surface is
+     unchanged; a settings dialog widens it to the mockup's 16px without the icon buttons
+     following — those set their own square box. */
+  padding: 0 var(--button-px, var(--control-px));
   /* Never a border. Separation is carried by the surface step — the doctrine at the top of
      this file — and a test reads borderTopWidth on the toolbar buttons expecting 0px. */
   border: 0;
@@ -543,6 +721,48 @@ select.field {
   color: var(--text);
   font: inherit;
   font-size: var(--control-fs);
+}
+
+/*
+ * ── Segmented control ─────────────────────────────────────────────────────
+ *
+ * A primitive, layer 1: a sunken trough holding one option per value, the current one
+ * raised out of it. For a closed set of three or four short values where seeing all of
+ * them at once is worth more than the width a chooser would save.
+ *
+ * `aria-pressed` rather than `role="tab"`: these buttons filter a list that stays where it
+ * is; they do not switch between panels. The rail in the repetition dialog uses tabs
+ * because that dialog really does have two panels.
+ */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--control-radius);
+  background-color: var(--field);
+}
+
+.segmented-option {
+  height: calc(var(--control-h) - 8px);
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--control-fs);
+  white-space: nowrap;
+  transition:
+    background-color var(--motion),
+    color var(--motion);
+}
+
+.segmented-option:hover {
+  color: var(--text);
+}
+
+.segmented-option.is-current,
+.segmented-option.is-current:hover {
+  background-color: var(--control);
+  color: var(--text);
+  font-weight: 600;
 }
 
 .app {
@@ -1643,6 +1863,122 @@ body[data-theme='dark'] .preview-pane {
   background: #0008;
 }
 
+/*
+ * ── The settings-class frame ──────────────────────────────────────────────
+ *
+ * One scope for the five surfaces `Dialog` renders — seven dialogs, since three of them
+ * share `.consistency-dialog`. Everything here is layer 2: it redefines the control tokens
+ * for the surfaces inside it and states the frame's own spacing. Nothing sets colour or
+ * paints a box, so the ladder at the top of this file is unchanged.
+ *
+ * Redefining the tokens rather than restyling the controls is the mechanism the control
+ * section already describes: "a rank modifier or a dense scope redefines these three, and
+ * everything inside it follows without needing a class of its own". A dialog is that scope.
+ * The compact rank is untouched, so the 34px timeline and corkboard bands keep their 26px
+ * content box — they are not settings surfaces and never enter this selector.
+ */
+.pdf-dialog,
+.ai-settings-dialog,
+.snapshot-dialog,
+.consistency-dialog,
+.bible-dialog {
+  --control-h: 32px;
+  --control-px: 11px;
+  --control-fs: 13px;
+  --button-px: 16px;
+}
+
+/*
+ * A settings dialog draws its fields, and only a settings dialog does.
+ *
+ * The doctrine at the top of this file is that separation comes from the surface step, not
+ * from an outline — and it holds everywhere the step exists. It does not here: `--field` sits
+ * one step *below* `--surface-overlay`, which is 0x0f apart in the dark theme, so an empty
+ * text field on a dialog was indistinguishable from the dialog behind it. The mockup draws
+ * the border for exactly this reason.
+ *
+ * Scoped to the five dialog classes rather than added to the control layer: outside a modal
+ * the fields sit on `--surface`, the step reads, and an outline there would be the noise the
+ * doctrine is about.
+ */
+.pdf-dialog .field,
+.pdf-dialog .select-trigger,
+.ai-settings-dialog .field,
+.ai-settings-dialog .select-trigger,
+.snapshot-dialog .field,
+.snapshot-dialog .select-trigger,
+.consistency-dialog .field,
+.consistency-dialog .select-trigger,
+.bible-dialog .field,
+.bible-dialog .select-trigger {
+  border: 1px solid var(--border);
+}
+
+/* The ring already states focus; a second colour on the border doubles it. */
+.pdf-dialog .field:focus-visible,
+.ai-settings-dialog .field:focus-visible,
+.snapshot-dialog .field:focus-visible,
+.consistency-dialog .field:focus-visible,
+.bible-dialog .field:focus-visible {
+  border-color: transparent;
+}
+
+/*
+ * The header and footer of every settings-class dialog.
+ *
+ * Each surface used to declare its own, and they had drifted to four different paddings for
+ * the same band. The two that need something different — the bible's search row, the
+ * consistency subtitle — still say so below; they now override a shared value instead of
+ * being the only definition.
+ */
+.pdf-dialog > header,
+.ai-settings-dialog > header,
+.snapshot-dialog > header,
+.consistency-dialog > header,
+.bible-dialog > header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dialog-head-gap);
+  padding: var(--dialog-header-pad);
+}
+
+.pdf-dialog > header h2,
+.ai-settings-dialog > header h2,
+.snapshot-dialog > header h2,
+.consistency-dialog > header h2,
+.bible-dialog > header h2 {
+  font-size: var(--dialog-title-fs);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.pdf-dialog > header p,
+.ai-settings-dialog > header p,
+.snapshot-dialog > header p,
+.consistency-dialog > header p,
+.bible-dialog > header p {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: var(--dialog-subtitle-fs);
+  line-height: 1.5;
+}
+
+.pdf-dialog > footer,
+.ai-settings-dialog > footer,
+.snapshot-dialog > footer,
+.bible-dialog > footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--dialog-footer-pad);
+}
+
+/* The close button is a header control, not a body one: it keeps its own square box rather
+   than growing to the dialog's 32px field height. */
+.modal-backdrop .panel-close {
+  flex: none;
+}
+
 .pdf-dialog {
   display: flex;
   flex-direction: column;
@@ -1655,18 +1991,9 @@ body[data-theme='dark'] .preview-pane {
   box-shadow: var(--elev-3);
 }
 
-.pdf-dialog > header,
-.pdf-dialog > footer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-}
-
 .pdf-dialog > header h2 {
   flex: 1;
   margin: 0;
-  font-size: 15px;
 }
 
 /* The footer holds the committing action, so it reads as its own band. */
@@ -1691,45 +2018,163 @@ body[data-theme='dark'] .preview-pane {
 .pdf-dialog-body {
   display: grid;
   flex: 1;
-  grid-template-columns: 260px minmax(360px, 1fr);
+  grid-template-columns: 440px minmax(360px, 1fr);
   grid-template-rows: minmax(0, 1fr);
   min-height: 0;
 }
 
-/* Steps down from the dialog surface instead of being fenced off by a vertical rule. */
+/*
+ * ── The settings row grammar ──────────────────────────────────────────────
+ *
+ * From mockup B: the name of a setting sits on a fixed column at the left, its control on
+ * the right, and the rows are separated by a rule instead of by a gap. A form read down its
+ * left edge instead of zig-zagging between a name and the box under it.
+ *
+ * Placed entirely by CSS grid, on the elements that already exist. `Field` renders a name,
+ * a control and an optional hint as three siblings inside one `<label>`, in that order; a
+ * two-column grid with automatic placement puts the name at (1,1), the control at (2,1) and
+ * the hint at (1,2) — which is the mockup's row exactly, without a wrapper. That matters:
+ * `Dialog` renders its children as direct children of the surface, and 24 rules address
+ * these dialogs through the child combinator.
+ *
+ * The options column itself steps down from the dialog surface instead of being fenced off
+ * by a vertical rule.
+ */
 .pdf-options {
+  /* 440px less its padding leaves 408px, so the mockup's 190px column would leave a chooser
+     170px to say "US Letter — 8.5 × 11 in" in. The mockup has no preview beside it. */
+  --label-col: 170px;
+
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
+  padding: var(--dialog-body-pad);
   overflow: auto;
   background: var(--surface);
 }
 
 .pdf-options label {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  color: var(--text-muted);
-  font-size: 11px;
+  display: grid;
+  grid-template-columns: var(--label-col) minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: start;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--label-color);
+  font-size: var(--label-fs);
+  font-weight: var(--label-fw);
 }
 
-.pdf-options select,
+/* The name is one line tall and the control is thirty pixels; the name drops to the
+   control's optical centre rather than sitting on its top edge. */
+.pdf-options label > span:first-child {
+  padding-top: 7px;
+}
+
+.pdf-options .select-field,
 .pdf-options input[type='text'],
 .pdf-options input[type='number'] {
   width: 100%;
 }
 
-.pdf-options .pdf-check {
-  flex-direction: row;
+/*
+ * A boolean is a switch on the right of its row, not a tick in front of a sentence.
+ *
+ * The input stays an `<input type="checkbox">`: `check()` and `toBeChecked()` in the E2E
+ * suite address the element, and a `role="switch"` button would have moved that contract for
+ * a visual change. `appearance: none` is already set by the control layer, and Chromium does
+ * render `::after` on a checkbox once it is set — which is what draws the knob.
+ */
+.pdf-options .pdf-check,
+.ai-reasoning-toggle {
+  display: grid;
+  grid-template-columns: var(--label-col) minmax(0, 1fr);
+  gap: 16px;
   align-items: center;
-  color: var(--text);
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--label-color);
+  font-size: var(--label-fs);
 }
 
+.pdf-options .pdf-check > input[type='checkbox'],
+.ai-reasoning-toggle > input[type='checkbox'] {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  width: 38px;
+  height: 22px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--control);
+  background-image: none;
+  transition: background-color var(--motion);
+}
+
+.pdf-options .pdf-check > input[type='checkbox']::after,
+.ai-reasoning-toggle > input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition:
+    left var(--motion),
+    background-color var(--motion);
+}
+
+.pdf-options .pdf-check > input[type='checkbox']:checked,
+.ai-reasoning-toggle > input[type='checkbox']:checked {
+  background-color: var(--accent-strong);
+  background-image: none;
+}
+
+.pdf-options .pdf-check > input[type='checkbox']:checked::after,
+.ai-reasoning-toggle > input[type='checkbox']:checked::after {
+  left: 19px;
+  background: var(--accent-contrast);
+}
+
+/* A group of settings, named. The heading is the quiet thing: it orders the form, it is not
+   a thing to read. */
+.dialog-group {
+  margin: 0;
+  padding: 18px 0 6px;
+  color: var(--text-muted);
+  font-size: var(--hint-fs);
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.dialog-group:first-child {
+  padding-top: 8px;
+}
+
+/*
+ * The page range is a pair, and a pair of rows each with its own 170px name column would put
+ * two four-character fields at the far right of the form. It keeps the stacked label it had.
+ */
 .pdf-range {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+  padding: 11px 0;
+}
+
+.pdf-range label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.pdf-range label > span:first-child {
+  padding-top: 0;
 }
 
 .pdf-revision {
@@ -2530,18 +2975,9 @@ body[data-theme='dark'] .preview-pane {
   box-shadow: var(--elev-3);
 }
 
-.ai-settings-dialog > header,
-.ai-settings-dialog > footer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-}
-
 .ai-settings-dialog > header h2 {
   flex: 1;
   margin: 0;
-  font-size: 15px;
 }
 
 .ai-settings-dialog > footer {
@@ -2598,11 +3034,11 @@ body[data-theme='dark'] .preview-pane {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 9px;
+  gap: var(--rail-row-gap);
   width: 100%;
   height: auto;
   min-height: var(--control-h);
-  padding: 6px var(--control-px);
+  padding: var(--rail-row-pad);
   border: none;
   border-radius: var(--radius-md);
   background: transparent;
@@ -2694,7 +3130,7 @@ body[data-theme='dark'] .preview-pane {
   flex-direction: column;
   gap: 20px;
   min-height: 0;
-  padding: 16px 18px 20px;
+  padding: var(--dialog-body-pad);
   overflow-y: auto;
 }
 
@@ -2751,23 +3187,35 @@ body[data-theme='dark'] .preview-pane {
   text-transform: uppercase;
 }
 
+/*
+ * One column, not two: a row whose name is on a fixed left column has to be as wide as the
+ * form, and two of them side by side put four columns on one line. The name of the class is
+ * kept because six E2E locators and five other rules address it.
+ */
 .ai-field-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .ai-field-grid label {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  display: grid;
+  grid-template-columns: var(--label-col) minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: start;
   min-width: 0;
-  color: var(--text-muted);
-  font-size: 11px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--label-color);
+  font-size: var(--label-fs);
+  font-weight: var(--label-fw);
+}
+
+.ai-field-grid label > span:first-child {
+  padding-top: 7px;
 }
 
 .ai-field-grid input,
-.ai-field-grid select {
+.ai-field-grid .select-field {
   width: 100%;
 }
 
@@ -2775,16 +3223,13 @@ body[data-theme='dark'] .preview-pane {
   grid-column: 1 / -1;
 }
 
-/* The key and its removal belong together. */
+/* The key and its removal belong together. Centred rather than bottom-aligned: the field is
+   a two-column row now, so its bottom edge is the hint's, not the input's. */
 .ai-key-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
+  align-items: center;
   gap: 8px;
-}
-
-.ai-key-row > button {
-  align-self: end;
 }
 
 .ai-model-field output {
@@ -2812,7 +3257,7 @@ body[data-theme='dark'] .preview-pane {
   gap: 8px;
   padding: 6px;
   border-radius: var(--radius-sm);
-  color: var(--text);
+  color: var(--label-color);
 }
 
 .ai-model-picker label:hover {
@@ -2840,17 +3285,12 @@ body[data-theme='dark'] .preview-pane {
   line-height: 1.35;
 }
 
-/* The tick reads as a sentence, so it runs across rather than stacking like a field.
-   No `width` here: the shared `input[type='checkbox']` rule owns the box geometry, and
-   `width: auto` on an `appearance: none` control collapses it to a 0px-wide border —
-   a bare vertical line next to the label, with no visible checked state. */
-.ai-reasoning-toggle {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-  color: var(--text);
-  font-size: 12px;
+/* Geometry, colour and the switch itself come from the settings row grammar above; what is
+   left here is the one thing that block cannot know, which is that this row has no name in a
+   `<span>` of its own — its label prop is the sentence beside the switch. */
+.ai-reasoning-toggle > span {
+  grid-column: 1;
+  grid-row: 1;
 }
 
 .ai-warning {
@@ -2928,18 +3368,9 @@ body[data-theme='dark'] .preview-pane {
   box-shadow: var(--elev-3);
 }
 
-.snapshot-dialog > header,
-.snapshot-dialog > footer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-}
-
 .snapshot-dialog > header h2 {
   flex: 1;
   margin: 0;
-  font-size: 15px;
 }
 
 .snapshot-dialog > footer {
@@ -3081,13 +3512,26 @@ body[data-theme='dark'] .preview-pane {
 
 /* ── M6 rewriting ────────────────────────────────────────────────────────── */
 
+/*
+ * The tool-class chassis: a movable, resizable, unscrimmed window.
+ *
+ * No width, height, min or max is declared here, deliberately. `ToolPopover` writes all
+ * four as inline style from `toolPopoverPosition`, which is the only thing that knows the
+ * viewport — and a `max-height` here would be a second opinion in a negotiation the clamp
+ * has to win outright. The old block declared `width: min(520px, …)` and
+ * `max-height: min(620px, …)` and the component then placed itself with
+ * `innerHeight - 520`: two authorities, one of them guessing.
+ *
+ * The column is flex rather than the mockup's fixed grid because the three tools do not
+ * agree on how many body rows they have. The scrolling row is whichever child carries
+ * `flex: 1`, so the popover's own height never depends on its content — which is what lets
+ * the presumed height constants be deleted instead of improved.
+ */
 .rewrite-popover {
   position: fixed;
   z-index: 90;
   display: flex;
   flex-direction: column;
-  width: min(520px, calc(100vw - 32px));
-  max-height: min(620px, calc(100vh - 80px));
   overflow: hidden;
   border: none;
   border-radius: var(--radius-lg);
@@ -3095,45 +3539,231 @@ body[data-theme='dark'] .preview-pane {
   box-shadow: var(--elev-3);
 }
 
+/* The header is a band, not padding: it is the surface you grab, so it has to read as one. */
 .rewrite-popover > header {
   display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 6px 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+
+/* The grip and the title, and nothing else: the pin and the close button are siblings,
+   because a pointer gesture that starts on either of them must not move the window. */
+.tool-popover-drag {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  cursor: grab;
+  user-select: none;
+}
+
+.tool-popover-drag:active {
+  cursor: grabbing;
+}
+
+.tool-popover-drag > strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tool-popover-grip {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0.4;
+}
+
+.tool-popover-grip i {
+  display: block;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--text-muted);
+}
+
+.tool-popover-pin {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  transition:
+    background-color var(--motion),
+    color var(--motion);
+}
+
+.tool-popover-pin:hover {
+  background: var(--fill-hover);
+  color: var(--text);
+}
+
+.tool-popover-pin[aria-pressed='true'] {
+  background: var(--tint-accent);
+  color: var(--accent);
+}
+
+.tool-popover-pin svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+/*
+ * The phrase the tool is working on, in the screenplay's own face.
+ *
+ * It is here because the popover is movable and unscrimmed: it can be dragged over the
+ * very selection it describes, and an author who has lost sight of the phrase cannot judge
+ * a rewrite of it.
+ */
+.tool-popover-source {
+  flex: none;
+  max-height: 66px;
+  padding: 10px 12px;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--border);
+  background: var(--field);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* The operated-on span, lit inside its surrounding sentence. */
+.tool-popover-source b {
+  border-radius: 2px;
+  background: var(--tint-accent-strong);
+  color: var(--text);
+  font-weight: 400;
+}
+
+.rewrite-popover > footer {
+  display: flex;
+  flex: none;
   align-items: center;
   gap: 8px;
-  padding: 9px 11px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-raised);
 }
 
-.rewrite-popover > header strong {
+.tool-popover-hint {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--hint-color);
+  font-size: var(--hint-fs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+.tool-popover-hint kbd {
+  padding: 1.5px 5px;
+  border-radius: 3px;
+  background: var(--field);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 10px;
+}
+
+/* Hit targets only. The corner is the one that draws itself. */
+.tool-popover-resize {
+  position: absolute;
+  z-index: 1;
+}
+
+.tool-popover-resize-right {
+  top: 38px;
+  right: 0;
+  bottom: 16px;
+  width: 5px;
+  cursor: ew-resize;
+}
+
+.tool-popover-resize-bottom {
+  right: 16px;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  cursor: ns-resize;
+}
+
+.tool-popover-resize-corner {
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+}
+
+.tool-popover-resize-corner::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  border-radius: 0 0 2px 0;
+  opacity: 0.4;
+}
+
+/* One row, wrapping: a tool has a control or two, not a form. */
 .rewrite-controls {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 7px;
-  padding: 10px;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
 }
 
 .rewrite-controls label {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--text-muted);
-  font-size: 10px;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--label-color);
+  font-size: var(--label-fs);
+  font-weight: var(--label-fw);
 }
 
-.rewrite-controls input {
-  grid-column: 1 / -1;
-}
-
-/* The label is as tall as its name plus its field; the button is only as tall as itself. */
+/* The regenerate action sits at the far end of the row, whatever precedes it. */
 .rewrite-controls > button {
-  align-self: end;
+  margin-left: auto;
 }
 
 .rewrite-results {
-  min-height: 160px;
-  padding: 10px;
-  overflow: auto;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  padding: 8px;
+  overflow-y: auto;
 }
 
 .rewrite-loading {
@@ -3146,56 +3776,97 @@ body[data-theme='dark'] .preview-pane {
 }
 
 .rewrite-variant {
-  display: grid;
-  grid-template-columns: 24px 1fr;
-  gap: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   width: 100%;
-  margin-bottom: 8px;
-  padding: 10px;
+  padding: 10px 11px;
   border: none;
   border-radius: var(--radius-md);
-  background: var(--surface-raised);
+  background: transparent;
   color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
   text-align: left;
+  transition: background-color var(--motion);
 }
 
 .rewrite-variant:hover {
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface-raised));
+  background: var(--fill-hover);
 }
 
 .rewrite-variant > span {
   display: grid;
+  flex: 0 0 auto;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-  color: var(--accent);
+  width: 19px;
+  height: 19px;
+  margin-top: 1px;
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rewrite-variant:hover > span {
+  background: var(--accent-strong);
+  color: var(--accent-contrast);
 }
 
 .rewrite-variant p {
-  margin: 2px 0 0;
-  line-height: 1.45;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.5;
   white-space: pre-wrap;
 }
 
-.character-name-popover {
-  width: min(460px, calc(100vw - 32px));
+/*
+ * Synonyms are ten short words. As rows they were ten lines tall, which is what forced the
+ * popover to 620px and the placement to guess a 520px content height. As chips they are
+ * three lines, and the class the E2E suite counts rides along unchanged.
+ */
+.rewrite-chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  min-height: 0;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.rewrite-chips .rewrite-variant {
+  width: auto;
+  padding: 6px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--field);
+  font-size: 12.5px;
+}
+
+.rewrite-chips .rewrite-variant:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--accent-contrast);
 }
 
 .character-name-manual {
   display: grid;
+  flex: none;
   grid-template-columns: 1fr auto;
   gap: 8px;
-  padding: 10px;
+  padding: 10px 12px;
 }
 
 .character-name-manual label {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  color: var(--text-muted);
-  font-size: 10px;
+  color: var(--label-color);
+  font-size: var(--label-fs);
 }
 
 .character-name-manual > label,
@@ -3209,17 +3880,15 @@ body[data-theme='dark'] .preview-pane {
 
 .character-name-ai {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 10px;
-  padding: 0 10px 10px;
+  padding: 0 12px 10px;
 }
 
 .character-name-ai small {
-  color: var(--text-muted);
-}
-
-.character-name-results .rewrite-variant {
-  grid-template-columns: 1fr;
+  color: var(--hint-color);
+  font-size: var(--hint-fs);
 }
 
 .consistency-heading {
@@ -3294,11 +3963,53 @@ body[data-theme='dark'] .preview-pane {
   line-height: 1.35;
 }
 
+/*
+ * The two filters, each with a visible name.
+ *
+ * They were an unnamed two-column grid of choosers. Once `ui/Select` stopped being a native
+ * element, an unnamed chooser announced only its current value — "All types, button" — with
+ * nothing saying what it filtered. The name is now the control's, not the reader's guess.
+ */
 .consistency-filters {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 10px 14px;
+}
+
+/* Placement only: the box comes from the control layer. `display` is restated because a
+   `<label>` is inline by default, and `flex-direction` alone does nothing to it. */
+.consistency-filters > label {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+}
+
+.consistency-filters > label > span {
+  color: var(--label-color);
+  font-size: var(--label-fs);
+  font-weight: var(--label-fw);
+  white-space: nowrap;
+}
+
+.consistency-filters .select-field {
+  flex: 0 1 190px;
+  min-width: 150px;
+}
+
+.consistency-severity {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.consistency-severity > span {
+  color: var(--label-color);
+  font-size: var(--label-fs);
+  font-weight: var(--label-fw);
+  white-space: nowrap;
 }
 
 .consistency-results {
@@ -3499,13 +4210,6 @@ body[data-theme='dark'] .preview-pane {
   box-shadow: var(--elev-3);
 }
 
-.consistency-dialog > header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 16px;
-}
-
 .consistency-dialog > header > div {
   flex: 1;
 }
@@ -3515,18 +4219,12 @@ body[data-theme='dark'] .preview-pane {
   margin: 0;
 }
 
-.consistency-dialog h2 {
-  font-size: 16px;
-}
-
 .consistency-dialog > header p {
-  margin-top: 2px;
-  color: var(--text-muted);
-  font-size: 11px;
+  margin-top: 4px;
 }
 
 .consistency-controls {
-  padding: 12px 14px;
+  padding: 14px var(--dialog-gutter);
 }
 
 /* Placement only: the box comes from the control layer. */
@@ -3534,33 +4232,54 @@ body[data-theme='dark'] .preview-pane {
   min-width: 190px;
 }
 
-/* The literal report and the structural reading each own a tab. One tabpanel scrolls;
-   they no longer share a column where structural `flex: none` crushed the phrase list. */
+/*
+ * ── The section rail ──────────────────────────────────────────────────────
+ *
+ * The two analyses used to be a segmented strip above the results — the "hidden tab strip"
+ * the brief names, because at 11px in a sunken trough it read as a filter rather than as the
+ * choice between the two things this dialog does. Mockup B puts that choice on a rail down
+ * the left, at body size, always visible.
+ *
+ * They stay `role="tab"`, vertically oriented, rather than becoming the mockup's
+ * `aria-current` navigation items: two mutually exclusive panels, both mounted, one shown, is
+ * what tabs are. The mockup is the authority on the pixels, not on the roles.
+ */
+.repetition-layout {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* 16px at the top, matching the panel beside it, so the first tab and the panel's first line
+   start on the same baseline rather than eight pixels apart. */
 .repetition-tab-bar {
-  flex: none;
-  padding: 0 14px 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 8px 8px;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .repetition-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px;
-  padding: 3px;
-  border-radius: var(--radius-md);
-  background: var(--surface-sunken);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .repetition-tab {
+  display: flex;
+  align-items: center;
   min-width: 0;
-  padding: 6px 8px;
-  overflow: hidden;
+  padding: 9px 10px;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--text-muted);
-  font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
   transition:
     background-color var(--motion),
     color var(--motion);
@@ -3571,10 +4290,12 @@ body[data-theme='dark'] .preview-pane {
   color: var(--text);
 }
 
+/* A tint and the accent, not a filled pill: the same active treatment as the profile rail in
+   the AI settings sheet, so the two settings-class rails read as one idea. */
 .repetition-tab.active,
 .repetition-tab.active:hover {
-  background: var(--accent-strong);
-  color: var(--accent-contrast);
+  background: var(--tint-accent);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -3586,12 +4307,18 @@ body[data-theme='dark'] .preview-pane {
   overflow: hidden;
 }
 
-/* The sole vertical scroller for whichever tab is visible. */
+/* The sole vertical scroller for whichever tab is visible.
+
+   The top padding is the panel's own: the rail beside it starts at the dialog's gutter, and
+   without it the first thing in the panel — a chooser on one tab, a paragraph on the other —
+   sat against the header rule. Only the top is set here; each panel's contents keep stating
+   their own sides, which differ. */
 .repetition-tabpanel {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-height: 0;
+  padding-top: 16px;
   overflow: auto;
 }
 
@@ -3605,7 +4332,7 @@ body[data-theme='dark'] .preview-pane {
   gap: 8px;
   align-items: center;
   justify-content: space-between;
-  padding: 0 14px 12px;
+  padding: 0 var(--dialog-gutter) 12px;
 }
 
 .repetition-count {
@@ -3615,7 +4342,9 @@ body[data-theme='dark'] .preview-pane {
 }
 
 .repetition-text-results {
-  padding: 0 9px 9px;
+  /* Less than the dialog gutter: the cards below carry their own inset, so matching the
+     gutter here would indent them past the controls above. */
+  padding: 0 14px 14px;
 }
 
 .repetition-item {
@@ -3713,21 +4442,27 @@ body[data-theme='dark'] .preview-pane {
 }
 
 /* Structural content lives in its own tabpanel; keep the sunken surface as a content
-   frame rather than a competing flex sibling of the phrase list. */
+   frame rather than a competing flex sibling of the phrase list.
+
+   Sized like the rest of the settings class rather than as the smallest text in the
+   application: this paragraph explains what the reading costs, and it was set at 10px. */
 .repetition-structural {
-  padding: 4px 14px 14px;
+  padding: 0 var(--dialog-gutter) var(--dialog-gutter);
 }
 
 .repetition-structural h3 {
   margin: 0;
-  font-size: 12px;
+  color: var(--label-color);
+  font-size: var(--label-fs);
+  font-weight: var(--label-fw);
 }
 
 .repetition-structural > p {
-  margin: 3px 0 8px;
-  color: var(--text-muted);
-  font-size: 10px;
-  line-height: 1.35;
+  margin: 6px 0 14px;
+  max-width: 68ch;
+  color: var(--hint-color);
+  font-size: var(--hint-fs);
+  line-height: 1.5;
 }
 
 .repetition-structural-empty {
@@ -3736,14 +4471,109 @@ body[data-theme='dark'] .preview-pane {
   font-size: 10px;
 }
 
-/* The voice analysis picks one character before it can run, so its controls are a row —
-   chooser then action — rather than the single full-width button of the report. */
+/*
+ * The voice panel is a rail of characters beside a report, the same two-column frame the
+ * snapshot and bible dialogs use. Only what differs from the shared `.rail` is declared here.
+ *
+ * 264px, the widest of the rails rather than the narrowest: a cue is uppercase and often an
+ * epithet rather than a name — "THE CONDUCTOR" already ran out of a 232px column, and the
+ * count sits beside it.
+ */
+.voice-layout {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.voice-rail {
+  border-right: 1px solid var(--border);
+}
+
+.rail-heading {
+  margin: 0 var(--control-px) 2px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Three columns rather than the shared two: the dot, the name, and the speech count. */
+.voice-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.voice-row:disabled {
+  opacity: 0.5;
+}
+
+.voice-analysed {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--border);
+}
+
+.voice-analysed.is-analysed {
+  background-color: var(--success);
+}
+
+/* A cast is long where a snapshot list is short: twenty-five names at weight 600 read as a
+   wall, and nothing in it stands out. The voice rail therefore inverts the shared treatment —
+   resting rows are quiet, and only the current one is stated. It is the exception; the other
+   rails hold a handful of entries and state all of them. */
+.voice-row .rail-name {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.voice-row:hover .rail-name {
+  color: var(--text);
+}
+
+.voice-row.is-current .rail-name {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* A tag, as in the mockup: the bare number on the field surface, tinted with the row when
+   it is the current one. The unit lives in the accessible name. */
+.voice-speeches {
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--field);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rail-row.is-current .voice-speeches {
+  background-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent);
+}
+
+.voice-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .voice-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
   padding: 12px 14px;
+}
+
+/* Nothing is chosen yet and nothing is running: the row would otherwise be 24px of
+   padding above the placeholder. */
+.voice-controls:empty {
+  display: none;
 }
 
 /* The bible is a rail of sheets beside an editor. It borrows the snapshot dialog's frame,
@@ -3759,11 +4589,10 @@ body[data-theme='dark'] .preview-pane {
   overflow: hidden;
 }
 
+/* The bible's header carries a search field beside the title, so it keeps its own gap; the
+   padding comes from the shared frame. */
 .bible-dialog > header {
-  display: flex;
   gap: 12px;
-  align-items: flex-start;
-  padding: 14px 16px;
 }
 
 .bible-dialog > header > div:first-of-type {
@@ -3908,7 +4737,7 @@ body[data-theme='dark'] .preview-pane {
   gap: 8px;
   align-items: center;
   padding: 3px 0;
-  font-size: 11px;
+  font-size: var(--label-fs);
 }
 
 /* Its own size, and the accent so a ticked row reads at a glance. */
@@ -3925,8 +4754,8 @@ body[data-theme='dark'] .preview-pane {
 }
 
 .bible-group label small {
-  color: var(--text-muted);
-  font-size: 10px;
+  color: var(--hint-color);
+  font-size: var(--hint-fs);
 }
 
 /* One block per kind, so the work reads as a few short lists rather than one long heap. */
@@ -3979,7 +4808,7 @@ body[data-theme='dark'] .preview-pane {
   font-size: 10px;
 }
 
-.bible-unattached select {
+.bible-unattached .select-field {
   width: 100%;
 }
 
@@ -4093,21 +4922,40 @@ body[data-theme='dark'] .preview-pane {
   min-width: 0;
 }
 
-.bible-compose-row select,
+.bible-compose-row .select-field,
 .bible-compose-row input {
   width: 100%;
 }
 
 /* The chevron that opens the whole list: this is what makes the field a chooser and not just
-   a search box. Quiet, because picking a name is a step towards the action, not the action. */
+   a search box. Quiet, because picking a name is a step towards the action, not the action.
+
+   Square, and sized from the field it sits beside. It used to draw a `▾` glyph at 11px in a
+   30px box — a speck floating in a button, and nothing like the stroked caret every other
+   chooser in the application draws. It is the same path as `.select-caret` now. */
 .bible-compose-open {
   grid-area: open;
+  display: grid;
+  place-items: center;
+  width: var(--control-h);
   height: var(--control-h);
   padding: 0;
   background: var(--control);
   color: var(--text-muted);
-  font-size: 11px;
-  line-height: 1;
+}
+
+.bible-compose-caret {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bible-compose-open[aria-expanded='true'] .bible-compose-caret {
+  transform: rotate(180deg);
 }
 
 .bible-compose-open:not(:disabled):hover {
@@ -4116,14 +4964,17 @@ body[data-theme='dark'] .preview-pane {
 }
 
 /* The one action of the composer, so it carries the accent rather than sitting grey beside
-   two grey fields. */
+   two grey fields. Square, like the chevron beside it. */
 .bible-compose-add {
   grid-area: add;
+  display: grid;
+  place-items: center;
+  width: var(--control-h);
   height: var(--control-h);
   padding: 0;
   background: var(--accent-strong);
   color: var(--accent-contrast);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1;
 }
 
@@ -4298,7 +5149,7 @@ body[data-theme='dark'] .preview-pane {
   flex: 1;
 }
 
-.bible-orphan-actions select {
+.bible-orphan-actions .select-field {
   width: 100%;
 }
 
@@ -4341,20 +5192,36 @@ body[data-theme='dark'] .preview-pane {
   font-size: 11px;
 }
 
+/*
+ * The sheet's own prose, on the settings row grammar.
+ *
+ * The last surface in the settings family with a visible label beside a control: the other four
+ * dialogs' fields are all `labelHidden`, so a label column there would be an empty gutter. The
+ * pane is ~816px wide (1080 less the 264px rail), so the mockup's 190px column needs no override.
+ */
 .bible-fields {
   display: grid;
-  gap: 10px;
 }
 
 .bible-fields label {
-  display: block;
+  display: grid;
+  grid-template-columns: var(--label-col) minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: start;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
 }
 
+.bible-fields label:last-child {
+  border-bottom: 0;
+}
+
+/* A textarea is three rows tall, so its name sits on the first of them rather than at the
+   optical centre the single-line rows use. */
 .bible-fields label > span {
-  display: block;
-  margin-bottom: 3px;
-  color: var(--text-muted);
-  font-size: 11px;
+  padding-top: 6px;
+  color: var(--label-color);
+  font-size: var(--label-fs);
 }
 
 .bible-fields textarea {
@@ -4395,13 +5262,6 @@ body[data-theme='dark'] .preview-pane {
 .snapshot-rename input {
   width: 100%;
   font-weight: 600;
-}
-
-/* Wide enough for the longest character name, not the width of the dialog: a chooser that
-   spans the whole panel reads as a text field. */
-.voice-controls > select {
-  flex: 0 1 320px;
-  min-width: 200px;
 }
 
 /* Progress and errors take the whole width underneath the row. */
