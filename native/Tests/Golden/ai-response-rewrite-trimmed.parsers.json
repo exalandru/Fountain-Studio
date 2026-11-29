@@ -1,0 +1,47 @@
+{
+ "accept": {
+  "camera": {
+   "ok": true,
+   "variants": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "dialogue": {
+   "ok": true,
+   "variants": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "emphasis": {
+   "ok": true,
+   "variants": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  "plain": {
+   "ok": true,
+   "variants": [
+    "A",
+    "B",
+    "C"
+   ]
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "A",
+  "B",
+  "C"
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

@@ -1,0 +1,52 @@
+{
+ "model": {
+  "corkboard": {
+   "cardWidth": 240,
+   "colorMode": "intExt",
+   "visible": false
+  },
+  "inconsistencies": {
+   "analyzedAt": 3,
+   "items": []
+  },
+  "preview": {
+   "activeTab": "statistics",
+   "syncScroll": false,
+   "visible": true,
+   "width": 320
+  },
+  "repetitions": {
+   "analyzedAt": null,
+   "items": []
+  },
+  "revision": {
+   "colour": "blue",
+   "lockedAt": 5,
+   "snapshotId": "snap-1"
+  },
+  "rewrite": {
+   "customStyle": "",
+   "lastTone": "formal"
+  },
+  "sidebar": {
+   "activeTab": "structure",
+   "filter": "",
+   "showSynopses": true,
+   "visible": true,
+   "width": 280
+  },
+  "timeline": {
+   "colorMode": "intExt",
+   "uniformWidth": false,
+   "visible": true,
+   "zoom": 1
+  },
+  "version": 1,
+  "voiceConsistency": {
+   "BOB": {
+    "analyzedAt": 1,
+    "items": []
+   }
+  }
+ }
+}

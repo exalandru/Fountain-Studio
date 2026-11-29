@@ -1,0 +1,56 @@
+{
+ "accept": {
+  "camera": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "shape"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [
+  "avance",
+  "progresse",
+  "s0",
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7"
+ ],
+ "namesMax2": [
+  "avance",
+  "progresse"
+ ],
+ "rewrite": [],
+ "suggestions": [
+  "avance",
+  "progresse",
+  "s0",
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7"
+ ],
+ "suggestionsMax3": [
+  "avance",
+  "progresse",
+  "s0"
+ ]
+}

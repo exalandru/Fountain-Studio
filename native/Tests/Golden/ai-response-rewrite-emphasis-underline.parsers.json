@@ -1,0 +1,31 @@
+{
+ "accept": {
+  "camera": {
+   "ok": false,
+   "reason": "formatting"
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "formatting"
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "formatting"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "formatting"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "Un ciel _cuivré_ reste figé.",
+  "Un firmament.",
+  "Une lueur."
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "schema": "future",
+  "entries": [
+    {
+      "id": "bib-1",
+      "kind": "character",
+      "name": "Alice",
+      "aliases": [],
+      "image": null,
+      "fields": {
+        "role": "r",
+        "mystery": "m"
+      },
+      "draftedAt": null,
+      "updatedAt": 1770000000000,
+      "mood": "calm",
+      "tags": [
+        "x"
+      ]
+    }
+  ]
+}

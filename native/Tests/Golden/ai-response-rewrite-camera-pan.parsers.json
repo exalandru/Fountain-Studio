@@ -1,0 +1,35 @@
+{
+ "accept": {
+  "camera": {
+   "ok": true,
+   "variants": [
+    "PAN left to the sky",
+    "PANORAMA du ciel",
+    "Une lueur."
+   ]
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "camera"
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "camera"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "camera"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "PAN left to the sky",
+  "PANORAMA du ciel",
+  "Une lueur."
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

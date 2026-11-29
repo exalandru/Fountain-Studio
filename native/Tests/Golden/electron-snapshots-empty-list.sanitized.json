@@ -1,0 +1,15 @@
+{
+ "fileNames": {
+  "America/New_York": [],
+  "Europe/Paris": [],
+  "Pacific/Auckland": [],
+  "UTC": []
+ },
+ "model": {
+  "index": {
+   "snapshots": [],
+   "version": 1
+  },
+  "status": "ok"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "accept": {
+  "camera": {
+   "ok": true,
+   "variants": [
+    "café",
+    "😀 smile",
+    "tab\there\n\"quoted\" / \\"
+   ]
+  },
+  "dialogue": {
+   "ok": true,
+   "variants": [
+    "café",
+    "😀 smile",
+    "tab\there\n\"quoted\" / \\"
+   ]
+  },
+  "emphasis": {
+   "ok": true,
+   "variants": [
+    "café",
+    "😀 smile",
+    "tab\there\n\"quoted\" / \\"
+   ]
+  },
+  "plain": {
+   "ok": true,
+   "variants": [
+    "café",
+    "😀 smile",
+    "tab\there\n\"quoted\" / \\"
+   ]
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "café",
+  "😀 smile",
+  "tab\there\n\"quoted\" / \\"
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

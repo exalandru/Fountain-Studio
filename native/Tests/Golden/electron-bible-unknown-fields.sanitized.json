@@ -1,0 +1,19 @@
+{
+ "model": {
+  "entries": [
+   {
+    "aliases": [],
+    "draftedAt": null,
+    "fields": {
+     "role": "r"
+    },
+    "id": "bib-1",
+    "image": null,
+    "kind": "character",
+    "name": "Alice",
+    "updatedAt": 1770000000000
+   }
+  ],
+  "version": 1
+ }
+}

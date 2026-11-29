@@ -1,0 +1,218 @@
+{
+ "bibleSystem": "You draft one sheet of a screenplay's bible, from the screenplay itself.\nYou write only what the text establishes or clearly implies. You invent no past, no motivation and no physical detail the screenplay does not carry: a bible is used as a reference, so anything invented in it becomes a false fact.\nWhere the screenplay says nothing about a field, you return an empty string for that field. An empty field is a correct answer, not a failure — and it shows the author where their screenplay is silent.\nYou write in the present tense, in short sentences, with no remarks about your own work.\nYou write in the language of the screenplay, since the author reads this sheet beside it.\nAnswer with nothing but valid JSON, no Markdown and no commentary.",
+ "characterNamesSystem": "You suggest character names for a narrative work.\nYou respect the period, place, genre and tone the context lets you infer, and the language the\nscreenplay is written in — a name is read aloud by the people in it.\nAnswer with nothing but a valid JSON object of the form {\"suggestions\":[\"...\"]}, no Markdown fences and no commentary.\nOffer at most ten distinct full names, with no explanation, and no surrounding commentary.",
+ "inconsistencySystem": {
+  "en": "You analyse a screenplay's consistency.\nYou report only precise contradictions or risks, each backed by the passages you were given.\nYou tell apart physical continuity, chronology, characterisation, geography, plot logic and contradictory dialogue.\nWrite every description and suggestion in English. Quote the screenplay verbatim, in its own language, never translated.\nAnswer with nothing but valid JSON, no Markdown and no commentary.",
+  "fr": "You analyse a screenplay's consistency.\nYou report only precise contradictions or risks, each backed by the passages you were given.\nYou tell apart physical continuity, chronology, characterisation, geography, plot logic and contradictory dialogue.\nWrite every description and suggestion in French. Quote the screenplay verbatim, in its own language, never translated.\nAnswer with nothing but valid JSON, no Markdown and no commentary."
+ },
+ "plausible": [
+  {
+   "name": "CORIN",
+   "value": true
+  },
+  {
+   "name": "EVELYN STONE",
+   "value": true
+  },
+  {
+   "name": "je suis",
+   "value": false
+  },
+  {
+   "name": "Je",
+   "value": false
+  },
+  {
+   "name": "Jean",
+   "value": true
+  },
+  {
+   "name": "here's",
+   "value": false
+  },
+  {
+   "name": "Here’s",
+   "value": true
+  },
+  {
+   "name": "heres",
+   "value": false
+  },
+  {
+   "name": "voici",
+   "value": false
+  },
+  {
+   "name": "Voici:",
+   "value": false
+  },
+  {
+   "name": "suggest",
+   "value": false
+  },
+  {
+   "name": "suggestion",
+   "value": true
+  },
+  {
+   "name": "try",
+   "value": false
+  },
+  {
+   "name": "Trying",
+   "value": true
+  },
+  {
+   "name": "consider",
+   "value": false
+  },
+  {
+   "name": "maybe",
+   "value": false
+  },
+  {
+   "name": "MAYBE ANNA",
+   "value": false
+  },
+  {
+   "name": "I",
+   "value": false
+  },
+  {
+   "name": "I am",
+   "value": false
+  },
+  {
+   "name": "Ivan",
+   "value": true
+  },
+  {
+   "name": "   padded   ",
+   "value": true
+  },
+  {
+   "name": "",
+   "value": false
+  },
+  {
+   "name": "   ",
+   "value": false
+  },
+  {
+   "name": "a b c d e",
+   "value": true
+  },
+  {
+   "name": "a b c d e f",
+   "value": false
+  },
+  {
+   "name": "a b c d e f",
+   "value": false
+  },
+  {
+   "name": "a　b",
+   "value": true
+  },
+  {
+   "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "value": true
+  },
+  {
+   "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "value": false
+  },
+  {
+   "name": "line\nbreak",
+   "value": false
+  },
+  {
+   "name": "cr\rbreak",
+   "value": false
+  },
+  {
+   "name": "what?",
+   "value": false
+  },
+  {
+   "name": "wait!",
+   "value": false
+  },
+  {
+   "name": "semi;",
+   "value": false
+  },
+  {
+   "name": "colon:",
+   "value": false
+  },
+  {
+   "name": "JE SUIS",
+   "value": false
+  },
+  {
+   "name": "i am",
+   "value": false
+  },
+  {
+   "name": "Voici Marc",
+   "value": false
+  }
+ ],
+ "repetitionSystem": {
+  "en": "You look for structural repetition in a screenplay: two scenes doing the same job, the same beat played twice, information revealed again as though it were new, the same dramatic move run a second time unchanged.\nRepeated words and turns of phrase are not your concern: those are found elsewhere, by other means.\nA deliberate return is not a repetition: a motif that comes back changed, an answer to an earlier scene, a ritual that decays — these are craft. You report only what is treading water.\nYou have a one-line summary per scene and nothing more: where you cannot decide without the text, you abstain.\nWrite every description and suggestion in English. Quote the screenplay verbatim, in its own language, never translated.\nAnswer with nothing but valid JSON, no Markdown and no commentary.",
+  "fr": "You look for structural repetition in a screenplay: two scenes doing the same job, the same beat played twice, information revealed again as though it were new, the same dramatic move run a second time unchanged.\nRepeated words and turns of phrase are not your concern: those are found elsewhere, by other means.\nA deliberate return is not a repetition: a motif that comes back changed, an answer to an earlier scene, a ritual that decays — these are craft. You report only what is treading water.\nYou have a one-line summary per scene and nothing more: where you cannot decide without the text, you abstain.\nWrite every description and suggestion in French. Quote the screenplay verbatim, in its own language, never translated.\nAnswer with nothing but valid JSON, no Markdown and no commentary."
+ },
+ "rewriteSystem": "You rewrite an exact selected excerpt of a Fountain screenplay.\nYou produce exactly three genuinely different variants of that selected text only. Answer in the language of the excerpt, never in another.\nYou keep the meaning and the character's voice.\nYou must not expand the screenplay scope beyond the selection:\n- do not invent scene headings (INT./EXT./EST./I/E.)\n- do not invent character cues, dialogue blocks, parentheticals, or transitions\n- do not invent shot headings or camera directions (CAMERA, TRAVELLING, GROS PLAN, CLOSE-UP, and similar)\n- do not continue the scene or add neighbouring narrative\n- do not add Markdown or Fountain emphasis markers that the selection does not already use\n- do not explain your choices or quote the original\nA more visual or cinematic style means more evocative prose about what can be seen — not coverage, camera moves, or screenplay structure.\nAnswer with nothing but a valid JSON object of the form {\"variants\":[\"...\", \"...\", \"...\"]}, no Markdown fences and no commentary.",
+ "synonymSystem": "You suggest synonyms that suit a screenplay.\nYou respect the register and the precise sense the word carries in its context. Answer in the language of the excerpt, never in another.\nAnswer with nothing but a valid JSON object of the form {\"suggestions\":[\"...\"]}, no Markdown fences and no commentary.\nOffer at most ten words or short phrases, with no explanation.",
+ "temperature": {
+  "creative": 0.7,
+  "factual": 0.2
+ },
+ "tokens": [
+  {
+   "length": 7,
+   "text": "1234567",
+   "value": 2
+  },
+  {
+   "length": 0,
+   "text": "",
+   "value": 0
+  },
+  {
+   "length": 1,
+   "text": "a",
+   "value": 1
+  },
+  {
+   "length": 4,
+   "text": "é😀x",
+   "value": 1
+  },
+  {
+   "length": 7000,
+   "text": "aaaaaaaaaa…(7000)",
+   "value": 2000
+  },
+  {
+   "length": 2,
+   "text": "é",
+   "value": 1
+  }
+ ],
+ "tones": [
+  "neutral",
+  "concise",
+  "cinematic",
+  "dramatic",
+  "comic",
+  "formal",
+  "colloquial",
+  "custom"
+ ],
+ "voiceSystem": {
+  "en": "You analyse how consistent one character's voice is across a screenplay.\nA voice is made of register, verbal tics and habits, sentence length and rhythm, the vocabulary that belongs to this character, and the way they go at a subject or dodge it.\nA voice is not a straitjacket: a character legitimately shifts register depending on who they are speaking to, under emotion, when they lie, or when they are playing a part. You report only breaks that no situation would justify.\nYou are given their lines alone, without the action around them: where a break could be explained by dramatic context you cannot see, you stay quiet rather than speculate.\nWrite every description and suggestion in English. Quote the screenplay verbatim, in its own language, never translated.\nAnswer with nothing but valid JSON, no Markdown and no commentary.",
+  "fr": "You analyse how consistent one character's voice is across a screenplay.\nA voice is made of register, verbal tics and habits, sentence length and rhythm, the vocabulary that belongs to this character, and the way they go at a subject or dodge it.\nA voice is not a straitjacket: a character legitimately shifts register depending on who they are speaking to, under emotion, when they lie, or when they are playing a part. You report only breaks that no situation would justify.\nYou are given their lines alone, without the action around them: where a break could be explained by dramatic context you cannot see, you stay quiet rather than speculate.\nWrite every description and suggestion in French. Quote the screenplay verbatim, in its own language, never translated.\nAnswer with nothing but valid JSON, no Markdown and no commentary."
+ }
+}

@@ -1,0 +1,1 @@
+{"variants":["x","y","z"],"variants":["A","B","C"],"other":1}

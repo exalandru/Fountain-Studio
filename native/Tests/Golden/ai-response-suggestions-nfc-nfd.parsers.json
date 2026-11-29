@@ -1,0 +1,39 @@
+{
+ "accept": {
+  "camera": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "shape"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [
+  "é",
+  "é"
+ ],
+ "namesMax2": [
+  "é",
+  "é"
+ ],
+ "rewrite": [],
+ "suggestions": [
+  "é",
+  "é"
+ ],
+ "suggestionsMax3": [
+  "é",
+  "é"
+ ]
+}

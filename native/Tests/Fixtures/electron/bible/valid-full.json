@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "bib-abc123",
+      "kind": "character",
+      "name": "ALICE",
+      "aliases": [
+        "LA FILLE",
+        "ALIX"
+      ],
+      "image": "bib-abc123.webp",
+      "fields": {
+        "role": "Protagonist",
+        "wants": "Survival\nand more",
+        "fears": "Le noir 😀",
+        "arc": "a",
+        "voice": "v",
+        "background": "b"
+      },
+      "draftedAt": 1770000100000,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-loc",
+      "kind": "location",
+      "name": "MÉGALOPOLE",
+      "aliases": [
+        "MÉGALOPOLE - REMPARTS"
+      ],
+      "image": null,
+      "fields": {
+        "atmosphere": "Brume",
+        "meaning": "m",
+        "history": "h"
+      },
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-key",
+      "kind": "object",
+      "name": "The Key",
+      "aliases": [],
+      "image": null,
+      "fields": {
+        "significance": "Important",
+        "history": "old"
+      },
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-idea",
+      "kind": "concept",
+      "name": "Le Pacte",
+      "aliases": [],
+      "image": null,
+      "fields": {
+        "definition": "d",
+        "rules": "r"
+      },
+      "draftedAt": null,
+      "updatedAt": 0
+    }
+  ]
+}

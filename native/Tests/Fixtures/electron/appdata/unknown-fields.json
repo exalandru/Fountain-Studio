@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "theme": "dark",
+  "sidebar": {
+    "visible": true,
+    "mood": 1
+  },
+  "preview": {
+    "extra": [
+      1,
+      2
+    ]
+  },
+  "timeline": {
+    "future": {
+      "nested": true
+    }
+  },
+  "corkboard": {
+    "lane": "a"
+  },
+  "revision": {
+    "snapshotId": "snap-1",
+    "lockedAt": 5,
+    "colour": "blue",
+    "note": "x"
+  },
+  "rewrite": {
+    "lastTone": "formal",
+    "history": []
+  },
+  "inconsistencies": {
+    "items": [],
+    "analyzedAt": 3,
+    "cursor": 9
+  },
+  "voiceConsistency": {
+    "BOB": {
+      "items": [],
+      "analyzedAt": 1,
+      "tag": "x"
+    }
+  },
+  "repetitions": {
+    "items": [],
+    "extra": null
+  }
+}

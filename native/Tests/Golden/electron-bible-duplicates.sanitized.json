@@ -1,0 +1,17 @@
+{
+ "model": {
+  "entries": [
+   {
+    "aliases": [],
+    "draftedAt": null,
+    "fields": {},
+    "id": "bib-same",
+    "image": null,
+    "kind": "character",
+    "name": "First",
+    "updatedAt": 1770000000000
+   }
+  ],
+  "version": 1
+ }
+}

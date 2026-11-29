@@ -1,0 +1,56 @@
+{
+ "fileNames": {
+  "America/New_York": [
+   "NaNNaNNaN-NaNNaN-huge-huge.fountain",
+   "NaNNaNNaN-NaNNaN-over-over.fountain",
+   "2757600912-2000-max-date-max.fountain"
+  ],
+  "Europe/Paris": [
+   "NaNNaNNaN-NaNNaN-huge-huge.fountain",
+   "NaNNaNNaN-NaNNaN-over-over.fountain",
+   "2757600913-0200-max-date-max.fountain"
+  ],
+  "Pacific/Auckland": [
+   "NaNNaNNaN-NaNNaN-huge-huge.fountain",
+   "NaNNaNNaN-NaNNaN-over-over.fountain",
+   "2757600913-1200-max-date-max.fountain"
+  ],
+  "UTC": [
+   "NaNNaNNaN-NaNNaN-huge-huge.fountain",
+   "NaNNaNNaN-NaNNaN-over-over.fountain",
+   "2757600913-0000-max-date-max.fountain"
+  ]
+ },
+ "model": {
+  "index": {
+   "snapshots": [
+    {
+     "byteLength": 1,
+     "createdAt": 1e+300,
+     "id": "huge",
+     "lineCount": 1,
+     "name": "Huge",
+     "sceneCount": 1
+    },
+    {
+     "byteLength": 0,
+     "createdAt": 8640000000000001,
+     "id": "over",
+     "lineCount": 0,
+     "name": "Over",
+     "sceneCount": 0
+    },
+    {
+     "byteLength": 1,
+     "createdAt": 8640000000000000,
+     "id": "max",
+     "lineCount": 0,
+     "name": "Max date",
+     "sceneCount": 0
+    }
+   ],
+   "version": 1
+  },
+  "status": "ok"
+ }
+}

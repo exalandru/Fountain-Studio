@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "revision": {
+    "snapshotId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "lockedAt": 1.5,
+    "colour": "goldenrod"
+  },
+  "inconsistencies": {
+    "analyzedAt": -3.25
+  }
+}

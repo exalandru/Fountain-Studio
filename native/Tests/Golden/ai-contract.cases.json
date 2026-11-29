@@ -1,0 +1,282 @@
+[
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": "CUT TO:"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "cut to:"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": "SMASH CUT TO:"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": "WORD TO:"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "ITO:"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": "> Texte centré <"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": ">   "
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": ">x"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": "FADE OUT."
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "fade out."
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": "FIN"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": "GÉNÉRIQUE FIN"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": "THE END"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "CUT TO:",
+  "structural": false,
+  "variant": "CUT TO:"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.\nFADE OUT",
+  "structural": false,
+  "variant": "Autre.\nFADE OUT"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": "Un ciel.\r\nCUT TO:\r\n"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": "INT. LABO - NUIT"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "INT. LABO - NUIT\n\nAlice attend.",
+  "structural": false,
+  "variant": "INT. CAVE - JOUR\n\nBob."
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "ALICE\nJe pars.",
+  "structural": false,
+  "variant": "BOB\nJe reste."
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "ALICE\nJe pars.",
+  "structural": false,
+  "variant": "Un ciel."
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": ".SOUS-TITRE FORCÉ"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": true,
+  "variant": "@Alice\nOui."
+ },
+ {
+  "camera": false,
+  "emphasis": true,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "Un **ciel** *immense* _bleu_."
+ },
+ {
+  "camera": false,
+  "emphasis": true,
+  "selection": "Un **ciel**.",
+  "structural": false,
+  "variant": "Un *ciel*."
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un *ciel*.",
+  "structural": false,
+  "variant": "Un *firmament*."
+ },
+ {
+  "camera": false,
+  "emphasis": true,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "Un ***ciel***."
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "CAMERA plonge.",
+  "structural": false,
+  "variant": "CAMERA monte."
+ },
+ {
+  "camera": true,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "CAMÉRA"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "CAMERAS"
+ },
+ {
+  "camera": true,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "camera, puis rien"
+ },
+ {
+  "camera": true,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "PLAN SUR Alice"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "Plan  rapproché"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "POVERTY"
+ },
+ {
+  "camera": true,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "POV"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "TILTED"
+ },
+ {
+  "camera": true,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "ZOOM-in"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "INSERTION"
+ },
+ {
+  "camera": true,
+  "emphasis": false,
+  "selection": "Un ciel.",
+  "structural": false,
+  "variant": "ok\n  \n   INSERT clé"
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "",
+  "structural": false,
+  "variant": ""
+ },
+ {
+  "camera": false,
+  "emphasis": false,
+  "selection": "",
+  "structural": false,
+  "variant": "Un ciel."
+ }
+]

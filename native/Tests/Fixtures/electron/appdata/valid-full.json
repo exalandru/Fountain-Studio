@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "sidebar": {
+    "visible": false,
+    "activeTab": "characters",
+    "width": 300,
+    "filter": "garage é😀",
+    "showSynopses": false
+  },
+  "preview": {
+    "visible": false,
+    "width": 400,
+    "syncScroll": true,
+    "activeTab": "preview"
+  },
+  "timeline": {
+    "visible": false,
+    "uniformWidth": true,
+    "colorMode": "timeOfDay",
+    "zoom": 1.7
+  },
+  "corkboard": {
+    "visible": true,
+    "colorMode": "none",
+    "cardWidth": 320
+  },
+  "revision": {
+    "snapshotId": "snap-3f2a",
+    "lockedAt": 1700000000000,
+    "colour": "pink"
+  },
+  "rewrite": {
+    "lastTone": "custom",
+    "customStyle": "Sec et elliptique"
+  },
+  "inconsistencies": {
+    "analyzedAt": 42,
+    "items": [
+      {
+        "id": "f1",
+        "type": "continuity",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "resolved",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      }
+    ]
+  },
+  "voiceConsistency": {
+    "ALICE": {
+      "analyzedAt": 12,
+      "items": [
+        {
+          "id": "v1",
+          "type": "voice",
+          "severity": "major",
+          "description": "Le verre change de main.",
+          "suggestion": "Conserver la même main.",
+          "status": "open",
+          "references": []
+        }
+      ]
+    }
+  },
+  "repetitions": {
+    "analyzedAt": 7,
+    "items": [
+      {
+        "id": "r1",
+        "type": "repetition",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "ignored",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      }
+    ]
+  }
+}

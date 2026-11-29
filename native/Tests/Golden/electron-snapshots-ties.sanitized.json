@@ -1,0 +1,68 @@
+{
+ "fileNames": {
+  "America/New_York": [
+   "20260201-2140-newer-c.fountain",
+   "20260201-2140-second-listed-b.fountain",
+   "20260201-2140-first-listed-a.fountain",
+   "20260201-2140-same-as-b-d.fountain"
+  ],
+  "Europe/Paris": [
+   "20260202-0340-newer-c.fountain",
+   "20260202-0340-second-listed-b.fountain",
+   "20260202-0340-first-listed-a.fountain",
+   "20260202-0340-same-as-b-d.fountain"
+  ],
+  "Pacific/Auckland": [
+   "20260202-1540-newer-c.fountain",
+   "20260202-1540-second-listed-b.fountain",
+   "20260202-1540-first-listed-a.fountain",
+   "20260202-1540-same-as-b-d.fountain"
+  ],
+  "UTC": [
+   "20260202-0240-newer-c.fountain",
+   "20260202-0240-second-listed-b.fountain",
+   "20260202-0240-first-listed-a.fountain",
+   "20260202-0240-same-as-b-d.fountain"
+  ]
+ },
+ "model": {
+  "index": {
+   "snapshots": [
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000001,
+     "id": "c",
+     "lineCount": 42,
+     "name": "newer",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000000,
+     "id": "b",
+     "lineCount": 42,
+     "name": "second listed",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000000,
+     "id": "a",
+     "lineCount": 42,
+     "name": "first listed",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000000,
+     "id": "d",
+     "lineCount": 42,
+     "name": "same as b",
+     "sceneCount": 3
+    }
+   ],
+   "version": 1
+  },
+  "status": "ok"
+ }
+}

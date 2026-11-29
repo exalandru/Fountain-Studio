@@ -1,0 +1,152 @@
+{
+ "fileNames": {
+  "America/New_York": [
+   "20260201-2140-hidden-n11.fountain",
+   "20260201-2140-accentue-ponctue-n10.fountain",
+   "20260201-2140-nul-byte-n9.fountain",
+   "20260201-2140-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-n8.fountain",
+   "20260201-2140-instantane-n7.fountain",
+   "20260201-2140-etc-passwd-n6.fountain",
+   "20260201-2140-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-n5.fountain",
+   "20260201-2140-deux-espaces-n4.fountain",
+   "20260201-2140-instantane-n3.fountain",
+   "20260201-2140-instantane-n2.fountain",
+   "20260201-2140-instantane-n1.fountain"
+  ],
+  "Europe/Paris": [
+   "20260202-0340-hidden-n11.fountain",
+   "20260202-0340-accentue-ponctue-n10.fountain",
+   "20260202-0340-nul-byte-n9.fountain",
+   "20260202-0340-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-n8.fountain",
+   "20260202-0340-instantane-n7.fountain",
+   "20260202-0340-etc-passwd-n6.fountain",
+   "20260202-0340-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-n5.fountain",
+   "20260202-0340-deux-espaces-n4.fountain",
+   "20260202-0340-instantane-n3.fountain",
+   "20260202-0340-instantane-n2.fountain",
+   "20260202-0340-instantane-n1.fountain"
+  ],
+  "Pacific/Auckland": [
+   "20260202-1540-hidden-n11.fountain",
+   "20260202-1540-accentue-ponctue-n10.fountain",
+   "20260202-1540-nul-byte-n9.fountain",
+   "20260202-1540-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-n8.fountain",
+   "20260202-1540-instantane-n7.fountain",
+   "20260202-1540-etc-passwd-n6.fountain",
+   "20260202-1540-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-n5.fountain",
+   "20260202-1540-deux-espaces-n4.fountain",
+   "20260202-1540-instantane-n3.fountain",
+   "20260202-1540-instantane-n2.fountain",
+   "20260202-1540-instantane-n1.fountain"
+  ],
+  "UTC": [
+   "20260202-0240-hidden-n11.fountain",
+   "20260202-0240-accentue-ponctue-n10.fountain",
+   "20260202-0240-nul-byte-n9.fountain",
+   "20260202-0240-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-n8.fountain",
+   "20260202-0240-instantane-n7.fountain",
+   "20260202-0240-etc-passwd-n6.fountain",
+   "20260202-0240-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-n5.fountain",
+   "20260202-0240-deux-espaces-n4.fountain",
+   "20260202-0240-instantane-n3.fountain",
+   "20260202-0240-instantane-n2.fountain",
+   "20260202-0240-instantane-n1.fountain"
+  ]
+ },
+ "model": {
+  "index": {
+   "snapshots": [
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000011,
+     "id": "n11",
+     "lineCount": 42,
+     "name": ".hidden",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000010,
+     "id": "n10",
+     "lineCount": 42,
+     "name": "accentué — ponctué !",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000009,
+     "id": "n9",
+     "lineCount": 42,
+     "name": "nul\u0000byte",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000008,
+     "id": "n8",
+     "lineCount": 42,
+     "name": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy ",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000007,
+     "id": "n7",
+     "lineCount": 42,
+     "name": "???",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000006,
+     "id": "n6",
+     "lineCount": 42,
+     "name": "../../../etc/passwd",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000005,
+     "id": "n5",
+     "lineCount": 42,
+     "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000004,
+     "id": "n4",
+     "lineCount": 42,
+     "name": "deux espaces",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000003,
+     "id": "n3",
+     "lineCount": 42,
+     "name": "Instantané",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000002,
+     "id": "n2",
+     "lineCount": 42,
+     "name": "Instantané",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000001,
+     "id": "n1",
+     "lineCount": 42,
+     "name": "Instantané",
+     "sceneCount": 3
+    }
+   ],
+   "version": 1
+  },
+  "status": "ok"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "accept": {
+  "camera": {
+   "ok": true,
+   "variants": [
+    "CAMÉRA plonge",
+    "Un firmament.",
+    "Une lueur."
+   ]
+  },
+  "dialogue": {
+   "ok": true,
+   "variants": [
+    "CAMÉRA plonge",
+    "Un firmament.",
+    "Une lueur."
+   ]
+  },
+  "emphasis": {
+   "ok": true,
+   "variants": [
+    "CAMÉRA plonge",
+    "Un firmament.",
+    "Une lueur."
+   ]
+  },
+  "plain": {
+   "ok": true,
+   "variants": [
+    "CAMÉRA plonge",
+    "Un firmament.",
+    "Une lueur."
+   ]
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "CAMÉRA plonge",
+  "Un firmament.",
+  "Une lueur."
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

@@ -1,0 +1,31 @@
+{
+ "accept": {
+  "camera": {
+   "ok": false,
+   "reason": "scope"
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "scope"
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "scope"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "scope"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "EXT. MÉTROPOLE MORTE - JOUR\n\nLe ciel.",
+  "Un ciel.",
+  "Une lueur."
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

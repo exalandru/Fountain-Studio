@@ -54,6 +54,14 @@ import {
   statisticsToJson,
 } from '../../src/shared/stats/index.js';
 import type { DocumentEdit } from '../../src/shared/text/index.js';
+import {
+  aiConstantsGolden,
+  aiContractGolden,
+  aiModule,
+  aiResponseGolden,
+  aiResponses,
+} from './ai.js';
+import { electronFixtures, electronGolden, namingGolden } from './electron.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const fixturesDir = join(root, 'native/Tests/Fixtures');
@@ -1069,7 +1077,52 @@ const derivedModules: Record<string, (source: string) => unknown> = {
 };
 
 /** Modules written without indentation: their goldens are large and nobody reads them. */
-const compactModules = new Set(Object.keys(derivedModules));
+const compactModules = new Set([...Object.keys(derivedModules), 'ai']);
+
+/** Modules computed from a `.fountain` fixture: the Step 1/2a domain and the Step 2b prompts. */
+const fixtureModules: Record<string, (source: string) => unknown> = {
+  ...modules,
+  ...derivedModules,
+  ai: aiModule,
+};
+
+/**
+ * Step 2b: Electron companion fixtures (old formats) and AI response texts, with the goldens of
+ * the frozen TypeScript sanitizers and parsers. Fixtures live in their own sub-folders; the
+ * script removes and rewrites only those.
+ */
+function writeCompanionOracle(): void {
+  const electronDir = join(fixturesDir, 'electron');
+  const aiDir = join(fixturesDir, 'ai');
+  rmSync(electronDir, { recursive: true, force: true });
+  rmSync(aiDir, { recursive: true, force: true });
+  mkdirSync(aiDir, { recursive: true });
+
+  const write = (name: string, value: unknown, indent = 1): void => {
+    writeFileSync(join(goldenDir, name), JSON.stringify(canonical(value), null, indent) + '\n');
+  };
+
+  for (const fixture of electronFixtures()) {
+    const dir = join(electronDir, fixture.kind);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, `${fixture.name}.json`), fixture.text, 'utf8');
+    // The golden is computed from the bytes the Swift tests will read.
+    const text = readFileSync(join(dir, `${fixture.name}.json`), 'utf8');
+    write(
+      `electron-${fixture.kind}-${fixture.name}.sanitized.json`,
+      electronGolden({ ...fixture, text }),
+    );
+  }
+  write('electron-snapshot-names.names.json', namingGolden());
+
+  for (const response of aiResponses()) {
+    writeFileSync(join(aiDir, `${response.name}.txt`), response.text, 'utf8');
+    const text = readFileSync(join(aiDir, `${response.name}.txt`), 'utf8');
+    write(`ai-response-${response.name}.parsers.json`, aiResponseGolden(text));
+  }
+  write('ai-constants.static.json', aiConstantsGolden());
+  write('ai-contract.cases.json', aiContractGolden());
+}
 
 function main(): void {
   mkdirSync(fixturesDir, { recursive: true });
@@ -1091,14 +1144,16 @@ function main(): void {
   for (const fixture of fixtures) {
     // Decoded as UTF-8 without BOM stripping: a BOM reaches the domain as U+FEFF.
     const source = readFileSync(join(fixturesDir, fixture), 'utf8');
-    for (const [module, run] of Object.entries({ ...modules, ...derivedModules })) {
+    for (const [module, run] of Object.entries(fixtureModules)) {
       const indent = compactModules.has(module) ? undefined : 1;
       const out = JSON.stringify(canonical(run(source)), null, indent) + '\n';
       writeFileSync(join(goldenDir, `${fixture.replace(/\.fountain$/, '')}.${module}.json`), out);
     }
   }
+  writeCompanionOracle();
   console.log(
-    `oracle: ${fixtures.length} fixtures x ${Object.keys({ ...modules, ...derivedModules }).length} modules`,
+    `oracle: ${fixtures.length} fixtures x ${Object.keys(fixtureModules).length} modules, ` +
+      `${electronFixtures().length} electron fixtures, ${aiResponses().length} ai responses`,
   );
 }
 

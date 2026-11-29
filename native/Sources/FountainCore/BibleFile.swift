@@ -1,0 +1,235 @@
+import Foundation
+
+// `bible.json` of the companion folder (docs/FORMAT.md): the script bible's sheets. Validation
+// rules are those of `parseBible` (src/shared/bible/index.ts). Portraits live in `bible/` and
+// are referenced by file name only.
+
+public enum BibleEntryKind: String, Sendable, CaseIterable {
+    case character, location, object, concept
+
+    /// The prose fields a sheet of this kind offers, in display order (`BIBLE_FIELDS`).
+    public var fields: [String] {
+        switch self {
+        case .character: return ["role", "wants", "fears", "arc", "voice", "background"]
+        case .location: return ["atmosphere", "meaning", "history"]
+        case .object: return ["significance", "history"]
+        case .concept: return ["definition", "rules"]
+        }
+    }
+}
+
+public let maxBibleEntries = 500
+public let maxBibleNameLength = 120
+public let maxBibleAliases = 50
+public let maxBibleFieldLength = 4_000
+
+/// `sanitizeBibleName`: whitespace collapsed, trimmed, at most 120 UTF-16 units.
+public func sanitizeBibleName(_ value: String) -> String {
+    jsPrefix(collapseSpaces(value), maxBibleNameLength)
+}
+
+/// `sanitizeBibleField`: at most 4 000 UTF-16 units, newlines kept.
+public func sanitizeBibleField(_ value: String) -> String { jsPrefix(value, maxBibleFieldLength) }
+
+/// `isBibleId`.
+public func isBibleId(_ value: String?) -> Bool { isCompanionId(value) }
+
+/// Picture formats of the `bible/` folder. WebP is accepted because the Electron build wrote
+/// nothing else (the importer keeps those files as they are).
+public let bibleImageExtensions = ["png", "heic", "webp"]
+
+/// The picture file name of a sheet: its id and an accepted extension, nothing else. Never a
+/// path, never anything the author typed.
+public func bibleImageName(id: String, ext: String) -> String { "\(id).\(ext)" }
+
+/// Whether `image` is a valid picture reference of the sheet `id`.
+public func isBibleImageName(_ image: String, id: String) -> Bool {
+    bibleImageExtensions.contains { exactlyEqual(image, bibleImageName(id: id, ext: $0)) }
+}
+
+/// One sheet of the bible.
+public struct BibleEntry: Equatable, Sendable {
+    public var id: String
+    public var kind: BibleEntryKind
+    public var name: String
+    /// Other names in the screenplay the sheet also covers (at most 50, folded-unique, never the
+    /// sheet's own name).
+    public var aliases: [String]
+    /// File name inside `bible/`, or nil.
+    public var image: String?
+    /// Prose only, keyed by the ids in `kind.fields`. Unknown keys are not kept.
+    public var fields: OrderedMap<String>
+    /// Epoch milliseconds of the last AI draft into this sheet.
+    public var draftedAt: Double?
+    public var updatedAt: Double
+    /// Fields of the entry this version does not know, kept verbatim.
+    public var extra: OrderedMap<JSONValue>
+
+    public init(
+        id: String, kind: BibleEntryKind, name: String, aliases: [String] = [], image: String? = nil,
+        fields: OrderedMap<String> = OrderedMap(), draftedAt: Double? = nil, updatedAt: Double = 0,
+        extra: OrderedMap<JSONValue> = OrderedMap()
+    ) {
+        self.id = id
+        self.kind = kind
+        self.name = name
+        self.aliases = aliases
+        self.image = image
+        self.fields = fields
+        self.draftedAt = draftedAt
+        self.updatedAt = updatedAt
+        self.extra = extra
+    }
+
+    static let known = ["id", "kind", "name", "aliases", "image", "fields", "draftedAt", "updatedAt"]
+
+    func toJSON() -> JSONValue {
+        var prose = OrderedMap<JSONValue>()
+        for (key, value) in fields.entries { prose[key] = .string(value) }
+        return jsonObject(
+            [
+                ("id", .string(id)), ("kind", .string(kind.rawValue)), ("name", .string(name)),
+                ("aliases", .array(aliases.map { .string($0) })),
+                ("image", image.map { .string($0) } ?? .null), ("fields", .object(prose)),
+                ("draftedAt", jsonOptionalNumber(draftedAt)), ("updatedAt", .number(updatedAt)),
+            ], extra: extra)
+    }
+}
+
+/// What the reading of a bible dropped, for the Electron importer's report.
+struct BibleReadNotes {
+    var droppedEntries = 0
+    /// Paths such as `entries[3].mood` or `entries[3].fields.invented`.
+    var unknownFields: [String] = []
+    var droppedAliases: [(id: String, count: Int)] = []
+    var ignoredImages: [(id: String, value: String)] = []
+}
+
+/// Reads the `entries` array with the rules of `parseBible`. `isImageValid` is the only rule
+/// that differs between the Electron file and the companion folder.
+func parseBibleEntries(
+    _ value: JSONValue?, keepsUnknownFields: Bool, isImageValid: (String, String) -> Bool,
+    notes: inout BibleReadNotes
+) -> [BibleEntry] {
+    guard let raw = value?.arrayValue else { return [] }
+    var seen = Set<ExactString>()
+    var entries: [BibleEntry] = []
+    notes.droppedEntries += max(0, raw.count - maxBibleEntries)
+
+    for (position, candidate) in raw.prefix(maxBibleEntries).enumerated() {
+        guard isObjectLike(candidate) else { notes.droppedEntries += 1; continue }
+        let entry = Rec(candidate)
+        guard let id = entry.string("id"), isBibleId(id) else { notes.droppedEntries += 1; continue }
+        // The id is claimed before the other checks: an invalid entry hides a later valid
+        // entry with the same id (as in the TypeScript).
+        guard seen.insert(ExactString(value: id)).inserted else { notes.droppedEntries += 1; continue }
+        guard let kind = entry.string("kind").flatMap(BibleEntryKind.init(rawValue:)) else {
+            notes.droppedEntries += 1
+            continue
+        }
+        guard let rawName = entry.string("name") else { notes.droppedEntries += 1; continue }
+        let name = sanitizeBibleName(rawName)
+        if name.isEmpty { notes.droppedEntries += 1; continue }
+
+        var fields = OrderedMap<String>()
+        if isObjectLike(entry["fields"]) {
+            let rawFields = Rec(entry["fields"])
+            for key in kind.fields {
+                if let text = rawFields.string(key) { fields[key] = sanitizeBibleField(text) }
+            }
+            for key in rawFields.extra(known: kind.fields).keys {
+                notes.unknownFields.append("entries[\(position)].fields.\(key)")
+            }
+        }
+
+        var aliases: [String] = []
+        var claimed: Set<ExactString> = [ExactString(value: foldDiacritics(name))]
+        if let rawAliases = entry["aliases"]?.arrayValue {
+            for candidate in rawAliases.prefix(maxBibleAliases) {
+                guard let text = candidate.stringValue else { continue }
+                let alias = sanitizeBibleName(text)
+                if alias.isEmpty { continue }
+                if !claimed.insert(ExactString(value: foldDiacritics(alias))).inserted { continue }
+                aliases.append(alias)
+            }
+            let lost = rawAliases.count - aliases.count
+            if lost > 0 { notes.droppedAliases.append((id: id, count: lost)) }
+        }
+
+        var image: String?
+        if let text = entry["image"]?.stringValue {
+            if isImageValid(text, id) { image = text } else { notes.ignoredImages.append((id: id, value: text)) }
+        }
+
+        let extra = entry.extra(known: BibleEntry.known)
+        for key in extra.keys { notes.unknownFields.append("entries[\(position)].\(key)") }
+        entries.append(
+            BibleEntry(
+                id: id, kind: kind, name: name, aliases: aliases, image: image, fields: fields,
+                draftedAt: entry.finite("draftedAt"), updatedAt: entry.finite("updatedAt") ?? 0,
+                extra: keepsUnknownFields ? extra : OrderedMap()))
+    }
+    return entries
+}
+
+/// `bible.json`.
+public struct BibleFile: Equatable, Sendable, Codable {
+    public var entries: [BibleEntry]
+    /// Fields of the root this version does not know, kept verbatim.
+    public var extra: OrderedMap<JSONValue>
+
+    public init(entries: [BibleEntry] = [], extra: OrderedMap<JSONValue> = OrderedMap()) {
+        self.entries = entries
+        self.extra = extra
+    }
+
+    static let known = ["format", "entries"]
+
+    /// Reads and sanitises a file. Malformed entries are dropped and the sound ones kept; a
+    /// missing or invalid `entries` reads as an empty bible. A newer `format` throws
+    /// `CompanionError.newerFormat`: the bible must then stay untouched on disk.
+    public init(decoding text: String) throws {
+        let root = Rec(map: try companionRoot(text))
+        var notes = BibleReadNotes()
+        entries = parseBibleEntries(
+            root["entries"], keepsUnknownFields: true,
+            isImageValid: { isBibleImageName($0, id: $1) }, notes: &notes)
+        extra = root.extra(known: Self.known)
+    }
+
+    public func toJSON() -> JSONValue {
+        jsonObject(
+            [("format", jsonNumber(companionFormatVersion)), ("entries", .array(entries.map { $0.toJSON() }))],
+            extra: extra)
+    }
+
+    public func encoded() -> String { toJSON().encoded() }
+
+    /// The order the file is written in (stable files diff well): by kind (character, location,
+    /// object, concept), then by name with the base-letter collation of `localeCompare` (accents
+    /// and case ignored); equal names keep their order.
+    public func canonicallyOrdered() -> BibleFile {
+        var copy = self
+        copy.entries = stableSorted(entries) { a, b in
+            let ka = BibleEntryKind.allCases.firstIndex(of: a.kind)!
+            let kb = BibleEntryKind.allCases.firstIndex(of: b.kind)!
+            if ka != kb { return ka - kb }
+            switch a.name.compare(
+                b.name, options: [.caseInsensitive, .diacriticInsensitive], range: nil,
+                locale: Locale(identifier: "en"))
+            {
+            case .orderedAscending: return -1
+            case .orderedDescending: return 1
+            case .orderedSame: return 0
+            }
+        }
+        return copy
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let value = try JSONValue(from: decoder)
+        try self.init(decoding: value.encoded())
+    }
+
+    public func encode(to encoder: any Encoder) throws { try toJSON().encode(to: encoder) }
+}

@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "inconsistencies": {
+    "items": [
+      {
+        "id": "f1",
+        "type": "continuity",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f2",
+        "type": "continuity",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "resolved",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f3",
+        "type": "continuity",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "ignored",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f4",
+        "type": "continuity",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "weird",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f5",
+        "type": "bogus",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f6",
+        "type": "continuity",
+        "severity": "huge",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "type": "continuity",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f8",
+        "type": "continuity",
+        "severity": "minor",
+        "description": null,
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      "text",
+      null,
+      5,
+      [],
+      {
+        "id": "f9",
+        "type": "continuity",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": 42,
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "type": "continuity",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f10",
+        "type": "continuity",
+        "severity": "minor",
+        "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "suggestion": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f11",
+        "type": "continuity",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "0",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "1",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "2",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "3",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "4",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "5",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "6",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "7",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "8",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "9",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "10",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "11",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "12",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "13",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "14",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "15",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "16",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "17",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "18",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "19",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "20",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "21",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "22",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "23",
+            "heading": "h",
+            "quote": "q"
+          },
+          {
+            "sceneNumber": "24",
+            "heading": "h",
+            "quote": "q"
+          }
+        ]
+      },
+      {
+        "id": "f12",
+        "type": "continuity",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": 1,
+            "heading": "h",
+            "quote": "q"
+          },
+          null,
+          "x",
+          {
+            "sceneNumber": "999999999999999999999999999999999999999999999999999999999999",
+            "heading": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+            "quote": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+          },
+          {
+            "sceneNumber": "3",
+            "heading": "EXT. RUE - JOUR",
+            "quote": "Le 😀 sourit é"
+          }
+        ]
+      },
+      {
+        "id": "f13",
+        "type": "continuity",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": "no"
+      },
+      {
+        "id": "f14",
+        "type": "voice",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f15",
+        "type": "repetition",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f16",
+        "type": "dialogue",
+        "severity": "info",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f17",
+        "type": "plot",
+        "severity": "major",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f18",
+        "type": "location",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f19",
+        "type": "chronology",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      },
+      {
+        "id": "f20",
+        "type": "character",
+        "severity": "minor",
+        "description": "Le verre change de main.",
+        "suggestion": "Conserver la même main.",
+        "status": "open",
+        "references": [
+          {
+            "sceneNumber": "2",
+            "heading": "INT. BAR - NUIT",
+            "quote": "Elle tient le verre."
+          }
+        ]
+      }
+    ]
+  },
+  "repetitions": {
+    "items": "not a list",
+    "analyzedAt": "later"
+  }
+}

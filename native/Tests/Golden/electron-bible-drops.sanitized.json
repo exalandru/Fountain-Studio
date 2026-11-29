@@ -1,0 +1,29 @@
+{
+ "model": {
+  "entries": [
+   {
+    "aliases": [],
+    "draftedAt": null,
+    "fields": {},
+    "id": "bib-1",
+    "image": null,
+    "kind": "character",
+    "name": "Alice",
+    "updatedAt": 1770000000000
+   },
+   {
+    "aliases": [],
+    "draftedAt": null,
+    "fields": {
+     "significance": "Important"
+    },
+    "id": "bib-5",
+    "image": null,
+    "kind": "object",
+    "name": "The Key",
+    "updatedAt": 0
+   }
+  ],
+  "version": 1
+ }
+}

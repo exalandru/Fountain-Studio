@@ -1,0 +1,1 @@
+{"fields":{"role":"  gardé tel quel \n","wants":"\u00a0","fears":7}}

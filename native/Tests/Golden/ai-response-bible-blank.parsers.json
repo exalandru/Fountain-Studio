@@ -1,0 +1,29 @@
+{
+ "accept": {
+  "camera": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "shape"
+  }
+ },
+ "bible": {
+  "fears": "La nuit."
+ },
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

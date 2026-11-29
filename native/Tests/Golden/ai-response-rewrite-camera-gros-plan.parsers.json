@@ -1,0 +1,35 @@
+{
+ "accept": {
+  "camera": {
+   "ok": true,
+   "variants": [
+    "Un firmament.",
+    "Une lueur.",
+    "Gros   plan sur la braise."
+   ]
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "camera"
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "camera"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "camera"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "Un firmament.",
+  "Une lueur.",
+  "Gros   plan sur la braise."
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

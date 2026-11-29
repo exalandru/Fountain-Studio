@@ -1,0 +1,80 @@
+{
+ "fileNames": {
+  "America/New_York": [
+   "20271030-2130-fold-b-fold-b.fountain",
+   "20271030-2030-fold-a-fold-a.fountain",
+   "20270327-2130-gap-b-gap-b.fountain",
+   "20270327-2030-gap-a-gap-a.fountain",
+   "20261231-1859-new-year-newyear.fountain"
+  ],
+  "Europe/Paris": [
+   "20271031-0230-fold-b-fold-b.fountain",
+   "20271031-0230-fold-a-fold-a.fountain",
+   "20270328-0330-gap-b-gap-b.fountain",
+   "20270328-0130-gap-a-gap-a.fountain",
+   "20270101-0059-new-year-newyear.fountain"
+  ],
+  "Pacific/Auckland": [
+   "20271031-1430-fold-b-fold-b.fountain",
+   "20271031-1330-fold-a-fold-a.fountain",
+   "20270328-1430-gap-b-gap-b.fountain",
+   "20270328-1330-gap-a-gap-a.fountain",
+   "20270101-1259-new-year-newyear.fountain"
+  ],
+  "UTC": [
+   "20271031-0130-fold-b-fold-b.fountain",
+   "20271031-0030-fold-a-fold-a.fountain",
+   "20270328-0130-gap-b-gap-b.fountain",
+   "20270328-0030-gap-a-gap-a.fountain",
+   "20261231-2359-new-year-newyear.fountain"
+  ]
+ },
+ "model": {
+  "index": {
+   "snapshots": [
+    {
+     "byteLength": 1024,
+     "createdAt": 1824946200000,
+     "id": "fold-b",
+     "lineCount": 42,
+     "name": "fold b",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1824942600000,
+     "id": "fold-a",
+     "lineCount": 42,
+     "name": "fold a",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1806197400000,
+     "id": "gap-b",
+     "lineCount": 42,
+     "name": "gap b",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1806193800000,
+     "id": "gap-a",
+     "lineCount": 42,
+     "name": "gap a",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1024,
+     "createdAt": 1798761540000,
+     "id": "newyear",
+     "lineCount": 42,
+     "name": "new year",
+     "sceneCount": 3
+    }
+   ],
+   "version": 1
+  },
+  "status": "ok"
+ }
+}

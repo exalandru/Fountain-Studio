@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "snapshots": [
+    {
+      "id": "snap-3",
+      "name": "Version producteur",
+      "createdAt": 1785000000000,
+      "byteLength": 1024,
+      "lineCount": 42,
+      "sceneCount": 3
+    },
+    {
+      "id": "snap-2",
+      "name": "Réécriture — séquence 12",
+      "createdAt": 1780000000000,
+      "byteLength": 1024,
+      "lineCount": 42,
+      "sceneCount": 3
+    },
+    {
+      "id": "snap-1",
+      "name": "Avant l’acte III",
+      "createdAt": 1770000000000,
+      "byteLength": 1024,
+      "lineCount": 42,
+      "sceneCount": 3
+    }
+  ]
+}

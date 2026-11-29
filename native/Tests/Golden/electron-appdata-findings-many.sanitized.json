@@ -1,0 +1,7548 @@
+{
+ "model": {
+  "corkboard": {
+   "cardWidth": 240,
+   "colorMode": "intExt",
+   "visible": false
+  },
+  "inconsistencies": {
+   "analyzedAt": 1,
+   "items": [
+    {
+     "description": "Le verre change de main.",
+     "id": "f0",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f1",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f2",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f3",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f4",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f5",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f6",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f7",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f8",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f9",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f10",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f11",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f12",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f13",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f14",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f15",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f16",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f17",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f18",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f19",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f20",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f21",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f22",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f23",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f24",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f25",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f26",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f27",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f28",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f29",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f30",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f31",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f32",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f33",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f34",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f35",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f36",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f37",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f38",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f39",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f40",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f41",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f42",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f43",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f44",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f45",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f46",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f47",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f48",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f49",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f50",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f51",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f52",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f53",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f54",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f55",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f56",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f57",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f58",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f59",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f60",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f61",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f62",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f63",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f64",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f65",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f66",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f67",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f68",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f69",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f70",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f71",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f72",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f73",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f74",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f75",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f76",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f77",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f78",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f79",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f80",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f81",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f82",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f83",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f84",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f85",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f86",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f87",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f88",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f89",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f90",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f91",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f92",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f93",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f94",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f95",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f96",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f97",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f98",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f99",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f100",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f101",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f102",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f103",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f104",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f105",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f106",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f107",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f108",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f109",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f110",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f111",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f112",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f113",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f114",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f115",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f116",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f117",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f118",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f119",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f120",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f121",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f122",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f123",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f124",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f125",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f126",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f127",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f128",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f129",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f130",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f131",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f132",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f133",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f134",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f135",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f136",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f137",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f138",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f139",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f140",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f141",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f142",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f143",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f144",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f145",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f146",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f147",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f148",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f149",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f150",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f151",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f152",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f153",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f154",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f155",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f156",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f157",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f158",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f159",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f160",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f161",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f162",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f163",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f164",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f165",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f166",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f167",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f168",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f169",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f170",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f171",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f172",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f173",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f174",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f175",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f176",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f177",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f178",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f179",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f180",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f181",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f182",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f183",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f184",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f185",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f186",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f187",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f188",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f189",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f190",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f191",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f192",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f193",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f194",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f195",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f196",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f197",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f198",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f199",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f200",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f201",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f202",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f203",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f204",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f205",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f206",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f207",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f208",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f209",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f210",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f211",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f212",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f213",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f214",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f215",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f216",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f217",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f218",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f219",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f220",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f221",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f222",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f223",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f224",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f225",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f226",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f227",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f228",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f229",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f230",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f231",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f232",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f233",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f234",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f235",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f236",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f237",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f238",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f239",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f240",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f241",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f242",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f243",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f244",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f245",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f246",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f247",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f248",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f249",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f250",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f251",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f252",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f253",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f254",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f255",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f256",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f257",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f258",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f259",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f260",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f261",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f262",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f263",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f264",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f265",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f266",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f267",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f268",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f269",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f270",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f271",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f272",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f273",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f274",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f275",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f276",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f277",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f278",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f279",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f280",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f281",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f282",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f283",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f284",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f285",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f286",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f287",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f288",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f289",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f290",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f291",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f292",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f293",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f294",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f295",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f296",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f297",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f298",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f299",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f300",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f301",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f302",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f303",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f304",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f305",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f306",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f307",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f308",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f309",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f310",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f311",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f312",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f313",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f314",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f315",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f316",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f317",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f318",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f319",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f320",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f321",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f322",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f323",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f324",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f325",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f326",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f327",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f328",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f329",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f330",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f331",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f332",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f333",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f334",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f335",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f336",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f337",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f338",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f339",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f340",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f341",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f342",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f343",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f344",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f345",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f346",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f347",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f348",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f349",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f350",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f351",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f352",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f353",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f354",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f355",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f356",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f357",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f358",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f359",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f360",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f361",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f362",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f363",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f364",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f365",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f366",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f367",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f368",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f369",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f370",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f371",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f372",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f373",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f374",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f375",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f376",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f377",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f378",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f379",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f380",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f381",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f382",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f383",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f384",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f385",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f386",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f387",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f388",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f389",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f390",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f391",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f392",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f393",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f394",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f395",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f396",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f397",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f398",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f399",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f400",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f401",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f402",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f403",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f404",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f405",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f406",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f407",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f408",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f409",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f410",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f411",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f412",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f413",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f414",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f415",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f416",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f417",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f418",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f419",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f420",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f421",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f422",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f423",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f424",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f425",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f426",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f427",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f428",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f429",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f430",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f431",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f432",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f433",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f434",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f435",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f436",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f437",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f438",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f439",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f440",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f441",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f442",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f443",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f444",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f445",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f446",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f447",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f448",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f449",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f450",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f451",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f452",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f453",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f454",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f455",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f456",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f457",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f458",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f459",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f460",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f461",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f462",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f463",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f464",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f465",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f466",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f467",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f468",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f469",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f470",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f471",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f472",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f473",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f474",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f475",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f476",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f477",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f478",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f479",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f480",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f481",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f482",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f483",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f484",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f485",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f486",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f487",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f488",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f489",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f490",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f491",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f492",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f493",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f494",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f495",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f496",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f497",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f498",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    },
+    {
+     "description": "Le verre change de main.",
+     "id": "f499",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "open",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    }
+   ]
+  },
+  "preview": {
+   "activeTab": "statistics",
+   "syncScroll": false,
+   "visible": true,
+   "width": 320
+  },
+  "repetitions": {
+   "analyzedAt": null,
+   "items": []
+  },
+  "revision": {
+   "colour": "blue",
+   "lockedAt": null,
+   "snapshotId": null
+  },
+  "rewrite": {
+   "customStyle": "",
+   "lastTone": "neutral"
+  },
+  "sidebar": {
+   "activeTab": "structure",
+   "filter": "",
+   "showSynopses": true,
+   "visible": true,
+   "width": 280
+  },
+  "timeline": {
+   "colorMode": "intExt",
+   "uniformWidth": false,
+   "visible": true,
+   "zoom": 1
+  },
+  "version": 1,
+  "voiceConsistency": {}
+ }
+}

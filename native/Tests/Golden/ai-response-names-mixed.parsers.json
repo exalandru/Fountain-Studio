@@ -1,0 +1,49 @@
+{
+ "accept": {
+  "camera": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "shape"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [
+  "CORIN",
+  "EVELYN STONE",
+  "Here is JOHN",
+  "Suggestion ANNA"
+ ],
+ "namesMax2": [
+  "CORIN"
+ ],
+ "rewrite": [],
+ "suggestions": [
+  "Je suggère : CORIN",
+  "CORIN",
+  "EVELYN STONE",
+  "Maybe Nora?",
+  "Voici MAYA",
+  "Here's JOHN",
+  "Heres JOHN",
+  "Here is JOHN",
+  "Suggestion ANNA",
+  "Suggest ANNA"
+ ],
+ "suggestionsMax3": [
+  "Je suggère : CORIN",
+  "CORIN",
+  "EVELYN STONE"
+ ]
+}

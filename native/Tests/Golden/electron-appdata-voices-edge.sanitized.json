@@ -1,0 +1,114 @@
+{
+ "model": {
+  "corkboard": {
+   "cardWidth": 240,
+   "colorMode": "intExt",
+   "visible": false
+  },
+  "inconsistencies": {
+   "analyzedAt": null,
+   "items": []
+  },
+  "preview": {
+   "activeTab": "statistics",
+   "syncScroll": false,
+   "visible": true,
+   "width": 320
+  },
+  "repetitions": {
+   "analyzedAt": null,
+   "items": []
+  },
+  "revision": {
+   "colour": "blue",
+   "lockedAt": null,
+   "snapshotId": null
+  },
+  "rewrite": {
+   "customStyle": "",
+   "lastTone": "neutral"
+  },
+  "sidebar": {
+   "activeTab": "structure",
+   "filter": "",
+   "showSynopses": true,
+   "visible": true,
+   "width": 280
+  },
+  "timeline": {
+   "colorMode": "intExt",
+   "uniformWidth": false,
+   "visible": true,
+   "zoom": 1
+  },
+  "version": 1,
+  "voiceConsistency": {
+   "ALICE": {
+    "analyzedAt": 12,
+    "items": [
+     {
+      "description": "Le verre change de main.",
+      "id": "v1",
+      "references": [],
+      "severity": "major",
+      "status": "open",
+      "suggestion": "Conserver la même main.",
+      "type": "voice"
+     }
+    ]
+   },
+   "DORA": {
+    "analyzedAt": null,
+    "items": []
+   },
+   "émile": {
+    "analyzedAt": null,
+    "items": [
+     {
+      "description": "Le verre change de main.",
+      "id": "nfd",
+      "references": [
+       {
+        "heading": "INT. BAR - NUIT",
+        "quote": "Elle tient le verre.",
+        "sceneNumber": "2"
+       }
+      ],
+      "severity": "minor",
+      "status": "open",
+      "suggestion": "Conserver la même main.",
+      "type": "continuity"
+     }
+    ]
+   },
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": {
+    "analyzedAt": null,
+    "items": []
+   },
+   "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy": {
+    "analyzedAt": 2,
+    "items": [
+     {
+      "description": "Le verre change de main.",
+      "id": "second",
+      "references": [
+       {
+        "heading": "INT. BAR - NUIT",
+        "quote": "Elle tient le verre.",
+        "sceneNumber": "2"
+       }
+      ],
+      "severity": "minor",
+      "status": "open",
+      "suggestion": "Conserver la même main.",
+      "type": "continuity"
+     }
+    ]
+   },
+   "ÉMILE": {
+    "analyzedAt": null,
+    "items": []
+   }
+  }
+ }
+}

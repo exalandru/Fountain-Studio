@@ -1,0 +1,112 @@
+{
+ "model": {
+  "entries": [
+   {
+    "aliases": [
+     "MÉGALOPOLE - REMPARTS",
+     "spaced alias",
+     "ébauche"
+    ],
+    "draftedAt": null,
+    "fields": {},
+    "id": "bib-1",
+    "image": null,
+    "kind": "location",
+    "name": "MÉGALOPOLE",
+    "updatedAt": 1770000000000
+   },
+   {
+    "aliases": [
+     "ALIAS 0",
+     "ALIAS 1",
+     "ALIAS 2",
+     "ALIAS 3",
+     "ALIAS 4",
+     "ALIAS 5",
+     "ALIAS 6",
+     "ALIAS 7",
+     "ALIAS 8",
+     "ALIAS 9",
+     "ALIAS 10",
+     "ALIAS 11",
+     "ALIAS 12",
+     "ALIAS 13",
+     "ALIAS 14",
+     "ALIAS 15",
+     "ALIAS 16",
+     "ALIAS 17",
+     "ALIAS 18",
+     "ALIAS 19",
+     "ALIAS 20",
+     "ALIAS 21",
+     "ALIAS 22",
+     "ALIAS 23",
+     "ALIAS 24",
+     "ALIAS 25",
+     "ALIAS 26",
+     "ALIAS 27",
+     "ALIAS 28",
+     "ALIAS 29",
+     "ALIAS 30",
+     "ALIAS 31",
+     "ALIAS 32",
+     "ALIAS 33",
+     "ALIAS 34",
+     "ALIAS 35",
+     "ALIAS 36",
+     "ALIAS 37",
+     "ALIAS 38",
+     "ALIAS 39",
+     "ALIAS 40",
+     "ALIAS 41",
+     "ALIAS 42",
+     "ALIAS 43",
+     "ALIAS 44",
+     "ALIAS 45",
+     "ALIAS 46",
+     "ALIAS 47",
+     "ALIAS 48",
+     "ALIAS 49"
+    ],
+    "draftedAt": null,
+    "fields": {},
+    "id": "bib-2",
+    "image": null,
+    "kind": "location",
+    "name": "LIEU",
+    "updatedAt": 1770000000000
+   },
+   {
+    "aliases": [],
+    "draftedAt": null,
+    "fields": {},
+    "id": "bib-3",
+    "image": null,
+    "kind": "character",
+    "name": "Late valid alias",
+    "updatedAt": 1770000000000
+   },
+   {
+    "aliases": [],
+    "draftedAt": null,
+    "fields": {},
+    "id": "bib-4",
+    "image": null,
+    "kind": "character",
+    "name": "Not a list",
+    "updatedAt": 1770000000000
+   },
+   {
+    "aliases": [],
+    "draftedAt": null,
+    "fields": {},
+    "id": "bib-5",
+    "image": null,
+    "kind": "character",
+    "name": "Missing aliases",
+    "updatedAt": 1770000000000
+   }
+  ],
+  "version": 1
+ }
+}

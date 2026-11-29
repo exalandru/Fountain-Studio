@@ -1,0 +1,47 @@
+{
+ "model": {
+  "entries": [
+   {
+    "aliases": [],
+    "draftedAt": null,
+    "fields": {},
+    "id": "bib-1",
+    "image": null,
+    "kind": "character",
+    "name": "A",
+    "updatedAt": 0
+   },
+   {
+    "aliases": [],
+    "draftedAt": null,
+    "fields": {},
+    "id": "bib-2",
+    "image": null,
+    "kind": "character",
+    "name": "B",
+    "updatedAt": 0
+   },
+   {
+    "aliases": [],
+    "draftedAt": -5.5,
+    "fields": {},
+    "id": "bib-3",
+    "image": null,
+    "kind": "character",
+    "name": "C",
+    "updatedAt": -1
+   },
+   {
+    "aliases": [],
+    "draftedAt": 0,
+    "fields": {},
+    "id": "bib-4",
+    "image": null,
+    "kind": "character",
+    "name": "D",
+    "updatedAt": 1.25
+   }
+  ],
+  "version": 1
+ }
+}

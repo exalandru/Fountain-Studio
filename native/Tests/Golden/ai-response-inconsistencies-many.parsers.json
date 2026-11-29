@@ -1,0 +1,7528 @@
+{
+ "accept": {
+  "camera": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "shape"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [
+  {
+   "description": "d0",
+   "id": "inconsistency-1800000000000-0",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d1",
+   "id": "inconsistency-1800000000000-1",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d2",
+   "id": "inconsistency-1800000000000-2",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d3",
+   "id": "inconsistency-1800000000000-3",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d4",
+   "id": "inconsistency-1800000000000-4",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d5",
+   "id": "inconsistency-1800000000000-5",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d6",
+   "id": "inconsistency-1800000000000-6",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d7",
+   "id": "inconsistency-1800000000000-7",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d8",
+   "id": "inconsistency-1800000000000-8",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d9",
+   "id": "inconsistency-1800000000000-9",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d10",
+   "id": "inconsistency-1800000000000-10",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d11",
+   "id": "inconsistency-1800000000000-11",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d12",
+   "id": "inconsistency-1800000000000-12",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d13",
+   "id": "inconsistency-1800000000000-13",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d14",
+   "id": "inconsistency-1800000000000-14",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d15",
+   "id": "inconsistency-1800000000000-15",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d16",
+   "id": "inconsistency-1800000000000-16",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d17",
+   "id": "inconsistency-1800000000000-17",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d18",
+   "id": "inconsistency-1800000000000-18",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d19",
+   "id": "inconsistency-1800000000000-19",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d20",
+   "id": "inconsistency-1800000000000-20",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d21",
+   "id": "inconsistency-1800000000000-21",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d22",
+   "id": "inconsistency-1800000000000-22",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d23",
+   "id": "inconsistency-1800000000000-23",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d24",
+   "id": "inconsistency-1800000000000-24",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d25",
+   "id": "inconsistency-1800000000000-25",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d26",
+   "id": "inconsistency-1800000000000-26",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d27",
+   "id": "inconsistency-1800000000000-27",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d28",
+   "id": "inconsistency-1800000000000-28",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d29",
+   "id": "inconsistency-1800000000000-29",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d30",
+   "id": "inconsistency-1800000000000-30",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d31",
+   "id": "inconsistency-1800000000000-31",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d32",
+   "id": "inconsistency-1800000000000-32",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d33",
+   "id": "inconsistency-1800000000000-33",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d34",
+   "id": "inconsistency-1800000000000-34",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d35",
+   "id": "inconsistency-1800000000000-35",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d36",
+   "id": "inconsistency-1800000000000-36",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d37",
+   "id": "inconsistency-1800000000000-37",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d38",
+   "id": "inconsistency-1800000000000-38",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d39",
+   "id": "inconsistency-1800000000000-39",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d40",
+   "id": "inconsistency-1800000000000-40",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d41",
+   "id": "inconsistency-1800000000000-41",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d42",
+   "id": "inconsistency-1800000000000-42",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d43",
+   "id": "inconsistency-1800000000000-43",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d44",
+   "id": "inconsistency-1800000000000-44",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d45",
+   "id": "inconsistency-1800000000000-45",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d46",
+   "id": "inconsistency-1800000000000-46",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d47",
+   "id": "inconsistency-1800000000000-47",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d48",
+   "id": "inconsistency-1800000000000-48",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d49",
+   "id": "inconsistency-1800000000000-49",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d50",
+   "id": "inconsistency-1800000000000-50",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d51",
+   "id": "inconsistency-1800000000000-51",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d52",
+   "id": "inconsistency-1800000000000-52",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d53",
+   "id": "inconsistency-1800000000000-53",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d54",
+   "id": "inconsistency-1800000000000-54",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d55",
+   "id": "inconsistency-1800000000000-55",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d56",
+   "id": "inconsistency-1800000000000-56",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d57",
+   "id": "inconsistency-1800000000000-57",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d58",
+   "id": "inconsistency-1800000000000-58",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d59",
+   "id": "inconsistency-1800000000000-59",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d60",
+   "id": "inconsistency-1800000000000-60",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d61",
+   "id": "inconsistency-1800000000000-61",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d62",
+   "id": "inconsistency-1800000000000-62",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d63",
+   "id": "inconsistency-1800000000000-63",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d64",
+   "id": "inconsistency-1800000000000-64",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d65",
+   "id": "inconsistency-1800000000000-65",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d66",
+   "id": "inconsistency-1800000000000-66",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d67",
+   "id": "inconsistency-1800000000000-67",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d68",
+   "id": "inconsistency-1800000000000-68",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d69",
+   "id": "inconsistency-1800000000000-69",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d70",
+   "id": "inconsistency-1800000000000-70",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d71",
+   "id": "inconsistency-1800000000000-71",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d72",
+   "id": "inconsistency-1800000000000-72",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d73",
+   "id": "inconsistency-1800000000000-73",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d74",
+   "id": "inconsistency-1800000000000-74",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d75",
+   "id": "inconsistency-1800000000000-75",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d76",
+   "id": "inconsistency-1800000000000-76",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d77",
+   "id": "inconsistency-1800000000000-77",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d78",
+   "id": "inconsistency-1800000000000-78",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d79",
+   "id": "inconsistency-1800000000000-79",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d80",
+   "id": "inconsistency-1800000000000-80",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d81",
+   "id": "inconsistency-1800000000000-81",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d82",
+   "id": "inconsistency-1800000000000-82",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d83",
+   "id": "inconsistency-1800000000000-83",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d84",
+   "id": "inconsistency-1800000000000-84",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d85",
+   "id": "inconsistency-1800000000000-85",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d86",
+   "id": "inconsistency-1800000000000-86",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d87",
+   "id": "inconsistency-1800000000000-87",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d88",
+   "id": "inconsistency-1800000000000-88",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d89",
+   "id": "inconsistency-1800000000000-89",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d90",
+   "id": "inconsistency-1800000000000-90",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d91",
+   "id": "inconsistency-1800000000000-91",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d92",
+   "id": "inconsistency-1800000000000-92",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d93",
+   "id": "inconsistency-1800000000000-93",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d94",
+   "id": "inconsistency-1800000000000-94",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d95",
+   "id": "inconsistency-1800000000000-95",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d96",
+   "id": "inconsistency-1800000000000-96",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d97",
+   "id": "inconsistency-1800000000000-97",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d98",
+   "id": "inconsistency-1800000000000-98",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d99",
+   "id": "inconsistency-1800000000000-99",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d100",
+   "id": "inconsistency-1800000000000-100",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d101",
+   "id": "inconsistency-1800000000000-101",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d102",
+   "id": "inconsistency-1800000000000-102",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d103",
+   "id": "inconsistency-1800000000000-103",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d104",
+   "id": "inconsistency-1800000000000-104",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d105",
+   "id": "inconsistency-1800000000000-105",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d106",
+   "id": "inconsistency-1800000000000-106",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d107",
+   "id": "inconsistency-1800000000000-107",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d108",
+   "id": "inconsistency-1800000000000-108",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d109",
+   "id": "inconsistency-1800000000000-109",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d110",
+   "id": "inconsistency-1800000000000-110",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d111",
+   "id": "inconsistency-1800000000000-111",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d112",
+   "id": "inconsistency-1800000000000-112",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d113",
+   "id": "inconsistency-1800000000000-113",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d114",
+   "id": "inconsistency-1800000000000-114",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d115",
+   "id": "inconsistency-1800000000000-115",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d116",
+   "id": "inconsistency-1800000000000-116",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d117",
+   "id": "inconsistency-1800000000000-117",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d118",
+   "id": "inconsistency-1800000000000-118",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d119",
+   "id": "inconsistency-1800000000000-119",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d120",
+   "id": "inconsistency-1800000000000-120",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d121",
+   "id": "inconsistency-1800000000000-121",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d122",
+   "id": "inconsistency-1800000000000-122",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d123",
+   "id": "inconsistency-1800000000000-123",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d124",
+   "id": "inconsistency-1800000000000-124",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d125",
+   "id": "inconsistency-1800000000000-125",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d126",
+   "id": "inconsistency-1800000000000-126",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d127",
+   "id": "inconsistency-1800000000000-127",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d128",
+   "id": "inconsistency-1800000000000-128",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d129",
+   "id": "inconsistency-1800000000000-129",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d130",
+   "id": "inconsistency-1800000000000-130",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d131",
+   "id": "inconsistency-1800000000000-131",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d132",
+   "id": "inconsistency-1800000000000-132",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d133",
+   "id": "inconsistency-1800000000000-133",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d134",
+   "id": "inconsistency-1800000000000-134",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d135",
+   "id": "inconsistency-1800000000000-135",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d136",
+   "id": "inconsistency-1800000000000-136",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d137",
+   "id": "inconsistency-1800000000000-137",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d138",
+   "id": "inconsistency-1800000000000-138",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d139",
+   "id": "inconsistency-1800000000000-139",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d140",
+   "id": "inconsistency-1800000000000-140",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d141",
+   "id": "inconsistency-1800000000000-141",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d142",
+   "id": "inconsistency-1800000000000-142",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d143",
+   "id": "inconsistency-1800000000000-143",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d144",
+   "id": "inconsistency-1800000000000-144",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d145",
+   "id": "inconsistency-1800000000000-145",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d146",
+   "id": "inconsistency-1800000000000-146",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d147",
+   "id": "inconsistency-1800000000000-147",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d148",
+   "id": "inconsistency-1800000000000-148",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d149",
+   "id": "inconsistency-1800000000000-149",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d150",
+   "id": "inconsistency-1800000000000-150",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d151",
+   "id": "inconsistency-1800000000000-151",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d152",
+   "id": "inconsistency-1800000000000-152",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d153",
+   "id": "inconsistency-1800000000000-153",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d154",
+   "id": "inconsistency-1800000000000-154",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d155",
+   "id": "inconsistency-1800000000000-155",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d156",
+   "id": "inconsistency-1800000000000-156",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d157",
+   "id": "inconsistency-1800000000000-157",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d158",
+   "id": "inconsistency-1800000000000-158",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d159",
+   "id": "inconsistency-1800000000000-159",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d160",
+   "id": "inconsistency-1800000000000-160",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d161",
+   "id": "inconsistency-1800000000000-161",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d162",
+   "id": "inconsistency-1800000000000-162",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d163",
+   "id": "inconsistency-1800000000000-163",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d164",
+   "id": "inconsistency-1800000000000-164",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d165",
+   "id": "inconsistency-1800000000000-165",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d166",
+   "id": "inconsistency-1800000000000-166",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d167",
+   "id": "inconsistency-1800000000000-167",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d168",
+   "id": "inconsistency-1800000000000-168",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d169",
+   "id": "inconsistency-1800000000000-169",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d170",
+   "id": "inconsistency-1800000000000-170",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d171",
+   "id": "inconsistency-1800000000000-171",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d172",
+   "id": "inconsistency-1800000000000-172",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d173",
+   "id": "inconsistency-1800000000000-173",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d174",
+   "id": "inconsistency-1800000000000-174",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d175",
+   "id": "inconsistency-1800000000000-175",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d176",
+   "id": "inconsistency-1800000000000-176",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d177",
+   "id": "inconsistency-1800000000000-177",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d178",
+   "id": "inconsistency-1800000000000-178",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d179",
+   "id": "inconsistency-1800000000000-179",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d180",
+   "id": "inconsistency-1800000000000-180",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d181",
+   "id": "inconsistency-1800000000000-181",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d182",
+   "id": "inconsistency-1800000000000-182",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d183",
+   "id": "inconsistency-1800000000000-183",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d184",
+   "id": "inconsistency-1800000000000-184",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d185",
+   "id": "inconsistency-1800000000000-185",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d186",
+   "id": "inconsistency-1800000000000-186",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d187",
+   "id": "inconsistency-1800000000000-187",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d188",
+   "id": "inconsistency-1800000000000-188",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d189",
+   "id": "inconsistency-1800000000000-189",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d190",
+   "id": "inconsistency-1800000000000-190",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d191",
+   "id": "inconsistency-1800000000000-191",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d192",
+   "id": "inconsistency-1800000000000-192",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d193",
+   "id": "inconsistency-1800000000000-193",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d194",
+   "id": "inconsistency-1800000000000-194",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d195",
+   "id": "inconsistency-1800000000000-195",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d196",
+   "id": "inconsistency-1800000000000-196",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d197",
+   "id": "inconsistency-1800000000000-197",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d198",
+   "id": "inconsistency-1800000000000-198",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d199",
+   "id": "inconsistency-1800000000000-199",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d200",
+   "id": "inconsistency-1800000000000-200",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d201",
+   "id": "inconsistency-1800000000000-201",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d202",
+   "id": "inconsistency-1800000000000-202",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d203",
+   "id": "inconsistency-1800000000000-203",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d204",
+   "id": "inconsistency-1800000000000-204",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d205",
+   "id": "inconsistency-1800000000000-205",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d206",
+   "id": "inconsistency-1800000000000-206",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d207",
+   "id": "inconsistency-1800000000000-207",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d208",
+   "id": "inconsistency-1800000000000-208",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d209",
+   "id": "inconsistency-1800000000000-209",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d210",
+   "id": "inconsistency-1800000000000-210",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d211",
+   "id": "inconsistency-1800000000000-211",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d212",
+   "id": "inconsistency-1800000000000-212",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d213",
+   "id": "inconsistency-1800000000000-213",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d214",
+   "id": "inconsistency-1800000000000-214",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d215",
+   "id": "inconsistency-1800000000000-215",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d216",
+   "id": "inconsistency-1800000000000-216",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d217",
+   "id": "inconsistency-1800000000000-217",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d218",
+   "id": "inconsistency-1800000000000-218",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d219",
+   "id": "inconsistency-1800000000000-219",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d220",
+   "id": "inconsistency-1800000000000-220",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d221",
+   "id": "inconsistency-1800000000000-221",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d222",
+   "id": "inconsistency-1800000000000-222",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d223",
+   "id": "inconsistency-1800000000000-223",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d224",
+   "id": "inconsistency-1800000000000-224",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d225",
+   "id": "inconsistency-1800000000000-225",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d226",
+   "id": "inconsistency-1800000000000-226",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d227",
+   "id": "inconsistency-1800000000000-227",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d228",
+   "id": "inconsistency-1800000000000-228",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d229",
+   "id": "inconsistency-1800000000000-229",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d230",
+   "id": "inconsistency-1800000000000-230",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d231",
+   "id": "inconsistency-1800000000000-231",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d232",
+   "id": "inconsistency-1800000000000-232",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d233",
+   "id": "inconsistency-1800000000000-233",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d234",
+   "id": "inconsistency-1800000000000-234",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d235",
+   "id": "inconsistency-1800000000000-235",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d236",
+   "id": "inconsistency-1800000000000-236",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d237",
+   "id": "inconsistency-1800000000000-237",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d238",
+   "id": "inconsistency-1800000000000-238",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d239",
+   "id": "inconsistency-1800000000000-239",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d240",
+   "id": "inconsistency-1800000000000-240",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d241",
+   "id": "inconsistency-1800000000000-241",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d242",
+   "id": "inconsistency-1800000000000-242",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d243",
+   "id": "inconsistency-1800000000000-243",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d244",
+   "id": "inconsistency-1800000000000-244",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d245",
+   "id": "inconsistency-1800000000000-245",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d246",
+   "id": "inconsistency-1800000000000-246",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d247",
+   "id": "inconsistency-1800000000000-247",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d248",
+   "id": "inconsistency-1800000000000-248",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d249",
+   "id": "inconsistency-1800000000000-249",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d250",
+   "id": "inconsistency-1800000000000-250",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d251",
+   "id": "inconsistency-1800000000000-251",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d252",
+   "id": "inconsistency-1800000000000-252",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d253",
+   "id": "inconsistency-1800000000000-253",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d254",
+   "id": "inconsistency-1800000000000-254",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d255",
+   "id": "inconsistency-1800000000000-255",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d256",
+   "id": "inconsistency-1800000000000-256",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d257",
+   "id": "inconsistency-1800000000000-257",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d258",
+   "id": "inconsistency-1800000000000-258",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d259",
+   "id": "inconsistency-1800000000000-259",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d260",
+   "id": "inconsistency-1800000000000-260",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d261",
+   "id": "inconsistency-1800000000000-261",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d262",
+   "id": "inconsistency-1800000000000-262",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d263",
+   "id": "inconsistency-1800000000000-263",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d264",
+   "id": "inconsistency-1800000000000-264",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d265",
+   "id": "inconsistency-1800000000000-265",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d266",
+   "id": "inconsistency-1800000000000-266",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d267",
+   "id": "inconsistency-1800000000000-267",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d268",
+   "id": "inconsistency-1800000000000-268",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d269",
+   "id": "inconsistency-1800000000000-269",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d270",
+   "id": "inconsistency-1800000000000-270",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d271",
+   "id": "inconsistency-1800000000000-271",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d272",
+   "id": "inconsistency-1800000000000-272",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d273",
+   "id": "inconsistency-1800000000000-273",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d274",
+   "id": "inconsistency-1800000000000-274",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d275",
+   "id": "inconsistency-1800000000000-275",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d276",
+   "id": "inconsistency-1800000000000-276",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d277",
+   "id": "inconsistency-1800000000000-277",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d278",
+   "id": "inconsistency-1800000000000-278",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d279",
+   "id": "inconsistency-1800000000000-279",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d280",
+   "id": "inconsistency-1800000000000-280",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d281",
+   "id": "inconsistency-1800000000000-281",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d282",
+   "id": "inconsistency-1800000000000-282",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d283",
+   "id": "inconsistency-1800000000000-283",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d284",
+   "id": "inconsistency-1800000000000-284",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d285",
+   "id": "inconsistency-1800000000000-285",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d286",
+   "id": "inconsistency-1800000000000-286",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d287",
+   "id": "inconsistency-1800000000000-287",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d288",
+   "id": "inconsistency-1800000000000-288",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d289",
+   "id": "inconsistency-1800000000000-289",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d290",
+   "id": "inconsistency-1800000000000-290",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d291",
+   "id": "inconsistency-1800000000000-291",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d292",
+   "id": "inconsistency-1800000000000-292",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d293",
+   "id": "inconsistency-1800000000000-293",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d294",
+   "id": "inconsistency-1800000000000-294",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d295",
+   "id": "inconsistency-1800000000000-295",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d296",
+   "id": "inconsistency-1800000000000-296",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d297",
+   "id": "inconsistency-1800000000000-297",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d298",
+   "id": "inconsistency-1800000000000-298",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d299",
+   "id": "inconsistency-1800000000000-299",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d300",
+   "id": "inconsistency-1800000000000-300",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d301",
+   "id": "inconsistency-1800000000000-301",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d302",
+   "id": "inconsistency-1800000000000-302",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d303",
+   "id": "inconsistency-1800000000000-303",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d304",
+   "id": "inconsistency-1800000000000-304",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d305",
+   "id": "inconsistency-1800000000000-305",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d306",
+   "id": "inconsistency-1800000000000-306",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d307",
+   "id": "inconsistency-1800000000000-307",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d308",
+   "id": "inconsistency-1800000000000-308",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d309",
+   "id": "inconsistency-1800000000000-309",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d310",
+   "id": "inconsistency-1800000000000-310",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d311",
+   "id": "inconsistency-1800000000000-311",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d312",
+   "id": "inconsistency-1800000000000-312",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d313",
+   "id": "inconsistency-1800000000000-313",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d314",
+   "id": "inconsistency-1800000000000-314",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d315",
+   "id": "inconsistency-1800000000000-315",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d316",
+   "id": "inconsistency-1800000000000-316",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d317",
+   "id": "inconsistency-1800000000000-317",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d318",
+   "id": "inconsistency-1800000000000-318",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d319",
+   "id": "inconsistency-1800000000000-319",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d320",
+   "id": "inconsistency-1800000000000-320",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d321",
+   "id": "inconsistency-1800000000000-321",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d322",
+   "id": "inconsistency-1800000000000-322",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d323",
+   "id": "inconsistency-1800000000000-323",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d324",
+   "id": "inconsistency-1800000000000-324",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d325",
+   "id": "inconsistency-1800000000000-325",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d326",
+   "id": "inconsistency-1800000000000-326",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d327",
+   "id": "inconsistency-1800000000000-327",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d328",
+   "id": "inconsistency-1800000000000-328",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d329",
+   "id": "inconsistency-1800000000000-329",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d330",
+   "id": "inconsistency-1800000000000-330",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d331",
+   "id": "inconsistency-1800000000000-331",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d332",
+   "id": "inconsistency-1800000000000-332",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d333",
+   "id": "inconsistency-1800000000000-333",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d334",
+   "id": "inconsistency-1800000000000-334",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d335",
+   "id": "inconsistency-1800000000000-335",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d336",
+   "id": "inconsistency-1800000000000-336",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d337",
+   "id": "inconsistency-1800000000000-337",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d338",
+   "id": "inconsistency-1800000000000-338",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d339",
+   "id": "inconsistency-1800000000000-339",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d340",
+   "id": "inconsistency-1800000000000-340",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d341",
+   "id": "inconsistency-1800000000000-341",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d342",
+   "id": "inconsistency-1800000000000-342",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d343",
+   "id": "inconsistency-1800000000000-343",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d344",
+   "id": "inconsistency-1800000000000-344",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d345",
+   "id": "inconsistency-1800000000000-345",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d346",
+   "id": "inconsistency-1800000000000-346",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d347",
+   "id": "inconsistency-1800000000000-347",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d348",
+   "id": "inconsistency-1800000000000-348",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d349",
+   "id": "inconsistency-1800000000000-349",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d350",
+   "id": "inconsistency-1800000000000-350",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d351",
+   "id": "inconsistency-1800000000000-351",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d352",
+   "id": "inconsistency-1800000000000-352",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d353",
+   "id": "inconsistency-1800000000000-353",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d354",
+   "id": "inconsistency-1800000000000-354",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d355",
+   "id": "inconsistency-1800000000000-355",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d356",
+   "id": "inconsistency-1800000000000-356",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d357",
+   "id": "inconsistency-1800000000000-357",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d358",
+   "id": "inconsistency-1800000000000-358",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d359",
+   "id": "inconsistency-1800000000000-359",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d360",
+   "id": "inconsistency-1800000000000-360",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d361",
+   "id": "inconsistency-1800000000000-361",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d362",
+   "id": "inconsistency-1800000000000-362",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d363",
+   "id": "inconsistency-1800000000000-363",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d364",
+   "id": "inconsistency-1800000000000-364",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d365",
+   "id": "inconsistency-1800000000000-365",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d366",
+   "id": "inconsistency-1800000000000-366",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d367",
+   "id": "inconsistency-1800000000000-367",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d368",
+   "id": "inconsistency-1800000000000-368",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d369",
+   "id": "inconsistency-1800000000000-369",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d370",
+   "id": "inconsistency-1800000000000-370",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d371",
+   "id": "inconsistency-1800000000000-371",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d372",
+   "id": "inconsistency-1800000000000-372",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d373",
+   "id": "inconsistency-1800000000000-373",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d374",
+   "id": "inconsistency-1800000000000-374",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d375",
+   "id": "inconsistency-1800000000000-375",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d376",
+   "id": "inconsistency-1800000000000-376",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d377",
+   "id": "inconsistency-1800000000000-377",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d378",
+   "id": "inconsistency-1800000000000-378",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d379",
+   "id": "inconsistency-1800000000000-379",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d380",
+   "id": "inconsistency-1800000000000-380",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d381",
+   "id": "inconsistency-1800000000000-381",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d382",
+   "id": "inconsistency-1800000000000-382",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d383",
+   "id": "inconsistency-1800000000000-383",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d384",
+   "id": "inconsistency-1800000000000-384",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d385",
+   "id": "inconsistency-1800000000000-385",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d386",
+   "id": "inconsistency-1800000000000-386",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d387",
+   "id": "inconsistency-1800000000000-387",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d388",
+   "id": "inconsistency-1800000000000-388",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d389",
+   "id": "inconsistency-1800000000000-389",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d390",
+   "id": "inconsistency-1800000000000-390",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d391",
+   "id": "inconsistency-1800000000000-391",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d392",
+   "id": "inconsistency-1800000000000-392",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d393",
+   "id": "inconsistency-1800000000000-393",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d394",
+   "id": "inconsistency-1800000000000-394",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d395",
+   "id": "inconsistency-1800000000000-395",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d396",
+   "id": "inconsistency-1800000000000-396",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d397",
+   "id": "inconsistency-1800000000000-397",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d398",
+   "id": "inconsistency-1800000000000-398",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d399",
+   "id": "inconsistency-1800000000000-399",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d400",
+   "id": "inconsistency-1800000000000-400",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d401",
+   "id": "inconsistency-1800000000000-401",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d402",
+   "id": "inconsistency-1800000000000-402",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d403",
+   "id": "inconsistency-1800000000000-403",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d404",
+   "id": "inconsistency-1800000000000-404",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d405",
+   "id": "inconsistency-1800000000000-405",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d406",
+   "id": "inconsistency-1800000000000-406",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d407",
+   "id": "inconsistency-1800000000000-407",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d408",
+   "id": "inconsistency-1800000000000-408",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d409",
+   "id": "inconsistency-1800000000000-409",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d410",
+   "id": "inconsistency-1800000000000-410",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d411",
+   "id": "inconsistency-1800000000000-411",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d412",
+   "id": "inconsistency-1800000000000-412",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d413",
+   "id": "inconsistency-1800000000000-413",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d414",
+   "id": "inconsistency-1800000000000-414",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d415",
+   "id": "inconsistency-1800000000000-415",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d416",
+   "id": "inconsistency-1800000000000-416",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d417",
+   "id": "inconsistency-1800000000000-417",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d418",
+   "id": "inconsistency-1800000000000-418",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d419",
+   "id": "inconsistency-1800000000000-419",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d420",
+   "id": "inconsistency-1800000000000-420",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d421",
+   "id": "inconsistency-1800000000000-421",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d422",
+   "id": "inconsistency-1800000000000-422",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d423",
+   "id": "inconsistency-1800000000000-423",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d424",
+   "id": "inconsistency-1800000000000-424",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d425",
+   "id": "inconsistency-1800000000000-425",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d426",
+   "id": "inconsistency-1800000000000-426",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d427",
+   "id": "inconsistency-1800000000000-427",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d428",
+   "id": "inconsistency-1800000000000-428",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d429",
+   "id": "inconsistency-1800000000000-429",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d430",
+   "id": "inconsistency-1800000000000-430",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d431",
+   "id": "inconsistency-1800000000000-431",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d432",
+   "id": "inconsistency-1800000000000-432",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d433",
+   "id": "inconsistency-1800000000000-433",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d434",
+   "id": "inconsistency-1800000000000-434",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d435",
+   "id": "inconsistency-1800000000000-435",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d436",
+   "id": "inconsistency-1800000000000-436",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d437",
+   "id": "inconsistency-1800000000000-437",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d438",
+   "id": "inconsistency-1800000000000-438",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d439",
+   "id": "inconsistency-1800000000000-439",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d440",
+   "id": "inconsistency-1800000000000-440",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d441",
+   "id": "inconsistency-1800000000000-441",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d442",
+   "id": "inconsistency-1800000000000-442",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d443",
+   "id": "inconsistency-1800000000000-443",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d444",
+   "id": "inconsistency-1800000000000-444",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d445",
+   "id": "inconsistency-1800000000000-445",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d446",
+   "id": "inconsistency-1800000000000-446",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d447",
+   "id": "inconsistency-1800000000000-447",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d448",
+   "id": "inconsistency-1800000000000-448",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d449",
+   "id": "inconsistency-1800000000000-449",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d450",
+   "id": "inconsistency-1800000000000-450",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d451",
+   "id": "inconsistency-1800000000000-451",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d452",
+   "id": "inconsistency-1800000000000-452",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d453",
+   "id": "inconsistency-1800000000000-453",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d454",
+   "id": "inconsistency-1800000000000-454",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d455",
+   "id": "inconsistency-1800000000000-455",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d456",
+   "id": "inconsistency-1800000000000-456",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d457",
+   "id": "inconsistency-1800000000000-457",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d458",
+   "id": "inconsistency-1800000000000-458",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d459",
+   "id": "inconsistency-1800000000000-459",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d460",
+   "id": "inconsistency-1800000000000-460",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d461",
+   "id": "inconsistency-1800000000000-461",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d462",
+   "id": "inconsistency-1800000000000-462",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d463",
+   "id": "inconsistency-1800000000000-463",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d464",
+   "id": "inconsistency-1800000000000-464",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d465",
+   "id": "inconsistency-1800000000000-465",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d466",
+   "id": "inconsistency-1800000000000-466",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d467",
+   "id": "inconsistency-1800000000000-467",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d468",
+   "id": "inconsistency-1800000000000-468",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d469",
+   "id": "inconsistency-1800000000000-469",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d470",
+   "id": "inconsistency-1800000000000-470",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d471",
+   "id": "inconsistency-1800000000000-471",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d472",
+   "id": "inconsistency-1800000000000-472",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d473",
+   "id": "inconsistency-1800000000000-473",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d474",
+   "id": "inconsistency-1800000000000-474",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d475",
+   "id": "inconsistency-1800000000000-475",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d476",
+   "id": "inconsistency-1800000000000-476",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d477",
+   "id": "inconsistency-1800000000000-477",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d478",
+   "id": "inconsistency-1800000000000-478",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d479",
+   "id": "inconsistency-1800000000000-479",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d480",
+   "id": "inconsistency-1800000000000-480",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d481",
+   "id": "inconsistency-1800000000000-481",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d482",
+   "id": "inconsistency-1800000000000-482",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d483",
+   "id": "inconsistency-1800000000000-483",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d484",
+   "id": "inconsistency-1800000000000-484",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d485",
+   "id": "inconsistency-1800000000000-485",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d486",
+   "id": "inconsistency-1800000000000-486",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d487",
+   "id": "inconsistency-1800000000000-487",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d488",
+   "id": "inconsistency-1800000000000-488",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d489",
+   "id": "inconsistency-1800000000000-489",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d490",
+   "id": "inconsistency-1800000000000-490",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d491",
+   "id": "inconsistency-1800000000000-491",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d492",
+   "id": "inconsistency-1800000000000-492",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d493",
+   "id": "inconsistency-1800000000000-493",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d494",
+   "id": "inconsistency-1800000000000-494",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d495",
+   "id": "inconsistency-1800000000000-495",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d496",
+   "id": "inconsistency-1800000000000-496",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d497",
+   "id": "inconsistency-1800000000000-497",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d498",
+   "id": "inconsistency-1800000000000-498",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  },
+  {
+   "description": "d499",
+   "id": "inconsistency-1800000000000-499",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  }
+ ],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

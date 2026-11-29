@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sidebar": {
+    "visible": "yes",
+    "activeTab": 3,
+    "width": "300",
+    "filter": 7,
+    "showSynopses": 1
+  },
+  "preview": {
+    "visible": null,
+    "width": [],
+    "syncScroll": "true",
+    "activeTab": {}
+  },
+  "timeline": {
+    "visible": 0,
+    "uniformWidth": "x",
+    "colorMode": "rainbow",
+    "zoom": "2"
+  },
+  "corkboard": {
+    "visible": "yes",
+    "colorMode": "rainbow",
+    "cardWidth": true
+  },
+  "revision": {
+    "snapshotId": 12,
+    "lockedAt": "5",
+    "colour": 7
+  },
+  "rewrite": {
+    "lastTone": "sarcastic",
+    "customStyle": 4
+  }
+}

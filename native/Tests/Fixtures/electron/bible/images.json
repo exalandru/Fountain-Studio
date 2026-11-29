@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "bib-1",
+      "kind": "character",
+      "name": "A",
+      "aliases": [],
+      "image": "bib-1.webp",
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-2",
+      "kind": "character",
+      "name": "B",
+      "aliases": [],
+      "image": "../../secret.webp",
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-3",
+      "kind": "character",
+      "name": "C",
+      "aliases": [],
+      "image": "bib-9.webp",
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-4",
+      "kind": "character",
+      "name": "D",
+      "aliases": [],
+      "image": "bib-4.png",
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-5",
+      "kind": "character",
+      "name": "E",
+      "aliases": [],
+      "image": "bib-5.webp/",
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-6",
+      "kind": "character",
+      "name": "F",
+      "aliases": [],
+      "image": 7,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-7",
+      "kind": "character",
+      "name": "G",
+      "aliases": [],
+      "image": "",
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-8",
+      "kind": "character",
+      "name": "H",
+      "aliases": [],
+      "image": "BIB-8.webp",
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-9",
+      "kind": "character",
+      "name": "I",
+      "aliases": [],
+      "image": "/etc/passwd",
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-10",
+      "kind": "character",
+      "name": "J",
+      "aliases": [],
+      "image": "bib-10.webp\u0000",
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    }
+  ]
+}

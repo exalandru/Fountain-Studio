@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "bib-1",
+      "kind": "character",
+      "name": "Alice",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "",
+      "kind": "character",
+      "name": "Bob",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-3",
+      "kind": "unknown",
+      "name": "Charlie",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-4",
+      "kind": "character",
+      "name": "",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-5",
+      "kind": "object",
+      "name": "The Key",
+      "fields": {
+        "significance": "Important"
+      }
+    },
+    "text",
+    null,
+    7,
+    [],
+    {
+      "id": "bib 6",
+      "kind": "character",
+      "name": "Spaces in id",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "character",
+      "name": "Long id",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-7",
+      "kind": "character",
+      "name": 12,
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-8",
+      "kind": "character",
+      "name": {},
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-9",
+      "kind": "character",
+      "name": "   ",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-10",
+      "kind": "Character",
+      "name": "Case",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    }
+  ]
+}

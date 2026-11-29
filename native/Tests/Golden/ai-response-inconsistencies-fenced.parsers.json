@@ -1,0 +1,43 @@
+{
+ "accept": {
+  "camera": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "shape"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "shape"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [
+  {
+   "description": "Le jour change sans transition.",
+   "id": "inconsistency-1800000000000-0",
+   "references": [
+    {
+     "heading": "EXT. RUE - JOUR",
+     "quote": "Le soleil se lève.",
+     "sceneNumber": "12"
+    }
+   ],
+   "severity": "major",
+   "status": "open",
+   "suggestion": "Ajouter une ellipse.",
+   "type": "chronology"
+  }
+ ],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

@@ -1,0 +1,4699 @@
+{
+ "parsed": {
+  "America/New_York": [
+   {
+    "fileName": "",
+    "parsed": null
+   },
+   {
+    "fileName": ".20260101-1200-hello-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": ".fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200--snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-.hidden-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-Hello-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-a-b-c-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767286800000,
+     "id": "snap-1",
+     "name": "a b c"
+    }
+   },
+   {
+    "fileName": "20260101-1200-a..b-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1\u0000.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767286800000,
+     "id": "snap-1",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1.txt",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1/x.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1\\x.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.fountain",
+    "parsed": {
+     "createdAt": 1767286800000,
+     "id": "snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-x-snap-y.fountain",
+    "parsed": {
+     "createdAt": 1767286800000,
+     "id": "snap-x-snap-y",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-é.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-trailing--snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-world-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767286800000,
+     "id": "snap-1",
+     "name": "hello world"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767286800000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260101-1200-snap-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-version-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767286800000,
+     "id": "snap-1",
+     "name": "version"
+    }
+   },
+   {
+    "fileName": "20260201-2140-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1770000000000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-0240-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1770018000000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-0340-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1770021600000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-1540-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1770064800000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-2140-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770086400000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-0240-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770104400000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-0340-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770108000000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-1540-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770151200000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-2140-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770172800000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-0240-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770190800000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-0340-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770194400000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-1540-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770237600000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-2140-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770259200000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-0240-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770277200000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-0340-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770280800000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-1540-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770324000000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-2140-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770345600000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-0240-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770363600000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-0340-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770367200000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-1540-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770410400000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-2140-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770432000000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-0240-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770450000000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-0340-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770453600000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-1540-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770496800000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-2140-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770518400000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-0240-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770536400000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-0340-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770540000000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-1540-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770583200000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-2140-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770604800000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-0240-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770622800000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-0340-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770626400000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-1540-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770669600000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-2140-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770691200000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-0240-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770709200000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-0340-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770712800000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-1540-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770756000000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-2140-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770777600000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-0240-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770795600000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-0340-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770799200000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-1540-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770842400000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-2140-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770864000000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-0240-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770882000000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-0340-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770885600000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-1540-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770928800000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-2140-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770950400000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-0240-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770968400000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-0340-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770972000000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-1540-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1771015200000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-2140-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771036800000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-0240-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771054800000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-0340-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771058400000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-1540-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771101600000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-2140-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771123200000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-0240-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771141200000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-0340-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771144800000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-1540-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771188000000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-2140-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771209600000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-0240-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771227600000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-0340-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771231200000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-1540-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771274400000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-2140-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771296000000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-0240-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771314000000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-0340-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771317600000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-1540-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771360800000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-2140-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771382400000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-0240-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771400400000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-0340-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771404000000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-1540-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771447200000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-2140-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771468800000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-0240-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771486800000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-0340-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771490400000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-1540-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771533600000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-2140-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771555200000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-0240-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771573200000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-0340-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771576800000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-1540-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771620000000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-2140-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771641600000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-0240-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771659600000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-0340-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771663200000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-1540-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771706400000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-2140-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771728000000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-0240-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771746000000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-0340-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771749600000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-1540-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771792800000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-2140-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-0240-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-0340-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-1540-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-2140-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771900800000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-0240-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771918800000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-0340-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771922400000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-1540-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771965600000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-2140-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1771987200000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-0240-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1772005200000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-0340-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1772008800000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-1540-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1772052000000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260230-1200-feb-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20270328-0230-gap-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1806215400000,
+     "id": "snap-1",
+     "name": "gap"
+    }
+   },
+   {
+    "fileName": "20271031-0230-fold-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1824964200000,
+     "id": "snap-1",
+     "name": "fold"
+    }
+   },
+   {
+    "fileName": "notes.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "snap-1.fountain",
+    "parsed": null
+   }
+  ],
+  "Europe/Paris": [
+   {
+    "fileName": "",
+    "parsed": null
+   },
+   {
+    "fileName": ".20260101-1200-hello-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": ".fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200--snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-.hidden-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-Hello-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-a-b-c-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767265200000,
+     "id": "snap-1",
+     "name": "a b c"
+    }
+   },
+   {
+    "fileName": "20260101-1200-a..b-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1\u0000.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767265200000,
+     "id": "snap-1",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1.txt",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1/x.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1\\x.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.fountain",
+    "parsed": {
+     "createdAt": 1767265200000,
+     "id": "snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-x-snap-y.fountain",
+    "parsed": {
+     "createdAt": 1767265200000,
+     "id": "snap-x-snap-y",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-é.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-trailing--snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-world-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767265200000,
+     "id": "snap-1",
+     "name": "hello world"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767265200000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260101-1200-snap-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-version-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767265200000,
+     "id": "snap-1",
+     "name": "version"
+    }
+   },
+   {
+    "fileName": "20260201-2140-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1769978400000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-0240-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1769996400000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-0340-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1770000000000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-1540-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1770043200000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-2140-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770064800000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-0240-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770082800000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-0340-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770086400000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-1540-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770129600000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-2140-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770151200000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-0240-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770169200000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-0340-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770172800000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-1540-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770216000000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-2140-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770237600000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-0240-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770255600000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-0340-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770259200000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-1540-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770302400000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-2140-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770324000000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-0240-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770342000000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-0340-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770345600000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-1540-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770388800000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-2140-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770410400000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-0240-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770428400000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-0340-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770432000000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-1540-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770475200000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-2140-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770496800000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-0240-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770514800000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-0340-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770518400000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-1540-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770561600000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-2140-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770583200000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-0240-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770601200000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-0340-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770604800000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-1540-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770648000000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-2140-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770669600000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-0240-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770687600000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-0340-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770691200000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-1540-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770734400000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-2140-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770756000000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-0240-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770774000000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-0340-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770777600000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-1540-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770820800000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-2140-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770842400000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-0240-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770860400000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-0340-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770864000000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-1540-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770907200000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-2140-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770928800000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-0240-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770946800000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-0340-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770950400000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-1540-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770993600000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-2140-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771015200000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-0240-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771033200000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-0340-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771036800000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-1540-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771080000000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-2140-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771101600000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-0240-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771119600000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-0340-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771123200000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-1540-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771166400000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-2140-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771188000000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-0240-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771206000000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-0340-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771209600000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-1540-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771252800000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-2140-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771274400000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-0240-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771292400000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-0340-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771296000000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-1540-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771339200000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-2140-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771360800000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-0240-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771378800000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-0340-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771382400000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-1540-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771425600000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-2140-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771447200000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-0240-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771465200000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-0340-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771468800000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-1540-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771512000000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-2140-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771533600000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-0240-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771551600000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-0340-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771555200000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-1540-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771598400000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-2140-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771620000000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-0240-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771638000000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-0340-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771641600000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-1540-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771684800000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-2140-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771706400000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-0240-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771724400000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-0340-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771728000000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-1540-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771771200000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-2140-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-0240-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-0340-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-1540-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-2140-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771879200000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-0240-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771897200000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-0340-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771900800000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-1540-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771944000000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-2140-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1771965600000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-0240-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1771983600000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-0340-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1771987200000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-1540-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1772030400000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260230-1200-feb-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20270328-0230-gap-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20271031-0230-fold-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1824942600000,
+     "id": "snap-1",
+     "name": "fold"
+    }
+   },
+   {
+    "fileName": "notes.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "snap-1.fountain",
+    "parsed": null
+   }
+  ],
+  "Pacific/Auckland": [
+   {
+    "fileName": "",
+    "parsed": null
+   },
+   {
+    "fileName": ".20260101-1200-hello-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": ".fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200--snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-.hidden-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-Hello-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-a-b-c-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767222000000,
+     "id": "snap-1",
+     "name": "a b c"
+    }
+   },
+   {
+    "fileName": "20260101-1200-a..b-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1\u0000.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767222000000,
+     "id": "snap-1",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1.txt",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1/x.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1\\x.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.fountain",
+    "parsed": {
+     "createdAt": 1767222000000,
+     "id": "snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-x-snap-y.fountain",
+    "parsed": {
+     "createdAt": 1767222000000,
+     "id": "snap-x-snap-y",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-é.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-trailing--snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-world-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767222000000,
+     "id": "snap-1",
+     "name": "hello world"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767222000000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260101-1200-snap-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-version-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767222000000,
+     "id": "snap-1",
+     "name": "version"
+    }
+   },
+   {
+    "fileName": "20260201-2140-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1769935200000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-0240-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1769953200000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-0340-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1769956800000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-1540-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1770000000000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-2140-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770021600000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-0240-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770039600000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-0340-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770043200000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-1540-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770086400000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-2140-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770108000000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-0240-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770126000000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-0340-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770129600000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-1540-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770172800000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-2140-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770194400000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-0240-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770212400000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-0340-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770216000000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-1540-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770259200000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-2140-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770280800000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-0240-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770298800000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-0340-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770302400000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-1540-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770345600000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-2140-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770367200000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-0240-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770385200000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-0340-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770388800000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-1540-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770432000000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-2140-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770453600000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-0240-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770471600000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-0340-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770475200000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-1540-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770518400000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-2140-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770540000000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-0240-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770558000000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-0340-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770561600000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-1540-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770604800000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-2140-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770626400000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-0240-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770644400000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-0340-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770648000000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-1540-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770691200000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-2140-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770712800000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-0240-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770730800000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-0340-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770734400000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-1540-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770777600000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-2140-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770799200000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-0240-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770817200000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-0340-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770820800000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-1540-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770864000000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-2140-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770885600000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-0240-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770903600000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-0340-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770907200000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-1540-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770950400000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-2140-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1770972000000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-0240-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1770990000000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-0340-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1770993600000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-1540-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771036800000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-2140-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771058400000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-0240-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771076400000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-0340-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771080000000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-1540-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771123200000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-2140-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771144800000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-0240-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771162800000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-0340-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771166400000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-1540-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771209600000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-2140-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771231200000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-0240-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771249200000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-0340-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771252800000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-1540-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771296000000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-2140-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771317600000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-0240-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771335600000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-0340-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771339200000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-1540-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771382400000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-2140-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771404000000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-0240-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771422000000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-0340-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771425600000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-1540-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771468800000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-2140-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771490400000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-0240-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771508400000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-0340-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771512000000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-1540-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771555200000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-2140-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771576800000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-0240-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771594800000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-0340-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771598400000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-1540-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771641600000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-2140-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771663200000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-0240-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771681200000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-0340-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771684800000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-1540-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771728000000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-2140-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-0240-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-0340-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-1540-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-2140-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771836000000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-0240-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771854000000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-0340-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771857600000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-1540-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771900800000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-2140-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1771922400000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-0240-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1771940400000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-0340-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1771944000000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-1540-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1771987200000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260230-1200-feb-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20270328-0230-gap-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1806154200000,
+     "id": "snap-1",
+     "name": "gap"
+    }
+   },
+   {
+    "fileName": "20271031-0230-fold-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1824903000000,
+     "id": "snap-1",
+     "name": "fold"
+    }
+   },
+   {
+    "fileName": "notes.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "snap-1.fountain",
+    "parsed": null
+   }
+  ],
+  "UTC": [
+   {
+    "fileName": "",
+    "parsed": null
+   },
+   {
+    "fileName": ".20260101-1200-hello-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": ".fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200--snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-.hidden-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-Hello-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-a-b-c-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767268800000,
+     "id": "snap-1",
+     "name": "a b c"
+    }
+   },
+   {
+    "fileName": "20260101-1200-a..b-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1\u0000.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767268800000,
+     "id": "snap-1",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1.txt",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1/x.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-1\\x.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.fountain",
+    "parsed": {
+     "createdAt": 1767268800000,
+     "id": "snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-x-snap-y.fountain",
+    "parsed": {
+     "createdAt": 1767268800000,
+     "id": "snap-x-snap-y",
+     "name": "hello"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello-snap-é.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-trailing--snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-hello-world-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767268800000,
+     "id": "snap-1",
+     "name": "hello world"
+    }
+   },
+   {
+    "fileName": "20260101-1200-hello.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767268800000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260101-1200-snap-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260101-1200-version-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1767268800000,
+     "id": "snap-1",
+     "name": "version"
+    }
+   },
+   {
+    "fileName": "20260201-2140-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1769982000000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-0240-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1770000000000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-0340-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1770003600000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-1540-etc-passwd-snap-0.fountain",
+    "parsed": {
+     "createdAt": 1770046800000,
+     "id": "snap-0",
+     "name": "etc passwd"
+    }
+   },
+   {
+    "fileName": "20260202-2140-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770068400000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-0240-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770086400000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-0340-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770090000000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-1540-instantane-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1770133200000,
+     "id": "snap-1",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260203-2140-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770154800000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-0240-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770172800000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-0340-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770176400000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-1540-instantane-snap-2.fountain",
+    "parsed": {
+     "createdAt": 1770219600000,
+     "id": "snap-2",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260204-2140-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770241200000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-0240-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770259200000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-0340-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770262800000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-1540-evasion-snap-3.fountain",
+    "parsed": {
+     "createdAt": 1770306000000,
+     "id": "snap-3",
+     "name": "evasion"
+    }
+   },
+   {
+    "fileName": "20260205-2140-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770327600000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-0240-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770345600000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-0340-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770349200000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-1540-absolute-path-snap-4.fountain",
+    "parsed": {
+     "createdAt": 1770392400000,
+     "id": "snap-4",
+     "name": "absolute path"
+    }
+   },
+   {
+    "fileName": "20260206-2140-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770414000000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-0240-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770432000000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-0340-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770435600000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-1540-c-windows-system32-snap-5.fountain",
+    "parsed": {
+     "createdAt": 1770478800000,
+     "id": "snap-5",
+     "name": "c windows system32"
+    }
+   },
+   {
+    "fileName": "20260207-2140-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770500400000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-0240-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770518400000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-0340-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770522000000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-1540-nom-avec-antislash-snap-6.fountain",
+    "parsed": {
+     "createdAt": 1770565200000,
+     "id": "snap-6",
+     "name": "nom avec antislash"
+    }
+   },
+   {
+    "fileName": "20260208-2140-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770586800000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-0240-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770604800000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-0340-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770608400000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-1540-nom-avec-slash-snap-7.fountain",
+    "parsed": {
+     "createdAt": 1770651600000,
+     "id": "snap-7",
+     "name": "nom avec slash"
+    }
+   },
+   {
+    "fileName": "20260209-2140-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770673200000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-0240-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770691200000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-0340-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770694800000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-1540-hidden-snap-8.fountain",
+    "parsed": {
+     "createdAt": 1770738000000,
+     "id": "snap-8",
+     "name": "hidden"
+    }
+   },
+   {
+    "fileName": "20260210-2140-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770759600000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-0240-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770777600000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-0340-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770781200000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-1540-espaces-partout-snap-9.fountain",
+    "parsed": {
+     "createdAt": 1770824400000,
+     "id": "snap-9",
+     "name": "espaces partout"
+    }
+   },
+   {
+    "fileName": "20260211-2140-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770846000000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-0240-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770864000000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-0340-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770867600000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-1540-accentue-ponctue-snap-10.fountain",
+    "parsed": {
+     "createdAt": 1770910800000,
+     "id": "snap-10",
+     "name": "accentue ponctue"
+    }
+   },
+   {
+    "fileName": "20260212-2140-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770932400000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-0240-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770950400000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-0340-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770954000000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-1540-nul-byte-snap-11.fountain",
+    "parsed": {
+     "createdAt": 1770997200000,
+     "id": "snap-11",
+     "name": "nul byte"
+    }
+   },
+   {
+    "fileName": "20260213-2140-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771018800000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-0240-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771036800000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-0340-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771040400000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-1540-instantane-snap-12.fountain",
+    "parsed": {
+     "createdAt": 1771083600000,
+     "id": "snap-12",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260214-2140-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771105200000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-0240-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771123200000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-0340-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771126800000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-1540-instantane-snap-13.fountain",
+    "parsed": {
+     "createdAt": 1771170000000,
+     "id": "snap-13",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260215-2140-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771191600000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-0240-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771209600000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-0340-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771213200000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-1540-instantane-snap-14.fountain",
+    "parsed": {
+     "createdAt": 1771256400000,
+     "id": "snap-14",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260216-2140-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771278000000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-0240-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771296000000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-0340-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771299600000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-1540-instantane-snap-15.fountain",
+    "parsed": {
+     "createdAt": 1771342800000,
+     "id": "snap-15",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260217-2140-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771364400000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-0240-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771382400000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-0340-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771386000000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-1540-instantane-snap-16.fountain",
+    "parsed": {
+     "createdAt": 1771429200000,
+     "id": "snap-16",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260218-2140-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771450800000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-0240-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771468800000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-0340-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771472400000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-1540-instantane-snap-17.fountain",
+    "parsed": {
+     "createdAt": 1771515600000,
+     "id": "snap-17",
+     "name": "instantane"
+    }
+   },
+   {
+    "fileName": "20260219-2140-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771537200000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-0240-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771555200000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-0340-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771558800000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-1540-avant-l-acte-iii-snap-18.fountain",
+    "parsed": {
+     "createdAt": 1771602000000,
+     "id": "snap-18",
+     "name": "avant l acte iii"
+    }
+   },
+   {
+    "fileName": "20260220-2140-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771623600000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-0240-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771641600000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-0340-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771645200000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-1540-reecriture-sequence-12-snap-19.fountain",
+    "parsed": {
+     "createdAt": 1771688400000,
+     "id": "snap-19",
+     "name": "reecriture sequence 12"
+    }
+   },
+   {
+    "fileName": "20260221-2140-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771710000000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-0240-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771728000000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-0340-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771731600000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-1540-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+    "parsed": {
+     "createdAt": 1771774800000,
+     "id": "snap-20",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   },
+   {
+    "fileName": "20260222-2140-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-0240-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-0340-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-1540-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20260223-2140-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771882800000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-0240-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771900800000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-0340-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771904400000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-1540-istanbul-kelvin-k-snap-22.fountain",
+    "parsed": {
+     "createdAt": 1771947600000,
+     "id": "snap-22",
+     "name": "istanbul kelvin k"
+    }
+   },
+   {
+    "fileName": "20260224-2140-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1771969200000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-0240-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1771987200000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-0340-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1771990800000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260225-1540-aeiou-ss-snap-23.fountain",
+    "parsed": {
+     "createdAt": 1772034000000,
+     "id": "snap-23",
+     "name": "aeiou ss"
+    }
+   },
+   {
+    "fileName": "20260230-1200-feb-snap-1.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "20270328-0230-gap-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1806201000000,
+     "id": "snap-1",
+     "name": "gap"
+    }
+   },
+   {
+    "fileName": "20271031-0230-fold-snap-1.fountain",
+    "parsed": {
+     "createdAt": 1824949800000,
+     "id": "snap-1",
+     "name": "fold"
+    }
+   },
+   {
+    "fileName": "notes.fountain",
+    "parsed": null
+   },
+   {
+    "fileName": "snap-1.fountain",
+    "parsed": null
+   }
+  ]
+ },
+ "slugFallback": "instantane",
+ "zones": {
+  "America/New_York": {
+   "createdAts": [
+    {
+     "createdAt": 0,
+     "stamp": "19691231-1900"
+    },
+    {
+     "createdAt": 1,
+     "stamp": "19691231-1900"
+    },
+    {
+     "createdAt": 1770000000000,
+     "stamp": "20260201-2140"
+    },
+    {
+     "createdAt": 1770000000000.5,
+     "stamp": "20260201-2140"
+    },
+    {
+     "createdAt": 8640000000000000,
+     "stamp": "2757600912-2000"
+    },
+    {
+     "createdAt": 8640000000000001,
+     "stamp": "NaNNaNNaN-NaNNaN"
+    },
+    {
+     "createdAt": -1,
+     "stamp": "19691231-1859"
+    },
+    {
+     "createdAt": 1e+300,
+     "stamp": "NaNNaNNaN-NaNNaN"
+    },
+    {
+     "createdAt": 1806197400000,
+     "stamp": "20270327-2130"
+    },
+    {
+     "createdAt": 1824942600000,
+     "stamp": "20271030-2030"
+    }
+   ],
+   "names": [
+    {
+     "fileName": "20260201-2140-etc-passwd-snap-0.fountain",
+     "name": "../../../etc/passwd",
+     "sanitized": "../../../etc/passwd",
+     "slug": "etc-passwd"
+    },
+    {
+     "fileName": "20260202-2140-instantane-snap-1.fountain",
+     "name": "..",
+     "sanitized": "..",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260203-2140-instantane-snap-2.fountain",
+     "name": ".",
+     "sanitized": ".",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260204-2140-evasion-snap-3.fountain",
+     "name": "....//....//evasion",
+     "sanitized": "....//....//evasion",
+     "slug": "evasion"
+    },
+    {
+     "fileName": "20260205-2140-absolute-path-snap-4.fountain",
+     "name": "/absolute/path",
+     "sanitized": "/absolute/path",
+     "slug": "absolute-path"
+    },
+    {
+     "fileName": "20260206-2140-c-windows-system32-snap-5.fountain",
+     "name": "C:\\Windows\\System32",
+     "sanitized": "C:\\Windows\\System32",
+     "slug": "c-windows-system32"
+    },
+    {
+     "fileName": "20260207-2140-nom-avec-antislash-snap-6.fountain",
+     "name": "nom\\avec\\antislash",
+     "sanitized": "nom\\avec\\antislash",
+     "slug": "nom-avec-antislash"
+    },
+    {
+     "fileName": "20260208-2140-nom-avec-slash-snap-7.fountain",
+     "name": "nom/avec/slash",
+     "sanitized": "nom/avec/slash",
+     "slug": "nom-avec-slash"
+    },
+    {
+     "fileName": "20260209-2140-hidden-snap-8.fountain",
+     "name": ".hidden",
+     "sanitized": ".hidden",
+     "slug": "hidden"
+    },
+    {
+     "fileName": "20260210-2140-espaces-partout-snap-9.fountain",
+     "name": "espaces   partout",
+     "sanitized": "espaces partout",
+     "slug": "espaces-partout"
+    },
+    {
+     "fileName": "20260211-2140-accentue-ponctue-snap-10.fountain",
+     "name": "accentué — ponctué !",
+     "sanitized": "accentué — ponctué !",
+     "slug": "accentue-ponctue"
+    },
+    {
+     "fileName": "20260212-2140-nul-byte-snap-11.fountain",
+     "name": "nul\u0000byte",
+     "sanitized": "nul\u0000byte",
+     "slug": "nul-byte"
+    },
+    {
+     "fileName": "20260213-2140-instantane-snap-12.fountain",
+     "name": "",
+     "sanitized": "Défaut",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260214-2140-instantane-snap-13.fountain",
+     "name": "   ",
+     "sanitized": "Défaut",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260215-2140-instantane-snap-14.fountain",
+     "name": "...",
+     "sanitized": "...",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260216-2140-instantane-snap-15.fountain",
+     "name": "///",
+     "sanitized": "///",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260217-2140-instantane-snap-16.fountain",
+     "name": "???",
+     "sanitized": "???",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260218-2140-instantane-snap-17.fountain",
+     "name": "\u0000",
+     "sanitized": "\u0000",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260219-2140-avant-l-acte-iii-snap-18.fountain",
+     "name": "Avant l’acte III",
+     "sanitized": "Avant l’acte III",
+     "slug": "avant-l-acte-iii"
+    },
+    {
+     "fileName": "20260220-2140-reecriture-sequence-12-snap-19.fountain",
+     "name": "Réécriture — séquence 12",
+     "sanitized": "Réécriture — séquence 12",
+     "slug": "reecriture-sequence-12"
+    },
+    {
+     "fileName": "20260221-2140-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "sanitized": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "slug": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+     "fileName": "20260222-2140-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+     "name": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab end",
+     "sanitized": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab end",
+     "slug": "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-"
+    },
+    {
+     "fileName": "20260223-2140-istanbul-kelvin-k-snap-22.fountain",
+     "name": "İstanbul KELVIN K",
+     "sanitized": "İstanbul KELVIN K",
+     "slug": "istanbul-kelvin-k"
+    },
+    {
+     "fileName": "20260224-2140-aeiou-ss-snap-23.fountain",
+     "name": "ÀÉÎÕÜ ß œ æ",
+     "sanitized": "ÀÉÎÕÜ ß œ æ",
+     "slug": "aeiou-ss"
+    }
+   ],
+   "stamps": [
+    {
+     "createdAt": 1785453120000,
+     "stamp": "20260730-1912"
+    },
+    {
+     "createdAt": 1785501600000,
+     "stamp": "20260731-0840"
+    },
+    {
+     "createdAt": 1806215400000,
+     "stamp": "20270328-0230"
+    },
+    {
+     "createdAt": 1806219000000,
+     "stamp": "20270328-0330"
+    },
+    {
+     "createdAt": 1824964200000,
+     "stamp": "20271031-0230"
+    },
+    {
+     "createdAt": 1824960600000,
+     "stamp": "20271031-0130"
+    },
+    {
+     "createdAt": 1798779540000,
+     "stamp": "20261231-2359"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260230-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20261301-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-2460"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-1260"
+    },
+    {
+     "createdAt": null,
+     "stamp": "00001231-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "00991231-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "01001231-1200"
+    },
+    {
+     "createdAt": 18000000,
+     "stamp": "19700101-0000"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-12"
+    },
+    {
+     "createdAt": null,
+     "stamp": "2026010-11200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "abcdefgh-ijkl"
+    },
+    {
+     "createdAt": null,
+     "stamp": ""
+    }
+   ]
+  },
+  "Europe/Paris": {
+   "createdAts": [
+    {
+     "createdAt": 0,
+     "stamp": "19700101-0100"
+    },
+    {
+     "createdAt": 1,
+     "stamp": "19700101-0100"
+    },
+    {
+     "createdAt": 1770000000000,
+     "stamp": "20260202-0340"
+    },
+    {
+     "createdAt": 1770000000000.5,
+     "stamp": "20260202-0340"
+    },
+    {
+     "createdAt": 8640000000000000,
+     "stamp": "2757600913-0200"
+    },
+    {
+     "createdAt": 8640000000000001,
+     "stamp": "NaNNaNNaN-NaNNaN"
+    },
+    {
+     "createdAt": -1,
+     "stamp": "19700101-0059"
+    },
+    {
+     "createdAt": 1e+300,
+     "stamp": "NaNNaNNaN-NaNNaN"
+    },
+    {
+     "createdAt": 1806197400000,
+     "stamp": "20270328-0330"
+    },
+    {
+     "createdAt": 1824942600000,
+     "stamp": "20271031-0230"
+    }
+   ],
+   "names": [
+    {
+     "fileName": "20260202-0340-etc-passwd-snap-0.fountain",
+     "name": "../../../etc/passwd",
+     "sanitized": "../../../etc/passwd",
+     "slug": "etc-passwd"
+    },
+    {
+     "fileName": "20260203-0340-instantane-snap-1.fountain",
+     "name": "..",
+     "sanitized": "..",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260204-0340-instantane-snap-2.fountain",
+     "name": ".",
+     "sanitized": ".",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260205-0340-evasion-snap-3.fountain",
+     "name": "....//....//evasion",
+     "sanitized": "....//....//evasion",
+     "slug": "evasion"
+    },
+    {
+     "fileName": "20260206-0340-absolute-path-snap-4.fountain",
+     "name": "/absolute/path",
+     "sanitized": "/absolute/path",
+     "slug": "absolute-path"
+    },
+    {
+     "fileName": "20260207-0340-c-windows-system32-snap-5.fountain",
+     "name": "C:\\Windows\\System32",
+     "sanitized": "C:\\Windows\\System32",
+     "slug": "c-windows-system32"
+    },
+    {
+     "fileName": "20260208-0340-nom-avec-antislash-snap-6.fountain",
+     "name": "nom\\avec\\antislash",
+     "sanitized": "nom\\avec\\antislash",
+     "slug": "nom-avec-antislash"
+    },
+    {
+     "fileName": "20260209-0340-nom-avec-slash-snap-7.fountain",
+     "name": "nom/avec/slash",
+     "sanitized": "nom/avec/slash",
+     "slug": "nom-avec-slash"
+    },
+    {
+     "fileName": "20260210-0340-hidden-snap-8.fountain",
+     "name": ".hidden",
+     "sanitized": ".hidden",
+     "slug": "hidden"
+    },
+    {
+     "fileName": "20260211-0340-espaces-partout-snap-9.fountain",
+     "name": "espaces   partout",
+     "sanitized": "espaces partout",
+     "slug": "espaces-partout"
+    },
+    {
+     "fileName": "20260212-0340-accentue-ponctue-snap-10.fountain",
+     "name": "accentué — ponctué !",
+     "sanitized": "accentué — ponctué !",
+     "slug": "accentue-ponctue"
+    },
+    {
+     "fileName": "20260213-0340-nul-byte-snap-11.fountain",
+     "name": "nul\u0000byte",
+     "sanitized": "nul\u0000byte",
+     "slug": "nul-byte"
+    },
+    {
+     "fileName": "20260214-0340-instantane-snap-12.fountain",
+     "name": "",
+     "sanitized": "Défaut",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260215-0340-instantane-snap-13.fountain",
+     "name": "   ",
+     "sanitized": "Défaut",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260216-0340-instantane-snap-14.fountain",
+     "name": "...",
+     "sanitized": "...",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260217-0340-instantane-snap-15.fountain",
+     "name": "///",
+     "sanitized": "///",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260218-0340-instantane-snap-16.fountain",
+     "name": "???",
+     "sanitized": "???",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260219-0340-instantane-snap-17.fountain",
+     "name": "\u0000",
+     "sanitized": "\u0000",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260220-0340-avant-l-acte-iii-snap-18.fountain",
+     "name": "Avant l’acte III",
+     "sanitized": "Avant l’acte III",
+     "slug": "avant-l-acte-iii"
+    },
+    {
+     "fileName": "20260221-0340-reecriture-sequence-12-snap-19.fountain",
+     "name": "Réécriture — séquence 12",
+     "sanitized": "Réécriture — séquence 12",
+     "slug": "reecriture-sequence-12"
+    },
+    {
+     "fileName": "20260222-0340-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "sanitized": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "slug": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+     "fileName": "20260223-0340-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+     "name": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab end",
+     "sanitized": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab end",
+     "slug": "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-"
+    },
+    {
+     "fileName": "20260224-0340-istanbul-kelvin-k-snap-22.fountain",
+     "name": "İstanbul KELVIN K",
+     "sanitized": "İstanbul KELVIN K",
+     "slug": "istanbul-kelvin-k"
+    },
+    {
+     "fileName": "20260225-0340-aeiou-ss-snap-23.fountain",
+     "name": "ÀÉÎÕÜ ß œ æ",
+     "sanitized": "ÀÉÎÕÜ ß œ æ",
+     "slug": "aeiou-ss"
+    }
+   ],
+   "stamps": [
+    {
+     "createdAt": 1785431520000,
+     "stamp": "20260730-1912"
+    },
+    {
+     "createdAt": 1785480000000,
+     "stamp": "20260731-0840"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20270328-0230"
+    },
+    {
+     "createdAt": 1806197400000,
+     "stamp": "20270328-0330"
+    },
+    {
+     "createdAt": 1824942600000,
+     "stamp": "20271031-0230"
+    },
+    {
+     "createdAt": 1824939000000,
+     "stamp": "20271031-0130"
+    },
+    {
+     "createdAt": 1798757940000,
+     "stamp": "20261231-2359"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260230-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20261301-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-2460"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-1260"
+    },
+    {
+     "createdAt": null,
+     "stamp": "00001231-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "00991231-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "01001231-1200"
+    },
+    {
+     "createdAt": -3600000,
+     "stamp": "19700101-0000"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-12"
+    },
+    {
+     "createdAt": null,
+     "stamp": "2026010-11200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "abcdefgh-ijkl"
+    },
+    {
+     "createdAt": null,
+     "stamp": ""
+    }
+   ]
+  },
+  "Pacific/Auckland": {
+   "createdAts": [
+    {
+     "createdAt": 0,
+     "stamp": "19700101-1200"
+    },
+    {
+     "createdAt": 1,
+     "stamp": "19700101-1200"
+    },
+    {
+     "createdAt": 1770000000000,
+     "stamp": "20260202-1540"
+    },
+    {
+     "createdAt": 1770000000000.5,
+     "stamp": "20260202-1540"
+    },
+    {
+     "createdAt": 8640000000000000,
+     "stamp": "2757600913-1200"
+    },
+    {
+     "createdAt": 8640000000000001,
+     "stamp": "NaNNaNNaN-NaNNaN"
+    },
+    {
+     "createdAt": -1,
+     "stamp": "19700101-1159"
+    },
+    {
+     "createdAt": 1e+300,
+     "stamp": "NaNNaNNaN-NaNNaN"
+    },
+    {
+     "createdAt": 1806197400000,
+     "stamp": "20270328-1430"
+    },
+    {
+     "createdAt": 1824942600000,
+     "stamp": "20271031-1330"
+    }
+   ],
+   "names": [
+    {
+     "fileName": "20260202-1540-etc-passwd-snap-0.fountain",
+     "name": "../../../etc/passwd",
+     "sanitized": "../../../etc/passwd",
+     "slug": "etc-passwd"
+    },
+    {
+     "fileName": "20260203-1540-instantane-snap-1.fountain",
+     "name": "..",
+     "sanitized": "..",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260204-1540-instantane-snap-2.fountain",
+     "name": ".",
+     "sanitized": ".",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260205-1540-evasion-snap-3.fountain",
+     "name": "....//....//evasion",
+     "sanitized": "....//....//evasion",
+     "slug": "evasion"
+    },
+    {
+     "fileName": "20260206-1540-absolute-path-snap-4.fountain",
+     "name": "/absolute/path",
+     "sanitized": "/absolute/path",
+     "slug": "absolute-path"
+    },
+    {
+     "fileName": "20260207-1540-c-windows-system32-snap-5.fountain",
+     "name": "C:\\Windows\\System32",
+     "sanitized": "C:\\Windows\\System32",
+     "slug": "c-windows-system32"
+    },
+    {
+     "fileName": "20260208-1540-nom-avec-antislash-snap-6.fountain",
+     "name": "nom\\avec\\antislash",
+     "sanitized": "nom\\avec\\antislash",
+     "slug": "nom-avec-antislash"
+    },
+    {
+     "fileName": "20260209-1540-nom-avec-slash-snap-7.fountain",
+     "name": "nom/avec/slash",
+     "sanitized": "nom/avec/slash",
+     "slug": "nom-avec-slash"
+    },
+    {
+     "fileName": "20260210-1540-hidden-snap-8.fountain",
+     "name": ".hidden",
+     "sanitized": ".hidden",
+     "slug": "hidden"
+    },
+    {
+     "fileName": "20260211-1540-espaces-partout-snap-9.fountain",
+     "name": "espaces   partout",
+     "sanitized": "espaces partout",
+     "slug": "espaces-partout"
+    },
+    {
+     "fileName": "20260212-1540-accentue-ponctue-snap-10.fountain",
+     "name": "accentué — ponctué !",
+     "sanitized": "accentué — ponctué !",
+     "slug": "accentue-ponctue"
+    },
+    {
+     "fileName": "20260213-1540-nul-byte-snap-11.fountain",
+     "name": "nul\u0000byte",
+     "sanitized": "nul\u0000byte",
+     "slug": "nul-byte"
+    },
+    {
+     "fileName": "20260214-1540-instantane-snap-12.fountain",
+     "name": "",
+     "sanitized": "Défaut",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260215-1540-instantane-snap-13.fountain",
+     "name": "   ",
+     "sanitized": "Défaut",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260216-1540-instantane-snap-14.fountain",
+     "name": "...",
+     "sanitized": "...",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260217-1540-instantane-snap-15.fountain",
+     "name": "///",
+     "sanitized": "///",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260218-1540-instantane-snap-16.fountain",
+     "name": "???",
+     "sanitized": "???",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260219-1540-instantane-snap-17.fountain",
+     "name": "\u0000",
+     "sanitized": "\u0000",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260220-1540-avant-l-acte-iii-snap-18.fountain",
+     "name": "Avant l’acte III",
+     "sanitized": "Avant l’acte III",
+     "slug": "avant-l-acte-iii"
+    },
+    {
+     "fileName": "20260221-1540-reecriture-sequence-12-snap-19.fountain",
+     "name": "Réécriture — séquence 12",
+     "sanitized": "Réécriture — séquence 12",
+     "slug": "reecriture-sequence-12"
+    },
+    {
+     "fileName": "20260222-1540-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "sanitized": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "slug": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+     "fileName": "20260223-1540-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+     "name": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab end",
+     "sanitized": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab end",
+     "slug": "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-"
+    },
+    {
+     "fileName": "20260224-1540-istanbul-kelvin-k-snap-22.fountain",
+     "name": "İstanbul KELVIN K",
+     "sanitized": "İstanbul KELVIN K",
+     "slug": "istanbul-kelvin-k"
+    },
+    {
+     "fileName": "20260225-1540-aeiou-ss-snap-23.fountain",
+     "name": "ÀÉÎÕÜ ß œ æ",
+     "sanitized": "ÀÉÎÕÜ ß œ æ",
+     "slug": "aeiou-ss"
+    }
+   ],
+   "stamps": [
+    {
+     "createdAt": 1785395520000,
+     "stamp": "20260730-1912"
+    },
+    {
+     "createdAt": 1785444000000,
+     "stamp": "20260731-0840"
+    },
+    {
+     "createdAt": 1806154200000,
+     "stamp": "20270328-0230"
+    },
+    {
+     "createdAt": 1806157800000,
+     "stamp": "20270328-0330"
+    },
+    {
+     "createdAt": 1824903000000,
+     "stamp": "20271031-0230"
+    },
+    {
+     "createdAt": 1824899400000,
+     "stamp": "20271031-0130"
+    },
+    {
+     "createdAt": 1798714740000,
+     "stamp": "20261231-2359"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260230-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20261301-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-2460"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-1260"
+    },
+    {
+     "createdAt": null,
+     "stamp": "00001231-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "00991231-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "01001231-1200"
+    },
+    {
+     "createdAt": -43200000,
+     "stamp": "19700101-0000"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-12"
+    },
+    {
+     "createdAt": null,
+     "stamp": "2026010-11200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "abcdefgh-ijkl"
+    },
+    {
+     "createdAt": null,
+     "stamp": ""
+    }
+   ]
+  },
+  "UTC": {
+   "createdAts": [
+    {
+     "createdAt": 0,
+     "stamp": "19700101-0000"
+    },
+    {
+     "createdAt": 1,
+     "stamp": "19700101-0000"
+    },
+    {
+     "createdAt": 1770000000000,
+     "stamp": "20260202-0240"
+    },
+    {
+     "createdAt": 1770000000000.5,
+     "stamp": "20260202-0240"
+    },
+    {
+     "createdAt": 8640000000000000,
+     "stamp": "2757600913-0000"
+    },
+    {
+     "createdAt": 8640000000000001,
+     "stamp": "NaNNaNNaN-NaNNaN"
+    },
+    {
+     "createdAt": -1,
+     "stamp": "19691231-2359"
+    },
+    {
+     "createdAt": 1e+300,
+     "stamp": "NaNNaNNaN-NaNNaN"
+    },
+    {
+     "createdAt": 1806197400000,
+     "stamp": "20270328-0130"
+    },
+    {
+     "createdAt": 1824942600000,
+     "stamp": "20271031-0030"
+    }
+   ],
+   "names": [
+    {
+     "fileName": "20260202-0240-etc-passwd-snap-0.fountain",
+     "name": "../../../etc/passwd",
+     "sanitized": "../../../etc/passwd",
+     "slug": "etc-passwd"
+    },
+    {
+     "fileName": "20260203-0240-instantane-snap-1.fountain",
+     "name": "..",
+     "sanitized": "..",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260204-0240-instantane-snap-2.fountain",
+     "name": ".",
+     "sanitized": ".",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260205-0240-evasion-snap-3.fountain",
+     "name": "....//....//evasion",
+     "sanitized": "....//....//evasion",
+     "slug": "evasion"
+    },
+    {
+     "fileName": "20260206-0240-absolute-path-snap-4.fountain",
+     "name": "/absolute/path",
+     "sanitized": "/absolute/path",
+     "slug": "absolute-path"
+    },
+    {
+     "fileName": "20260207-0240-c-windows-system32-snap-5.fountain",
+     "name": "C:\\Windows\\System32",
+     "sanitized": "C:\\Windows\\System32",
+     "slug": "c-windows-system32"
+    },
+    {
+     "fileName": "20260208-0240-nom-avec-antislash-snap-6.fountain",
+     "name": "nom\\avec\\antislash",
+     "sanitized": "nom\\avec\\antislash",
+     "slug": "nom-avec-antislash"
+    },
+    {
+     "fileName": "20260209-0240-nom-avec-slash-snap-7.fountain",
+     "name": "nom/avec/slash",
+     "sanitized": "nom/avec/slash",
+     "slug": "nom-avec-slash"
+    },
+    {
+     "fileName": "20260210-0240-hidden-snap-8.fountain",
+     "name": ".hidden",
+     "sanitized": ".hidden",
+     "slug": "hidden"
+    },
+    {
+     "fileName": "20260211-0240-espaces-partout-snap-9.fountain",
+     "name": "espaces   partout",
+     "sanitized": "espaces partout",
+     "slug": "espaces-partout"
+    },
+    {
+     "fileName": "20260212-0240-accentue-ponctue-snap-10.fountain",
+     "name": "accentué — ponctué !",
+     "sanitized": "accentué — ponctué !",
+     "slug": "accentue-ponctue"
+    },
+    {
+     "fileName": "20260213-0240-nul-byte-snap-11.fountain",
+     "name": "nul\u0000byte",
+     "sanitized": "nul\u0000byte",
+     "slug": "nul-byte"
+    },
+    {
+     "fileName": "20260214-0240-instantane-snap-12.fountain",
+     "name": "",
+     "sanitized": "Défaut",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260215-0240-instantane-snap-13.fountain",
+     "name": "   ",
+     "sanitized": "Défaut",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260216-0240-instantane-snap-14.fountain",
+     "name": "...",
+     "sanitized": "...",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260217-0240-instantane-snap-15.fountain",
+     "name": "///",
+     "sanitized": "///",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260218-0240-instantane-snap-16.fountain",
+     "name": "???",
+     "sanitized": "???",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260219-0240-instantane-snap-17.fountain",
+     "name": "\u0000",
+     "sanitized": "\u0000",
+     "slug": "instantane"
+    },
+    {
+     "fileName": "20260220-0240-avant-l-acte-iii-snap-18.fountain",
+     "name": "Avant l’acte III",
+     "sanitized": "Avant l’acte III",
+     "slug": "avant-l-acte-iii"
+    },
+    {
+     "fileName": "20260221-0240-reecriture-sequence-12-snap-19.fountain",
+     "name": "Réécriture — séquence 12",
+     "sanitized": "Réécriture — séquence 12",
+     "slug": "reecriture-sequence-12"
+    },
+    {
+     "fileName": "20260222-0240-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-snap-20.fountain",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "sanitized": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "slug": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+     "fileName": "20260223-0240-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab--snap-21.fountain",
+     "name": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab end",
+     "sanitized": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab end",
+     "slug": "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-"
+    },
+    {
+     "fileName": "20260224-0240-istanbul-kelvin-k-snap-22.fountain",
+     "name": "İstanbul KELVIN K",
+     "sanitized": "İstanbul KELVIN K",
+     "slug": "istanbul-kelvin-k"
+    },
+    {
+     "fileName": "20260225-0240-aeiou-ss-snap-23.fountain",
+     "name": "ÀÉÎÕÜ ß œ æ",
+     "sanitized": "ÀÉÎÕÜ ß œ æ",
+     "slug": "aeiou-ss"
+    }
+   ],
+   "stamps": [
+    {
+     "createdAt": 1785438720000,
+     "stamp": "20260730-1912"
+    },
+    {
+     "createdAt": 1785487200000,
+     "stamp": "20260731-0840"
+    },
+    {
+     "createdAt": 1806201000000,
+     "stamp": "20270328-0230"
+    },
+    {
+     "createdAt": 1806204600000,
+     "stamp": "20270328-0330"
+    },
+    {
+     "createdAt": 1824949800000,
+     "stamp": "20271031-0230"
+    },
+    {
+     "createdAt": 1824946200000,
+     "stamp": "20271031-0130"
+    },
+    {
+     "createdAt": 1798761540000,
+     "stamp": "20261231-2359"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260230-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20261301-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-2460"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-1260"
+    },
+    {
+     "createdAt": null,
+     "stamp": "00001231-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "00991231-1200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "01001231-1200"
+    },
+    {
+     "createdAt": 0,
+     "stamp": "19700101-0000"
+    },
+    {
+     "createdAt": null,
+     "stamp": "20260101-12"
+    },
+    {
+     "createdAt": null,
+     "stamp": "2026010-11200"
+    },
+    {
+     "createdAt": null,
+     "stamp": "abcdefgh-ijkl"
+    },
+    {
+     "createdAt": null,
+     "stamp": ""
+    }
+   ]
+  }
+ }
+}

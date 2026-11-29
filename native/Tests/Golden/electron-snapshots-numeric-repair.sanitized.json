@@ -1,0 +1,56 @@
+{
+ "fileNames": {
+  "America/New_York": [
+   "20260201-2140-avant-l-acte-iii-snap-3.fountain",
+   "20260201-2140-avant-l-acte-iii-snap-1.fountain",
+   "20260201-2140-avant-l-acte-iii-snap-2.fountain"
+  ],
+  "Europe/Paris": [
+   "20260202-0340-avant-l-acte-iii-snap-3.fountain",
+   "20260202-0340-avant-l-acte-iii-snap-1.fountain",
+   "20260202-0340-avant-l-acte-iii-snap-2.fountain"
+  ],
+  "Pacific/Auckland": [
+   "20260202-1540-avant-l-acte-iii-snap-3.fountain",
+   "20260202-1540-avant-l-acte-iii-snap-1.fountain",
+   "20260202-1540-avant-l-acte-iii-snap-2.fountain"
+  ],
+  "UTC": [
+   "20260202-0240-avant-l-acte-iii-snap-3.fountain",
+   "20260202-0240-avant-l-acte-iii-snap-1.fountain",
+   "20260202-0240-avant-l-acte-iii-snap-2.fountain"
+  ]
+ },
+ "model": {
+  "index": {
+   "snapshots": [
+    {
+     "byteLength": 1024,
+     "createdAt": 1770000000001,
+     "id": "snap-3",
+     "lineCount": 0,
+     "name": "Avant l’acte III",
+     "sceneCount": 0
+    },
+    {
+     "byteLength": 0,
+     "createdAt": 1770000000000,
+     "id": "snap-1",
+     "lineCount": 0,
+     "name": "Avant l’acte III",
+     "sceneCount": 3
+    },
+    {
+     "byteLength": 1e+300,
+     "createdAt": 1770000000000,
+     "id": "snap-2",
+     "lineCount": 42,
+     "name": "Avant l’acte III",
+     "sceneCount": 3
+    }
+   ],
+   "version": 1
+  },
+  "status": "ok"
+ }
+}

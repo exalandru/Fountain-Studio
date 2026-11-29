@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "bib-same",
+      "kind": "character",
+      "name": "First",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-same",
+      "kind": "character",
+      "name": "Second",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 2
+    },
+    {
+      "id": "bib-claimed",
+      "kind": "unknown",
+      "name": "Invalid",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-claimed",
+      "kind": "character",
+      "name": "Valid but late",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-named",
+      "kind": "character",
+      "name": "",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    },
+    {
+      "id": "bib-named",
+      "kind": "character",
+      "name": "Named later",
+      "aliases": [],
+      "image": null,
+      "fields": {},
+      "draftedAt": null,
+      "updatedAt": 1770000000000
+    }
+  ]
+}

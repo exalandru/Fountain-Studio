@@ -1,0 +1,47 @@
+{
+ "accept": {
+  "camera": {
+   "ok": true,
+   "variants": [
+    "Plan rapprocheur",
+    "Un firmament.",
+    "Une lueur."
+   ]
+  },
+  "dialogue": {
+   "ok": true,
+   "variants": [
+    "Plan rapprocheur",
+    "Un firmament.",
+    "Une lueur."
+   ]
+  },
+  "emphasis": {
+   "ok": true,
+   "variants": [
+    "Plan rapprocheur",
+    "Un firmament.",
+    "Une lueur."
+   ]
+  },
+  "plain": {
+   "ok": true,
+   "variants": [
+    "Plan rapprocheur",
+    "Un firmament.",
+    "Une lueur."
+   ]
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "Plan rapprocheur",
+  "Un firmament.",
+  "Une lueur."
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

@@ -7,7 +7,7 @@ import Testing
     /// Modules the oracle dumps today. Extended as modules are ported.
     static let modules = [
         "lexer", "parse", "inline", "pagination", "stats", "diff", "repetition", "revision",
-        "corkboard",
+        "corkboard", "ai",
     ]
 
     /// The oracle set the script must have produced. A fixture dropped from disk fails here.
@@ -34,6 +34,42 @@ import Testing
         let names = try Self.fixtureNames()
         for required in Self.requiredFixtures {
             #expect(names.contains(required), "missing fixture: \(required).fountain")
+        }
+    }
+
+    /// Step 2b: the Electron companion fixtures (old formats) and the recorded AI responses. Each
+    /// has its golden; none may vanish. Counts are those the oracle wrote (a drop fails here).
+    static let companionFixtureCounts = ["appdata": 34, "bible": 20, "snapshots": 20]
+    static let minimumAiResponses = 100
+
+    @Test func companionFixturesAndTheirGoldensArePresent() throws {
+        let fixtures = try #require(Self.directory("Fixtures"), "Fixtures missing from the test bundle")
+        let golden = try #require(Self.directory("Golden"), "Golden directory missing from the test bundle")
+        for (kind, expected) in Self.companionFixtureCounts.sorted(by: { $0.key < $1.key }) {
+            let dir = fixtures.appendingPathComponent("electron/\(kind)")
+            let names = ((try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? [])
+                .filter { $0.hasSuffix(".json") }.map { String($0.dropLast(".json".count)) }.sorted()
+            #expect(names.count == expected, "electron/\(kind): expected \(expected) fixtures, found \(names.count)")
+            for name in names {
+                let url = golden.appendingPathComponent("electron-\(kind)-\(name).sanitized.json")
+                #expect((try? Data(contentsOf: url)) != nil, "missing golden: \(url.lastPathComponent)")
+            }
+        }
+        let aiDir = fixtures.appendingPathComponent("ai")
+        let responses = ((try? FileManager.default.contentsOfDirectory(atPath: aiDir.path)) ?? [])
+            .filter { $0.hasSuffix(".txt") }.map { String($0.dropLast(".txt".count)) }.sorted()
+        #expect(responses.count >= Self.minimumAiResponses, "only \(responses.count) AI response fixtures")
+        for name in responses {
+            let url = golden.appendingPathComponent("ai-response-\(name).parsers.json")
+            #expect((try? Data(contentsOf: url)) != nil, "missing golden: \(url.lastPathComponent)")
+        }
+        for name in ["electron-snapshot-names.names", "ai-constants.static", "ai-contract.cases"] {
+            let url = golden.appendingPathComponent("\(name).json")
+            do {
+                _ = try JSONSerialization.jsonObject(with: try Data(contentsOf: url))
+            } catch {
+                Issue.record("missing or invalid golden \(name).json: \(error)")
+            }
         }
     }
 

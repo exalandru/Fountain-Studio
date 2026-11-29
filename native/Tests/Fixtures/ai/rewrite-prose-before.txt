@@ -1,0 +1,2 @@
+Voici trois propositions :
+{"variants":["Le ciel cuivré s’étend.","Un firmament immense reste figé.","Une lueur persiste."]}

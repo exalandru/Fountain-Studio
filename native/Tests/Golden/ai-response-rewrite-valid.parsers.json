@@ -1,0 +1,47 @@
+{
+ "accept": {
+  "camera": {
+   "ok": true,
+   "variants": [
+    "Le ciel cuivré s’étend.",
+    "Un firmament immense reste figé.",
+    "Une lueur persiste."
+   ]
+  },
+  "dialogue": {
+   "ok": true,
+   "variants": [
+    "Le ciel cuivré s’étend.",
+    "Un firmament immense reste figé.",
+    "Une lueur persiste."
+   ]
+  },
+  "emphasis": {
+   "ok": true,
+   "variants": [
+    "Le ciel cuivré s’étend.",
+    "Un firmament immense reste figé.",
+    "Une lueur persiste."
+   ]
+  },
+  "plain": {
+   "ok": true,
+   "variants": [
+    "Le ciel cuivré s’étend.",
+    "Un firmament immense reste figé.",
+    "Une lueur persiste."
+   ]
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "Le ciel cuivré s’étend.",
+  "Un firmament immense reste figé.",
+  "Une lueur persiste."
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

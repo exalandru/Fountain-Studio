@@ -1,6 +1,6 @@
 # Architecture (native port)
 
-Status: Steps 1 and 2a done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard). Other targets are still empty. Decisions: `docs/adr/0002-native-port.md`.
+Status: Steps 1, 2a and 2b done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard; companion-folder models, Electron import mapping, assistant prompts and parsers). Other targets are still empty. Decisions: `docs/adr/0002-native-port.md`.
 
 ## Targets
 
@@ -35,8 +35,13 @@ The frozen TypeScript domain (`src/shared`) is the reference, never a source to 
     npx tsx scripts/oracle/dump.ts     # from the repository root
 
 writes `native/Tests/Fixtures/*.fountain` (oracle set) and `native/Tests/Golden/<fixture>.<module>.json`
-(modules: `lexer`, `parse`, `inline`, `pagination`, `stats`, `diff`, `repetition`, `revision`, `corkboard`;
-the Step 2a modules are written without indentation, they are large).
+(modules: `lexer`, `parse`, `inline`, `pagination`, `stats`, `diff`, `repetition`, `revision`, `corkboard`, `ai`;
+the Step 2a modules and `ai` are written without indentation, they are large). Step 2b also writes
+`native/Tests/Fixtures/electron/{appdata,bible,snapshots}/*.json` (old-format files, valid and damaged),
+`native/Tests/Fixtures/ai/*.txt` (recorded provider answers) and their goldens
+(`electron-<kind>-<name>.sanitized.json`, `electron-snapshot-names.names.json`,
+`ai-response-<name>.parsers.json`, `ai-constants.static.json`, `ai-contract.cases.json`); the code is in
+`scripts/oracle/{electron,ai}.ts`.
 Swift tests consume them through SwiftPM resources (`Bundle.module`). Goldens are never edited by hand
 (see `Tests/Golden/README.md`). A missing golden fails the test.
 
@@ -46,13 +51,13 @@ One folder beside the script, `<script name>.fountainstudio`, replaces the Elect
 
     The Last Signal.fountain            plain Fountain, the only authority for script content
     The Last Signal.fountainstudio/
-      project.json    format version, scene colours, synopsis overrides, revision state, view state
+      project.json    format version, revision state, view state, assistant memory
       bible.json      entries; images referenced by file name
-      bible/          portraits (HEIC or PNG, size-capped)
+      bible/          portraits (PNG, HEIC, or WebP imported from Electron; size-capped)
       versions/       one plain .fountain per version + index.json
       backups/        rotated copies of the last saves
 
-Created lazily. A newer major `format` is refused (read-only), unknown fields of the current version
+The exact schema, limits and the Electron inventory are in `FORMAT.md`. Created lazily. A newer major `format` is refused (read-only), unknown fields of the current version
 are preserved. The folder is not declared as a package: Finder shows a normal folder.
 Electron companions are imported once, one way, by an isolated module.
 
@@ -128,6 +133,30 @@ text with the TS output, code unit for code unit, for every golden move and syno
 (or with `applied(to:)` on a plain string).
 
 Pagination timings (120 pages, parsed document) are recorded by `PerformanceRecordTests` (`PERF pagination` lines).
+
+## FountainCore companion models and assistant (Step 2b)
+
+Pure code, no file access (FountainStore, Step 4, reads and writes the files).
+
+| File | TS origin | Public API |
+|---|---|---|
+| `JSON.swift` | n/a | `JSONValue` (a `JSON.parse` value: ordered keys, last duplicate wins, strict grammar, depth <= 128), `encoded()` (sorted keys, 2 spaces, trailing newline); `Codable` |
+| `CompanionSupport.swift` | n/a | `CompanionError` (`unreadable`, `invalidFormat`, `newerFormat(Int)`, `invalidSchema`), `companionFormatVersion`, `isCompanionId`; internal `Rec`, `jsEntries` (JS property order) |
+| `ProjectFile.swift` | `appdata/index.ts` | `ProjectFile(decoding:)`, `encoded()`: `view`, `revision`, `assistant`; `Finding`, `FindingsState` |
+| `BibleFile.swift` | `bible/index.ts` | `BibleFile(decoding:)`, `canonicallyOrdered()`, `BibleEntry`, `sanitizeBibleName/Field`, `isBibleImageName` |
+| `VersionsIndex.swift` | `snapshots/index.ts` | `VersionsIndex(decoding:)`, `VersionEntry`, `VersionNaming` (slug, stamp, file name, `parse(fileName:)`, time zone explicit) |
+| `ElectronImport.swift` | `main/files/*` | `ElectronAppData.parse`, `ElectronBible.parse`, `ElectronSnapshotIndex.interpret` (the old sanitizers), `ElectronImport.run(_:)` -> `ElectronImportResult` (new models, `ImportFileCopy` plan, `ImportReport`) |
+| `AI.swift` | `ai/index.ts`, `ai/rewrite-contract.ts` | prompt constants and builders, `parseRewriteVariants`, `acceptRewriteVariants`, `parseShortSuggestions`, `parseCharacterNameSuggestions`, `parseInconsistencies(_:now:)`, `parseBibleDraft`, `chunkScenes`, `buildCharacterVoiceContext`, the rewrite contract |
+
+Rules: a decode throws only for what makes the file unusable as a whole (`CompanionError`); inside, every
+value is sanitised like the TypeScript did. Unknown fields are kept where `FORMAT.md` says. The importer reads
+the OLD files with the old rules (dropping unknown fields, which it reports) and is meant to be deleted
+once the owner's scripts are migrated. `Date.now()` (ids of findings) and the time zone (version file names)
+are parameters, never read from the clock.
+
+Not ported: `sanitizeAiConfig`, request limits and endpoint origin checks of `ai/` (provider configuration,
+Step 9), snapshot catalog diagnosis and repair over a directory (Step 8; the rule is in `FORMAT.md`, the
+pure naming pieces are here), bible facts / reconciliation / grouping (Step 7).
 
 ## Build
 

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "sidebar": {
+    "width": 220.5
+  },
+  "preview": {
+    "width": 239.5
+  },
+  "timeline": {
+    "zoom": 1.234
+  },
+  "corkboard": {
+    "cardWidth": 419.5
+  }
+}

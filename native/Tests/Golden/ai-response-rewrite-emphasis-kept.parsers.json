@@ -1,0 +1,35 @@
+{
+ "accept": {
+  "camera": {
+   "ok": false,
+   "reason": "formatting"
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "formatting"
+  },
+  "emphasis": {
+   "ok": true,
+   "variants": [
+    "Un firmament **cuivré** demeure.",
+    "Le ciel **cuivré** reste.",
+    "Une voûte **cuivrée**."
+   ]
+  },
+  "plain": {
+   "ok": false,
+   "reason": "formatting"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "Un firmament **cuivré** demeure.",
+  "Le ciel **cuivré** reste.",
+  "Une voûte **cuivrée**."
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

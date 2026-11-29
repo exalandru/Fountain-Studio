@@ -1,0 +1,3 @@
+```json
+{"items":[{"type":"chronology","severity":"major","description":"Le jour change sans transition.","references":[{"sceneNumber":"12","heading":"EXT. RUE - JOUR","quote":"Le soleil se lève."}],"suggestion":"Ajouter une ellipse."}]}
+```

@@ -1,0 +1,94 @@
+{
+ "model": {
+  "corkboard": {
+   "cardWidth": 320,
+   "colorMode": "none",
+   "visible": true
+  },
+  "inconsistencies": {
+   "analyzedAt": 42,
+   "items": [
+    {
+     "description": "Le verre change de main.",
+     "id": "f1",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "resolved",
+     "suggestion": "Conserver la même main.",
+     "type": "continuity"
+    }
+   ]
+  },
+  "preview": {
+   "activeTab": "preview",
+   "syncScroll": true,
+   "visible": false,
+   "width": 400
+  },
+  "repetitions": {
+   "analyzedAt": 7,
+   "items": [
+    {
+     "description": "Le verre change de main.",
+     "id": "r1",
+     "references": [
+      {
+       "heading": "INT. BAR - NUIT",
+       "quote": "Elle tient le verre.",
+       "sceneNumber": "2"
+      }
+     ],
+     "severity": "minor",
+     "status": "ignored",
+     "suggestion": "Conserver la même main.",
+     "type": "repetition"
+    }
+   ]
+  },
+  "revision": {
+   "colour": "pink",
+   "lockedAt": 1700000000000,
+   "snapshotId": "snap-3f2a"
+  },
+  "rewrite": {
+   "customStyle": "Sec et elliptique",
+   "lastTone": "custom"
+  },
+  "sidebar": {
+   "activeTab": "characters",
+   "filter": "garage é😀",
+   "showSynopses": false,
+   "visible": false,
+   "width": 300
+  },
+  "timeline": {
+   "colorMode": "timeOfDay",
+   "uniformWidth": true,
+   "visible": false,
+   "zoom": 1.7
+  },
+  "version": 1,
+  "voiceConsistency": {
+   "ALICE": {
+    "analyzedAt": 12,
+    "items": [
+     {
+      "description": "Le verre change de main.",
+      "id": "v1",
+      "references": [],
+      "severity": "major",
+      "status": "open",
+      "suggestion": "Conserver la même main.",
+      "type": "voice"
+     }
+    ]
+   }
+  }
+ }
+}

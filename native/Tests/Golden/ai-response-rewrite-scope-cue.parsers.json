@@ -1,0 +1,35 @@
+{
+ "accept": {
+  "camera": {
+   "ok": false,
+   "reason": "scope"
+  },
+  "dialogue": {
+   "ok": true,
+   "variants": [
+    "NARRATEUR\nLe ciel cuivré s’étend.",
+    "Un firmament.",
+    "Une lueur."
+   ]
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "scope"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "scope"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "NARRATEUR\nLe ciel cuivré s’étend.",
+  "Un firmament.",
+  "Une lueur."
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}

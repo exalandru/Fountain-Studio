@@ -1,0 +1,35 @@
+{
+ "accept": {
+  "camera": {
+   "ok": true,
+   "variants": [
+    "Le ciel.\nCAMERA plonge.",
+    "Un firmament.",
+    "Une lueur."
+   ]
+  },
+  "dialogue": {
+   "ok": false,
+   "reason": "camera"
+  },
+  "emphasis": {
+   "ok": false,
+   "reason": "camera"
+  },
+  "plain": {
+   "ok": false,
+   "reason": "camera"
+  }
+ },
+ "bible": {},
+ "inconsistencies": [],
+ "names": [],
+ "namesMax2": [],
+ "rewrite": [
+  "Le ciel.\nCAMERA plonge.",
+  "Un firmament.",
+  "Une lueur."
+ ],
+ "suggestions": [],
+ "suggestionsMax3": []
+}
