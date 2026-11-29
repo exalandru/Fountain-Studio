@@ -49,7 +49,14 @@ let package = Package(
         ),
         .testTarget(
             name: "FountainAppModelTests",
-            dependencies: ["FountainAppModel"]
+            dependencies: ["FountainAppModel", "FountainCore"],
+            resources: [.copy("../Fixtures")]
+        ),
+        // NSDocument read / write / external edits: the app target itself, no window shown.
+        .testTarget(
+            name: "FountainStudioTests",
+            dependencies: ["FountainStudio", "FountainAppModel", "FountainEditor", "FountainCore"],
+            resources: [.copy("../Fixtures")]
         ),
     ]
 )

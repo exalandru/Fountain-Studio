@@ -1,0 +1,37 @@
+#!/bin/bash
+# Launches the BUILT app (dist/Fountain Studio.app) through LaunchServices (so it becomes the active app
+# and its window draws as key) on a file in a given shell state, captures the window with screencapture
+# and stops ONLY the process it launched (found by its unique --ready-file argument).
+# Usage: scripts/shell-capture.sh <name> <state k=v,...> [file]
+# Output: build/agents/step5/shots/<name>.png (+ .ready)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+NAME="$1"
+STATE="$2"
+FILE="$(cd "$(dirname "${3:-Tests/Fixtures/complet.fountain}")" && pwd)/$(basename "${3:-Tests/Fixtures/complet.fountain}")"
+OUT="${CAPTURE_DIR:-$PWD/build/agents/step5/shots}"
+mkdir -p "$OUT" "$PWD/build/agents/step5/work"
+# The app autosaves in place: always open a COPY, never a fixture.
+cp "$FILE" "$PWD/build/agents/step5/work/$(basename "$FILE")"
+FILE="$PWD/build/agents/step5/work/$(basename "$FILE")"
+APP="$PWD/dist/Fountain Studio.app"
+READY="$OUT/$NAME.ready"
+rm -f "$READY"
+open -n "$APP" --args -ApplePersistenceIgnoreState YES -AppleLanguages "(en)" -AppleLocale en_US \
+    --open "$FILE" --shell-state "$STATE" --ready-file "$READY"
+PID=""
+for _ in $(seq 1 100); do
+    PID="$(pgrep -n -f "Contents/MacOS/FountainStudio.*--ready-file $READY" || true)"
+    [ -n "$PID" ] && break
+    sleep 0.1
+done
+[ -n "$PID" ] || { echo "app did not start" >&2; exit 1; }
+trap 'kill "$PID" 2>/dev/null || true' EXIT
+for _ in $(seq 1 200); do
+    [ -s "$READY" ] && break
+    sleep 0.2
+done
+WID="$(sed -E 's/.*window=([0-9]+).*/\1/' "$READY")"
+sleep 1
+screencapture -x -o -l"$WID" "$OUT/$NAME.png"
+echo "captured $OUT/$NAME.png window=$WID pid=$PID"

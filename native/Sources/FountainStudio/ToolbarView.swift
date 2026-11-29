@@ -1,0 +1,47 @@
+import FountainAppModel
+import SwiftUI
+
+/// Toolbar (52): sidebar toggle, title + draft state, centred view switcher, then Find, Versions,
+/// Export, divider, Assistant, inspector toggle.
+struct ToolbarView: View {
+    let session: SessionModel
+    let actions: DocumentWindowController
+
+    var body: some View {
+        let view = Binding(get: { session.view }, set: { actions.perform(.showView($0)) })
+        ZStack {
+            HStack(spacing: Theme.s2) {
+                // Room for the traffic lights the window draws in this row.
+                Color.clear.frame(width: session.topInset > 0 ? 0 : 62, height: 1)
+                IconButton(symbol: "sidebar.left", help: Loc.string("toolbar.navigator"), on: session.showNavigator && session.view == .script, bare: true) {
+                    actions.perform(.toggleNavigator)
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(session.title).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
+                    Text(session.subtitle).font(.system(size: 11)).foregroundStyle(Theme.faint).lineLimit(1)
+                }
+                .padding(.leading, 4)
+                Spacer(minLength: 0)
+                IconButton(symbol: "magnifyingglass", help: Loc.string("toolbar.find") + " (⌘F)") { actions.perform(.find) }
+                IconButton(symbol: "viewfinder", help: Loc.string("toolbar.focus") + " (⇧⌘F)", on: session.focusMode) { actions.perform(.focusMode) }
+                IconButton(symbol: "eye", help: Loc.string("toolbar.display"), on: session.displayOptionsOpen) { session.displayOptionsOpen.toggle() }
+                Rectangle().fill(Theme.line).frame(width: 1, height: 20).padding(.horizontal, 2)
+                IconButton(symbol: "clock.arrow.circlepath", help: Loc.string("toolbar.versions.arrives"), disabled: true) {}
+                IconButton(symbol: "square.and.arrow.up", help: Loc.string("toolbar.export.arrives"), disabled: true) {}
+                Rectangle().fill(Theme.line).frame(width: 1, height: 20).padding(.horizontal, 2)
+                IconButton(symbol: "sparkles", help: Loc.string("assistant.arrives"), disabled: true) {}
+                IconButton(symbol: "sidebar.right", help: Loc.string("toolbar.inspector"), on: session.showInspector) {
+                    actions.perform(.toggleInspector)
+                }
+            }
+            .padding(.horizontal, Theme.s3)
+            Segmented(
+                items: ShellView.allCases.map { .init(value: $0, title: Loc.string($0.titleKey), symbol: $0.symbol) },
+                selection: view)
+        }
+        .frame(height: Theme.toolbarH)
+        .frame(maxWidth: .infinity)
+        .background(Theme.panel)
+        .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
+    }
+}

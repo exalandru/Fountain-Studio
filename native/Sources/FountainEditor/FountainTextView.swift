@@ -44,13 +44,14 @@ public final class FountainTextView: NSTextView {
     // The text column sits 9 em (1.5 in) inside a page that is centred in the view.
     public override var textContainerOrigin: NSPoint {
         guard let m = controller?.metrics else { return .zero }
-        let pageLeft = max(0, (bounds.width - m.pageWidth) / 2)
+        let pageLeft = controller?.pageLeft(width: bounds.width) ?? 0
         return NSPoint(x: pageLeft + m.leftMarginEm * m.em, y: m.deskTop + m.topMarginEm * m.em)
     }
 
     public override func setFrameSize(_ newSize: NSSize) {
         super.setFrameSize(newSize)
         needsDisplay = true
+        controller?.refreshNoteViews()
     }
 
     /// In typewriter mode the caret line stays where the mode puts it, whatever AppKit's own
@@ -66,6 +67,16 @@ public final class FountainTextView: NSTextView {
     /// A click on a line the fragment drew below a sheet gap is mapped back to where TextKit laid
     /// that line out (hit testing knows nothing of the offset).
     public override func mouseDown(with event: NSEvent) {
+        if let controller, event.type == .leftMouseDown, controller.plan.title != nil, !controller.titleRevealed {
+            // The drawn title page: a click edits its source lines.
+            let p = convert(event.locationInWindow, from: nil)
+            let m = controller.metrics
+            let pageLeft = controller.pageLeft(width: bounds.width)
+            if NSRect(x: pageLeft, y: m.pageTop(0), width: m.pageWidth, height: m.pageHeight).contains(p) {
+                controller.editTitlePage()
+                return
+            }
+        }
         if let controller, event.type == .leftMouseDown {
             let p = convert(event.locationInWindow, from: nil)
             let origin = textContainerOrigin
@@ -107,6 +118,20 @@ public final class FountainTextView: NSTextView {
 
     // MARK: Viewport layout
 
+    /// AppKit lays the view out (`NSTextView.layout` runs a viewport pass) from inside TextKit calls that our
+    /// in-order layout makes, when a layout request is pending (intermittent: it depends on whether a display
+    /// cycle ran in between). That pass lays the viewport out at an ESTIMATED position in the middle of the
+    /// in-order layout and the fragments it creates stay in it (D20). While the in-order layout runs the pass is
+    /// held back and asked for again afterwards (`FountainEditorController.endPreparing`).
+    public override func layout() {
+        if let controller, controller.isPreparing {
+            controller.layoutHeldBack = true
+            controller.counters.heldBackLayouts += 1
+            return
+        }
+        super.layout()
+    }
+
     /// Asked at the start of every viewport pass: the text down to the viewport is laid out in order first.
     public override func viewportBounds(for textViewportLayoutController: NSTextViewportLayoutController) -> CGRect {
         let bounds = super.viewportBounds(for: textViewportLayoutController)
@@ -118,6 +143,8 @@ public final class FountainTextView: NSTextView {
     /// estimate), pass again with the frames that are real now.
     public override func textViewportLayoutControllerDidLayout(_ controller: NSTextViewportLayoutController) {
         super.textViewportLayoutControllerDidLayout(controller)
+        if self.controller?.isPreparing == true { self.controller?.counters.nestedViewportPasses += 1 }
+        self.controller?.refreshNoteViews()
         self.controller?.settleAfterPass()
     }
 
@@ -191,7 +218,7 @@ extension FountainEditorController {
         dirty.fill()
 
         let m = metrics
-        let pageLeft = max(0, (view.bounds.width - m.pageWidth) / 2)
+        let pageLeft = pageLeft(width: view.bounds.width)
         let contentLeft = pageLeft + m.leftMarginEm * m.em
         let first = max(0, Int(floor((dirty.minY - m.deskTop) / m.stride)))
         let last = min(plan.pageCount - 1, Int(floor((dirty.maxY - m.deskTop) / m.stride)))
@@ -223,6 +250,9 @@ extension FountainEditorController {
             edge.lineWidth = 1
             edge.stroke()
 
+            if d == 0, let title = plan.title, !titleRevealed {
+                drawTitlePage(title, in: rect, palette: palette)
+            }
             if d < plan.pageLabels.count, let label = plan.pageLabels[d] {
                 let r = NSRect(x: rect.maxX - 6 * m.em - 80, y: rect.minY + 3 * m.em, width: 80, height: m.em * 1.2)
                 let p = NSMutableParagraphStyle()
@@ -248,6 +278,49 @@ extension FountainEditorController {
         let frames = viewportFrames(visible: dirty)
         drawCurrentSceneBar(frames: frames, pageLeft: pageLeft, context: context, dirty: dirty)
         if options.showSceneNumbers { drawSceneNumbers(frames: frames, contentLeft: contentLeft, palette: palette) }
+    }
+
+    /// The title page, laid out as the PDF does (see `TitleBlock`). 1 em = 12 pt printed, so PDF points / 12 are em.
+    func drawTitlePage(_ t: TitleBlock, in sheet: NSRect, palette: PaperPalette) {
+        let m = metrics
+        let em = m.em
+        func attrs(bold: Bool, align: NSTextAlignment) -> [NSAttributedString.Key: Any] {
+            let p = NSMutableParagraphStyle()
+            p.alignment = align
+            p.minimumLineHeight = em
+            p.maximumLineHeight = em
+            p.lineBreakMode = .byWordWrapping
+            return [.font: EditorFonts.font(size: em, bold: bold, italic: false), .foregroundColor: palette.ink.nsColor, .paragraphStyle: p]
+        }
+        let columnX = sheet.minX + 6 * em
+        let columnW = (m.pageWidthEm - 12) * em
+        var y = sheet.minY + m.pageHeight * 0.38
+        func block(_ lines: [String], bold: Bool, upper: Bool = false) {
+            guard !lines.isEmpty else { return }
+            let text = (upper ? lines.map { $0.uppercased() } : lines).joined(separator: "\n")
+            let a = attrs(bold: bold, align: .center)
+            let r = (text as NSString).boundingRect(
+                with: NSSize(width: columnW, height: .greatestFiniteMagnitude), options: [.usesLineFragmentOrigin], attributes: a)
+            (text as NSString).draw(in: NSRect(x: columnX, y: y, width: columnW, height: ceil(r.height)), withAttributes: a)
+            y += ceil(r.height) + em
+        }
+        // (An empty Title still takes its place, as in the PDF.)
+        let titleText = t.title.isEmpty ? [""] : t.title
+        block(titleText, bold: true, upper: true)
+        block(t.credit, bold: false)
+        block(t.authors, bold: false)
+        block(t.source, bold: false)
+        let footerY = sheet.minY + m.pageHeight - 11 * em
+        if !t.footerLeft.isEmpty {
+            let text = t.footerLeft.joined(separator: "\n")
+            (text as NSString).draw(in: NSRect(x: columnX, y: footerY, width: columnW / 2, height: 11 * em), withAttributes: attrs(bold: false, align: .left))
+        }
+        if !t.details.isEmpty {
+            let text = t.details.map { "\($0.key): \($0.value.joined(separator: "\n"))" }.joined(separator: "\n")
+            (text as NSString).draw(
+                in: NSRect(x: sheet.minX + m.pageWidth / 2, y: footerY, width: columnW / 2, height: 11 * em),
+                withAttributes: attrs(bold: false, align: .right))
+        }
     }
 
     private func drawSceneNumbers(frames: ViewportFrames, contentLeft: CGFloat, palette: PaperPalette) {

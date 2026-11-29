@@ -9,7 +9,10 @@ public final class CellWidthProvider: @unchecked Sendable {
     public static let shared = CellWidthProvider()
 
     private let lock = NSLock()
-    private var cache: [Character: Double] = [:]
+    /// Keyed by the exact scalars: `Character` equality is canonical, so a precomposed "é" and "e" + U+0301 would
+    /// share one entry although CoreText sets them differently (1.000 vs 1.004 cells with Courier Prime: the combining
+    /// accent comes from a fallback font). The first one measured in the process would then win for both.
+    private var cache: [[UInt32]: Double] = [:]
     private let font: CTFont
     private let cell: Double
 
@@ -28,8 +31,9 @@ public final class CellWidthProvider: @unchecked Sendable {
     public func cells(_ character: Character) -> Double {
         if let v = character.asciiValue, v >= 0x20, v < 0x7F { return 1 }  // Courier Prime: one cell
         if character == "\t" { return 1 }  // the paragraph style's tab interval is one cell
+        let key = character.unicodeScalars.map(\.value)
         lock.lock()
-        if let hit = cache[character] {
+        if let hit = cache[key] {
             lock.unlock()
             return hit
         }
@@ -37,9 +41,9 @@ public final class CellWidthProvider: @unchecked Sendable {
         let string = NSAttributedString(string: String(character), attributes: [.font: font])
         let line = CTLineCreateWithAttributedString(string)
         let width = CTLineGetTypographicBounds(line, nil, nil, nil)
-        let value = (width / cell * 1000).rounded() / 1000
+        let value = width / cell
         lock.lock()
-        cache[character] = value
+        cache[key] = value
         lock.unlock()
         return value
     }

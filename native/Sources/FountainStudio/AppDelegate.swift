@@ -1,0 +1,217 @@
+import AppKit
+import FountainAppModel
+import FountainEditor
+
+@main
+enum AppMain {
+    static func main() {
+        MainActor.assumeIsolated {
+            FontRegistry.registerBundledFonts()
+            let app = NSApplication.shared
+            let delegate = AppDelegate()
+            app.delegate = delegate
+            withExtendedLifetime(delegate) { app.run() }
+        }
+    }
+}
+
+/// App lifecycle: documents come from `NSDocumentController`; with none open the Welcome window shows.
+/// `--editor-demo` / `--editor-bench` keep the Step 3 debug paths; `--open <file> [--shell-state k=v,…]`
+/// opens a document and reports its window for the capture scripts.
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var welcome: WelcomeWindowController?
+    private var demo: EditorDemo?
+    private var observers: [NSObjectProtocol] = []
+
+    private static func value(after flag: String) -> String? {
+        let args = CommandLine.arguments
+        guard let i = args.firstIndex(of: flag), i + 1 < args.count else { return nil }
+        return args[i + 1]
+    }
+
+    private var isDebugEditor: Bool { Self.value(after: "--editor-demo") != nil || Self.value(after: "--editor-bench") != nil }
+
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        _ = FountainDocumentController()
+        NSApp.mainMenu = MainMenu.build()
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        if isDebugEditor { runEditorDebug(); return }
+        let center = NotificationCenter.default
+        observers.append(center.addObserver(forName: NSWindow.willCloseNotification, object: nil, queue: .main) { [weak self] n in
+            let closing = n.object as? NSWindow
+            MainActor.assumeIsolated { self?.windowClosed(closing) }
+        })
+        if let file = Self.value(after: "--open") {
+            let state = Self.parse(Self.value(after: "--shell-state"))
+            openForCapture(URL(fileURLWithPath: file), state: state)
+            return
+        }
+        DispatchQueue.main.async { [weak self] in self?.showWelcomeIfNoDocument() }
+    }
+
+    func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool { false }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !flag { showWelcomeIfNoDocument(); return false }
+        return true
+    }
+
+    func applicationOpenUntitledFile(_ sender: NSApplication) -> Bool {
+        NSDocumentController.shared.newDocument(nil)
+        return true
+    }
+
+    private func windowClosed(_ window: NSWindow?) {
+        if window === welcome?.window { return }
+        DispatchQueue.main.async { [weak self] in self?.showWelcomeIfNoDocument() }
+    }
+
+    private func showWelcomeIfNoDocument() {
+        let docs = NSDocumentController.shared.documents
+        guard docs.isEmpty else { welcome?.close(); return }
+        if welcome == nil { welcome = WelcomeWindowController() }
+        welcome?.present()
+    }
+
+    // MARK: Capture hook
+
+    private static func parse(_ s: String?) -> [String: String] {
+        var out: [String: String] = [:]
+        for pair in (s ?? "").split(separator: ",") {
+            let kv = pair.split(separator: "=", maxSplits: 1).map(String.init)
+            out[kv[0]] = kv.count > 1 ? kv[1] : "1"
+        }
+        return out
+    }
+
+    private func openForCapture(_ url: URL, state: [String: String]) {
+        NSApp.activate(ignoringOtherApps: true)
+        if state["new"] != nil {
+            // The File > New path: an untitled document in its own window.
+            NSDocumentController.shared.newDocument(nil)
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(1200))
+                if let w = NSDocumentController.shared.documents.first?.windowControllers.first?.window { self.report(w) }
+            }
+            return
+        }
+        if state["welcome"] != nil {
+            showWelcomeIfNoDocument()
+            if let w = welcome?.window { report(w) }
+            return
+        }
+        NSDocumentController.shared.openDocument(withContentsOf: url, display: true) { [weak self] doc, _, error in
+            MainActor.assumeIsolated {
+                guard let self, let doc = doc as? FountainDocument else {
+                    FileHandle.standardError.write(Data("open failed: \(String(describing: error))\n".utf8)); return
+                }
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(900))
+                    guard let wc = doc.shellWindowController else {
+                        FileHandle.standardError.write(Data("no window controller: wcs=\(doc.windowControllers) windows=\(NSApp.windows.map { $0.title }) docs=\(NSDocumentController.shared.documents.count)\n".utf8)); return
+                    }
+                    if let v = state["view"], let view = ShellView(rawValue: v) { doc.session.view = view }
+                    if state["navigator"] == "0" { doc.session.showNavigator = false }
+                    if state["inspector"] == "0" { doc.session.showInspector = false }
+                    if let n = state["notes"] { doc.controller.options.showNotes = n != "0"; wc.displayChanged() }
+                    if let t = state["tab"], let tab = InspectorTab(rawValue: t) { doc.session.inspectorTab = tab }
+                    if let n = state["scene"].flatMap({ Int($0) }), let sc = doc.session.analysis.scenes.first(where: { $0.number == String(n) }) { wc.goTo(offset: sc.offset) }
+                    if let pg = state["page"].flatMap({ Int($0) }) {
+                        let m = doc.controller.metrics
+                        let clip = doc.controller.scrollView.contentView
+                        clip.setBoundsOrigin(NSPoint(x: 0, y: max(0, m.pageTop(pg) - m.deskTop)))
+                        doc.controller.scrollView.reflectScrolledClipView(clip)
+                    }
+                    if state["display"] != nil { doc.session.displayOptionsOpen = true }
+                    if let len = state["select"].flatMap({ Int($0) }) {
+                        // The first words of the scene's first action line.
+                        let ns = doc.controller.text as NSString
+                        let from = doc.controller.textView.selectedRange().location
+                        let r = ns.range(of: "An action paragraph", range: NSRange(location: from, length: ns.length - from))
+                        if r.location != NSNotFound { doc.controller.setSelection(NSRange(location: r.location + 3, length: len)) }
+                    }
+                    if let t = state["type"] { doc.controller.type(t) }
+                    if state["popover"] != nil {
+                        // The first note of the page shown: its marker's popover (the inspector is open).
+                        try? await Task.sleep(for: .milliseconds(500))
+                        if let first = doc.controller.notesLayerFirstMarker { doc.controller.showNotePopover(index: first) }
+                    }
+                    if state["focus"] != nil { wc.setFocus(true) }
+                    if state["bench"] != nil {
+                        let n = Int(state["bench"] ?? "") ?? 240
+                        let report = await ShellBench.run(document: doc, window: wc.window!, keys: n)
+                        print(report); fflush(stdout)
+                        if let file = Self.value(after: "--ready-file") { try? Data(report.utf8).write(to: URL(fileURLWithPath: file)) }
+                        NSApp.terminate(nil)
+                        return
+                    }
+                    if let q = state["palette"] {
+                        doc.session.paletteOpen = true
+                        if q != "1" {
+                            try? await Task.sleep(for: .milliseconds(400))
+                            doc.session.paletteQuery = q
+                            // Typed text, not a selected placeholder: put the caret after it.
+                            if let field = wc.window?.firstResponder as? NSTextView { field.setSelectedRange(NSRange(location: field.string.utf16.count, length: 0)) }
+                        }
+                    }
+                    try? await Task.sleep(for: .milliseconds(900))
+                    if let n = state["tabs"].flatMap({ Int($0) }), n > 1 {
+                        for _ in 1..<n {
+                            NSDocumentController.shared.newDocument(nil)
+                            try? await Task.sleep(for: .milliseconds(900))
+                        }
+                        // The first document's tab shows the script (select it again).
+                        wc.window?.tabGroup?.selectedWindow = wc.window
+                    }
+                    wc.window?.makeKeyAndOrderFront(nil)
+                    try? await Task.sleep(for: .milliseconds(300))
+                    if let w = wc.window { self.report(w) }
+                }
+            }
+        }
+    }
+
+    private func report(_ window: NSWindow) {
+        let line = "SHELL_READY pid=\(ProcessInfo.processInfo.processIdentifier) window=\(window.windowNumber)"
+        print(line)
+        fflush(stdout)
+        if let file = Self.value(after: "--ready-file") { try? Data((line + "\n").utf8).write(to: URL(fileURLWithPath: file)) }
+    }
+
+    // MARK: Step 3 debug paths
+
+    private func runEditorDebug() {
+        let benchFile = Self.value(after: "--editor-bench")
+        guard let file = Self.value(after: "--editor-demo") ?? benchFile else { return }
+        NSApp.setActivationPolicy(.regular)
+        NSApp.activate(ignoringOtherApps: true)
+        let state = Self.parse(Self.value(after: "--demo-state"))
+        if let benchFile {
+            let count = Self.value(after: "--bench-count").flatMap { Int($0) } ?? 240
+            Task { @MainActor in
+                let report = await EditorBench.run(file: URL(fileURLWithPath: benchFile), keystrokes: count)
+                print(report)
+                fflush(stdout)
+                NSApp.terminate(nil)
+            }
+            return
+        }
+        do {
+            let demo = try EditorDemo(file: URL(fileURLWithPath: file), state: state)
+            self.demo = demo
+            Task { @MainActor in
+                await demo.show(state: state)
+                let r = demo.screenRect
+                print("DEMO_READY pid=\(ProcessInfo.processInfo.processIdentifier) rect=\(Int(r.minX)),\(Int(r.minY)),\(Int(r.width)),\(Int(r.height))")
+                fflush(stdout)
+            }
+        } catch {
+            FileHandle.standardError.write(Data("editor demo: cannot read \(file): \(error)\n".utf8))
+            NSApp.terminate(nil)
+        }
+    }
+}

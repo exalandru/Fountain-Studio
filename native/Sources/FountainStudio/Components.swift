@@ -1,0 +1,196 @@
+import FountainAppModel
+import SwiftUI
+
+/// Square control of the size system (L = 32). `on` = accent tint, `bare` = no border until hovered.
+struct IconButton: View {
+    let symbol: String
+    var help: String = ""
+    var on = false
+    var bare = false
+    var disabled = false
+    let action: () -> Void
+    @State private var hover = false
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 14, weight: .regular))
+                .frame(width: Theme.hL, height: Theme.hL)
+                .foregroundStyle(on ? Theme.accent : (hover && !disabled ? Theme.text : Theme.muted))
+                // `.ib.bare` comes after `.ib.on` in the mockup's CSS: a bare button that is on keeps only the accent icon.
+                .background(
+                    RoundedRectangle(cornerRadius: Theme.radius)
+                        .fill(bare ? (hover && !disabled ? Theme.raised : .clear) : (on ? Theme.accentTint : (hover && !disabled ? Theme.raised : Theme.sunken))))
+                .overlay(
+                    RoundedRectangle(cornerRadius: Theme.radius)
+                        .strokeBorder(bare ? .clear : (on ? Theme.accentLine : Theme.line), lineWidth: 1))
+                .contentShape(RoundedRectangle(cornerRadius: Theme.radius))
+        }
+        .buttonStyle(.plain)
+        .disabled(disabled)
+        .opacity(disabled ? 0.4 : 1)
+        .onHover { hover = $0 }
+        .help(help)
+        .accessibilityLabel(help)
+    }
+}
+
+/// `.tag` of the mockup: 22 high pill.
+struct Tag: View {
+    enum Style { case plain, acc, live, warn, down }
+    let text: String
+    var style: Style = .plain
+    var mono = false
+    var dot: Color?
+    var height: CGFloat = Theme.hTag
+
+    private var fg: Color {
+        switch style {
+        case .plain: return Theme.muted
+        case .acc: return Theme.accent
+        case .live: return Theme.live
+        case .warn: return Theme.warn
+        case .down: return Theme.down
+        }
+    }
+    private var bg: Color {
+        switch style {
+        case .plain: return Theme.raised
+        case .acc: return Theme.accentTint
+        case .live: return Theme.liveTint
+        case .warn: return Theme.warnTint
+        case .down: return Theme.downTint
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 6) {
+            if let dot { Circle().fill(dot).frame(width: 7, height: 7) }
+            Text(text).font(mono ? Theme.mono(Theme.fontXSSize) : Theme.fontXS()).lineLimit(1)
+        }
+        .padding(.horizontal, 9)
+        .frame(height: height)
+        .foregroundStyle(fg)
+        .background(Capsule().fill(bg))
+        .fixedSize()
+    }
+}
+
+/// `.seg`: segmented control, 32 high, selected segment raised.
+struct Segmented<Value: Hashable>: View {
+    struct Item { let value: Value; let title: String; var symbol: String?; var disabled = false; var help = "" }
+    let items: [Item]
+    @Binding var selection: Value
+    var full = false
+    var height: CGFloat = Theme.hL
+    @State private var hovered: Value?
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(items, id: \.value) { item in
+                let on = item.value == selection
+                Button {
+                    if !item.disabled { selection = item.value }
+                } label: {
+                    HStack(spacing: 7) {
+                        if let symbol = item.symbol { Image(systemName: symbol).font(.system(size: Theme.iconS - 1)) }
+                        Text(item.title).font(Theme.fontSM()).lineLimit(1).fixedSize()
+                    }
+                    .padding(.horizontal, 12)
+                    .frame(maxWidth: full ? .infinity : nil)
+                    .frame(height: height - 6)
+                    .foregroundStyle(on ? Theme.text : (hovered == item.value && !item.disabled ? Theme.text : Theme.muted))
+                    .background(
+                        RoundedRectangle(cornerRadius: 6).fill(on ? Theme.raised : .clear)
+                            .shadow(color: on ? Theme.shadowSm.color : .clear, radius: Theme.shadowSm.radius, y: Theme.shadowSm.y))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .opacity(item.disabled ? 0.4 : 1)
+                .onHover { hovered = $0 ? item.value : nil }
+                .help(item.help)
+            }
+        }
+        .padding(2)
+        .frame(height: height)
+        .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line, lineWidth: 1))
+        .fixedSize(horizontal: !full, vertical: true)
+    }
+}
+
+/// `.fld`: 32 high search field with an optional key hint.
+struct FilterField: View {
+    let placeholder: String
+    @Binding var text: String
+    var hint: String?
+    var focus: FocusState<Bool>.Binding
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").font(.system(size: Theme.iconS - 1)).foregroundStyle(Theme.faint)
+            TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(Theme.faint))
+                .textFieldStyle(.plain)
+                .font(Theme.fontSM())
+                .foregroundStyle(Theme.text)
+                .focused(focus)
+            if let hint, text.isEmpty { Text(hint).font(Theme.mono(11)).foregroundStyle(Theme.faint) }
+        }
+        .padding(.horizontal, 10)
+        .frame(height: Theme.hL)
+        .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line, lineWidth: 1))
+    }
+}
+
+/// `.h`: uppercase section label.
+struct SmallCaps: View {
+    let text: String
+    var body: some View {
+        Text(text.uppercased()).font(Theme.fontXS(.semibold)).tracking(0.96).foregroundStyle(Theme.faint)
+    }
+}
+
+/// Wrapping row of views (the mockup's `.tags`).
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 6
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        arrange(width: proposal.width ?? .infinity, subviews).size
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let r = arrange(width: bounds.width, subviews)
+        for (i, f) in r.frames.enumerated() {
+            subviews[i].place(at: CGPoint(x: bounds.minX + f.minX, y: bounds.minY + f.minY), proposal: .unspecified)
+        }
+    }
+    private func arrange(width: CGFloat, _ subviews: Subviews) -> (size: CGSize, frames: [CGRect]) {
+        var x: CGFloat = 0, y: CGFloat = 0, rowH: CGFloat = 0, maxX: CGFloat = 0
+        var frames: [CGRect] = []
+        for s in subviews {
+            let size = s.sizeThatFits(.unspecified)
+            if x > 0, x + size.width > width { x = 0; y += rowH + spacing; rowH = 0 }
+            frames.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
+            x += size.width + spacing
+            rowH = max(rowH, size.height)
+            maxX = max(maxX, x - spacing)
+        }
+        return (CGSize(width: maxX, height: y + rowH), frames)
+    }
+}
+
+/// Blurred translucent surface (floating line bar, palette).
+struct Blur: NSViewRepresentable {
+    var material: NSVisualEffectView.Material = .hudWindow
+    func makeNSView(context: Context) -> NSVisualEffectView {
+        let v = NSVisualEffectView()
+        v.material = material
+        v.blendingMode = .withinWindow
+        v.state = .active
+        return v
+    }
+    func updateNSView(_ v: NSVisualEffectView, context: Context) { v.material = material }
+}
+
+extension View {
+    func shadow(_ s: Theme.Shadow) -> some View { shadow(color: s.color, radius: s.radius, y: s.y) }
+}

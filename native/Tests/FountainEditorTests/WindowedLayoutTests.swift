@@ -86,6 +86,7 @@ import Testing
         let atEnd = bottom >= c.textView.frame.height - c.textView.textContainerOrigin.y - 300
         print("OPEN-AT-PAGE \(page): visible \(Int(visTop))...\(Int(visBottom)) laid out \(Int(top))...\(Int(bottom))")
         #expect(c.viewportCoversVisible(top: top, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd), "page \(page): the fragments shown do not cover the visible rectangle")
+        #expect(c.counters.nestedViewportPasses == 0 && c.counters.layoutDiscontinuities == 0, "page \(page): in-order layout disturbed: nested \(c.counters.nestedViewportPasses) discontinuities \(c.counters.layoutDiscontinuities)")
     }
 
     /// A window of the last pages: nothing the user sees is at an estimated position (full-fixture variant
@@ -113,5 +114,53 @@ import Testing
         }
         #expect(count > 10)
         #expect(bottom > c.textView.frame.height - c.textView.textContainerOrigin.y - 600, "the last fragments are shown, not an earlier stretch")
+    }
+
+    /// A real-shaped script (hidden sections / synopses, doubled blank lines, adjacent centered lines, speeches split
+    /// across sheets): in a real window, opening and scrolling sheet by sheet and jumping around never shows two
+    /// rows drawn over each other (the owner's script did, no fixture did).
+    // (Notes are never laid out in the page, D13: with Notes on or off the rows are the same.)
+    @Test(arguments: ["off", "on"], ["realistic-script", "notes-script"])
+    func realisticScriptShowsNoOverprintedRows(_ notes: String, _ script: String) async throws {
+        EditorFixtures.registerFonts()
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("fs-realistic-\(UUID().uuidString).fountain")
+        try namedScript(script).write(to: file, atomically: true, encoding: .utf8)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let demo = try EditorDemo(file: file, state: ["notes": notes])
+        defer { demo.window.close() }
+        await demo.show(state: ["notes": notes])
+        let c = demo.controller
+        let pages = c.plan.pageCount
+        #expect(pages > 15)
+        var failures: [String] = []
+        for page in Array(1...pages) + [pages / 2, 2, pages - 1, 5, 6, 4] {
+            demo.scrollToPage(page)
+            c.textView.layoutSubtreeIfNeeded()
+            c.layoutManager.textViewportLayoutController.layoutViewport()
+            demo.window.displayIfNeeded()
+            let clip = c.scrollView.contentView
+            let visTop = clip.bounds.minY - c.textView.textContainerOrigin.y
+            let visBottom = visTop + clip.bounds.height
+            guard let range = c.layoutManager.textViewportLayoutController.viewportRange else { continue }
+            let docStart = c.contentStorage.documentRange.location
+            let end = c.contentStorage.offset(from: docStart, to: range.endLocation)
+            var rows: [(top: CGFloat, bottom: CGFloat)] = []
+            c.layoutManager.enumerateTextLayoutFragments(from: range.location, options: []) { f in
+                if c.contentStorage.offset(from: docStart, to: f.rangeInElement.location) > end { return false }
+                let shifts = (f as? PagedFragment)?.lineShifts() ?? [CGFloat](repeating: 0, count: f.textLineFragments.count)
+                for (i, l) in f.textLineFragments.enumerated() {
+                    let text = (l.attributedString.string as NSString).substring(with: l.characterRange)
+                    guard l.typographicBounds.height > 1, !text.allSatisfy({ $0.isWhitespace || $0.isNewline }) else { continue }
+                    let top = f.layoutFragmentFrame.minY + l.typographicBounds.minY + shifts[i]
+                    if top + l.typographicBounds.height > visTop, top < visBottom { rows.append((top, top + l.typographicBounds.height)) }
+                }
+                return true
+            }
+            rows.sort { $0.top < $1.top }
+            let bad = zip(rows, rows.dropFirst()).filter { $1.top < $0.bottom - 0.5 }.count
+            if bad > 0 { failures.append("page \(page): \(bad) overlapping row pairs") }
+        }
+        #expect(failures.isEmpty, "\(script) notes \(notes): \(failures.prefix(5))")
+        #expect(c.counters.nestedViewportPasses == 0 && c.counters.layoutDiscontinuities == 0, "in-order layout disturbed: nested \(c.counters.nestedViewportPasses) discontinuities \(c.counters.layoutDiscontinuities)")
     }
 }

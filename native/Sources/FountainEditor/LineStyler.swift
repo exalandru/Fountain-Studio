@@ -104,7 +104,7 @@ final class LineStyler {
         let f = input.collapsed ? tinyFont : font(bold: bold, italic: italic)
         return [
             .font: f,
-            .foregroundColor: color(ink, dim: input.dim),
+            .foregroundColor: input.collapsed ? NSColor.clear : color(ink, dim: input.dim),
             .paragraphStyle: paragraphStyle(
                 kind: kind, collapsed: input.collapsed, spacingEm: input.spacingAfterEm),
         ]

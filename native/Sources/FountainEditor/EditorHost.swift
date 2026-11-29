@@ -83,9 +83,11 @@ public final class EditorHostView: NSView {
     let progressLabel = NSTextField(labelWithString: "Laying out pages…")
     let progressBox = NSVisualEffectView()
 
-    public init(controller: FountainEditorController) {
+    /// `showsLineBar: false` when the host window draws its own line bar (the app shell).
+    public init(controller: FountainEditorController, showsLineBar: Bool = true) {
         self.controller = controller
         self.lineBar = LineBarView(controller: controller)
+        lineBar.isHidden = !showsLineBar
         super.init(frame: controller.scrollView.frame)
         controller.scrollView.frame = bounds
         controller.scrollView.autoresizingMask = [.width, .height]

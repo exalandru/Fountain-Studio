@@ -35,8 +35,41 @@ public struct PagePlan: Sendable, Equatable {
     /// Source lines of elements the paginator splits across two sheets (their paragraphs may
     /// straddle a gap: they are laid out again whenever the plan changes).
     public var splitLines: Set<Int> = []
+    /// The title block as the Electron PDF lays it out (nil when the script has none). Display only.
+    public var title: TitleBlock?
 
     public init() {}
+}
+
+/// Title page content, as `src/main/pdf/render.ts` places it: Title (bold, upper case), Credit, Author(s) and Source
+/// centred below one another from 38 % of the sheet height; Contact and Copyright bottom left; every other key
+/// bottom right as `key: value`. Inline emphasis marks are not drawn.
+public struct TitleBlock: Sendable, Equatable {
+    public var title: [String] = []
+    public var credit: [String] = []
+    public var authors: [String] = []
+    public var source: [String] = []
+    public var footerLeft: [String] = []
+    public var details: [(key: String, value: [String])] = []
+
+    public static func == (a: TitleBlock, b: TitleBlock) -> Bool {
+        a.title == b.title && a.credit == b.credit && a.authors == b.authors && a.source == b.source
+            && a.footerLeft == b.footerLeft && a.details.count == b.details.count
+            && zip(a.details, b.details).allSatisfy { $0.key == $1.key && $0.value == $1.value }
+    }
+
+    init(_ fields: OrderedMap<[String]>) {
+        func values(_ key: String) -> [String] { (fields[key] ?? []).map(stripEmphasis) }
+        title = values("title")
+        credit = values("credit")
+        authors = values("author").isEmpty ? values("authors") : values("author")
+        source = values("source")
+        footerLeft = values("contact") + values("copyright")
+        let ignored: Set<String> = ["title", "credit", "author", "authors", "source", "contact", "copyright"]
+        for (key, value) in fields.entries where !ignored.contains(key) && !value.isEmpty {
+            details.append((key, value.map(stripEmphasis)))
+        }
+    }
 }
 
 /// Planner inputs that depend on what the editor displays.
@@ -67,7 +100,8 @@ public func makePagePlan(document: LexDocument, hidden: [Bool], options: PlanOpt
 }
 
 func makePagePlan(
-    screenplay: Screenplay, pagination: PaginationResult, hidden: [Bool], cellWidth: CellWidth? = nil
+    screenplay: Screenplay, pagination: PaginationResult, hidden: [Bool], cellWidth: CellWidth? = nil,
+    emPoints: Double = Double(EditorMetrics.defaultEm)
 ) -> PagePlan {
     var plan = PagePlan()
     let lpp = pagination.linesPerPage
@@ -75,6 +109,7 @@ func makePagePlan(
     let elements = screenplay.elements
     let pages = pagination.pages
     let hasTitle = !screenplay.titlePage.fields.isEmpty
+    if hasTitle { plan.title = TitleBlock(screenplay.titlePage.fields) }
     let offset = hasTitle ? 1 : 0
     let total = pages.count + offset
     plan.pageCount = total
@@ -171,7 +206,11 @@ func makePagePlan(
                     cumulative += count
                     if onSheet <= cumulative { paragraph = index; break }
                 }
-                plan.lineSpacing[el.line + paragraph + 1, default: 0] += gapEm(d)
+                // The sheet shows `drift` rows more (fewer when negative) than the paginator counted before the
+                // split paragraph: the gap starts that many rows later (earlier), or the text below the gap
+                // lands that many rows off its sheet and the first rows of the next sheet are drawn over each other.
+                let splitDrift = Double(drift(current, isFirstSheetOfText: k == 0 && !hasTitle))
+                plan.lineSpacing[el.line + paragraph + 1, default: 0] += max(0, gapEm(d) - splitDrift)
                 continue
             }
             let lastElement = current.items.last(where: { $0.elementIndex != nil })?.elementIndex
@@ -182,5 +221,31 @@ func makePagePlan(
             plan.lineSpacing[line] = max(0, Double(free - between) + gapEm(d))
         }
     }
+    compensateCollapsedHeights(&plan, hidden: hidden, emPoints: emPoints)
     return plan
+}
+
+/// Height TextKit gives a collapsed (hidden) paragraph, in points (`LineStyler.paragraphStyle`).
+let collapsedLineHeightPoints: Double = 0.01
+
+/// A collapsed line is not zero-high: each one adds `collapsedLineHeightPoints` to everything below it. Over a
+/// script with sections, synopses or notes hidden (hundreds of such lines) the text drifts more than the gap
+/// tolerance away from the sheets it is planned for, and the last row of a sheet is then taken for a line
+/// that crosses the gap and drawn on the next sheet, over the rows already there. Each spacing is reduced
+/// by the height of the collapsed lines laid out since the previous spacing, so the sheets and the text agree
+/// at every break (the drift is bounded by one sheet's worth of hidden lines, not by the document's).
+func compensateCollapsedHeights(_ plan: inout PagePlan, hidden: [Bool], emPoints: Double) {
+    guard hidden.contains(true) else { return }
+    let perLine = collapsedLineHeightPoints / emPoints
+    var previous = 0
+    for key in plan.lineSpacing.keys.sorted() {
+        // Spacing keyed `key` is the paragraph spacing of line `key - 1`: the lines laid out since the
+        // previous spacing was applied are previous...<key.
+        var count = 0
+        if key > previous {
+            for j in previous..<min(key, hidden.count) where hidden[j] { count += 1 }
+        }
+        if let v = plan.lineSpacing[key] { plan.lineSpacing[key] = max(0, v - Double(count) * perLine) }
+        previous = key
+    }
 }

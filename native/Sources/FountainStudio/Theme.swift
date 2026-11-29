@@ -82,3 +82,31 @@ enum Theme {
     static let paperNight = Paper(.night)
     static let paperWhite = Paper(.white)
 }
+
+import FountainAppModel
+
+extension Theme {
+    /// SCENE_COLOUR of the mockup, per colour class (D16).
+    static func sceneColour(_ kind: SceneColourKind) -> Color {
+        switch kind {
+        case .interior: return accent
+        case .exterior: return live
+        case .mixed: return violet
+        case .day: return warn
+        case .night: return violet
+        case .other: return faint
+        case .plain: return line
+        }
+    }
+
+    /// AVC of the mockup: a stable colour per name.
+    static let avatarColours: [Color] = [0x5eb8ff, 0xa78bfa, 0x4ade80, 0xfbbf24, 0xf472b6, 0x2dd4bf, 0xf87171].map { Color(hex: $0) }
+    static func avatarColour(_ name: String) -> Color {
+        avatarColours[name.unicodeScalars.reduce(0) { $0 + Int($1.value) } % avatarColours.count]
+    }
+    static func initials(_ name: String) -> String {
+        var n = name
+        for p in ["THE ", "A "] where n.hasPrefix(p) { n = String(n.dropFirst(p.count)) }
+        return String(n.split(separator: " ").compactMap(\.first).prefix(2))
+    }
+}

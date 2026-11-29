@@ -20,6 +20,7 @@
   <array><dict>
     <key>CFBundleTypeName</key><string>Fountain Screenplay</string>
     <key>CFBundleTypeRole</key><string>Editor</string>
+    <key>NSDocumentClass</key><string>FountainStudio.FountainDocument</string>
     <key>LSHandlerRank</key><string>Default</string>
     <key>LSItemContentTypes</key><array><string>com.exalandru.fountainstudio.fountain-screenplay</string></array>
   </dict></array>

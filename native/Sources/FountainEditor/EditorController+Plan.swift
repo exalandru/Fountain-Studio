@@ -23,7 +23,7 @@ extension FountainEditorController {
             let doc = self.lex
             let hidden = self.collapsed
             let planOptions = PlanOptions(
-                format: self.options.format, showNotes: self.options.showNotes,
+                format: self.options.format, showNotes: false,
                 showSections: self.options.showSections, showSynopses: self.options.showSynopses)
             // Pure function of the snapshot, never on the main actor.
             let result = await compute(doc, hidden, planOptions)
@@ -42,7 +42,7 @@ extension FountainEditorController {
         planGeneration += 1
         appliedPlanGeneration = planGeneration
         let planOptions = PlanOptions(
-            format: options.format, showNotes: options.showNotes, showSections: options.showSections,
+            format: options.format, showNotes: false, showSections: options.showSections,
             showSynopses: options.showSynopses)
         apply(plan: makePagePlan(document: lex, hidden: collapsed, options: planOptions))
     }
@@ -91,6 +91,8 @@ extension FountainEditorController {
         scheduleCatchUp()
         counters.planApplications += 1
         textView.needsDisplay = true
+        updateCaretColour()
+        refreshNoteViews()
         onPlanApplied?()
     }
 
@@ -218,6 +220,13 @@ extension FountainEditorController {
         return true
     }
 
+    /// The fragments shown reach the end of the document: the viewport ends at the end of the text AND its last fragment sits
+    /// at the bottom of the last sheet (a viewport that ends at the end of the text while the fragments stop short is a
+    /// layout that was invalidated below, not the end).
+    func reachesDocumentEnd(end: Int, bottom: CGFloat) -> Bool {
+        end >= textStorage.length && bottom >= textView.frame.height - textView.textContainerOrigin.y - 300
+    }
+
     /// What TextKit lays out for a viewport covers the visible rectangle, except that the sheet gap at its
     /// top (a blank paragraph that carries the spacing) is not a fragment it needs to show.
     func viewportCoversVisible(top: CGFloat, bottom: CGFloat, visTop: CGFloat, visBottom: CGFloat, atEnd: Bool) -> Bool {
@@ -260,7 +269,7 @@ extension FountainEditorController {
                 bottom = max(bottom, f.layoutFragmentFrame.maxY)
                 return true
             }
-            let atEnd = end >= textStorage.length  // the viewport reaches the end of the text
+            let atEnd = reachesDocumentEnd(end: end, bottom: bottom)
             if viewportCoversVisible(top: top, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd),
                 checkpointsHold(visTop: visTop, visBottom: visBottom) || lastResettledTop == visTop
             { return }
@@ -277,6 +286,31 @@ extension FountainEditorController {
                 recordProbes(visTop: visTop, visBottom: visBottom)
             }
             counters.viewportRepasses += 1
+        }
+        // Four passes did not cover the visible rectangle (TextKit anchored the viewport at an estimate far above
+        // it, intermittently: depends on which background layout slice ran first). Last resort, rare: lay the whole
+        // text down to the viewport out in order from the top, then ask for the viewport once more.
+        let clip = scrollView.contentView.bounds
+        let visTop = clip.minY - textView.textContainerOrigin.y
+        layoutValidOffset = 0
+        layoutValidY = 0
+        layoutCheckpoints.removeAll(keepingCapacity: true)
+        invalidateLayoutTail(from: 0)
+        extendContiguousLayout(toY: visTop + clip.height * 2.5, orThroughOffset: nil)
+        for _ in 0..<3 {
+            controller.layoutViewport()
+            counters.viewportRepasses += 1
+            guard let range = controller.viewportRange else { return }
+            let end = contentStorage.offset(from: docStart, to: range.endLocation)
+            var top = CGFloat.greatestFiniteMagnitude
+            var bottom: CGFloat = 0
+            layoutManager.enumerateTextLayoutFragments(from: range.location, options: []) { f in
+                if self.contentStorage.offset(from: docStart, to: f.rangeInElement.location) > end { return false }
+                top = min(top, f.layoutFragmentFrame.minY)
+                bottom = max(bottom, f.layoutFragmentFrame.maxY)
+                return true
+            }
+            if viewportCoversVisible(top: top, bottom: bottom, visTop: visTop, visBottom: visTop + clip.height, atEnd: reachesDocumentEnd(end: end, bottom: bottom)) { return }
         }
     }
 
@@ -310,6 +344,8 @@ extension FountainEditorController {
                 maxY = f.layoutFragmentFrame.maxY
             }
             if let first = layoutManager.textLayoutFragment(for: a) {
+                // Chunks abut: the first fragment of a chunk starts where the last of the one before ended.
+                if layoutValidOffset > 0, abs(first.layoutFragmentFrame.minY - layoutValidY) > 1 { counters.layoutDiscontinuities += 1 }
                 layoutCheckpoints.append((start, first.layoutFragmentFrame.minY))
             }
             layoutValidOffset = end
@@ -437,7 +473,7 @@ extension FountainEditorController {
     /// True when anything is currently hidden (collapsed lines or hidden annotations).
     public var hasHiddenText: Bool {
         if collapsed.contains(true) { return true }
-        for a in lex.annotations { if a.kind == .note ? !options.showNotes : !options.showBoneyard { return true } }
+        for a in lex.annotations { if a.kind == .note ? true : !options.showBoneyard { return true } }
         return false
     }
 
@@ -459,7 +495,7 @@ extension FountainEditorController {
             if forward { return end }
             return a > 0 ? lines[a - 1].to : end
         }
-        for a in lex.annotations where (a.kind == .note ? !options.showNotes : !options.showBoneyard) {
+        for a in lex.annotations where (a.kind == .note ? true : !options.showBoneyard) {
             if a.range.from < loc && loc < a.range.to { return forward ? a.range.to : a.range.from }
             if a.range.from >= loc { break }
         }
@@ -578,6 +614,51 @@ extension FountainEditorController {
     }
 
     public func setSelection(_ range: NSRange) { textView.setSelectedRange(range) }
+
+    public enum FormatResult: Sendable, Equatable { case applied, emptySelection }
+
+    /// B / I / U on the selection: ONE undo step, selection kept on the inner text.
+    @discardableResult
+    public func applyFormat(_ mark: InlineMark) -> FormatResult {
+        let selection = textView.selectedRange()
+        guard let edit = InlineFormatter.edit(mark, in: text, selection: selection) else { return .emptySelection }
+        undoManager.beginUndoGrouping()
+        defer { undoManager.endUndoGrouping() }
+        // From the last change to the first: earlier ranges stay valid.
+        for change in edit.changes.reversed() {
+            guard textView.shouldChangeText(in: change.range, replacementString: change.replacement) else { continue }
+            textStorage.replaceCharacters(in: change.range, with: change.replacement)
+            textView.didChangeText()
+        }
+        textView.setSelectedRange(edit.selection)
+        undoManager.setActionName(mark == .bold ? "Bold" : mark == .italic ? "Italic" : "Underline")
+        return .applied
+    }
+
+    /// Marks lit for the current selection (Core's inline spans).
+    public var activeMarks: Set<InlineMark> { InlineFormatter.active(in: lex, selection: textView.selectedRange()) }
+
+    /// The first character of the selection, in the editor host's coordinates (origin top left): the selection bar's anchor.
+    public func selectionAnchor() -> NSRect? {
+        let r = textView.selectedRange()
+        guard r.length > 0 else { return nil }
+        var actual = NSRange()
+        let screen = textView.firstRect(forCharacterRange: NSRange(location: r.location, length: 1), actualRange: &actual)
+        guard let window = textView.window else { return nil }
+        let inWindow = window.convertFromScreen(screen)
+        // In the hosting view's coordinates with the origin at its TOP left (SwiftUI's).
+        guard let host = scrollView.superview else { return nil }
+        let rect = host.convert(inWindow, from: nil)
+        return NSRect(x: rect.minX, y: host.bounds.height - rect.maxY, width: rect.width, height: rect.height)
+    }
+
+    /// Puts the caret at `offset` and scrolls it to the middle of the window (navigator, palette).
+    public func reveal(offset: Int) {
+        let location = max(0, min(offset, textStorage.length))
+        textView.setSelectedRange(NSRange(location: location, length: 0))
+        scrollCaretToTypewriterPosition()
+        textView.window?.makeFirstResponder(textView)
+    }
 
     // MARK: Save (explicit debug command only)
 

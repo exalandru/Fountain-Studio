@@ -19,6 +19,12 @@ public struct EditorCounters: Sendable, Equatable {
     /// Times the exclusion bands were replaced (invalidates layout).
     public var exclusionResets = 0
     public var planApplications = 0
+    /// `NSTextView.layout` calls held back because the in-order layout was running, and viewport passes that
+    /// nevertheless ran inside it (must stay 0: such a pass lays fragments out at estimated positions).
+    public var heldBackLayouts = 0
+    public var nestedViewportPasses = 0
+    /// Chunks of the in-order layout whose first fragment did not start where the previous chunk ended (must stay 0).
+    public var layoutDiscontinuities = 0
     /// Chunks of text laid out in order before a viewport (contiguous layout), and their lines.
     public var layoutExtensions = 0
     public var catchUpSlices = 0
@@ -59,6 +65,11 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     public var onPlanApplied: (() -> Void)?
     /// Called when the caret moves or the text changes (the line bar listens).
     public var onSelectionOrTextChanged: (() -> Void)?
+    /// Called after each edit of the characters (not by `load`), once the lexed document is current.
+    public var onTextChanged: (() -> Void)?
+    /// Called when the sheet's left edge or width in the text view changes (window resize, room made for cards).
+    public var onSheetGeometryChanged: ((_ left: CGFloat, _ width: CGFloat) -> Void)?
+    var lastSheetGeometry: (CGFloat, CGFloat) = (-1, -1)
 
     var styler: LineStyler
     /// Per line: the paragraph is collapsed (hidden annotation / section / synopsis line, or a
@@ -71,7 +82,10 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     var planGeneration = 0
     var appliedPlanGeneration = -1
     var appliedGaps: [SheetGaps.Gap] = []
-    var isPreparing = false
+    var isPreparing = false {
+        didSet { if !isPreparing, layoutHeldBack { layoutHeldBack = false; textView.needsLayout = true } }
+    }
+    var layoutHeldBack = false
     var isSettling = false
     var lastResettledTop: CGFloat = -1
     /// The line shown as a Character cue because the caret sits on the empty line below it (display only).
@@ -80,6 +94,8 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     var layoutProbes: [(offset: Int, y: CGFloat)] = []
     var layoutCheckpoints: [(offset: Int, y: CGFloat)] = []
     var catchUpTask: Task<Void, Never>?
+    /// Markers and cards of the margin notes (D13), a layer over the text view.
+    let notesLayer = NotesLayerView(frame: .zero)
     /// Progress of a foreground layout that is long enough to show an indicator (nil: finished).
     public var onLayoutProgress: ((Double?) -> Void)?
     /// Text was laid out in order since the viewport last settled (a pass that ran before may sit at an estimate).
@@ -90,6 +106,10 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     var lastViewportTop: CGFloat = 0
     nonisolated let sheetGaps = SheetGaps()
     var lastCaretLine = 0
+    /// The caret is in the title block (or the author asked to edit it): its source lines are shown.
+    var titleRevealed = false
+    /// An explicit request (click on the drawn title page, command) that holds until the caret has been in the block.
+    var titleEditRequested = false
 
     let signposter = OSSignposter(subsystem: "io.fountainstudio.editor", category: "edit")
 
@@ -179,6 +199,8 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
         restyleAll()
         isLoading = false
         applyGeometry()
+        updateCaretColour()
+        refreshNoteViews()
         undoManager.removeAllActions()
         schedulePlan(immediately: false)
         onSelectionOrTextChanged?()
@@ -188,9 +210,18 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
 
     // MARK: Options
 
+    /// The caret is not drawn on a hidden line (the title block shown as a title page, a hidden section / note line): its
+    /// 0.01 pt row would leave a stray dot at the top left of the sheet.
+    func updateCaretColour() {
+        let line = lineIndex(containing: min(textView.selectedRange().location, lex.utf16Count))
+        let hidden = line < collapsed.count && collapsed[line] && textView.selectedRange().length == 0
+        let wanted = hidden ? NSColor.clear : DeskTokens.accent.nsColor
+        if textView.insertionPointColor != wanted { textView.insertionPointColor = wanted }
+    }
+
     func applyPalette() {
         let palette = PaperPalette.palette(options.paper)
-        textView.insertionPointColor = DeskTokens.accent.nsColor
+        updateCaretColour()
         textView.selectedTextAttributes = [.backgroundColor: palette.selection.nsColor]
         scrollView.backgroundColor = DeskTokens.bg.nsColor
         textView.needsDisplay = true
@@ -202,7 +233,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
         styler = LineStyler(options: options, metrics: metrics)
         applyPalette()
         let restyleNeeded =
-            old.paper != options.paper || old.showNotes != options.showNotes
+            old.paper != options.paper
             || old.showBoneyard != options.showBoneyard || old.showSynopses != options.showSynopses
             || old.showSections != options.showSections || old.formatted != options.formatted
             || old.focus != options.focus || formatChanged
@@ -211,11 +242,12 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
             restyleAll()
         }
         let planNeeded =
-            formatChanged || old.showNotes != options.showNotes || old.showSections != options.showSections
+            formatChanged || old.showSections != options.showSections
             || old.showSynopses != options.showSynopses || old.showBoneyard != options.showBoneyard
         if planNeeded { schedulePlan(immediately: true) }
         applyGeometry()
         if options.typewriter && !old.typewriter { scrollCaretToTypewriterPosition() }
+        if old.showNotes != options.showNotes || old.focus != options.focus { notesDisplayChanged() }
         textView.needsDisplay = true
     }
 
@@ -256,7 +288,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
             let to = min(a.range.to, line.to)
             if to > from {
                 let r = NSRange(location: from, length: to - from)
-                let hide = a.kind == .note ? !options.showNotes : !options.showBoneyard
+                let hide = a.kind == .note ? true : !options.showBoneyard  // notes are never laid out in the page (D13)
                 if hide { hidden.append(r) } else if a.kind == .note { notes.append(r) } else { bones.append(r) }
             }
             k += 1
@@ -279,13 +311,32 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
         return true
     }
 
+    func isBlankSource(_ j: Int) -> Bool {
+        let line = lex.lines[j]
+        let units = lex.units
+        for p in line.from..<line.to {
+            let u = units[p]
+            if u != 0x20 && u != 0x09 && u != 0x0D { return false }
+        }
+        return true
+    }
+
     /// Collapsed flag of line `j`, given the flags of the earlier lines (`collapsed[k]` valid for k < j).
     /// A blank line right after hidden lines collapses when a blank line precedes the hidden group,
     /// so hiding a note between two blank lines leaves one blank line, as the paginator counts.
     private func computeCollapsed(_ j: Int, whole: Bool) -> Bool {
         if whole { return true }
         let lines = lex.lines
-        guard lines[j].kind == .empty, j > 0, collapsed[j - 1] else { return false }
+        // The title block is displayed as a title page (drawn by the view); its source lines show only while
+        // the caret is in it.
+        if lines[j].kind == .titlePageKey || lines[j].kind == .titlePageValue { return !titleRevealed }
+        guard lines[j].kind == .empty, j > 0 else { return false }
+        // A second blank line in a row is not a row of the printed page: the paginator puts one blank line
+        // between elements whatever the author typed. Collapsing it (display only, the bytes stay) keeps the
+        // text where the paginator counted it; a real script has such lines everywhere.
+        // ("Blank" is what the source holds: a line with a note or boneyard only is lexed `.empty` too.)
+        if isBlankSource(j), isBlankSource(j - 1) { return true }
+        guard collapsed[j - 1] else { return false }
         var k = j - 1
         while k >= 0, collapsed[k] { k -= 1 }
         return k < 0 || lines[k].kind == .empty
@@ -359,6 +410,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
 
     func didEditCharacters(editedRange: NSRange, delta: Int) {
         guard !isLoading else { return }
+        defer { onTextChanged?() }
         if editedRange.location <= layoutValidOffset, layoutValidOffset > 0 { layoutValidOffset = max(layoutValidOffset + delta, editedRange.location) }
         // (From the start of the line above the edit: the edited paragraph is laid out again and may move.)
         let editedFrom = max(editedRange.location - 200, 0)
@@ -494,8 +546,42 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
 
     // MARK: Selection
 
+    /// Number of leading source lines that are title block (`Key: value` and their continuation lines).
+    var titleLineCount: Int {
+        var n = 0
+        while n < lex.lines.count, lex.lines[n].kind == .titlePageKey || lex.lines[n].kind == .titlePageValue { n += 1 }
+        return n
+    }
+
+    /// Reveal or fold the title block's source lines when the caret enters or leaves it.
+    func updateTitleReveal() {
+        let n = titleLineCount
+        var inside = false
+        if n > 0 {
+            // The block and the line after it (where a new key is typed).
+            let end = n < lex.lines.count ? lex.lines[n].to : lex.utf16Count
+            inside = textView.selectedRange().location <= end
+        }
+        if titleEditRequested { if inside { titleEditRequested = false } else { inside = true } }
+        guard inside != titleRevealed else { return }
+        titleRevealed = inside
+        restyle(0..<min(n + 3, lex.lines.count))
+        schedulePlan(immediately: true)
+        textView.needsDisplay = true
+    }
+
+    /// Shows the title block's source lines and puts the caret on the first (click on the drawn title page).
+    public func editTitlePage() {
+        guard titleLineCount > 0 else { return }
+        titleEditRequested = true
+        updateTitleReveal()
+        textView.setSelectedRange(NSRange(location: 0, length: 0))
+        textView.window?.makeFirstResponder(textView)
+    }
+
     func selectionDidChange() {
         guard !isLoading else { return }
+        updateTitleReveal()
         if options.focus {
             let block = currentBlock()
             if block != focusLines {
@@ -506,6 +592,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
         }
         refreshAnticipatedCue()
         lastCaretLine = lineIndex(containing: min(textView.selectedRange().location, lex.utf16Count))
+        updateCaretColour()
         textView.needsDisplay = true
         onSelectionOrTextChanged?()
         if options.typewriter { scrollCaretToTypewriterPosition() }

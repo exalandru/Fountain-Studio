@@ -145,11 +145,13 @@ import Testing
         c.setSelection(NSRange(location: 3, length: NSMaxRange(note) - 3))
         #expect(c.textView.selectedRange().length >= NSMaxRange(note) - 3)
         #expect(c.text == original)
-        // Showing again: the same bytes, the caret may be anywhere.
+        // Notes are never laid out in the page (D13): the Notes option shows markers and cards, the text stays hidden
+        // and the caret still never rests inside it.
         c.options.showNotes = true
         #expect(c.text == original)
         c.setSelection(NSRange(location: note.location + 5, length: 0))
-        #expect(c.textView.selectedRange().location == note.location + 5)
+        let again = c.textView.selectedRange().location
+        #expect(again < note.location || again >= NSMaxRange(note) + 1, "caret inside a note with Notes on: \(again)")
     }
 
     @Test func typingNextToHiddenTextEditsOnlyVisibleCharacters() throws {
@@ -180,10 +182,10 @@ import Testing
 
     /// Displayed page starts equal pagination's: the first element of each page sits on the first
     /// text line of its sheet (notes and boneyard hidden). Every fixture converges 100%.
-    @Test(arguments: EditorFixtures.names + ["typesetter-script"])
+    @Test(arguments: EditorFixtures.names + ["typesetter-script", "realistic-script", "notes-script"])
     func displayedBreaksConvergeToPagination(_ name: String) throws {
-        let text = name == "typesetter-script" ? TypesetterScript.text() : try EditorFixtures.text(name)
-        let c = makeEditor(text) { $0.showNotes = false }
+        let text = try namedScript(name)
+        let c = makeEditor(text)  // Notes on (the default): margin notes take no rows, D13
         c.computePlanNow()
         c.layoutManager.ensureLayout(for: c.contentStorage.documentRange)
         let em = c.metrics.em
@@ -206,7 +208,9 @@ import Testing
                 let y = ys[c.lex.lines[sp.elements[e].line].from]
             else { continue }
             checked += 1
-            if abs(y - stride * Double(k + offset)) > 0.6 { misplaced += 1; print("DETAIL \(name) page \(k) el \(sp.elements[e].kind) line \(sp.elements[e].line) rel \(y - stride * Double(k + offset)) prev \(pg.pages[k-1].items.suffix(2).map { "\($0.kind):\($0.lines.count)" }) used \(pg.pages[k-1].usedLines)") }
+            // A sheet that opens with the `NAME (CONT'D)` cue of a speech carried over has that row first.
+            let contdRow = p.items.first?.kind == .continued ? 1.0 : 0.0
+            if abs(y - stride * Double(k + offset) - contdRow) > 0.6 { misplaced += 1; print("DETAIL \(name) page \(k) el \(sp.elements[e].kind) line \(sp.elements[e].line) rel \(y - stride * Double(k + offset)) prev \(pg.pages[k-1].items.suffix(2).map { "\($0.kind):\($0.lines.count)" }) used \(pg.pages[k-1].usedLines)") }
         }
         if name == "typesetter-script" { #expect(checked >= 20, "the script must exercise many page breaks") }
         print("CONVERGENCE \(name): pages \(pg.pages.count) element-start breaks checked \(checked) misplaced \(misplaced)")
@@ -216,9 +220,9 @@ import Testing
 
     /// D18, element by element: the lines the paginator counts for an element equal the lines TextKit
     /// lays out for its source lines (elements whose printed text equals their source: no emphasis marks).
-    @Test(arguments: EditorFixtures.names + ["typesetter-script"])
+    @Test(arguments: EditorFixtures.names + ["typesetter-script", "realistic-script"])
     func paginatorWrapsLikeTheTypesetter(_ name: String) throws {
-        let text = name == "typesetter-script" ? TypesetterScript.text() : try EditorFixtures.text(name)
+        let text = try namedScript(name)
         let c = makeEditor(text) { $0.showNotes = false }
         c.computePlanNow()
         c.layoutManager.ensureLayout(for: c.contentStorage.documentRange)
@@ -521,6 +525,85 @@ enum CarriedScript {
     }
 }
 
+/// A script shaped like a real one (own invented text): `#` sections and `=` synopses (hidden by default, so
+/// hundreds of collapsed lines), blank lines typed twice, `>centered<` lines in a row, `**bold**` and `*italic*`
+/// marks, accents and « » quotes, (V.O.) / (CONT'D) cues, parentheticals, long action paragraphs and long
+/// speeches that the paginator splits across sheets, transitions, notes. `generated-120pages` has none of these
+/// together: the owner's script drew the first rows of some sheets on top of each other, no fixture did.
+enum RealisticScript {
+    static func text() -> String {
+        var seed: UInt64 = 0x2545F4914F6CDD1D
+        func next(_ n: Int) -> Int {
+            seed = seed &* 6364136223846793005 &+ 1442695040888963407
+            return Int((seed >> 33) % UInt64(n))
+        }
+        let words = ["lumière", "couloir", "silence", "valise", "fenêtre", "pluie", "escalier", "regard", "ombre", "voiture",
+            "téléphone", "porte", "lampe", "souvenir", "gare", "café", "fumée", "carte", "rideau", "horloge"]
+        func sentence(_ n: Int) -> String {
+            var w = (0..<n).map { _ in words[next(words.count)] }
+            if n > 4 { w[2] = "**\(w[2])**" }
+            if n > 6 { w[5] = "*\(w[5])*" }
+            return w.joined(separator: " ").prefix(1).uppercased() + w.joined(separator: " ").dropFirst() + "."
+        }
+        func paragraph() -> String { (0..<(1 + next(5))).map { _ in sentence(6 + next(14)) }.joined(separator: " ") }
+        var out = "Title: Ombres\nCredit: écrit par\nAuthor: Ana Test\n\n"
+        var scene = 0
+        for act in 1...5 {
+            out += "# Acte \(act)\n\n= Le résumé de l'acte \(act), invisible dans la page.\n\n"
+            for _ in 0..<7 {
+                scene += 1
+                if next(3) == 0 { out += "## Séquence \(scene)\n\n= Une phrase de synopsis pour la séquence \(scene).\n\n" }
+                out += "\(["INT.", "EXT."][next(2)]) \(words[next(words.count)].uppercased()) - \(["JOUR", "NUIT", "SOIR"][next(3)])\n\n"
+                if next(2) == 0 { out += "= Synopsis de la scène \(scene).\n\n" }
+                for _ in 0..<(2 + next(4)) {
+                    switch next(7) {
+                    case 0: out += paragraph() + "\n\n\n"  // two blank lines typed
+                    case 1: out += "> \(words[next(words.count)].uppercased()) <\n> \(words[next(words.count)].uppercased()) <\n\n"  // centered, no blank between
+                    case 2: out += "ANA (V.O.)\n« \(sentence(10 + next(30))) »\n\n"
+                    case 3: out += "MARC\n(à voix basse)\n\(sentence(8 + next(40)))\n\nMARC (CONT'D)\n\(sentence(5 + next(12)))\n\n"
+                    case 4: out += "\(paragraph())\n\n[[à vérifier : \(sentence(5))]]\n\n"
+                    case 5: out += "LÉA\n\(sentence(30 + next(60)))\n\n\n"
+                    default: out += paragraph() + "\n\n"
+                    }
+                }
+                if next(3) == 0 { out += "FONDU AU NOIR.\n\n" }
+            }
+        }
+        return out
+    }
+}
+
+/// `RealisticScript` with notes everywhere (own invented text): at the end of action lines, standalone between
+/// elements, inside a speech, two in a row, and one that runs over two lines. Notes are never laid out in the page
+/// (D13), so the pages must come out exactly as the same script without them.
+enum NotesScript {
+    static func text() -> String {
+        var out: [String] = []
+        for (k, line) in RealisticScript.text().components(separatedBy: "\n").enumerated() {
+            let blank = line.trimmingCharacters(in: .whitespaces).isEmpty
+            switch k % 13 {
+            case 3 where !blank && !line.hasPrefix("#") && !line.hasPrefix("=") && k > 8: out.append(line + " [[note \(k) à la fin de la ligne]]")
+            case 5 where blank && k > 8: out.append("[[note \(k) seule entre deux éléments]]")
+            case 8 where blank && k > 8: out.append("[[note \(k) première]] [[note \(k) seconde]]")
+            case 10 where blank && k > 8: out.append("[[note \(k) sur"); out.append("deux lignes]]")
+            default: out.append(line)
+            }
+        }
+        return out.joined(separator: "\n")
+    }
+}
+
+/// Fixture file or generated script by name.
+func namedScript(_ name: String) throws -> String {
+    switch name {
+    case "typesetter-script": return TypesetterScript.text()
+    case "carried-script": return CarriedScript.text()
+    case "realistic-script": return RealisticScript.text()
+    case "notes-script": return NotesScript.text()
+    default: return try EditorFixtures.text(name)
+    }
+}
+
 /// The caret of a line that a paragraph carried across a sheet gap is reported where the line is
 /// drawn: inside the text area of the sheet below the gap, never in the gap.
 @MainActor @Suite struct CarriedLineCaretTests {
@@ -628,10 +711,27 @@ enum TypesetterScript {
         return rows.sorted { $0.top < $1.top }
     }
 
-    @Test(arguments: EditorFixtures.names + ["typesetter-script", "carried-script"],
+    /// Elements whose row count in the display differs from the paginator's (a failing run prints which).
+    static func wrapDiff(_ c: FountainEditorController) -> String {
+        var visual: [Int: Int] = [:]
+        let start = c.contentStorage.documentRange.location
+        c.layoutManager.enumerateTextLayoutFragments(from: start, options: [.ensuresLayout]) { f in
+            visual[c.lineIndex(containing: c.contentStorage.offset(from: start, to: f.rangeInElement.location))] = f.textLineFragments.count
+            return true
+        }
+        var different: [String] = []
+        for e in parseScreenplay(c.lex).elements where [.action, .dialogue, .parenthetical, .character, .sceneHeading, .transition, .centered].contains(e.kind) && e.lineCount == 1 {
+            guard let rows = visual[e.line] else { continue }
+            let counted = wrapElement(e, cellWidth: CellWidthProvider.shared.function).count
+            if counted != rows { different.append("line \(e.line) \(e.kind) paginator \(counted) display \(rows)") }
+        }
+        return "wrapDiff \(different.count): \(different.prefix(4))"
+    }
+
+    @Test(arguments: EditorFixtures.names + ["typesetter-script", "carried-script", "realistic-script", "notes-script"],
         [[false, false], [true, false], [false, true], [true, true]])
     func noTwoDrawnLinesOverlap(_ name: String, _ flags: [Bool]) throws {
-        let text = name == "typesetter-script" ? TypesetterScript.text() : name == "carried-script" ? CarriedScript.text() : try EditorFixtures.text(name)
+        let text = try namedScript(name)
         let c = makeEditor(text) { $0.showNotes = flags[0]; $0.focus = flags[1] }
         // As in the app: the document is laid out first (the plan arrives 150 ms later, in the
         // background), then the plan is applied and the sheets move the lines.
@@ -644,6 +744,10 @@ enum TypesetterScript {
             bad.append("line \(a.line) '\(a.text)' [\(a.top)-\(a.bottom)] overlaps line \(b.line) '\(b.text)' [\(b.top)-\(b.bottom)]")
         }
         for d in bad.prefix(6) { print("OVERPRINT \(name) notes=\(flags[0]) focus=\(flags[1]): \(d)") }
+        if !bad.isEmpty {
+            let w = ["é", "è", "à", "ê", "«", "»", "É", "’"].map { CellWidthProvider.shared.cells(Character($0)) }
+            print("OVERPRINT-STATE courierPrime=\(EditorFonts.isCourierPrimeAvailable) cells(é è à ê « » É ’)=\(w) pages=\(c.plan.pageCount) split=\(c.plan.splitLines.count) spacing=\(c.plan.lineSpacing.count) \(Self.wrapDiff(c))")
+        }
         #expect(bad.isEmpty, "\(name) notes=\(flags[0]) focus=\(flags[1]): \(bad.count) overlapping line pairs")
     }
 
@@ -698,10 +802,10 @@ enum TypesetterScript {
     /// Strict: after typing (at the start, in the middle, at the end) and the plan that follows, a scroll
     /// through the whole document shows no overlapping lines in any viewport, and the page starts it shows
     /// are where the paginator puts them.
-    @Test(arguments: ["complet", "pagination-edge", "carried-script", "generated-120pages"])
+    @Test(arguments: ["complet", "pagination-edge", "carried-script", "realistic-script", "notes-script", "generated-120pages"])
     func noTwoDrawnLinesOverlapAfterTyping(_ name: String) async throws {
-        let text = name == "carried-script" ? CarriedScript.text() : try EditorFixtures.text(name)
-        let c = makeEditor(text) { $0.showNotes = false }
+        let text = try namedScript(name)
+        let c = makeEditor(text)
         c.planDelay = .milliseconds(10)
         c.layoutManager.ensureLayout(for: c.contentStorage.documentRange)
         await c.waitForPlan()
@@ -728,7 +832,8 @@ enum TypesetterScript {
                     let y = walk.ys[c.lex.lines[sp.elements[e].line].from]
                 else { continue }
                 checked += 1
-                if abs(y - stride * Double(k + offset)) > 0.6 {
+                let contdRow = p.items.first?.kind == .continued ? 1.0 : 0.0
+                if abs(y - stride * Double(k + offset) - contdRow) > 0.6 {
                     misplaced += 1
                     if misplaced <= 3 { print("DETAIL-EDIT \(name) @\(fraction) page \(k) line \(sp.elements[e].line) rel \(y - stride * Double(k + offset))") }
                 }
@@ -873,5 +978,70 @@ enum TypesetterScript {
         c.type("\n")
         #expect(c.lex.lines[2].kind == .action)
         #expect(c.anticipatedCueLine == nil)
+    }
+}
+
+/// The title block is displayed as a title page (drawn by the view); its source lines show only while the caret is in them.
+@MainActor @Suite struct TitlePageTests {
+    static let script = "Title: _**Ombres**_\nCredit: écrit par\nAuthor: Ana Test\nDraft date: 1 mars\nContact: ana@example.org\n\nINT. PLACE - DAY\n\nHello.\n"
+
+    @Test func theSourceLinesAreFoldedAndThePlanCarriesTheBlock() throws {
+        let c = makeEditor(Self.script)
+        c.computePlanNow()
+        let lines = c.lex.lines
+        let n = c.titleLineCount
+        #expect(n == 5)
+        #expect((0..<n).allSatisfy { c.collapsed[$0] }, "title lines are not laid out as source")
+        let t = try #require(c.plan.title)
+        #expect(t.title == ["Ombres"], "emphasis marks are not drawn")
+        #expect(t.credit == ["écrit par"] && t.authors == ["Ana Test"] && t.footerLeft == ["ana@example.org"])
+        #expect(t.details.map(\.key) == ["draft date"] && t.details.first?.value == ["1 mars"])
+        // The body starts on the sheet after the title page and the paginator's breaks still converge.
+        #expect(c.plan.pageCount == 2)
+        #expect(lines.count > n)
+    }
+
+    @Test func bytesAreNeverTouched() throws {
+        let c = makeEditor(Self.script)
+        c.computePlanNow()
+        #expect(c.encodedBytes() == Array(Self.script.utf8))
+        c.editTitlePage()
+        #expect(c.encodedBytes() == Array(Self.script.utf8))
+        c.setSelection(NSRange(location: c.text.utf16.count, length: 0))
+        #expect(c.encodedBytes() == Array(Self.script.utf8))
+    }
+
+    @Test func theCaretInTheBlockRevealsItAndLeavingFoldsItAgain() throws {
+        let c = makeEditor(Self.script)
+        c.computePlanNow()
+        let body = (c.text as NSString).range(of: "Hello.").location
+        c.setSelection(NSRange(location: body, length: 0))
+        #expect(!c.titleRevealed)
+        c.editTitlePage()
+        #expect(c.titleRevealed)
+        #expect((0..<c.titleLineCount).allSatisfy { !c.collapsed[$0] }, "source lines are shown while editing")
+        #expect(c.textView.selectedRange().location == 0)
+        // Typing in a key line edits the text, as in any other line.
+        c.setSelection(NSRange(location: 7, length: 0))
+        c.type("X")
+        #expect(c.text.hasPrefix("Title: X_**Ombres**_"))
+        c.setSelection(NSRange(location: (c.text as NSString).range(of: "Hello.").location, length: 0))
+        #expect(!c.titleRevealed)
+        #expect((0..<c.titleLineCount).allSatisfy { c.collapsed[$0] })
+    }
+
+    @Test func aScriptWithoutATitleBlockHasNoTitlePage() {
+        let c = makeEditor("INT. PLACE - DAY\n\nHello.\n")
+        c.computePlanNow()
+        #expect(c.plan.title == nil && c.titleLineCount == 0 && c.plan.pageCount == 1)
+    }
+
+    @Test(arguments: ["complet", "title-only", "title-edge", "title-late"])
+    func titleFixturesKeepTheirBytesAndOneTitleSheet(_ name: String) throws {
+        let c = makeEditor(try EditorFixtures.text(name))
+        c.computePlanNow()
+        #expect(c.encodedBytes() == (try EditorFixtures.bytes(name)))
+        let sp = parseScreenplay(c.lex)
+        #expect((c.plan.title != nil) == !sp.titlePage.fields.isEmpty)
     }
 }

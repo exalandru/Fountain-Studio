@@ -1,0 +1,173 @@
+import Foundation
+
+/// The four views of the toolbar's switcher.
+public enum ShellView: String, Sendable, CaseIterable {
+    case script, board, timeline, bible
+
+    public var titleKey: String { "view.\(rawValue)" }
+    /// SF Symbol (UI-DIRECTION icon table).
+    public var symbol: String {
+        switch self {
+        case .script: return "doc.text"
+        case .board: return "square.grid.2x2"
+        case .timeline: return "timeline.selection"
+        case .bible: return "book.closed"
+        }
+    }
+    /// Shown in the empty state of the views that arrive later.
+    public var arrivesKey: String? {
+        switch self {
+        case .script: return nil
+        case .board: return "view.board.arrives"
+        case .timeline: return "view.timeline.arrives"
+        case .bible: return "view.bible.arrives"
+        }
+    }
+}
+
+public enum NavigatorTab: String, Sendable, CaseIterable {
+    case scenes, characters, locations
+    public var titleKey: String { "navigator.\(rawValue)" }
+    public var filterKey: String { "navigator.filter.\(rawValue)" }
+}
+
+public enum InspectorTab: String, Sendable, CaseIterable {
+    case scene, assistant, stats
+    public var titleKey: String { "inspector.\(rawValue)" }
+}
+
+/// Fountain elements the line bar offers, in the bar's order.
+public enum LineElementCommand: Int, Sendable, CaseIterable {
+    case scene = 1, action, character, dialogue, parenthetical, transition
+    public var titleKey: String {
+        switch self {
+        case .scene: return "element.scene"
+        case .action: return "element.action"
+        case .character: return "element.character"
+        case .dialogue: return "element.dialogue"
+        case .parenthetical: return "element.parenthetical"
+        case .transition: return "element.transition"
+        }
+    }
+}
+
+/// A command of the palette and the menu bar. The menu bar binds the key equivalents, the palette
+/// shows `shortcut` (display form) and runs the same action.
+public enum AppCommand: Hashable, Sendable {
+    case newDocument, openDocument, save, saveAs, revert
+    case find, replace
+    case showView(ShellView)
+    case toggleNavigator, toggleInspector
+    case focusMode, typewriterMode
+    case toggleNotes, toggleBoneyard, toggleSynopses, toggleSections, toggleSceneNumbers, toggleFormatted
+    case setElement(LineElementCommand)
+    case commandPalette
+    case formatBold, formatItalic, formatUnderline
+    case paperNight, paperWhite
+    case toggleSectionsAndSynopses
+    case textSmaller, textLarger
+
+    public var titleKey: String {
+        switch self {
+        case .newDocument: return "menu.file.new"
+        case .openDocument: return "menu.file.open"
+        case .save: return "menu.file.save"
+        case .saveAs: return "menu.file.saveAs"
+        case .revert: return "menu.file.revert"
+        case .find: return "menu.edit.find"
+        case .replace: return "menu.edit.replace"
+        case .showView(let v): return "cmd.show." + v.rawValue
+        case .toggleNavigator: return "menu.view.navigator"
+        case .toggleInspector: return "menu.view.inspector"
+        case .focusMode: return "menu.view.focus"
+        case .typewriterMode: return "menu.view.typewriter"
+        case .toggleNotes: return "menu.view.notes"
+        case .toggleBoneyard: return "menu.view.boneyard"
+        case .toggleSynopses: return "menu.view.synopses"
+        case .toggleSections: return "menu.view.sections"
+        case .toggleSceneNumbers: return "menu.view.sceneNumbers"
+        case .toggleFormatted: return "menu.view.formatted"
+        case .setElement(let e): return "cmd.line." + String(e.titleKey.dropFirst("element.".count))
+        case .commandPalette: return "menu.view.palette"
+        case .formatBold: return "menu.format.bold"
+        case .formatItalic: return "menu.format.italic"
+        case .formatUnderline: return "menu.format.underline"
+        case .paperNight: return "menu.view.paperNight"
+        case .paperWhite: return "menu.view.paperWhite"
+        case .toggleSectionsAndSynopses: return "menu.view.sectionsSynopses"
+        case .textSmaller: return "menu.view.textSmaller"
+        case .textLarger: return "menu.view.textLarger"
+        }
+    }
+
+    /// Key equivalent (character, modifiers), shared by the menu bar and the palette hints. Electron
+    /// shortcuts where the Electron build had one (src/main/menu.ts); the mockup's for the rest.
+    public var key: (character: String, command: Bool, shift: Bool, option: Bool, control: Bool)? {
+        switch self {
+        case .newDocument: return ("n", true, false, false, false)
+        case .openDocument: return ("o", true, false, false, false)
+        case .save: return ("s", true, false, false, false)
+        case .saveAs: return ("s", true, true, false, false)
+        case .revert: return nil
+        case .find: return ("f", true, false, false, false)
+        case .replace: return ("f", true, false, true, false)
+        case .showView(let v):
+            let n = ShellView.allCases.firstIndex(of: v)! + 1
+            return (String(n), true, false, false, false)
+        case .toggleNavigator: return ("0", true, false, false, false)
+        case .toggleInspector: return ("0", true, false, true, false)
+        case .focusMode: return ("f", true, true, false, false)
+        case .typewriterMode: return ("t", true, false, true, false)  // ⌥⌘T, as the Display options popover of the mockup
+        case .toggleNotes, .toggleBoneyard, .toggleSynopses, .toggleSections, .toggleSceneNumbers, .toggleFormatted: return nil
+        case .setElement(let e): return (String(e.rawValue), true, false, true, false)
+        case .commandPalette: return ("k", true, false, false, false)
+        case .formatBold: return ("b", true, false, false, false)
+        case .formatItalic: return ("i", true, false, false, false)
+        case .formatUnderline: return ("u", true, false, false, false)
+        case .textSmaller: return ("-", true, false, false, false)
+        case .textLarger: return ("+", true, false, false, false)
+        case .paperNight, .paperWhite, .toggleSectionsAndSynopses: return nil
+        }
+    }
+
+    /// SF Symbol drawn in the palette row (UI-DIRECTION icon table where it names one).
+    public var symbol: String {
+        switch self {
+        case .newDocument: return "doc.badge.plus"
+        case .openDocument: return "folder"
+        case .save, .saveAs, .revert: return "square.and.arrow.down"
+        case .find, .replace: return "magnifyingglass"
+        case .showView(let v): return v.symbol
+        case .toggleNavigator: return "sidebar.left"
+        case .toggleInspector: return "sidebar.right"
+        case .focusMode: return "viewfinder"
+        case .typewriterMode: return "text.word.spacing"
+        case .toggleNotes: return "text.bubble"
+        case .toggleBoneyard, .toggleSynopses, .toggleSections, .toggleSceneNumbers, .toggleFormatted: return "eye"
+        case .setElement: return "doc.text"
+        case .commandPalette: return "command"
+        case .formatBold: return "bold"
+        case .formatItalic: return "italic"
+        case .formatUnderline: return "underline"
+        case .paperNight: return "moon"
+        case .paperWhite: return "sun.max"
+        case .toggleSectionsAndSynopses: return "eye"
+        case .textSmaller, .textLarger: return "textformat.size"
+        }
+    }
+
+    /// "⇧⌘T" display form.
+    public var shortcut: String? {
+        guard let k = key else { return nil }
+        return (k.control ? "⌃" : "") + (k.option ? "⌥" : "") + (k.shift ? "⇧" : "") + (k.command ? "⌘" : "") + k.character.uppercased()
+    }
+
+    /// Commands the palette offers (menu-only items such as Save As stay in the menu).
+    public static let palette: [AppCommand] =
+        [.newDocument, .openDocument, .save, .find]
+        + ShellView.allCases.map { .showView($0) }
+        + [.toggleNavigator, .toggleInspector, .focusMode, .typewriterMode,
+           .toggleSceneNumbers, .toggleSectionsAndSynopses, .toggleNotes, .toggleBoneyard, .toggleFormatted,
+           .paperNight, .paperWhite, .formatBold, .formatItalic, .formatUnderline]
+        + LineElementCommand.allCases.map { .setElement($0) }
+}

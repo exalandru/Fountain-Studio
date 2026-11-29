@@ -1,0 +1,196 @@
+import FountainCore
+import CoreGraphics
+import Foundation
+import Observation
+
+/// Observable state of one document window: what the views show that is not the text itself.
+/// The text is the editor's (I4); everything here is derived from it or is view state.
+@MainActor
+@Observable
+public final class SessionModel {
+    // Derived from the text
+    public private(set) var analysis = ScriptAnalysis()
+    public private(set) var analysisGeneration = 0
+    public private(set) var caret = 0
+    /// Word count of the first analysis after opening: the Focus tag shows the words added since.
+    public private(set) var baselineWords: Int?
+    public var wordsSinceOpen: String {
+        let d = analysis.stats.words - (baselineWords ?? analysis.stats.words)
+        return (d >= 0 ? "+" : "−") + StatsSummary.grouped(abs(d))
+    }
+
+    // Document state shown in the toolbar and the status bar
+    public var documentName = ""
+    public var isEdited = false
+    public var isSaved: Bool { !isEdited }
+    /// Fountain element of the caret line, for the line bar.
+    public var currentElement: LineElementCommand?
+
+    /// What the page shows and how the editor behaves, mirrored from the editor options (UserDefaults: `display.*`).
+    public struct Display: Sendable, Equatable {
+        public var typewriter = false
+        public var sceneNumbers = true
+        public var sectionsAndSynopses = false
+        public var notes = false
+        public var boneyard = false
+        public var formatted = true
+        public var paperWhite = false
+        public init() {}
+    }
+    public var display = Display()
+
+    /// Selection tool: a non-empty selection in the script view raises the bar at `selectionAnchor` (the view's
+    /// coordinates), with the formatting marks of the selection lit.
+    public var hasSelection = false
+    public var selectionAnchor: CGRect = .zero
+    /// Left edge and width of the sheet in the script view (the line bar is docked to the sheet's bottom edge).
+    public var sheetLeading: CGFloat = 0
+    public var sheetWidth: CGFloat = 0
+    public var litMarks: Set<String> = []  // "bold", "italic", "underline"
+    /// One-line message of the status bar (e.g. "Select text to format it"), cleared after a few seconds.
+    public var statusMessage: String?
+
+    // View state
+    public var view: ShellView = .script
+    public var showNavigator = true
+    public var showInspector = true
+    public var navigatorTab: NavigatorTab = .scenes
+    public var navigatorFilter = ""
+    public var inspectorTab: InspectorTab = .scene
+    public var focusMode = false
+    public var displayOptionsOpen = false
+    public var paletteOpen = false {
+        didSet { if paletteOpen != oldValue, paletteOpen { paletteQuery = "" } }
+    }
+    public var paletteQuery = ""
+    /// Height of the native tab bar when the window shows one (the toolbar sits below it).
+    public var topInset: CGFloat = 0
+    /// Incremented to move the keyboard focus to the navigator filter (⌘⇧O).
+    public var filterFocusRequest = 0
+    public var colourMode: SceneColourMode = .intExt {
+        didSet { if colourMode != oldValue { reanalyze() } }
+    }
+    public var format: PageFormat = .letter {
+        didSet { if format != oldValue { reanalyze() } }
+    }
+
+    /// Delay between the last edit and the analysis (it runs off the main actor).
+    public var analysisDelay: Duration = .milliseconds(250)
+
+    private var task: Task<Void, Never>?
+    private var latest: LexDocument?
+
+    public init() {}
+
+    // MARK: Text -> analysis
+
+    /// Called after every text change with a snapshot of the lexed document. The analysis runs in a
+    /// detached task, a newer edit supersedes it.
+    public func textChanged(_ document: LexDocument) {
+        latest = document
+        schedule(after: analysisDelay)
+    }
+
+    /// Analyses `document` right now (open, tests) and waits for the result.
+    public func analyzeNow(_ document: LexDocument) async {
+        latest = document
+        task?.cancel()
+        analysisGeneration += 1
+        let generation = analysisGeneration
+        let (format, mode) = (self.format, self.colourMode)
+        let result = await Task.detached(priority: .userInitiated) { ScriptAnalysis(document: document, format: format, colourMode: mode) }.value
+        if generation == analysisGeneration { apply(result) }
+    }
+
+    private func apply(_ result: ScriptAnalysis) {
+        if baselineWords == nil { baselineWords = result.stats.words }
+        analysis = result
+    }
+
+    private func reanalyze() {
+        if latest != nil { schedule(after: .zero) }
+    }
+
+    private func schedule(after delay: Duration) {
+        task?.cancel()
+        analysisGeneration += 1
+        let generation = analysisGeneration
+        let (format, mode) = (self.format, self.colourMode)
+        guard let document = latest else { return }
+        task = Task { [weak self] in
+            if delay > .zero { try? await Task.sleep(for: delay) }
+            if Task.isCancelled { return }
+            let result = await Task.detached(priority: .userInitiated) { ScriptAnalysis(document: document, format: format, colourMode: mode) }.value
+            guard let self, !Task.isCancelled, generation == self.analysisGeneration else { return }
+            self.apply(result)
+        }
+    }
+
+    // MARK: Caret
+
+    public func caretMoved(to offset: Int) { if offset != caret { caret = offset } }
+
+    public var currentSceneIndex: Int? { analysis.sceneIndex(at: caret) }
+    public var currentScene: OutlineScene? { currentSceneIndex.map { analysis.scenes[$0] } }
+
+    /// "p. 2 / 8"
+    public var pageStatus: String {
+        let labels = analysis.pageLabels
+        guard !labels.isEmpty else { return Loc.format("status.page", "1", "1") }
+        return Loc.format("status.page", labels[min(analysis.pageIndex(at: caret), labels.count - 1)], "\(labels.count)")
+    }
+
+    /// "Sc. 3 / 22"
+    public var sceneStatus: String {
+        Loc.format("status.scene", currentScene?.number ?? "–", "\(analysis.scenes.count)")
+    }
+
+    // MARK: Navigator
+
+    /// Navigator rows for the current filter (accents and case ignored). Section headers stay when any
+    /// of their scenes remain, or when their own title matches.
+    public var visibleItems: [OutlineItem] {
+        let f = navigatorFilter.trimmingCharacters(in: .whitespaces)
+        if f.isEmpty { return analysis.items }
+        var out: [OutlineItem] = []
+        var pending: OutlineItem?
+        for item in analysis.items {
+            switch item {
+            case .section(let s):
+                if foldedIncludes(s.title + " " + s.synopsis, f) { out.append(item); pending = nil } else { pending = item }
+            case .scene(let s):
+                if foldedIncludes(s.heading + " " + s.synopsis + " " + s.number, f) {
+                    if let p = pending { out.append(p); pending = nil }
+                    out.append(item)
+                }
+            }
+        }
+        return out
+    }
+
+    public var visibleCharacters: [OutlineCharacter] {
+        let f = navigatorFilter.trimmingCharacters(in: .whitespaces)
+        return f.isEmpty ? analysis.characters : analysis.characters.filter { foldedIncludes($0.name, f) }
+    }
+
+    public var visibleLocations: [OutlineLocation] {
+        let f = navigatorFilter.trimmingCharacters(in: .whitespaces)
+        return f.isEmpty ? analysis.locations : analysis.locations.filter { foldedIncludes($0.name, f) }
+    }
+
+    // MARK: Palette
+
+    public func paletteSections(query: String, enabled: (AppCommand) -> Bool = { _ in true }) -> [PaletteSection] {
+        PaletteEngine.sections(query: query, scenes: analysis.scenes, characters: analysis.characters, enabled: enabled)
+    }
+
+    // MARK: Toolbar subtitle
+
+    /// "Draft 3 · edited" (the title page's revision, then the save state).
+    public var subtitle: String {
+        let state = Loc.string(isEdited ? "toolbar.edited" : "toolbar.saved")
+        return analysis.subtitle.isEmpty ? state : analysis.subtitle + " · " + state
+    }
+
+    public var title: String { documentName }
+}

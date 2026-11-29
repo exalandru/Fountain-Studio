@@ -75,6 +75,7 @@ struct ElementColumn: Equatable {
 public struct EditorOptions: Sendable, Equatable {
     public var paper: PaperKind = .night
     public var format: PageFormat = .letter
+    /// Margin notes: a marker in the right margin and a card beside the page (D13). Notes are never laid out in the page.
     public var showNotes = true
     public var showBoneyard = false
     public var showSynopses = false

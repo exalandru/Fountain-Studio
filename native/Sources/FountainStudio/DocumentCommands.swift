@@ -1,0 +1,197 @@
+import AppKit
+import FountainAppModel
+import FountainEditor
+
+/// Boxes an `AppCommand` for `NSMenuItem.representedObject`.
+final class CommandBox: NSObject {
+    let command: AppCommand
+    init(_ command: AppCommand) { self.command = command }
+}
+
+extension DocumentWindowController: NSMenuItemValidation {
+    /// Runs a command on this window. The menu bar, the toolbar and the palette all come here.
+    func perform(_ command: AppCommand) {
+        let tv = controller.textView
+        switch command {
+        case .newDocument: NSDocumentController.shared.newDocument(nil)
+        case .openDocument: NSDocumentController.shared.openDocument(nil)
+        case .save: document_?.save(nil)
+        case .saveAs: document_?.saveAs(nil)
+        case .revert: document_?.revertToSaved(nil)
+        case .find, .replace:
+            window?.makeFirstResponder(tv)
+            let item = NSMenuItem()
+            item.tag = command == .find ? 1 : 12  // NSTextFinder.Action.showFindInterface / showReplaceInterface
+            tv.performTextFinderAction(item)
+        case .showView(let v):
+            session.view = v
+            if v == .script { window?.makeFirstResponder(tv) }
+        case .toggleNavigator:
+            if session.view != .script { session.view = .script; session.showNavigator = true } else { session.showNavigator.toggle() }
+        case .toggleInspector: session.showInspector.toggle()
+        case .focusMode: setFocus(!session.focusMode)
+        case .typewriterMode: controller.options.typewriter.toggle(); displayChanged()
+        case .toggleNotes: controller.options.showNotes.toggle(); displayChanged()
+        case .toggleBoneyard: controller.options.showBoneyard.toggle(); displayChanged()
+        case .toggleSynopses: controller.options.showSynopses.toggle(); displayChanged()
+        case .toggleSections: controller.options.showSections.toggle(); displayChanged()
+        case .toggleSectionsAndSynopses:
+            let on = !(controller.options.showSections && controller.options.showSynopses)
+            controller.options.showSections = on
+            controller.options.showSynopses = on
+            displayChanged()
+        case .toggleSceneNumbers: controller.options.showSceneNumbers.toggle(); displayChanged()
+        case .toggleFormatted: controller.options.formatted.toggle(); displayChanged()
+        case .paperNight: controller.options.paper = .night; displayChanged()
+        case .paperWhite: controller.options.paper = .white; displayChanged()
+        case .textSmaller, .textLarger: break  // the page geometry is exact (US Letter / A4 at 12 pt): no zoom yet
+        case .formatBold: format(.bold)
+        case .formatItalic: format(.italic)
+        case .formatUnderline: format(.underline)
+        case .setElement(let e):
+            if session.view == .script, controller.setElement(BarElement.allCases[e.rawValue - 1]) {
+                window?.makeFirstResponder(tv)
+            }
+        case .commandPalette: session.paletteOpen.toggle()
+        }
+    }
+
+    /// B / I / U on the selection; an empty selection only says so in the status bar.
+    func format(_ mark: InlineMark) {
+        guard session.view == .script else { return }
+        window?.makeFirstResponder(controller.textView)
+        if controller.applyFormat(mark) == .emptySelection {
+            session.statusMessage = Loc.string("formatting.selectText")
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(3))
+                session.statusMessage = nil
+            }
+        }
+        selectionChanged()
+    }
+
+    /// Mirrors the editor options into the session (the popover reads them) and remembers them.
+    func displayChanged() {
+        let o = controller.options
+        var d = session.display
+        d.typewriter = o.typewriter
+        d.sceneNumbers = o.showSceneNumbers
+        d.sectionsAndSynopses = o.showSections && o.showSynopses
+        d.notes = o.showNotes
+        d.boneyard = o.showBoneyard
+        d.formatted = o.formatted
+        d.paperWhite = o.paper == .white
+        session.display = d
+        DisplayDefaults.save(o)
+    }
+
+    /// Selection tool state: shown above a non-empty selection of the script view.
+    func selectionChanged() {
+        let r = controller.textView.selectedRange()
+        let show = r.length > 0 && session.view == .script && !session.focusMode
+        guard show else {
+            if session.hasSelection { session.hasSelection = false }
+            if !session.litMarks.isEmpty { session.litMarks = [] }
+            return
+        }
+        session.litMarks = Set(controller.activeMarks.map { $0 == .bold ? "bold" : $0 == .italic ? "italic" : "underline" })
+        if let rect = controller.selectionAnchor() { session.selectionAnchor = rect }
+        session.hasSelection = true
+    }
+
+    func setFocus(_ on: Bool) {
+        guard session.focusMode != on else { return }
+        if on { session.view = .script }
+        session.focusMode = on
+        controller.options.focus = on
+        window?.makeFirstResponder(controller.textView)
+    }
+
+    func isEnabled(_ command: AppCommand) -> Bool {
+        switch command {
+        case .setElement: return session.view == .script
+        case .formatBold, .formatItalic, .formatUnderline: return session.view == .script
+        case .textSmaller, .textLarger: return false
+        case .save, .saveAs: return true
+        case .revert: return document_.map { $0.fileURL != nil && $0.isDocumentEdited } ?? false
+        default: return true
+        }
+    }
+
+    func isChecked(_ command: AppCommand) -> Bool? {
+        let o = controller.options
+        switch command {
+        case .toggleNotes: return o.showNotes
+        case .toggleBoneyard: return o.showBoneyard
+        case .toggleSynopses: return o.showSynopses
+        case .toggleSections: return o.showSections
+        case .toggleSceneNumbers: return o.showSceneNumbers
+        case .toggleFormatted: return o.formatted
+        case .typewriterMode: return o.typewriter
+        case .focusMode: return session.focusMode
+        case .toggleNavigator: return session.showNavigator && session.view == .script
+        case .toggleInspector: return session.showInspector
+        case .showView(let v): return session.view == v
+        case .toggleSectionsAndSynopses: return o.showSections && o.showSynopses
+        case .paperNight: return o.paper == .night
+        case .paperWhite: return o.paper == .white
+        default: return nil
+        }
+    }
+
+    /// The caret moves to `offset` (navigator, palette); the editor scrolls there. Leaves Board / Timeline / Bible.
+    func goTo(offset: Int) {
+        if session.view != .script { session.view = .script }
+        controller.reveal(offset: offset)
+    }
+
+    // MARK: Menu bar
+
+    @objc func performCommand(_ sender: NSMenuItem) {
+        if let box = sender.representedObject as? CommandBox { perform(box.command) }
+    }
+
+    @objc func focusNavigatorFilter(_ sender: Any?) {
+        session.view = .script
+        session.showNavigator = true
+        session.filterFocusRequest += 1
+    }
+
+    func validateMenuItem(_ item: NSMenuItem) -> Bool {
+        if let box = item.representedObject as? CommandBox {
+            if let checked = isChecked(box.command) { item.state = checked ? .on : .off }
+            return isEnabled(box.command)
+        }
+        if item.action == #selector(focusNavigatorFilter(_:)) { return true }
+        return responds(to: item.action)
+    }
+}
+
+/// The Display options, remembered per app (UserDefaults, `display.*`).
+enum DisplayDefaults {
+    static func load(into o: inout EditorOptions) {
+        let d = UserDefaults.standard
+        func bool(_ key: String, _ fallback: Bool) -> Bool { d.object(forKey: "display." + key) as? Bool ?? fallback }
+        o.typewriter = bool("typewriter", false)
+        o.showSceneNumbers = bool("sceneNumbers", true)
+        o.showSections = bool("sections", false)
+        o.showSynopses = bool("synopses", false)
+        // Notes are never laid out in the page (D13): the option shows their markers and cards in the margin.
+        o.showNotes = bool("showNotes", true)
+        o.showBoneyard = bool("boneyard", false)
+        o.formatted = bool("formatted", true)
+        o.paper = (d.string(forKey: "display.paper") == "white") ? .white : .night
+    }
+
+    static func save(_ o: EditorOptions) {
+        let d = UserDefaults.standard
+        d.set(o.typewriter, forKey: "display.typewriter")
+        d.set(o.showSceneNumbers, forKey: "display.sceneNumbers")
+        d.set(o.showSections, forKey: "display.sections")
+        d.set(o.showSynopses, forKey: "display.synopses")
+        d.set(o.showNotes, forKey: "display.showNotes")
+        d.set(o.showBoneyard, forKey: "display.boneyard")
+        d.set(o.formatted, forKey: "display.formatted")
+        d.set(o.paper == .white ? "white" : "night", forKey: "display.paper")
+    }
+}
