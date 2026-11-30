@@ -68,6 +68,8 @@ public enum AppCommand: Hashable, Sendable {
     case paperNight, paperWhite
     case toggleSectionsAndSynopses
     case textSmaller, textLarger
+    /// The assistant: its inspector tab, the selection tools, its settings.
+    case showAssistant, assistantSettings, runSynonyms, runRewrite, runAsk
 
     public var titleKey: String {
         switch self {
@@ -104,6 +106,11 @@ public enum AppCommand: Hashable, Sendable {
         case .toggleSectionsAndSynopses: return "menu.view.sectionsSynopses"
         case .textSmaller: return "menu.view.textSmaller"
         case .textLarger: return "menu.view.textLarger"
+        case .showAssistant: return "menu.assistant.show"
+        case .assistantSettings: return "menu.assistant.settings"
+        case .runSynonyms: return "menu.assistant.synonyms"
+        case .runRewrite: return "menu.assistant.rewrite"
+        case .runAsk: return "menu.assistant.ask"
         }
     }
 
@@ -137,6 +144,9 @@ public enum AppCommand: Hashable, Sendable {
         case .textSmaller: return ("-", true, false, false, false)
         case .textLarger: return ("+", true, false, false, false)
         case .paperNight, .paperWhite, .toggleSectionsAndSynopses: return nil
+        case .showAssistant: return ("a", true, false, true, false)  // ⌥⌘A
+        case .assistantSettings: return (",", true, false, false, false)
+        case .runSynonyms, .runRewrite, .runAsk: return nil
         }
     }
 
@@ -168,6 +178,10 @@ public enum AppCommand: Hashable, Sendable {
         case .paperWhite: return "sun.max"
         case .toggleSectionsAndSynopses: return "eye"
         case .textSmaller, .textLarger: return "textformat.size"
+        case .showAssistant, .runAsk: return "sparkles"
+        case .assistantSettings: return "gearshape"
+        case .runSynonyms: return "text.magnifyingglass"
+        case .runRewrite: return "pencil.line"
         }
     }
 
@@ -183,6 +197,7 @@ public enum AppCommand: Hashable, Sendable {
         + ShellView.allCases.map { .showView($0) }
         + [.toggleNavigator, .toggleInspector, .focusMode, .typewriterMode,
            .toggleSceneNumbers, .toggleSectionsAndSynopses, .toggleNotes, .toggleBoneyard, .toggleFormatted,
-           .paperNight, .paperWhite, .formatBold, .formatItalic, .formatUnderline]
+           .paperNight, .paperWhite, .formatBold, .formatItalic, .formatUnderline,
+           .showAssistant, .runSynonyms, .runRewrite, .runAsk, .assistantSettings]
         + LineElementCommand.allCases.map { .setElement($0) }
 }

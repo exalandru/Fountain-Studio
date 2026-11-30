@@ -266,6 +266,7 @@ final class FountainDocument: NSDocument {
         if reloaded { revisionKey = "" }
         defer { syncRevision() }
         session.bible = companionStorage.bible
+        session.assistant = companionStorage.project.assistant
         session.bibleReadOnly = companionStorage.isReadOnly
         if let selected = session.bibleSelection, !session.bible.entries.contains(where: { $0.id == selected }) {
             session.bibleSelection = nil

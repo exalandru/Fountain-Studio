@@ -35,6 +35,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var isDebugEditor: Bool { Self.value(after: "--editor-demo") != nil || Self.value(after: "--editor-bench") != nil }
 
     func applicationWillFinishLaunching(_ notification: Notification) {
+        // Mockup captures only: the assistant answers from memory (see AiRuntime). Never set in normal use.
+        if CommandLine.arguments.contains("--ai-stub") { AiRuntime.installStub() }
         _ = FountainDocumentController()
         NSApp.mainMenu = MainMenu.build()
     }
@@ -207,6 +209,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         if r.location != NSNotFound { doc.controller.setSelection(NSRange(location: r.location + 3, length: len)) }
                     }
                     if let t = state["type"] { doc.controller.type(t) }
+                    // Assistant: `selecttext=TEXT` selects that text; `assistant=synonyms|rewrite|ask|review|settings`
+                    // (needs `--ai-stub`: the answers come from memory). `review` runs the coherence analysis and
+                    // opens the tab on its first finding; `voice=1` / `repetitions=1` also run those sections.
+                    if let t = state["selecttext"] {
+                        let ns = doc.controller.text as NSString
+                        let r = ns.range(of: t)
+                        if r.location != NSNotFound { doc.controller.setSelection(r); wc.selectionChanged() }
+                    }
+                    if let what = state["assistant"], AiRuntime.isStub {
+                        let a = wc.assistant
+                        switch what {
+                        case "synonyms", "rewrite", "ask":
+                            a.openTool(ToolSession.Kind(rawValue: what) ?? .synonyms)
+                            if what == "ask", let q = state["question"] { a.tool?.question = q.replacingOccurrences(of: "_", with: " "); a.tool?.run() }
+                            await Self.settle { a.tool?.busy == false && (what == "ask" ? state["question"] == nil || a.tool?.preview.isEmpty == false : true) }
+                        case "review":
+                            doc.session.showInspector = true
+                            doc.session.inspectorTab = .assistant
+                            a.start(.coherence)
+                            await Self.settle { !a.isRunning(.coherence) }
+                            if state["voice"] != nil { a.expanded.insert(.voice); a.start(.voice); await Self.settle { !a.isRunning(.voice) } }
+                            if state["repetitions"] != nil { a.start(.repetitions); await Self.settle { !a.isRunning(.repetitions) } }
+                            if state["names"] != nil { a.expanded.insert(.names); a.start(.names); await Self.settle { !a.isRunning(.names) } }
+                            else { a.expanded = [.coherence] }
+                            if let first = doc.session.assistant.inconsistencies.items.first, let ref = first.references.first { a.reveal(ref, findingID: first.id) }
+                        case "settings":
+                            wc.openAssistantSettings()
+                            if state["test"] != nil { wc.assistantSettings?.testConnection(); await Self.settle { wc.assistantSettings?.test != .testing } }
+                        default: break
+                        }
+                    }
                     if let prefix = state["autocomplete"] {
                         try? await Task.sleep(for: .milliseconds(700))  // the panels have settled
                         // The popup as an author meets it: the caret on a new line after a blank one, a prefix typed.
@@ -264,6 +297,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
         }
+    }
+
+    /// Waits (at most 15 s) until `done`, then lets the interface settle: the capture states of the assistant.
+    @MainActor private static func settle(_ done: @MainActor () -> Bool) async {
+        for _ in 0..<150 { if done() { break }; try? await Task.sleep(for: .milliseconds(100)) }
+        try? await Task.sleep(for: .milliseconds(400))
     }
 
     private func report(_ window: NSWindow) {

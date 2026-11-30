@@ -1,0 +1,783 @@
+[
+ {
+  "provider": "openai",
+  "apiKeyRequired": true,
+  "framing": "sse",
+  "models": [
+   {
+    "json": {
+     "data": [
+      {
+       "id": "gpt-5"
+      },
+      {
+       "id": "gpt-4o"
+      },
+      {
+       "id": ""
+      },
+      {
+       "id": "gpt-5"
+      },
+      {
+       "id": "Zeta"
+      },
+      {
+       "id": "alpha"
+      }
+     ]
+    },
+    "parsed": [
+     "alpha",
+     "gpt-4o",
+     "gpt-5",
+     "Zeta"
+    ]
+   },
+   {
+    "json": {
+     "data": "x"
+    },
+    "parsed": []
+   },
+   {
+    "json": {},
+    "parsed": []
+   },
+   {
+    "json": null,
+    "parsed": []
+   },
+   {
+    "json": [],
+    "parsed": []
+   }
+  ],
+  "probes": [
+   {
+    "json": {
+     "model": "gpt-5-2025"
+    },
+    "parsed": "gpt-5-2025"
+   },
+   {
+    "json": {},
+    "parsed": "fallback-model"
+   },
+   {
+    "json": {
+     "model": 3
+    },
+    "parsed": "fallback-model"
+   }
+  ],
+  "frames": [
+   {
+    "data": "{\"choices\":[{\"delta\":{\"content\":\"Bon\"}}]}",
+    "parsed": {
+     "content": "Bon",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"reasoning\":\"hmm\"}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"reasoning\":\"\"}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"reasoning_details\":[{\"type\":\"x\"}]}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"reasoning_details\":[]}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"message\":{\"content\":\"whole body\",\"reasoning\":\"r\"}}]}",
+    "parsed": {
+     "content": "whole body",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"choices\":[]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":\"x\"}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[null]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"error\":{\"message\":\"quota\"}}",
+    "parsed": {
+     "content": "",
+     "reasoning": false,
+     "error": "quota"
+    }
+   },
+   {
+    "data": "{\"error\":{}}",
+    "parsed": {
+     "content": "",
+     "reasoning": false,
+     "error": "The endpoint reported an error."
+    }
+   },
+   {
+    "data": "{\"error\":\"flat\"}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "[1]",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "\"str\"",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "null",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "not json",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"content\":42}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"content\":\"é😀\\n\"}}]}",
+    "parsed": {
+     "content": "é😀\n",
+     "reasoning": false
+    }
+   }
+  ]
+ },
+ {
+  "provider": "anthropic",
+  "apiKeyRequired": true,
+  "framing": "sse",
+  "models": [
+   {
+    "json": {
+     "data": [
+      {
+       "id": "claude-b"
+      },
+      {
+       "id": "claude-a"
+      },
+      {
+       "type": "model"
+      }
+     ]
+    },
+    "parsed": [
+     "claude-a",
+     "claude-b"
+    ]
+   },
+   {
+    "json": {
+     "models": []
+    },
+    "parsed": []
+   }
+  ],
+  "probes": [
+   {
+    "json": {
+     "model": "claude-x"
+    },
+    "parsed": "claude-x"
+   },
+   {
+    "json": {
+     "content": []
+    },
+    "parsed": "fallback-model"
+   }
+  ],
+  "frames": [
+   {
+    "data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\"}}",
+    "parsed": {
+     "content": "",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"type\":\"content_block_start\",\"content_block\":{\"type\":\"text\"}}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"type\":\"content_block_delta\",\"delta\":{\"type\":\"text_delta\",\"text\":\"Salut\"}}",
+    "parsed": {
+     "content": "Salut",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"type\":\"content_block_delta\",\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\"}}",
+    "parsed": {
+     "content": "",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"type\":\"content_block_delta\",\"delta\":{\"type\":\"signature_delta\",\"signature\":\"x\"}}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"type\":\"error\",\"error\":{\"type\":\"overloaded_error\",\"message\":\"Overloaded\"}}",
+    "parsed": {
+     "content": "",
+     "reasoning": false,
+     "error": "Overloaded"
+    }
+   },
+   {
+    "data": "{\"type\":\"error\"}",
+    "parsed": {
+     "content": "",
+     "reasoning": false,
+     "error": "The endpoint reported an error."
+    }
+   },
+   {
+    "data": "{\"type\":\"message_start\",\"message\":{}}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"type\":\"ping\"}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"content\":[{\"type\":\"thinking\",\"thinking\":\"t\"},{\"type\":\"text\",\"text\":\"OK\"},{\"type\":\"text\",\"text\":\"!\"}],\"model\":\"c\"}",
+    "parsed": {
+     "content": "OK!",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"content\":[]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"content\":\"x\"}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "nope",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "[]",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   }
+  ]
+ },
+ {
+  "provider": "google",
+  "apiKeyRequired": true,
+  "framing": "sse",
+  "models": [
+   {
+    "json": {
+     "models": [
+      {
+       "name": "models/gemini-2.5-pro",
+       "supportedGenerationMethods": [
+        "generateContent"
+       ]
+      },
+      {
+       "name": "models/embedding-001",
+       "supportedGenerationMethods": [
+        "embedContent"
+       ]
+      },
+      {
+       "name": "models/gemini-nomethods"
+      },
+      {
+       "name": "gemini-plain",
+       "supportedGenerationMethods": [
+        "generateContent",
+        "countTokens"
+       ]
+      }
+     ]
+    },
+    "parsed": [
+     "gemini-2.5-pro",
+     "gemini-nomethods",
+     "gemini-plain"
+    ]
+   },
+   {
+    "json": {
+     "models": 3
+    },
+    "parsed": []
+   }
+  ],
+  "probes": [
+   {
+    "json": {
+     "modelVersion": "gemini-2.5-pro-001"
+    },
+    "parsed": "gemini-2.5-pro-001"
+   },
+   {
+    "json": {
+     "model": "wrong-key"
+    },
+    "parsed": "fallback-model"
+   }
+  ],
+  "frames": [
+   {
+    "data": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"Bon\"},{\"text\":\"jour\"}]}}]}",
+    "parsed": {
+     "content": "Bonjour",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"hid\",\"thought\":true},{\"text\":\"shown\"}]}}]}",
+    "parsed": {
+     "content": "shown",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"candidates\":[{\"content\":{\"parts\":[{\"thought\":true}]}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"candidates\":[{\"content\":{}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"candidates\":[]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"candidates\":\"x\"}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"error\":{\"message\":\"API key not valid\"}}",
+    "parsed": {
+     "content": "",
+     "reasoning": false,
+     "error": "API key not valid"
+    }
+   },
+   {
+    "data": "{\"error\":{\"code\":400}}",
+    "parsed": {
+     "content": "",
+     "reasoning": false,
+     "error": "The endpoint reported an error."
+    }
+   },
+   {
+    "data": "nope",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   }
+  ]
+ },
+ {
+  "provider": "ollama",
+  "apiKeyRequired": false,
+  "framing": "ndjson",
+  "models": [
+   {
+    "json": {
+     "models": [
+      {
+       "name": "llama3.1:latest"
+      },
+      {
+       "model": "qwen3:8b",
+       "name": "ignored"
+      },
+      {
+       "name": "a"
+      },
+      {}
+     ]
+    },
+    "parsed": [
+     "a",
+     "llama3.1:latest",
+     "qwen3:8b"
+    ]
+   }
+  ],
+  "probes": [
+   {
+    "json": {
+     "model": "llama3.1"
+    },
+    "parsed": "llama3.1"
+   },
+   {
+    "json": {},
+    "parsed": "fallback-model"
+   }
+  ],
+  "frames": [
+   {
+    "data": "{\"model\":\"m\",\"message\":{\"role\":\"assistant\",\"content\":\"Bon\"},\"done\":false}",
+    "parsed": {
+     "content": "Bon",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"message\":{\"content\":\"\",\"thinking\":\"hm\"}}",
+    "parsed": {
+     "content": "",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"message\":{\"content\":\"x\",\"thinking\":\"\"}}",
+    "parsed": {
+     "content": "x",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"error\":\"model not found\"}",
+    "parsed": {
+     "content": "",
+     "reasoning": false,
+     "error": "model not found"
+    }
+   },
+   {
+    "data": "{\"done\":true}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"message\":\"x\"}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "nope",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "[]",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"error\":\"\"}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   }
+  ]
+ },
+ {
+  "provider": "mistral",
+  "apiKeyRequired": true,
+  "framing": "sse",
+  "models": [
+   {
+    "json": {
+     "data": [
+      {
+       "id": "mistral-large-latest"
+      },
+      {
+       "id": "a"
+      }
+     ]
+    },
+    "parsed": [
+     "a",
+     "mistral-large-latest"
+    ]
+   }
+  ],
+  "probes": [
+   {
+    "json": {
+     "model": "m"
+    },
+    "parsed": "m"
+   }
+  ],
+  "frames": [
+   {
+    "data": "{\"choices\":[{\"delta\":{\"content\":\"Bon\"}}]}",
+    "parsed": {
+     "content": "Bon",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"reasoning\":\"hmm\"}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"reasoning\":\"\"}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"reasoning_details\":[{\"type\":\"x\"}]}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"reasoning_details\":[]}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"message\":{\"content\":\"whole body\",\"reasoning\":\"r\"}}]}",
+    "parsed": {
+     "content": "whole body",
+     "reasoning": true
+    }
+   },
+   {
+    "data": "{\"choices\":[]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":\"x\"}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[null]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"error\":{\"message\":\"quota\"}}",
+    "parsed": {
+     "content": "",
+     "reasoning": false,
+     "error": "quota"
+    }
+   },
+   {
+    "data": "{\"error\":{}}",
+    "parsed": {
+     "content": "",
+     "reasoning": false,
+     "error": "The endpoint reported an error."
+    }
+   },
+   {
+    "data": "{\"error\":\"flat\"}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "[1]",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "\"str\"",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "null",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "not json",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"content\":42}}]}",
+    "parsed": {
+     "content": "",
+     "reasoning": false
+    }
+   },
+   {
+    "data": "{\"choices\":[{\"delta\":{\"content\":\"é😀\\n\"}}]}",
+    "parsed": {
+     "content": "é😀\n",
+     "reasoning": false
+    }
+   }
+  ]
+ }
+]

@@ -54,7 +54,7 @@ struct BibleView: View {
                         pick: { pickPortrait(card) },
                         drop: { providers in dropPortrait(providers, on: card) })
                 }
-                if !session.bibleReadOnly && session.bibleSearch.isEmpty { AddEntryCard(tab: session.bibleTab, create: create) }
+                if !session.bibleReadOnly && session.bibleSearch.isEmpty { AddEntryCard(tab: session.bibleTab, assistant: actions.assistant, create: create) }
             }
             .padding(.horizontal, Theme.s5).padding(.top, Theme.s2).padding(.bottom, Theme.s5)
         }
@@ -157,6 +157,7 @@ private struct BibleCardView: View {
 /// `.be.add`: the dashed tile at the end of the gallery; a click opens the name field.
 private struct AddEntryCard: View {
     let tab: BibleTab
+    let assistant: AssistantController
     let create: (BibleEntryKind, String) -> Void
     @State private var open = false
     @State private var hover = false
@@ -165,18 +166,7 @@ private struct AddEntryCard: View {
         VStack(spacing: Theme.s2) {
             Image(systemName: "plus").font(.system(size: Theme.iconL))
             Text(Loc.string("bible.new." + tab.rawValue)).font(Theme.fontSM())
-            if tab == .characters {
-                // Name ideas come with the assistant (Step 9): shown, dimmed.
-                HStack(spacing: 8) {
-                    Image(systemName: "sparkles").font(.system(size: Theme.iconS - 1))
-                    Text(Loc.string("bible.suggestName")).font(Theme.fontXS())
-                }
-                .padding(.horizontal, 12).frame(height: Theme.hS)
-                .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
-                .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
-                .opacity(0.5)
-                .help(Loc.string("bible.suggestName.arrives"))
-            }
+            if tab == .characters { SuggestNamePill(assistant: assistant) { create(.character, $0) } }
         }
         .foregroundStyle(hover ? Theme.muted : Theme.faint)
         .frame(maxWidth: .infinity, minHeight: 260)
@@ -189,6 +179,64 @@ private struct AddEntryCard: View {
             NewEntryPopover(tab: tab) { kind, name in open = false; create(kind, name) }
         }
         .animation(.easeOut(duration: 0.15), value: hover)
+    }
+}
+
+/// « Suggest a name »: ideas for a character that does not exist yet; a click makes the sheet. The assistant runs
+/// only when the author presses Suggest.
+private struct SuggestNamePill: View {
+    let assistant: AssistantController
+    let create: (String) -> Void
+    @State private var open = false
+
+    var body: some View {
+        Button { open.toggle() } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "sparkles").font(.system(size: Theme.iconS - 1))
+                Text(Loc.string("bible.suggestName")).font(Theme.fontXS())
+            }
+            .padding(.horizontal, 12).frame(height: Theme.hS)
+            .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
+            .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help(Loc.string("bible.suggestName.help"))
+        .popover(isPresented: $open, arrowEdge: .bottom) { NameIdeas(assistant: assistant) { open = false; create($0) } }
+    }
+}
+
+private struct NameIdeas: View {
+    let assistant: AssistantController
+    let pick: (String) -> Void
+    @State private var style: CharacterNameStyle = .common
+    @State private var ideas: [String] = []
+    @State private var running = false
+    @State private var error: String?
+    @State private var task: Task<Void, Never>?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Segmented(
+                items: CharacterNameStyle.allCases.map { .init(value: $0, title: Loc.string("assistant.names.style." + $0.rawValue)) },
+                selection: $style, full: true, height: Theme.hS)
+            HStack(spacing: 8) {
+                SheetButton(title: Loc.string(running ? "assistant.stop" : "assistant.names.suggest"), symbol: running ? "stop.fill" : "sparkles") {
+                    if running { task?.cancel(); running = false; return }
+                    running = true
+                    error = nil
+                    task = Task {
+                        do { ideas = try await assistant.newNameIdeas(style: style) } catch { if !Task.isCancelled { self.error = AssistantController.message(for: error) } }
+                        running = false
+                    }
+                }
+                if running { ProgressDot() }
+            }
+            if let error { Text(error).font(Theme.fontXS()).foregroundStyle(Theme.warn).fixedSize(horizontal: false, vertical: true) }
+            FlowLayout(spacing: 8) { ForEach(ideas, id: \.self) { idea in Chip(text: idea) { pick(idea) } } }
+            if !ideas.isEmpty { Text(Loc.string("bible.suggestName.hint")).font(Theme.fontXS()).foregroundStyle(Theme.faint) }
+        }
+        .padding(14).frame(width: 300).background(Theme.panel)
     }
 }
 

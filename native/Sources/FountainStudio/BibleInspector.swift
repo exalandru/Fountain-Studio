@@ -121,6 +121,8 @@ private struct EntryDetail: View {
                 .overlay(RoundedRectangle(cornerRadius: Theme.radiusLg).strokeBorder(Theme.lineSoft))
             } }
 
+            if editable { DraftButton(entry: entry, assistant: actions.assistant) }
+
             if editable {
                 Button { actions.document_?.deleteBibleEntry(entry.id) } label: {
                     Text(Loc.string("bible.delete")).font(Theme.fontSM())
@@ -170,6 +172,29 @@ private struct EntryDetail: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// « Draft the empty fields »: the assistant writes only what the screenplay establishes, only into empty fields.
+private struct DraftButton: View {
+    let entry: BibleEntry
+    let assistant: AssistantController
+
+    var body: some View {
+        let run = assistant.bibleDrafts[entry.id] ?? AssistantController.Run()
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                SheetButton(
+                    title: Loc.string(run.running ? "assistant.stop" : "bible.draft"), symbol: run.running ? "stop.fill" : "sparkles",
+                    kind: .normal
+                ) { run.running ? assistant.cancelDraft(entry.id) : assistant.draftBible(entry.id) }
+                if run.running {
+                    ProgressDot()
+                    Text(Loc.format("bible.drafting", entry.name)).font(Theme.fontXS()).foregroundStyle(Theme.muted).lineLimit(1)
+                }
+            }
+            if let error = run.error { Text(error).font(Theme.fontXS()).foregroundStyle(Theme.warn).fixedSize(horizontal: false, vertical: true) }
+        }
     }
 }
 

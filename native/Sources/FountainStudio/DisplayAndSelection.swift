@@ -79,7 +79,7 @@ struct Switch: View {
     }
 }
 
-/// The selection tool (mockup state `sel`): B I U, a divider, then Synonyms / Rewrite / Ask… (disabled until Step 9).
+/// The selection tool (mockup state `sel`): B I U, a divider, then Synonyms / Rewrite / Ask… (the assistant, Step 9).
 struct SelectionBar: View {
     let session: SessionModel
     let actions: DocumentWindowController
@@ -95,15 +95,21 @@ struct SelectionBar: View {
         .help(help)
     }
 
-    private func tool(_ title: String, symbol: String? = nil) -> some View {
-        HStack(spacing: 6) {
-            if let symbol { Image(systemName: symbol).font(.system(size: Theme.iconS - 1)) }
-            Text(title).font(Theme.fontXS())
+    /// Synonyms / Rewrite / Ask…: the assistant's tools on the selection; the open one is lit.
+    private func tool(_ title: String, _ kind: ToolSession.Kind, symbol: String? = nil) -> some View {
+        let lit = actions.assistant.tool?.kind == kind
+        return Button { actions.assistant.openTool(kind) } label: {
+            HStack(spacing: 6) {
+                if let symbol { Image(systemName: symbol).font(.system(size: Theme.iconS - 1)) }
+                Text(title).font(Theme.fontXS())
+            }
+            .padding(.horizontal, 10).frame(height: Theme.hS)
+            .foregroundStyle(lit ? Theme.accent : Theme.text)
+            .background(RoundedRectangle(cornerRadius: Theme.radius).fill(lit ? Theme.accentTint : .clear))
+            .contentShape(RoundedRectangle(cornerRadius: Theme.radius))
         }
-        .padding(.horizontal, 10).frame(height: Theme.hS)
-        .foregroundStyle(Theme.muted)
-        .opacity(0.4)
-        .help(Loc.string("assistant.arrives"))
+        .buttonStyle(.plain)
+        .help(Loc.string("assistant.\(kind.rawValue).help"))
     }
 
     var body: some View {
@@ -112,9 +118,9 @@ struct SelectionBar: View {
             fmt(Text("I").font(.system(size: 13, weight: .medium)).italic(), "italic", Loc.string("menu.format.italic") + " (⌘I)", .formatItalic)
             fmt(Text("U").font(.system(size: 13, weight: .medium)).underline(), "underline", Loc.string("menu.format.underline") + " (⌘U)", .formatUnderline)
             Rectangle().fill(Theme.line).frame(width: 1).padding(.vertical, 4).padding(.horizontal, 2)
-            tool(Loc.string("selection.synonyms"))
-            tool(Loc.string("selection.rewrite"))
-            tool(Loc.string("selection.ask"), symbol: "sparkles")
+            tool(Loc.string("selection.synonyms"), .synonyms)
+            tool(Loc.string("selection.rewrite"), .rewrite)
+            tool(Loc.string("selection.ask"), .ask, symbol: "sparkles")
         }
         .padding(4)
         .background(ZStack { Blur(material: .hudWindow); Theme.panel.opacity(0.86) })

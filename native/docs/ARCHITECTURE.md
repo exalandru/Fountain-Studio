@@ -1,6 +1,6 @@
 # Architecture (native port)
 
-Status: Step 8b (Versions, production revisions, print fixes A and B: section "Versions and production revisions (Step 8b)" below), Step 8a (PDF export, section "PDF export" below) and Step 7 (Bible, stored Board / Timeline choices) are implemented. Steps 1, 2a and 2b done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard; companion-folder models, Electron import mapping, assistant prompts and parsers). Step 3 (FountainEditor: TextKit 2 editor engine, premise step) is accepted. Step 4a (documents) and Step 5 (window shell) are implemented (sections below); Step 4b (companion folder, backups, import, recovery) is not started. Store and AI are still empty (PDF: Step 8a). Decisions: `docs/adr/0002-native-port.md`.
+Status: Step 9 (Assistant: section "Assistant (Step 9)" below), Step 8b (Versions, production revisions, print fixes A and B: section "Versions and production revisions (Step 8b)" below), Step 8a (PDF export, section "PDF export" below) and Step 7 (Bible, stored Board / Timeline choices) are implemented. Steps 1, 2a and 2b done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard; companion-folder models, Electron import mapping, assistant prompts and parsers). Step 3 (FountainEditor: TextKit 2 editor engine, premise step) is accepted. Step 4a (documents) and Step 5 (window shell) are implemented (sections below); Step 4b (companion folder, backups, import, recovery) is not started. (Store: Step 4; PDF: Step 8a; AI: Step 9.) Decisions: `docs/adr/0002-native-port.md`.
 
 ## Targets
 
@@ -740,6 +740,49 @@ plan and the display); the substitution is a guarantee for systems whose breaker
 characters x 8 tails, dialogue cues of 24 to 38 characters x 8 tails, with and without `^`), `FrenchTypographyTests` (no displayed line starts with a
 mark or ends with `«`; the displayed lines equal the paginator's wrapped lines line by line, with the substitution on AND off; bytes untouched) and
 `FrenchTypographyCoreTests` (the glue table, the reported case, a sweep over every line length). They go red with `isFrenchGlueSpace` disabled.
+
+## Assistant (Step 9)
+
+`FountainAI` (Foundation + Security, depends on Core only) holds everything that talks to a model; the app target holds the
+views and the per-window controller. **No code path reaches a model unless the author pressed a button** (I7): every request
+goes through `AiClient`, which asks a transport to send it and names the command that caused it.
+
+| File | Role | TypeScript origin |
+|---|---|---|
+| `Profile.swift` | `ConnectionProfile`, `AiConfig` (same JSON shape as the Electron `ai-settings.json`), `sanitize`, presets, `aiEndpointOrigin` | `shared/ai/index.ts`, `origin.ts`, `providers/index.ts` |
+| `Providers.swift` | the four adapters (openai incl. Mistral and local `/v1` servers, anthropic, google, ollama): request plans, `parseFrame`, `degrade`; `compactJSON` writes bodies like `JSON.stringify` | `shared/ai/providers/*` |
+| `Stream.swift` | limits, `RequestGuard` (deadline, idle, byte / frame / content caps), SSE and NDJSON reader | `shared/ai/limits.ts`, `main/ai/guard.ts`, `stream.ts` |
+| `Client.swift` | `AiClient`: capability memo per (provider, URL, model), degradation ladder (4 attempts), `chat` / `testConnection` / `listModels`, error classification, origin check | `main/ai/proxy.ts` |
+| `Transport.swift` | `AiTransport`; `URLSessionTransport` (ephemeral, no cache / cookies / credentials, redirects refused, the command in a URLProtocol property that never goes on the wire) | `fetch` of `proxy.ts` |
+| `StubTransport.swift` | in-process transport replaying wire samples: what every test and every capture uses | n/a |
+| `Keys.swift` | `KeychainKeyStore` (generic passwords, `WhenUnlockedThisDeviceOnly`), `AiKeys` (memory fallback, reported), `AiProfileStore` (profiles in UserDefaults, key `assistant.config`) | `main/ai/settings.ts` |
+| `AiSettings.swift` | `apply`: `saveAiConfig` rules (a key leaves with its profile; M4: a key never follows a profile to another origin) | `main/ai/settings.ts` |
+| `Tasks.swift` | `AssistantTasks`: synonyms, rewrite, names, coherence (chunked above 50 000 tokens), voice, repetitions, bible draft, ask; one bounded repair; `buildBibleContext`; `partialVariants` (live preview) | the `*Panel.tsx` / `RewriteDialog` / `CharacterNameDialog` / `BiblePanel` flows |
+| `FindingLocator.swift` | a finding's reference -> a range of the script (exact, then folded, then leading words, then the scene) | n/a |
+
+**Stored where.** Profiles: UserDefaults (D7). Keys: Keychain only (service `io.fountainstudio.assistant`, account = profile id), or
+memory for the session when the Keychain refuses (the settings sheet says so). Findings, voice analyses, structural repetitions and
+the last rewrite tone: `project.json` > `assistant` through `updateCompanions` (`FountainDocument+Assistant.swift`), no undo step
+(they are a cache). The Electron `ai-settings.json` is NOT imported: the plan does not ask for it (its profile shape is accepted by
+`AiConfig.sanitize`, the secrets file is never read).
+
+**Window side.** `AssistantController` (one per window): the Assistant tab's runs and phases, the tool popover (`ToolSession`), the
+reveal of a finding, the rename of a character from a name idea, bible drafting. A replacement of the selection is ONE
+`applyTextEdits` (one undo step), refused when the text under the selection changed. An analysis whose answer arrives after the
+script changed is discarded (the TypeScript `operation.stale`). `ToolPopoverCard` is the anchored popover (380 wide); dragging its
+header, or the pin, takes it into a floating `ToolPanel`. `AssistantSettingsSheet` applies every edit at once (no Save / Cancel).
+
+**Stub for captures.** `--ai-stub` (never set in normal use) makes `AiRuntime` build the service on `StubScenario`: canned answers in
+the wire format of the active profile, profiles in a throw-away defaults domain, the key in memory. Capture states: `selecttext=TEXT`,
+`assistant=synonyms|rewrite|ask|review|settings` (+ `question=`, `voice=1`, `repetitions=1`, `names=1`, `test=1`).
+
+**Tests.** `FountainAITests`: wire parity against `Tests/Fixtures/ai-wire/*.json` (written by `native/scripts/oracle-ai-wire.ts`, which
+RUNS the TypeScript adapters, stream reader, sanitizer and `buildBibleContext`; 2 555 request plans, 800 degradation cases, 27
+recorded-shaped streams read whole, in 2 / 3 / 7 pieces and byte by byte), client behaviour on the stub (degradation memo, error
+classes, cancellation, deadline, idle, size limits, redirect refusal), a URLProtocol guard that fails any request not marked with a
+command (I7), Keychain round trip on a unique service, key never in UserDefaults / plans / errors, task flows with a fake
+completer. `FountainStudioTests/DocumentAssistantTests`: the tools through a real `NSDocument` (one undo step, stale refusal,
+findings in `project.json` and back, quote selected, nothing sent by opening / typing / selecting, nothing sent without a key).
 
 ## Autocomplete (Step 3c)
 

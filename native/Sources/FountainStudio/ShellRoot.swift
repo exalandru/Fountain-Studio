@@ -47,6 +47,9 @@ struct ShellRoot: View {
             if session.paletteOpen {
                 PaletteView(session: session, actions: actions)
             }
+            if session.assistantSettingsOpen, let model = actions.assistantSettings {
+                AssistantSettingsSheet(model: model, actions: actions)
+            }
             if session.exportOpen, let model = actions.exportModel {
                 ExportSheetView(model: model, actions: actions)
             }
@@ -101,6 +104,20 @@ struct MainArea: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                         .padding(.leading, max(8, session.selectionAnchor.minX - 5))
                         .padding(.top, max(48, session.selectionAnchor.minY - 8))
+                }
+                if let tool = actions.assistant.tool, !tool.detached, !session.focusMode {
+                    // Under the selection, its left edge a little before the selection's, kept inside the page area. With no
+                    // room below (the line bar docks at the bottom), it opens above the selection bar instead.
+                    GeometryReader { geo in
+                        let height = tool.estimatedHeight
+                        let below = tool.anchor.minY + 30
+                        let room = geo.size.height - 56
+                        let top = below + height <= room ? below : max(60, tool.anchor.minY - 52 - height)
+                        ToolPopoverCard(tool: tool, owner: actions.assistant)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                            .padding(.leading, min(max(8, tool.anchor.minX - 30), max(8, geo.size.width - 388)))
+                            .padding(.top, min(max(60, top), max(60, room - height)))
+                    }
                 }
                 ElementBar(session: session, actions: actions)
                     .opacity(session.focusMode ? 0 : 1)

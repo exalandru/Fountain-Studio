@@ -12,6 +12,7 @@ enum MainMenu {
         main.addItem(submenuItem(formatMenu()))
         main.addItem(submenuItem(lineMenu()))
         main.addItem(submenuItem(viewMenu()))
+        main.addItem(submenuItem(assistantMenu()))
         let window = windowMenu()
         main.addItem(submenuItem(window))
         NSApp.windowsMenu = window
@@ -160,6 +161,17 @@ enum MainMenu {
         command(m, .commandPalette)
         m.addItem(.separator())
         add(m, "menu.view.fullScreen", #selector(NSWindow.toggleFullScreen(_:)), "f", [.command, .control])
+        return m
+    }
+
+    /// The assistant: the three selection tools, the inspector tab and the settings (⌘, as macOS has it).
+    private static func assistantMenu() -> NSMenu {
+        let m = NSMenu(title: Loc.string("menu.assistant"))
+        command(m, .showAssistant)
+        m.addItem(.separator())
+        for c in [AppCommand.runSynonyms, .runRewrite, .runAsk] { command(m, c) }
+        m.addItem(.separator())
+        command(m, .assistantSettings)
         return m
     }
 

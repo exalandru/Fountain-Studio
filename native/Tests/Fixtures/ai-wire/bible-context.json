@@ -1,0 +1,161 @@
+{
+ "fixture": "complet.fountain",
+ "entries": [
+  {
+   "kind": "character",
+   "name": "JULIE",
+   "aliases": [],
+   "max": 12000,
+   "context": "[1 · INT. CINÉMA LE ROYAL - HALL - JOUR]\nLe hall sent la moquette humide. Une affiche jaunie pend au mur.\nJULIE : C’est une blague ?\nJULIE : (elle froisse l’affiche)\nJULIE : Trente ans, Marc. Trente ans.\n\n[2 · INT. CINÉMA LE ROYAL - SALLE 2 - NUIT]\nJulie s’assoit seule au milieu des fauteuils rouges. Le projecteur *ronronne*.\nJULIE : Tu te souviens de la première fois ?\nJULIE : Moi non plus."
+  },
+  {
+   "kind": "character",
+   "name": "JULIE",
+   "aliases": [],
+   "max": 300,
+   "context": "[1 · INT. CINÉMA LE ROYAL - HALL - JOUR]\nLe hall sent la moquette humide. Une affiche jaunie pend au mur.\nJULIE : C’est une blague ?\nJULIE : (elle froisse l’affiche)\nJULIE : Trente ans, Marc. Trente ans."
+  },
+  {
+   "kind": "character",
+   "name": "MARC",
+   "aliases": [],
+   "max": 12000,
+   "context": "[1 · INT. CINÉMA LE ROYAL - HALL - JOUR]\nLe hall sent la moquette humide. Une affiche jaunie pend au mur.\nMARC : J’aurais préféré te le dire autrement.\nMARC : Je sais.\n\n[2 · INT. CINÉMA LE ROYAL - SALLE 2 - NUIT]\nJulie s’assoit seule au milieu des fauteuils rouges. Le projecteur *ronronne*.\nMARC : Comment oublier.\n\n[3 · EXT. RUE DU ROYAL - AUBE]\nLe rideau de fer est baissé. Julie fume.\nMARC : Il faut y aller."
+  },
+  {
+   "kind": "character",
+   "name": "MARC",
+   "aliases": [],
+   "max": 300,
+   "context": "[1 · INT. CINÉMA LE ROYAL - HALL - JOUR]\nLe hall sent la moquette humide. Une affiche jaunie pend au mur.\nMARC : J’aurais préféré te le dire autrement.\nMARC : Je sais."
+  },
+  {
+   "kind": "location",
+   "name": "CINÉMA LE ROYAL - HALL",
+   "aliases": [],
+   "max": 12000,
+   "context": "[1 · INT. CINÉMA LE ROYAL - HALL - JOUR]\nLe hall sent la moquette humide. Une affiche jaunie pend au mur."
+  },
+  {
+   "kind": "location",
+   "name": "CINÉMA LE ROYAL - HALL",
+   "aliases": [],
+   "max": 300,
+   "context": "[1 · INT. CINÉMA LE ROYAL - HALL - JOUR]\nLe hall sent la moquette humide. Une affiche jaunie pend au mur."
+  },
+  {
+   "kind": "location",
+   "name": "CINÉMA LE ROYAL - SALLE 2",
+   "aliases": [],
+   "max": 12000,
+   "context": "[2 · INT. CINÉMA LE ROYAL - SALLE 2 - NUIT]\nJulie s’assoit seule au milieu des fauteuils rouges. Le projecteur *ronronne*."
+  },
+  {
+   "kind": "location",
+   "name": "CINÉMA LE ROYAL - SALLE 2",
+   "aliases": [],
+   "max": 300,
+   "context": "[2 · INT. CINÉMA LE ROYAL - SALLE 2 - NUIT]\nJulie s’assoit seule au milieu des fauteuils rouges. Le projecteur *ronronne*."
+  },
+  {
+   "kind": "location",
+   "name": "RUE DU ROYAL",
+   "aliases": [],
+   "max": 12000,
+   "context": "[3 · EXT. RUE DU ROYAL - AUBE]\nLe rideau de fer est baissé. Julie fume.\n\n[6 · EXT. RUE DU ROYAL - JOUR]\nINT. Ceci est une action, pas un décor."
+  },
+  {
+   "kind": "location",
+   "name": "RUE DU ROYAL",
+   "aliases": [],
+   "max": 300,
+   "context": "[3 · EXT. RUE DU ROYAL - AUBE]\nLe rideau de fer est baissé. Julie fume.\n\n[6 · EXT. RUE DU ROYAL - JOUR]\nINT. Ceci est une action, pas un décor."
+  },
+  {
+   "kind": "location",
+   "name": "PLUS TARD, DANS UN AUTRE MONDE",
+   "aliases": [],
+   "max": 12000,
+   "context": "[4 · PLUS TARD, DANS UN AUTRE MONDE]\nUne salle immense, vide, éclairée par un seul projecteur."
+  },
+  {
+   "kind": "location",
+   "name": "PLUS TARD, DANS UN AUTRE MONDE",
+   "aliases": [],
+   "max": 300,
+   "context": "[4 · PLUS TARD, DANS UN AUTRE MONDE]\nUne salle immense, vide, éclairée par un seul projecteur."
+  },
+  {
+   "kind": "location",
+   "name": "TOIT DU ROYAL",
+   "aliases": [],
+   "max": 12000,
+   "context": "[5 · EXT. TOIT DU ROYAL - CRÉPUSCULE]\nJulie regarde la ville. **Elle sourit.**"
+  },
+  {
+   "kind": "location",
+   "name": "TOIT DU ROYAL",
+   "aliases": [],
+   "max": 300,
+   "context": "[5 · EXT. TOIT DU ROYAL - CRÉPUSCULE]\nJulie regarde la ville. **Elle sourit.**"
+  },
+  {
+   "kind": "object",
+   "name": "la",
+   "aliases": [],
+   "max": 12000,
+   "context": "[1 · INT. CINÉMA LE ROYAL - HALL - JOUR]\nJulie apprend la nouvelle par une affiche.\nLe hall sent la moquette humide. Une affiche jaunie pend au mur.\nC’est une blague ?\n\n[2 · INT. CINÉMA LE ROYAL - SALLE 2 - NUIT]\nTu te souviens de la première fois ?\n\n[4 · PLUS TARD, DANS UN AUTRE MONDE]\nUne salle immense, vide, éclairée par un seul projecteur.\n\n[5 · EXT. TOIT DU ROYAL - CRÉPUSCULE]\nJulie regarde la ville. **Elle sourit.**"
+  },
+  {
+   "kind": "concept",
+   "name": "la",
+   "aliases": [
+    "x"
+   ],
+   "max": 12000,
+   "context": "[1 · INT. CINÉMA LE ROYAL - HALL - JOUR]\nJulie apprend la nouvelle par une affiche.\nLe hall sent la moquette humide. Une affiche jaunie pend au mur.\nC’est une blague ?\n\n[2 · INT. CINÉMA LE ROYAL - SALLE 2 - NUIT]\nTu te souviens de la première fois ?\n\n[4 · PLUS TARD, DANS UN AUTRE MONDE]\nUne salle immense, vide, éclairée par un seul projecteur.\n\n[5 · EXT. TOIT DU ROYAL - CRÉPUSCULE]\nJulie regarde la ville. **Elle sourit.**"
+  },
+  {
+   "kind": "object",
+   "name": "LUNE",
+   "aliases": [],
+   "max": 12000,
+   "context": ""
+  },
+  {
+   "kind": "concept",
+   "name": "LUNE",
+   "aliases": [
+    "x"
+   ],
+   "max": 12000,
+   "context": ""
+  },
+  {
+   "kind": "object",
+   "name": "téléphone",
+   "aliases": [],
+   "max": 12000,
+   "context": ""
+  },
+  {
+   "kind": "concept",
+   "name": "téléphone",
+   "aliases": [
+    "x"
+   ],
+   "max": 12000,
+   "context": ""
+  },
+  {
+   "kind": "character",
+   "name": "julie",
+   "aliases": [
+    "JULIE",
+    "  other "
+   ],
+   "max": 12000,
+   "context": "[1 · INT. CINÉMA LE ROYAL - HALL - JOUR]\nLe hall sent la moquette humide. Une affiche jaunie pend au mur.\nJULIE : C’est une blague ?\nJULIE : (elle froisse l’affiche)\nJULIE : Trente ans, Marc. Trente ans.\n\n[2 · INT. CINÉMA LE ROYAL - SALLE 2 - NUIT]\nJulie s’assoit seule au milieu des fauteuils rouges. Le projecteur *ronronne*.\nJULIE : Tu te souviens de la première fois ?\nJULIE : Moi non plus."
+  }
+ ]
+}

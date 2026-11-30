@@ -29,7 +29,9 @@ struct ToolbarView: View {
                 IconButton(symbol: "clock.arrow.circlepath", help: Loc.string("toolbar.versions"), on: session.versionsOpen) { actions.perform(.showVersions) }
                 IconButton(symbol: "square.and.arrow.up", help: Loc.string("toolbar.export") + " (⇧⌘E)", on: session.exportOpen) { actions.perform(.exportPDF) }
                 Rectangle().fill(Theme.line).frame(width: 1, height: 20).padding(.horizontal, 2)
-                IconButton(symbol: "sparkles", help: Loc.string("assistant.arrives"), disabled: true) {}
+                IconButton(symbol: "sparkles", help: Loc.string("toolbar.assistant"), on: session.showInspector && session.inspectorTab == .assistant && session.view != .bible) {
+                    actions.perform(.showAssistant)
+                }
                 IconButton(symbol: "sidebar.right", help: Loc.string("toolbar.inspector"), on: session.showInspector) {
                     actions.perform(.toggleInspector)
                 }

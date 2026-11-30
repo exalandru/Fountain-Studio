@@ -22,6 +22,10 @@ import Testing
     static func settle() { RunLoop.main.run(until: Date().addingTimeInterval(0.1)) }
 
     static func scratch() throws -> URL {
+        // Every document these tests open lives in a directory that is removed when its test ends, often with a change
+        // still pending. A timer-driven autosave of such a document would fail ("the file doesn't exist") and the
+        // error would be shown in a modal alert, which freezes the test process. Tests that want an autosave call it.
+        NSDocumentController.shared.autosavingDelay = 86_400
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("fs-doc-tests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir

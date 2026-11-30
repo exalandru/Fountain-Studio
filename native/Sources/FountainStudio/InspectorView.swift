@@ -1,7 +1,7 @@
 import FountainAppModel
 import SwiftUI
 
-/// Right inspector (340): Scene · Assistant (disabled) · Stats.
+/// Right inspector (340): Scene · Assistant · Stats.
 struct InspectorView: View {
     let session: SessionModel
     let actions: DocumentWindowController
@@ -15,14 +15,15 @@ struct InspectorView: View {
         return VStack(spacing: 0) {
             Segmented(
                 items: InspectorTab.allCases.map {
-                    .init(value: $0, title: Loc.string($0.titleKey), disabled: $0 == .assistant, help: $0 == .assistant ? Loc.string("assistant.arrives") : "")
+                    .init(value: $0, title: Loc.string($0.titleKey))
                 },
                 selection: $s.inspectorTab, full: true)
                 .padding(.horizontal, Theme.s3).padding(.top, Theme.s3)
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.s3) {
                     switch session.inspectorTab {
-                    case .scene, .assistant: SceneInspector(scene: session.currentScene, revision: session.revision, revisedOffsets: session.revisedOffsets)
+                    case .assistant: AssistantTab(session: session, actions: actions)
+                    case .scene: SceneInspector(scene: session.currentScene, revision: session.revision, revisedOffsets: session.revisedOffsets)
                     case .stats:
                         FlowLayout(spacing: 6) {
                             ForEach(session.analysis.stats.tags, id: \.self) { Tag(text: $0, mono: true) }

@@ -58,6 +58,14 @@ extension DocumentWindowController: NSMenuItemValidation {
                 window?.makeFirstResponder(tv)
             }
         case .commandPalette: session.paletteOpen.toggle()
+        case .showAssistant:
+            if session.view == .bible { session.view = .script }
+            session.showInspector = true
+            session.inspectorTab = .assistant
+        case .assistantSettings: session.assistantSettingsOpen ? closeAssistantSettings() : openAssistantSettings()
+        case .runSynonyms: assistant.openTool(.synonyms)
+        case .runRewrite: assistant.openTool(.rewrite)
+        case .runAsk: assistant.openTool(.ask)
         }
     }
 

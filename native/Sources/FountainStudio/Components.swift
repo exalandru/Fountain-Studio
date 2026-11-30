@@ -45,6 +45,9 @@ struct Tag: View {
     /// An SF Symbol before the text (the lock of the revision tag).
     var symbol: String?
     var height: CGFloat = Theme.hTag
+    /// Shrinks with a tail ellipsis instead of keeping its ideal width (a tag beside a fixed button in a
+    /// fixed-width column: an ideal width wider than the column widens the whole column and clips it).
+    var truncates = false
 
     private var fg: Color {
         switch style {
@@ -69,13 +72,13 @@ struct Tag: View {
         HStack(spacing: 6) {
             if let dot { Circle().fill(dot).frame(width: 7, height: 7) }
             if let symbol { Image(systemName: symbol).font(.system(size: 10, weight: .medium)) }
-            Text(text).font(mono ? Theme.mono(Theme.fontXSSize) : Theme.fontXS()).lineLimit(1)
+            Text(text).font(mono ? Theme.mono(Theme.fontXSSize) : Theme.fontXS()).lineLimit(1).truncationMode(.tail)
         }
         .padding(.horizontal, 9)
         .frame(height: height)
         .foregroundStyle(fg)
         .background(Capsule().fill(bg))
-        .fixedSize()
+        .fixedSize(horizontal: !truncates, vertical: true)
     }
 }
 

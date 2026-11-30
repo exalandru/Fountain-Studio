@@ -20,6 +20,10 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     var exportModel: ExportModel?
     /// State of the Versions sheet while it is open.
     var versionsModel: VersionsModel?
+    /// State of the Assistant settings sheet while it is open.
+    var assistantSettings: AssistantSettingsModel?
+    /// The assistant of this window: the inspector tab, the selection tools. Created on first use.
+    private(set) lazy var assistant = AssistantController(window: self)
 
     static let defaultSize = NSSize(width: 1440, height: 900)
 
@@ -111,6 +115,8 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     // MARK: Traffic lights (centred in the 52 pt toolbar)
 
     func windowWillClose(_ notification: Notification) {
+        assistant.cancelAll()
+        assistantSettings?.cancel()
         if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
         keyMonitor = nil
     }

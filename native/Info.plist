@@ -16,6 +16,10 @@
   <key>NSPrincipalClass</key><string>NSApplication</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+  <!-- The assistant may talk to a local model server (oMLX, LM Studio, Ollama) over plain http on this Mac or the local
+       network; every other address needs https. The script is sent only when the author asks (I7). -->
+  <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+  <key>NSLocalNetworkUsageDescription</key><string>Fountain Studio sends text to the assistant endpoint you configured, only when you ask.</string>
   <key>CFBundleDocumentTypes</key>
   <array><dict>
     <key>CFBundleTypeName</key><string>Fountain Screenplay</string>

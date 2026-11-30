@@ -1,0 +1,380 @@
+[
+ {
+  "name": "openai-plain",
+  "provider": "openai",
+  "contentType": "text/event-stream",
+  "text": "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"content\":\"\"}}]}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"Bon\"}}]}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"jour é😀\"}}]}\n\ndata: [DONE]\n\n",
+  "expected": {
+   "chunks": [
+    "Bon",
+    "jour é😀"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "openai-reasoning-then-answer",
+  "provider": "openai",
+  "contentType": "text/event-stream",
+  "text": "data: {\"choices\":[{\"delta\":{\"reasoning\":\"let me think\"}}]}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning\":\" more\"}}]}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"Answer\"}}]}\n\ndata: [DONE]\n\n",
+  "expected": {
+   "chunks": [
+    "Answer"
+   ],
+   "reasoningSignals": 1,
+   "contentReceived": true,
+   "reasoningReceived": true
+  }
+ },
+ {
+  "name": "openai-crlf",
+  "provider": "openai",
+  "contentType": "text/event-stream",
+  "text": "data: {\"choices\":[{\"delta\":{\"content\":\"A\"}}]}\r\n\r\ndata: {\"choices\":[{\"delta\":{\"content\":\"B\"}}]}\r\n\r\ndata: [DONE]\r\n\r\n",
+  "expected": {
+   "chunks": [
+    "A",
+    "B"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "openai-comments-and-events",
+  "provider": "openai",
+  "contentType": "text/event-stream",
+  "text": ": keep-alive\n\nevent: message\ndata: {\"choices\":[{\"delta\":{\"content\":\"X\"}}]}\n\nid: 7\nretry: 100\n\ndata:{\"choices\":[{\"delta\":{\"content\":\"Y\"}}]}\n\n",
+  "expected": {
+   "chunks": [
+    "X",
+    "Y"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "openai-multiline-data",
+  "provider": "openai",
+  "contentType": "text/event-stream",
+  "text": "data: {\"choices\":[{\"delta\":\ndata: {\"content\":\"Z\"}}]}\n\ndata: [DONE]\n\n",
+  "expected": {
+   "chunks": [
+    "Z"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "openai-no-trailing-blank",
+  "provider": "openai",
+  "contentType": "text/event-stream",
+  "text": "data: {\"choices\":[{\"delta\":{\"content\":\"tail\"}}]}",
+  "expected": {
+   "chunks": [
+    "tail"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "openai-stops-at-done",
+  "provider": "openai",
+  "contentType": "text/event-stream",
+  "text": "data: {\"choices\":[{\"delta\":{\"content\":\"before\"}}]}\n\ndata: [DONE]\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"after\"}}]}\n\n",
+  "expected": {
+   "chunks": [
+    "before"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "openai-error-frame",
+  "provider": "openai",
+  "contentType": "text/event-stream",
+  "text": "data: {\"error\":{\"message\":\"overloaded\"}}\n\n",
+  "expected": {
+   "chunks": [],
+   "reasoningSignals": 0,
+   "contentReceived": false,
+   "reasoningReceived": false,
+   "error": "overloaded"
+  }
+ },
+ {
+  "name": "openai-reasoning-only",
+  "provider": "openai",
+  "contentType": "text/event-stream",
+  "text": "data: {\"choices\":[{\"delta\":{\"reasoning\":\"all budget\"}}]}\n\ndata: [DONE]\n\n",
+  "expected": {
+   "chunks": [],
+   "reasoningSignals": 1,
+   "contentReceived": false,
+   "reasoningReceived": true
+  }
+ },
+ {
+  "name": "openai-empty",
+  "provider": "openai",
+  "contentType": "text/event-stream",
+  "text": "",
+  "expected": {
+   "chunks": [],
+   "reasoningSignals": 0,
+   "contentReceived": false,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "openai-malformed-frame-skipped",
+  "provider": "openai",
+  "contentType": "text/event-stream",
+  "text": "data: {\"choices\":[{\"delta\":{\"content\":\"ok\"}}]}\n\ndata: not json\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"!\"}}]}\n\ndata: [DONE]\n\n",
+  "expected": {
+   "chunks": [
+    "ok",
+    "!"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "openai-ignored-stream-json",
+  "provider": "openai",
+  "contentType": "application/json",
+  "text": "{\"choices\":[{\"message\":{\"content\":\"whole answer\"}}]}",
+  "expected": {
+   "chunks": [
+    "whole answer"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "openai-ignored-stream-error",
+  "provider": "openai",
+  "contentType": "application/json",
+  "text": "{\"error\":{\"message\":\"bad model\"}}",
+  "expected": {
+   "chunks": [],
+   "reasoningSignals": 0,
+   "contentReceived": false,
+   "reasoningReceived": false,
+   "error": "bad model"
+  }
+ },
+ {
+  "name": "mistral-plain",
+  "provider": "mistral",
+  "contentType": "text/event-stream; charset=utf-8",
+  "text": "data: {\"choices\":[{\"delta\":{\"content\":\"Salut\"}}]}\n\ndata: [DONE]\n\n",
+  "expected": {
+   "chunks": [
+    "Salut"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "anthropic-thinking-and-text",
+  "provider": "anthropic",
+  "contentType": "text/event-stream",
+  "text": "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"m\"}}\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"hm\"}}\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"Hel\"}}\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"lo é\"}}\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n",
+  "expected": {
+   "chunks": [
+    "Hel",
+    "lo é"
+   ],
+   "reasoningSignals": 1,
+   "contentReceived": true,
+   "reasoningReceived": true
+  }
+ },
+ {
+  "name": "anthropic-no-sentinel-text-only",
+  "provider": "anthropic",
+  "contentType": "text/event-stream",
+  "text": "data: {\"type\":\"content_block_delta\",\"delta\":{\"type\":\"text_delta\",\"text\":\"only\"}}\n\n",
+  "expected": {
+   "chunks": [
+    "only"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "anthropic-error-event",
+  "provider": "anthropic",
+  "contentType": "text/event-stream",
+  "text": "event: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"overloaded_error\",\"message\":\"Overloaded\"}}\n\n",
+  "expected": {
+   "chunks": [],
+   "reasoningSignals": 0,
+   "contentReceived": false,
+   "reasoningReceived": false,
+   "error": "Overloaded"
+  }
+ },
+ {
+  "name": "anthropic-ping",
+  "provider": "anthropic",
+  "contentType": "text/event-stream",
+  "text": "event: ping\ndata: {\"type\":\"ping\"}\n\ndata: {\"type\":\"content_block_delta\",\"delta\":{\"type\":\"text_delta\",\"text\":\"k\"}}\n\n",
+  "expected": {
+   "chunks": [
+    "k"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "anthropic-non-streaming-body",
+  "provider": "anthropic",
+  "contentType": "application/json",
+  "text": "{\"id\":\"m\",\"content\":[{\"type\":\"text\",\"text\":\"OK\"}],\"model\":\"c\"}",
+  "expected": {
+   "chunks": [
+    "OK"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "google-sse",
+  "provider": "google",
+  "contentType": "text/event-stream",
+  "text": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"Bon\"}],\"role\":\"model\"}}]}\n\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"jour\"}]},\"finishReason\":\"STOP\"}],\"usageMetadata\":{}}\n\n",
+  "expected": {
+   "chunks": [
+    "Bon",
+    "jour"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "google-thought-part",
+  "provider": "google",
+  "contentType": "text/event-stream",
+  "text": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"hidden\",\"thought\":true}]}}]}\n\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"shown\"}]}}]}\n\n",
+  "expected": {
+   "chunks": [
+    "shown"
+   ],
+   "reasoningSignals": 1,
+   "contentReceived": true,
+   "reasoningReceived": true
+  }
+ },
+ {
+  "name": "google-error",
+  "provider": "google",
+  "contentType": "text/event-stream",
+  "text": "data: {\"error\":{\"code\":429,\"message\":\"Resource exhausted\"}}\n\n",
+  "expected": {
+   "chunks": [],
+   "reasoningSignals": 0,
+   "contentReceived": false,
+   "reasoningReceived": false,
+   "error": "Resource exhausted"
+  }
+ },
+ {
+  "name": "ollama-ndjson",
+  "provider": "ollama",
+  "contentType": "application/x-ndjson",
+  "text": "{\"model\":\"m\",\"message\":{\"role\":\"assistant\",\"content\":\"\",\"thinking\":\"hm\"},\"done\":false}\n{\"model\":\"m\",\"message\":{\"role\":\"assistant\",\"content\":\"Bon\"},\"done\":false}\n{\"model\":\"m\",\"message\":{\"role\":\"assistant\",\"content\":\"jour é😀\"},\"done\":false}\n{\"model\":\"m\",\"message\":{\"role\":\"assistant\",\"content\":\"\"},\"done\":true}\n",
+  "expected": {
+   "chunks": [
+    "Bon",
+    "jour é😀"
+   ],
+   "reasoningSignals": 1,
+   "contentReceived": true,
+   "reasoningReceived": true
+  }
+ },
+ {
+  "name": "ollama-crlf-blank-lines",
+  "provider": "ollama",
+  "contentType": "application/x-ndjson",
+  "text": "{\"message\":{\"content\":\"a\"}}\r\n\r\n   \r\n{\"message\":{\"content\":\"b\"}}\r\n",
+  "expected": {
+   "chunks": [
+    "a",
+    "b"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "ollama-no-final-newline",
+  "provider": "ollama",
+  "contentType": "application/x-ndjson",
+  "text": "{\"message\":{\"content\":\"a\"}}\n{\"message\":{\"content\":\"b\"}}",
+  "expected": {
+   "chunks": [
+    "a",
+    "b"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ },
+ {
+  "name": "ollama-error-line",
+  "provider": "ollama",
+  "contentType": "application/x-ndjson",
+  "text": "{\"error\":\"model \\\"x\\\" not found\"}\n",
+  "expected": {
+   "chunks": [],
+   "reasoningSignals": 0,
+   "contentReceived": false,
+   "reasoningReceived": false,
+   "error": "model \"x\" not found"
+  }
+ },
+ {
+  "name": "ollama-not-sse-content-type-ok",
+  "provider": "ollama",
+  "contentType": "text/plain",
+  "text": "{\"message\":{\"content\":\"plain\"}}\n",
+  "expected": {
+   "chunks": [
+    "plain"
+   ],
+   "reasoningSignals": 0,
+   "contentReceived": true,
+   "reasoningReceived": false
+  }
+ }
+]

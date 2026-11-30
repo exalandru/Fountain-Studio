@@ -98,6 +98,11 @@ public final class SessionModel {
     public var bibleSearch = ""
     public var bibleSelection: String?
     public var displayOptionsOpen = false
+    /// What the assistant remembers about this script (mirror of `project.json`'s `assistant`: findings, voice
+    /// analyses, structural repetitions, the last rewrite tone), kept by the document.
+    public var assistant = AssistantState()
+    /// The Assistant settings sheet (profiles, connection, reasoning, limits).
+    public var assistantSettingsOpen = false
     /// The Export PDF sheet (state in the window controller's `ExportModel`).
     public var exportOpen = false
     /// The Versions sheet (state in the window controller's `VersionsModel`).
