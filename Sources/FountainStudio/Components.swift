@@ -1,6 +1,49 @@
 import FountainAppModel
 import SwiftUI
 
+/// Every clickable control shows the pointing hand (SwiftUI `pointerStyle`, which also wins over the cursor rects of
+/// the text view under the floating bars) and, with `hover == .lift`, a hover state for controls that draw none of their
+/// own (`.ib:hover` of the mockup: a lighter fill). One style for the whole app: call sites say `.buttonStyle(.hand)`.
+struct HandButtonStyle: ButtonStyle {
+    enum Hover { case none, lift }
+    var hover: Hover = .none
+    var radius: CGFloat = Theme.radius
+
+    func makeBody(configuration: Configuration) -> some View {
+        HandButtonBody(configuration: configuration, hover: hover, radius: radius)
+    }
+}
+
+private struct HandButtonBody: View {
+    let configuration: ButtonStyleConfiguration
+    let hover: HandButtonStyle.Hover
+    let radius: CGFloat
+    @State private var hovering = false
+    @Environment(\.isEnabled) private var enabled
+
+    var body: some View {
+        configuration.label
+            .overlay(
+                RoundedRectangle(cornerRadius: radius)
+                    .fill(hover == .lift && hovering && enabled ? Theme.text.opacity(0.08) : .clear)
+                    .allowsHitTesting(false))
+            .onHover { hovering = $0 }
+            .pointerStyle(enabled ? .link : nil)
+    }
+}
+
+extension ButtonStyle where Self == HandButtonStyle {
+    /// Pointing hand only: the control draws its own hover state.
+    static var hand: HandButtonStyle { HandButtonStyle() }
+    /// Pointing hand and a lighter fill on hover.
+    static var handLift: HandButtonStyle { HandButtonStyle(hover: .lift) }
+}
+
+extension View {
+    /// The pointing hand over a view that is clicked through a tap gesture instead of a `Button`.
+    func handCursor() -> some View { pointerStyle(.link) }
+}
+
 /// Square control of the size system (L = 32). `on` = accent tint, `bare` = no border until hovered.
 struct IconButton: View {
     let symbol: String
@@ -26,7 +69,7 @@ struct IconButton: View {
                         .strokeBorder(bare ? .clear : (on ? Theme.accentLine : Theme.line), lineWidth: 1))
                 .contentShape(RoundedRectangle(cornerRadius: Theme.radius))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.hand)
         .disabled(disabled)
         .opacity(disabled ? 0.4 : 1)
         .onHover { hover = $0 }
@@ -112,7 +155,7 @@ struct Segmented<Value: Hashable>: View {
                             .shadow(color: on ? Theme.shadowSm.color : .clear, radius: Theme.shadowSm.radius, y: Theme.shadowSm.y))
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.hand)
                 .opacity(item.disabled ? 0.4 : 1)
                 .onHover { hovered = $0 ? item.value : nil }
                 .help(item.help)

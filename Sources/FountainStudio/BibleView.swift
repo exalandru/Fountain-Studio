@@ -146,6 +146,7 @@ private struct BibleCardView: View {
         .contentShape(shape)
         .onHover { hover = $0 }
         .onTapGesture(perform: select)
+        .handCursor()
         .onDrop(of: [.fileURL, .image], isTargeted: $targeted, perform: drop)
         .animation(.easeOut(duration: 0.15), value: hover)
         .accessibilityElement(children: .combine)
@@ -175,6 +176,7 @@ private struct AddEntryCard: View {
         .contentShape(RoundedRectangle(cornerRadius: Theme.radiusLg))
         .onHover { hover = $0 }
         .onTapGesture { open = true }
+        .handCursor()
         .popover(isPresented: $open, arrowEdge: .bottom) {
             NewEntryPopover(tab: tab) { kind, name in open = false; create(kind, name) }
         }
@@ -200,7 +202,7 @@ private struct SuggestNamePill: View {
             .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.hand)
         .help(Loc.string("bible.suggestName.help"))
         .popover(isPresented: $open, arrowEdge: .bottom) { NameIdeas(assistant: assistant) { open = false; create($0) } }
     }
@@ -266,7 +268,7 @@ private struct NewEntryPopover: View {
                         .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.accentTint))
                         .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.accentLine))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.hand)
                 .disabled(sanitizeBibleName(name).isEmpty)
                 .opacity(sanitizeBibleName(name).isEmpty ? 0.4 : 1)
             }
@@ -339,7 +341,7 @@ struct OverlayButton: View {
                 .clipShape(RoundedRectangle(cornerRadius: 7))
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.hand)
         .onHover { hover = $0 }
         .help(help)
         .accessibilityLabel(help)

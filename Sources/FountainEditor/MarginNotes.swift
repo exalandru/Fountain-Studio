@@ -115,7 +115,9 @@ extension FountainEditorController {
         let layer = notesLayer
         let width = textView.bounds.width
         let cards = notesCardsActive(width: width)
-        let geometry = (pageLeft(width: width), metrics.pageWidth)
+        // In the host's (unzoomed, unscrolled) coordinates: the floating bars of the shell sit under the sheet's column.
+        let mag = scrollView.magnification
+        let geometry = ((pageLeft(width: width) - scrollView.contentView.bounds.minX) * mag, metrics.pageWidth * mag)
         if geometry != lastSheetGeometry {
             lastSheetGeometry = geometry
             onSheetGeometryChanged?(geometry.0, geometry.1)

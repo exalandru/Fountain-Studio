@@ -75,8 +75,11 @@ public enum InlineFormatter {
         var re = e
         while re < ns.length, isMarker(ns.character(at: re)) { re += 1 }
         let m = mark.marker, n = m.utf16.count
-        let addAtText = [FormatChange(range: NSRange(location: s, length: 0), replacement: m),
-                         FormatChange(range: NSRange(location: e, length: 0), replacement: m)]
+        // Adding the mark over text that already holds it inside would nest it (`**Un **x** y**`: no parser reads that
+        // as bold and the stars stay visible), so the same mark inside the text is dropped first.
+        let addAtText = innerRemovals(mark, ns, NSRange(location: s, length: e - s))
+            + [FormatChange(range: NSRange(location: s, length: 0), replacement: m),
+               FormatChange(range: NSRange(location: e, length: 0), replacement: m)]
         switch mark {
         case .underline:
             let left = (ls..<s).last { ns.character(at: $0) == underscore }
@@ -107,6 +110,35 @@ public enum InlineFormatter {
             }
             return Plan(present: false, removal: [], addition: addAtText)
         }
+    }
+
+    /// The delimiters of `mark` strictly inside `r` (found by Core's inline parse of the line), as deletions: both
+    /// stars of a bold run, one of an italic one (`***` keeps the other mark), the underscores of an underline.
+    private static func innerRemovals(_ mark: InlineMark, _ ns: NSString, _ r: NSRange) -> [FormatChange] {
+        let line = ns.lineRange(for: r)
+        var content = line
+        while content.length > 0, isNewline(ns.character(at: NSMaxRange(content) - 1)) { content.length -= 1 }
+        let lineText = ns.substring(with: content)
+        var out: [FormatChange] = []
+        for marker in inlineMarkerRanges(lineText, offset: content.location) {
+            let lo = max(marker.from, r.location), hi = min(marker.to, NSMaxRange(r))
+            guard lo < hi else { continue }
+            var i = lo
+            while i < hi {
+                let c = ns.character(at: i)
+                var j = i
+                while j < hi, ns.character(at: j) == c { j += 1 }
+                let run = j - i
+                switch (mark, c) {
+                case (.underline, underscore): out.append(FormatChange(range: NSRange(location: i, length: run), replacement: ""))
+                case (.bold, star) where run >= 2: out.append(FormatChange(range: NSRange(location: i, length: 2), replacement: ""))
+                case (.italic, star) where run == 1 || run == 3: out.append(FormatChange(range: NSRange(location: i, length: 1), replacement: ""))
+                default: break
+                }
+                i = j
+            }
+        }
+        return out
     }
 
     private static let star = unichar(UInt8(ascii: "*")), underscore = unichar(UInt8(ascii: "_"))

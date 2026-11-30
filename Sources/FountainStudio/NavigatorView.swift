@@ -60,6 +60,7 @@ private struct ScenesList: View {
                 .padding(.horizontal, 8).padding(.top, Theme.s3).padding(.bottom, 6)
                 .contentShape(Rectangle())
                 .onTapGesture { actions.goTo(offset: sec.offset) }
+                .handCursor()
             case .scene(let sc):
                 SceneRow(scene: sc, current: sc.index == current) { actions.goTo(offset: sc.offset) }
             }
@@ -91,7 +92,7 @@ struct SceneRow: View {
             .background(RoundedRectangle(cornerRadius: Theme.radius).fill(current ? Theme.accentTint : (hover ? Theme.raised : .clear)))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.hand)
         .onHover { hover = $0 }
     }
 }
@@ -115,7 +116,7 @@ private struct NameRow: View {
             .background(RoundedRectangle(cornerRadius: Theme.radius).fill(hover ? Theme.raised : .clear))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.hand)
         .onHover { hover = $0 }
     }
 }

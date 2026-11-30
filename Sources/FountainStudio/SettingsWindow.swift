@@ -196,7 +196,7 @@ struct PickerMenu: View {
             .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
             .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
         }
-        .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+        .menuStyle(.button).buttonStyle(.hand).menuIndicator(.hidden).fixedSize()
     }
 }
 
@@ -234,13 +234,7 @@ struct GeneralPane: View {
     }
 
     private var spellingItems: [PickerMenu.Item] {
-        var items: [PickerMenu.Item] = [
-            .init(id: SpellingChoice.off, title: Loc.string("settings.spelling.off")),
-            .init(id: SpellingChoice.system, title: Loc.string("settings.spelling.system")),
-            .init(id: SpellingChoice.auto, title: Loc.string("settings.spelling.auto")),
-        ]
-        items += SpellingChoice.languages.map { .init(id: $0, title: SpellingChoice.name(of: $0)) }
-        return items
+        SpellingChoice.choices().map { .init(id: $0.id, title: $0.title) }
     }
 
     var body: some View {
@@ -303,9 +297,12 @@ struct EditorPane: View {
                             items: [.init(value: false, title: Loc.string("display.night")), .init(value: true, title: Loc.string("display.white"))],
                             selection: Binding(get: { o.paper == .white }, set: { white in prefs.editOptions { $0.paper = white ? .white : .night } }))
                     }
-                    // Not built: the page is exact (12 pt Courier on US Letter / A4), there is no zoom yet.
                     SettingsRow(title: Loc.string("settings.zoom")) {
-                        StepperControl(value: "100 %", disabled: true, help: Loc.string("display.textSize.arrives"), minus: {}, plus: {})
+                        StepperControl(
+                            value: ZoomSteps.label(o.zoom),
+                            minusDisabled: o.zoom <= ZoomSteps.minimum + 0.0001, plusDisabled: o.zoom >= ZoomSteps.maximum - 0.0001,
+                            minus: { prefs.editOptions { $0.zoom = ZoomSteps.smaller(than: $0.zoom) } },
+                            plus: { prefs.editOptions { $0.zoom = ZoomSteps.larger(than: $0.zoom) } })
                     }
                     toggle(Loc.string("display.typewriter"), Loc.string("settings.typewriter.sub"), on: o.typewriter) { $0.typewriter.toggle() }
                     SettingsRow(title: Loc.string("settings.lineBar"), hint: Loc.string("settings.lineBar.sub")) {

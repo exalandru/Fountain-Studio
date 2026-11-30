@@ -49,7 +49,9 @@ extension DocumentWindowController: NSMenuItemValidation {
         case .toggleFormatted: controller.options.formatted.toggle(); displayChanged()
         case .paperNight: controller.options.paper = .night; displayChanged()
         case .paperWhite: controller.options.paper = .white; displayChanged()
-        case .textSmaller, .textLarger: break  // the page geometry is exact (US Letter / A4 at 12 pt): no zoom yet
+        case .zoomIn: setZoom(ZoomSteps.larger(than: controller.options.zoom))
+        case .zoomOut: setZoom(ZoomSteps.smaller(than: controller.options.zoom))
+        case .actualSize: setZoom(1)
         case .formatBold: format(.bold)
         case .formatItalic: format(.italic)
         case .formatUnderline: format(.underline)
@@ -83,6 +85,13 @@ extension DocumentWindowController: NSMenuItemValidation {
         selectionChanged()
     }
 
+    /// Zoom of the desk: stored once (`display.zoom`) and applied to every window.
+    func setZoom(_ value: Double) {
+        controller.options.zoom = ZoomSteps.nearest(value)
+        displayChanged()
+        NotificationCenter.default.post(name: .preferencesChanged, object: nil)
+    }
+
     /// Mirrors the editor options into the session (the popover reads them) and remembers them.
     func displayChanged() {
         mirrorDisplay()
@@ -99,6 +108,7 @@ extension DocumentWindowController: NSMenuItemValidation {
         d.notes = o.showNotes
         d.boneyard = o.showBoneyard
         d.formatted = o.formatted
+        d.zoom = o.zoom
         d.paperWhite = o.paper == .white
         session.display = d
     }
@@ -129,7 +139,9 @@ extension DocumentWindowController: NSMenuItemValidation {
         switch command {
         case .setElement: return session.view == .script
         case .formatBold, .formatItalic, .formatUnderline: return session.view == .script
-        case .textSmaller, .textLarger: return false
+        case .zoomIn: return session.view == .script && controller.options.zoom < ZoomSteps.maximum - 0.0001
+        case .zoomOut: return session.view == .script && controller.options.zoom > ZoomSteps.minimum + 0.0001
+        case .actualSize: return session.view == .script && abs(controller.options.zoom - 1) > 0.0001
         case .save, .saveAs: return true
         case .lockProduction: return session.revision == nil
         case .issueRevision, .unlockProduction: return session.revision != nil
@@ -227,6 +239,7 @@ enum DisplayDefaults {
         o.showBoneyard = bool("boneyard", false)
         o.formatted = bool("formatted", true)
         o.paper = (d.string(forKey: "display.paper") == "white") ? .white : .night
+        o.zoom = ZoomSteps.nearest(d.object(forKey: "display.zoom") as? Double ?? 1)
     }
 
     static func loadLineBar(from d: UserDefaults = .standard) -> Bool { d.object(forKey: lineBarKey) as? Bool ?? true }
@@ -240,6 +253,7 @@ enum DisplayDefaults {
         d.set(o.showBoneyard, forKey: "display.boneyard")
         d.set(o.formatted, forKey: "display.formatted")
         d.set(o.paper == .white ? "white" : "night", forKey: "display.paper")
+        d.set(o.zoom, forKey: "display.zoom")
         // The Settings window follows the View menu and the Display popover.
         NotificationCenter.default.post(name: .displayDefaultsSaved, object: d)
     }

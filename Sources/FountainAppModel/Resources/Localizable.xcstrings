@@ -253,7 +253,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Décors"
+            "value": "Lieux"
           }
         }
       }
@@ -301,7 +301,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Filtrer les décors"
+            "value": "Filtrer les lieux"
           }
         }
       }
@@ -2370,22 +2370,6 @@
         }
       }
     },
-    "display.textSize.arrives": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Text size arrives later: the page is laid out at 12 pt on a fixed sheet"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La taille du texte viendra plus tard : la page est mise en page à 12 pt sur une feuille fixe"
-          }
-        }
-      }
-    },
     "selection.synonyms": {
       "localizations": {
         "en": {
@@ -2558,38 +2542,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher sections et synopsis"
-          }
-        }
-      }
-    },
-    "menu.view.textSmaller": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Make Text Smaller"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réduire le texte"
-          }
-        }
-      }
-    },
-    "menu.view.textLarger": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Make Text Larger"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agrandir le texte"
           }
         }
       }
@@ -3213,7 +3165,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Décor"
+            "value": "Lieu"
           }
         }
       }
@@ -3485,7 +3437,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%d décors"
+            "value": "%d lieux"
           }
         }
       }
@@ -3501,7 +3453,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%d décor"
+            "value": "%d lieu"
           }
         }
       }
@@ -3613,7 +3565,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Décors"
+            "value": "Lieux"
           }
         }
       }
@@ -3885,7 +3837,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Décors"
+            "value": "Lieux"
           }
         }
       }
@@ -3949,7 +3901,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nouveau décor"
+            "value": "Nouveau lieu"
           }
         }
       }
@@ -4029,7 +3981,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Décor"
+            "value": "Lieu"
           }
         }
       }
@@ -7015,13 +6967,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Click to replace · drag to detach"
+            "value": "Click to replace · drag the title to move"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cliquer pour remplacer · glisser pour détacher"
+            "value": "Cliquer pour remplacer · glisser le titre pour déplacer"
           }
         }
       }
@@ -7031,13 +6983,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick a variant, then accept · drag to detach"
+            "value": "Pick a variant, then accept · drag the title to move"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez une variante, puis acceptez · glisser pour détacher"
+            "value": "Choisissez une variante, puis acceptez · glisser le titre pour déplacer"
           }
         }
       }
@@ -7047,13 +6999,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Return to ask · drag to detach"
+            "value": "Return to ask · drag the title to move"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retour pour demander · glisser pour détacher"
+            "value": "Retour pour demander · glisser le titre pour déplacer"
           }
         }
       }
@@ -7138,22 +7090,6 @@
         }
       }
     },
-    "assistant.pin": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pin"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Épingler"
-          }
-        }
-      }
-    },
     "assistant.close": {
       "localizations": {
         "en": {
@@ -7166,22 +7102,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fermer"
-          }
-        }
-      }
-    },
-    "assistant.dragToDetach": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drag to detach into a panel"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glisser pour détacher dans un panneau"
           }
         }
       }
@@ -8535,7 +8455,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Store"
+            "value": "Save"
           }
         },
         "fr": {
@@ -8551,13 +8471,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change"
+            "value": "Replace"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Changer"
+            "value": "Remplacer"
           }
         }
       }
@@ -9630,6 +9550,182 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masque les marques Fountain (*, _, @ …)."
+          }
+        }
+      }
+    },
+    "status.spelling.off": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spelling off"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans correction"
+          }
+        }
+      }
+    },
+    "status.spelling.auto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · auto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · auto"
+          }
+        }
+      }
+    },
+    "status.spelling.help": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spelling language"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue de correction"
+          }
+        }
+      }
+    },
+    "assistant.settings.keyStored": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stored in Keychain"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans le Trousseau"
+          }
+        }
+      }
+    },
+    "assistant.settings.keyStoredSession": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kept for this session"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardée pour cette session"
+          }
+        }
+      }
+    },
+    "assistant.settings.removeKeyShort": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer"
+          }
+        }
+      }
+    },
+    "assistant.settings.keyCancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "assistant.dragToMove": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag to move"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glisser pour déplacer"
+          }
+        }
+      }
+    },
+    "menu.view.zoomOut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom Out"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom arrière"
+          }
+        }
+      }
+    },
+    "menu.view.zoomIn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom In"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom avant"
+          }
+        }
+      }
+    },
+    "menu.view.actualSize": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actual Size"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille réelle"
           }
         }
       }

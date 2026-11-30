@@ -20,7 +20,7 @@ enum AiRuntime {
 
     /// Replaces the service by one that answers from memory. Profiles live in a throw-away defaults domain and the
     /// key in memory, so a capture leaves nothing behind.
-    static func installStub(pace: Int = 35) {
+    static func installStub(pace: Int = 35, withKey: Bool = true) {
         isStub = true
         let suite = "io.fountainstudio.capture-stub"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
@@ -35,7 +35,7 @@ enum AiRuntime {
         local.model = "qwen3"
         store.save(AiConfig(activeProfileId: "claude", profiles: [claude, local]))
         let keys = AiKeys(store: MemoryKeyStore())
-        keys.set("sk-ant-stub-not-a-key", for: "claude")
+        if withKey { keys.set("sk-ant-stub-not-a-key", for: "claude") }
         current = AiService(client: AiClient(transport: StubScenario.transport(pace: pace)), profiles: store, keys: keys)
     }
 

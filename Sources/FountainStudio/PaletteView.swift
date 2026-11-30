@@ -138,7 +138,7 @@ private struct PaletteRow: View {
             .opacity(item.enabled ? 1 : 0.55)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.hand)
         .onHover { hover = $0 }
     }
 

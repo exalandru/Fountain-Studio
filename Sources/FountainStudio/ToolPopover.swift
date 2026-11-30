@@ -5,13 +5,12 @@ import FountainCore
 import SwiftUI
 
 /// The popover of the selection tools (mockup state `sel`): 380 wide, anchored under the selection, repeating the
-/// source phrase. Dragging its header takes it out of the page into a floating panel; the pin keeps it there.
+/// source phrase. Dragging its header moves it inside the window (see `ToolPlacement`).
 struct ToolPopoverCard: View {
     let tool: ToolSession
     let owner: AssistantController
-    var inPanel = false
     @FocusState private var askFocused: Bool
-    @State private var origin: CGRect = .zero
+    @State private var dragging = false
 
     private var title: String { Loc.string("assistant.\(tool.kind.rawValue).title") }
 
@@ -26,8 +25,8 @@ struct ToolPopoverCard: View {
         .background(ZStack { Blur(material: .hudWindow); Theme.panel.opacity(0.94) })
         .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg))
         .overlay(RoundedRectangle(cornerRadius: Theme.radiusLg).strokeBorder(Theme.line, lineWidth: 1))
-        .shadow(inPanel ? Theme.shadowSm : Theme.shadow)
-        .background(GeometryReader { g in Color.clear.onAppear { origin = g.frame(in: .global) }.onChange(of: g.frame(in: .global)) { _, f in origin = f } })
+        .shadow(Theme.shadow)
+        .background(GeometryReader { g in Color.clear.onAppear { tool.cardSize = g.size }.onChange(of: g.size) { _, size in tool.cardSize = size } })
         .onExitCommand { owner.closeTool() }
         .onAppear { if tool.kind == .ask { askFocused = true } }
     }
@@ -38,21 +37,17 @@ struct ToolPopoverCard: View {
         HStack(spacing: 6) {
             Text(title).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text)
             Spacer(minLength: 0)
-            smallButton("pin", help: Loc.string("assistant.pin"), on: tool.pinned) { tool.pinned.toggle(); if tool.pinned && !tool.detached { detach() } }
             smallButton("xmark", help: Loc.string("assistant.close")) { owner.closeTool() }
         }
         .padding(.leading, 14).padding(.trailing, 8).padding(.vertical, 8)
         .contentShape(Rectangle())
-        // A drag of the header takes the card out of the page.
+        // A drag of the header moves the card inside the window; the grab cursor says so.
+        .pointerStyle(dragging ? .grabActive : .grabIdle)
         .gesture(
-            DragGesture(minimumDistance: 8, coordinateSpace: .global).onChanged { _ in if !tool.detached { detach() } })
-        .help(Loc.string("assistant.dragToDetach"))
-    }
-
-    private func detach() {
-        guard let window = owner.window.window, let content = window.contentView else { owner.detachTool(); return }
-        let rect = NSRect(x: origin.minX, y: content.bounds.height - origin.maxY, width: origin.width, height: origin.height)
-        owner.detachTool(at: window.convertToScreen(rect).origin)
+            DragGesture(minimumDistance: 3, coordinateSpace: .global)
+                .onChanged { drag in dragging = true; tool.move(by: drag.translation) }
+                .onEnded { _ in dragging = false; tool.endMove(); owner.keepPlacement(of: tool) })
+        .help(Loc.string("assistant.dragToMove"))
     }
 
     private func smallButton(_ symbol: String, help: String, on: Bool = false, _ action: @escaping () -> Void) -> some View {
@@ -63,7 +58,7 @@ struct ToolPopoverCard: View {
                 .background(RoundedRectangle(cornerRadius: Theme.radius).fill(on ? Theme.accentTint : Theme.sunken))
                 .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(on ? Theme.accentLine : Theme.line))
         }
-        .buttonStyle(.plain).help(help)
+        .buttonStyle(.handLift).help(help)
     }
 
     /// The phrase in its sentence: the part of the line before and after, cut with an ellipsis, the selection marked.
@@ -131,7 +126,7 @@ struct ToolPopoverCard: View {
                     .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
                     .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
                 }
-                .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+                .menuStyle(.button).buttonStyle(.hand).menuIndicator(.hidden).fixedSize()
                 Spacer(minLength: 0)
                 SheetButton(title: Loc.string("assistant.regenerate"), symbol: "arrow.clockwise", kind: .ghost, disabled: tool.busy) { tool.run() }
             }
@@ -166,7 +161,7 @@ struct ToolPopoverCard: View {
                                 .background(RoundedRectangle(cornerRadius: Theme.radius).fill(i == tool.chosen ? Theme.accentTint : Theme.sunken))
                                 .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(i == tool.chosen ? Theme.accentLine : Theme.line))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.handLift)
                     }
                     Spacer(minLength: 0)
                     SheetButton(title: Loc.string("assistant.reject"), kind: .ghost) { owner.closeTool() }
@@ -245,7 +240,7 @@ struct Chip: View {
                 .background(Capsule().fill(hover ? Theme.accentTint : Theme.raised))
                 .overlay(Capsule().strokeBorder(hover ? Theme.accentLine : .clear))
         }
-        .buttonStyle(.plain).onHover { hover = $0 }
+        .buttonStyle(.hand).onHover { hover = $0 }
     }
 }
 
@@ -256,28 +251,4 @@ struct ProgressDot: View {
         Circle().fill(Theme.accent).frame(width: 7, height: 7).opacity(on ? 1 : 0.3)
             .onAppear { withAnimation(.easeInOut(duration: 0.7).repeatForever()) { on = true } }
     }
-}
-
-/// The popover taken out of the page: a floating panel that follows the author across windows, closed by its ×.
-@MainActor
-final class ToolPanel: NSPanel {
-    init(session: ToolSession, owner: AssistantController, near: NSPoint?) {
-        let size = NSSize(width: 380, height: session.kind == .synonyms ? 340 : 460)
-        super.init(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        isFloatingPanel = true
-        level = .floating
-        isOpaque = false
-        backgroundColor = .clear
-        hasShadow = false
-        isMovableByWindowBackground = true
-        hidesOnDeactivate = false
-        isReleasedWhenClosed = false
-        appearance = NSAppearance(named: .darkAqua)
-        let host = NSHostingView(rootView: ToolPopoverCard(tool: session, owner: owner, inPanel: true).frame(maxHeight: .infinity, alignment: .top).padding(.bottom, 6))
-        host.sizingOptions = []
-        contentView = host
-        if let near { setFrameOrigin(near) } else { center() }
-    }
-
-    override var canBecomeKey: Bool { true }
 }

@@ -82,7 +82,7 @@ struct BoardView: View {
             .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(active ? Theme.accentLine : Theme.line))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.handLift)
         .popover(isPresented: $filterOpen, arrowEdge: .bottom) {
             @Bindable var s = session
             FilterField(placeholder: Loc.string("board.filter.placeholder"), text: $s.boardFilter, focus: $filterFocused)
@@ -154,6 +154,7 @@ struct BoardView: View {
             })
             .onTapGesture(count: 2) { actions.goTo(offset: scene.offset) }
             .onTapGesture { actions.selectScene(offset: scene.offset) }
+            .handCursor()
             .gesture(
                 DragGesture(minimumDistance: 4, coordinateSpace: .named("board"))
                     .onChanged { v in if reorder { dragChanged(scene.index, v, analysis) } }
@@ -218,7 +219,7 @@ private struct BoardCard: View {
                     .background(RoundedRectangle(cornerRadius: 7).fill(Theme.bg.opacity(0.72)))
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.hand)
             .help(Loc.string("board.openInScript"))
             .padding(10)
             .opacity(hover && !lifted ? 1 : 0)

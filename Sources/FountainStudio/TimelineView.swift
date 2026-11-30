@@ -178,6 +178,7 @@ struct TimelineView: View {
             .zIndex(dragged ? 1 : 0)
             .onTapGesture(count: 2) { actions.goTo(offset: scene.offset) }
             .onTapGesture { actions.selectScene(offset: scene.offset) }
+            .handCursor()
             .gesture(
                 DragGesture(minimumDistance: 4, coordinateSpace: .named("timeline"))
                     .onChanged { v in dragChanged(i, v, model, per8, analysis) }

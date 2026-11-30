@@ -67,7 +67,7 @@ public enum AppCommand: Hashable, Sendable {
     case formatBold, formatItalic, formatUnderline
     case paperNight, paperWhite
     case toggleSectionsAndSynopses
-    case textSmaller, textLarger
+    case zoomOut, zoomIn, actualSize
     /// The assistant: its inspector tab, the selection tools, its settings.
     case showAssistant, assistantSettings, runSynonyms, runRewrite, runAsk
 
@@ -104,8 +104,9 @@ public enum AppCommand: Hashable, Sendable {
         case .paperNight: return "menu.view.paperNight"
         case .paperWhite: return "menu.view.paperWhite"
         case .toggleSectionsAndSynopses: return "menu.view.sectionsSynopses"
-        case .textSmaller: return "menu.view.textSmaller"
-        case .textLarger: return "menu.view.textLarger"
+        case .zoomOut: return "menu.view.zoomOut"
+        case .zoomIn: return "menu.view.zoomIn"
+        case .actualSize: return "menu.view.actualSize"
         case .showAssistant: return "menu.assistant.show"
         case .assistantSettings: return "menu.assistant.settings"
         case .runSynonyms: return "menu.assistant.synonyms"
@@ -131,7 +132,7 @@ public enum AppCommand: Hashable, Sendable {
         case .showView(let v):
             let n = ShellView.allCases.firstIndex(of: v)! + 1
             return (String(n), true, false, false, false)
-        case .toggleNavigator: return ("0", true, false, false, false)
+        case .toggleNavigator: return ("s", true, false, false, true)  // ⌃⌘S, the system sidebar key (⌘0 is Actual Size)
         case .toggleInspector: return ("0", true, false, true, false)
         case .focusMode: return ("f", true, true, false, false)
         case .typewriterMode: return ("t", true, false, true, false)  // ⌥⌘T, as the Display options popover of the mockup
@@ -141,8 +142,9 @@ public enum AppCommand: Hashable, Sendable {
         case .formatBold: return ("b", true, false, false, false)
         case .formatItalic: return ("i", true, false, false, false)
         case .formatUnderline: return ("u", true, false, false, false)
-        case .textSmaller: return ("-", true, false, false, false)
-        case .textLarger: return ("+", true, false, false, false)
+        case .zoomOut: return ("-", true, false, false, false)
+        case .zoomIn: return ("+", true, false, false, false)
+        case .actualSize: return ("0", true, false, false, false)
         case .paperNight, .paperWhite, .toggleSectionsAndSynopses: return nil
         case .showAssistant: return ("a", true, false, true, false)  // ⌥⌘A
         case .assistantSettings: return nil  // ⌘, is the app's Settings window
@@ -177,7 +179,9 @@ public enum AppCommand: Hashable, Sendable {
         case .paperNight: return "moon"
         case .paperWhite: return "sun.max"
         case .toggleSectionsAndSynopses: return "eye"
-        case .textSmaller, .textLarger: return "textformat.size"
+        case .zoomOut: return "minus.magnifyingglass"
+        case .zoomIn: return "plus.magnifyingglass"
+        case .actualSize: return "1.magnifyingglass"
         case .showAssistant, .runAsk: return "sparkles"
         case .assistantSettings: return "gearshape"
         case .runSynonyms: return "text.magnifyingglass"
@@ -197,7 +201,7 @@ public enum AppCommand: Hashable, Sendable {
         + ShellView.allCases.map { .showView($0) }
         + [.toggleNavigator, .toggleInspector, .focusMode, .typewriterMode,
            .toggleSceneNumbers, .toggleSectionsAndSynopses, .toggleNotes, .toggleBoneyard, .toggleFormatted,
-           .paperNight, .paperWhite, .formatBold, .formatItalic, .formatUnderline,
+           .paperNight, .paperWhite, .zoomIn, .zoomOut, .actualSize, .formatBold, .formatItalic, .formatUnderline,
            .showAssistant, .runSynonyms, .runRewrite, .runAsk, .assistantSettings]
         + LineElementCommand.allCases.map { .setElement($0) }
 }

@@ -32,7 +32,7 @@ struct AssistantTab: View {
             Button { actions.openAssistantSettings() } label: {
                 Tag(text: assistant.isConfigured ? assistant.providerTag : Loc.string("assistant.setup"), style: assistant.isConfigured ? .acc : .warn, symbol: "sparkles", height: Theme.hS, truncates: true)
             }
-            .buttonStyle(.plain).help(Loc.string("assistant.settings"))
+            .buttonStyle(.handLift).help(Loc.string("assistant.settings"))
             .lineLimit(1).truncationMode(.tail)
             Spacer(minLength: 0)
             SheetButton(
@@ -75,7 +75,7 @@ private struct SectionCard: View {
                 .padding(.horizontal, 12).frame(height: 44)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.hand)
             if open {
                 VStack(alignment: .leading, spacing: 10) {
                     controls
@@ -212,7 +212,7 @@ private struct CharacterMenu: View {
             .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.panel))
             .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
         }
-        .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+        .menuStyle(.button).buttonStyle(.hand).menuIndicator(.hidden).fixedSize()
     }
 }
 
@@ -242,7 +242,7 @@ private struct FindingCard: View {
                         Button { assistant.reveal(ref, findingID: item.id) } label: {
                             Tag(text: Loc.format("assistant.sceneChip", ref.sceneNumber), mono: true)
                         }
-                        .buttonStyle(.plain).help(ref.heading)
+                        .buttonStyle(.handLift).help(ref.heading)
                     }
                 }
                 Spacer(minLength: 0)
@@ -250,7 +250,7 @@ private struct FindingCard: View {
                     Image(systemName: "xmark").font(.system(size: 10, weight: .medium)).foregroundStyle(Theme.faint)
                         .frame(width: 22, height: 22).contentShape(Rectangle())
                 }
-                .buttonStyle(.plain).help(Loc.string("assistant.dismiss"))
+                .buttonStyle(.handLift).help(Loc.string("assistant.dismiss"))
             }
         }
         .padding(10)
@@ -260,5 +260,6 @@ private struct FindingCard: View {
         .contentShape(RoundedRectangle(cornerRadius: Theme.radius))
         .onHover { hover = $0 }
         .onTapGesture { if let first = item.references.first { assistant.reveal(first, findingID: item.id) } }
+        .handCursor()
     }
 }

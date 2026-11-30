@@ -213,7 +213,7 @@ struct ExportSheetView: View {
                                 .padding(3)
                                 .overlay(Circle().strokeBorder(on ? Color(hex: 0x8fcbff) : .clear, lineWidth: 2))
                         }
-                        .buttonStyle(.plain).help(Loc.string("revision.colour." + colour.rawValue).capitalized)
+                        .buttonStyle(.handLift).help(Loc.string("revision.colour." + colour.rawValue).capitalized)
                     }
                 }
             }
@@ -258,7 +258,7 @@ struct ExportSheetView: View {
                             }
                             .padding(.horizontal, 6).frame(height: 28).contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.hand)
                     }
                 }
             }
@@ -342,7 +342,7 @@ struct SheetButton: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 if let symbol { Image(systemName: symbol).font(.system(size: Theme.iconS - 1)) }
-                Text(title).font(Theme.fontSM(kind == .primary ? .semibold : .regular))
+                Text(title).font(Theme.fontSM(kind == .primary ? .semibold : .regular)).lineLimit(1).fixedSize()
             }
             .padding(.horizontal, 14).frame(height: Theme.hL)
             .foregroundStyle(kind == .primary ? Color(hex: 0x06121f) : (hover ? Theme.text : (kind == .ghost ? Theme.muted : Theme.text)))
@@ -350,7 +350,7 @@ struct SheetButton: View {
             .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(kind == .normal ? Theme.line : .clear))
             .contentShape(RoundedRectangle(cornerRadius: Theme.radius))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.hand)
         .disabled(disabled).opacity(disabled ? 0.4 : 1)
         .onHover { hover = $0 }
     }
@@ -393,7 +393,7 @@ private struct PreviewPane: View {
             Image(systemName: symbol).font(.system(size: 12, weight: .semibold))
                 .frame(width: 32, height: 28).foregroundStyle(Theme.text).contentShape(Rectangle())
         }
-        .buttonStyle(.plain).disabled(disabled).opacity(disabled ? 0.35 : 1).help(Loc.string(help))
+        .buttonStyle(.handLift).disabled(disabled).opacity(disabled ? 0.35 : 1).help(Loc.string(help))
     }
 }
 

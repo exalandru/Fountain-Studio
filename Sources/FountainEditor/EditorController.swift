@@ -59,6 +59,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     }
     /// Words the spell checker leaves alone (character names, locations), derived from `lex` on demand.
     var spellingExceptionWords: Set<String>?
+    var columnPassPending = false
     public internal(set) var plan = PagePlan()
     public internal(set) var counters = EditorCounters()
     public private(set) var metrics: EditorMetrics
@@ -180,7 +181,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
         contentStorage.delegate = self
         textStorage.delegate = self
         scroll.hasVerticalScroller = true
-        scroll.hasHorizontalScroller = false
+        scroll.hasHorizontalScroller = false  // switched on while the sheet does not fit (`wantedTextViewWidth`)
         scroll.autohidesScrollers = true
         scroll.scrollerStyle = .overlay
         scroll.drawsBackground = true
@@ -194,8 +195,11 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
             MainActor.assumeIsolated { self?.clipBoundsChanged() }
         }
         textView.configureForScreenplay()
+        scroll.minMagnification = ZoomSteps.minimum
+        scroll.maxMagnification = ZoomSteps.maximum
         applyPalette()
         load(text: text)
+        if options.zoom != 1 { applyZoom() }
     }
 
     // MARK: Text
@@ -267,10 +271,23 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
             if options.focus { focusLines = currentBlock() }
             restyleAll()
         }
+        // Hiding or showing marks, sections, synopses or the boneyard changes how lines wrap and how tall they are: the
+        // frames TextKit holds (and the valid-layout watermark) belong to the other display and must be laid out again.
+        if old.formatted != options.formatted || old.showBoneyard != options.showBoneyard
+            || old.showSynopses != options.showSynopses || old.showSections != options.showSections
+        {
+            layoutValidOffset = 0
+            layoutValidY = 0
+            layoutCheckpoints.removeAll(keepingCapacity: true)
+            layoutProbes.removeAll(keepingCapacity: true)
+            invalidateLayoutTail(from: 0)
+            scheduleCatchUp()
+        }
         let planNeeded =
             formatChanged || old.showSections != options.showSections
             || old.showSynopses != options.showSynopses || old.showBoneyard != options.showBoneyard
         if planNeeded { schedulePlan(immediately: true) }
+        if old.zoom != options.zoom { applyZoom() }
         applyGeometry()
         if options.typewriter && !old.typewriter { scrollCaretToTypewriterPosition() }
         if old.showNotes != options.showNotes || old.focus != options.focus { notesDisplayChanged() }

@@ -321,8 +321,18 @@ import Testing
         #expect(next.controller.options.paper == .white && next.controller.options.showSections && next.controller.options.typewriter)
         wc.perform(.paperNight)
         #expect(UserDefaults.standard.string(forKey: "display.paper") == "night")
-        // Focus is a mode, not remembered; the text size is not built and its commands are disabled.
-        #expect(!wc.isEnabled(.textLarger) && !wc.isEnabled(.textSmaller))
+        // Zoom of the desk: the commands follow the steps (set on the controller only: the command path stores `display.zoom`
+        // and tells every window, which would resize the layout of the windowed tests running beside this one).
+        #expect(wc.isEnabled(.zoomIn) && wc.isEnabled(.zoomOut) && !wc.isEnabled(.actualSize))
+        doc.controller.options.zoom = 2.0
+        #expect(!wc.isEnabled(.zoomIn) && wc.isEnabled(.zoomOut) && wc.isEnabled(.actualSize))
+        #expect(abs(doc.controller.scrollView.magnification - 2.0) < 0.0001)
+        doc.controller.options.zoom = 0.75
+        #expect(wc.isEnabled(.zoomIn) && !wc.isEnabled(.zoomOut))
+        let pagesAtZoom = doc.controller.plan.pageCount
+        doc.controller.options.zoom = 1
+        #expect(abs(doc.controller.scrollView.magnification - 1) < 0.0001 && doc.controller.plan.pageCount == pagesAtZoom)
+        // Focus is a mode, not remembered.
         wc.perform(.focusMode)
         #expect(doc.session.focusMode && doc.controller.options.focus)
         wc.perform(.focusMode)

@@ -164,6 +164,63 @@ import Testing
         #expect(c.counters.nestedViewportPasses == 0 && c.counters.layoutDiscontinuities == 0, "in-order layout disturbed: nested \(c.counters.nestedViewportPasses) discontinuities \(c.counters.layoutDiscontinuities)")
     }
 
+    /// Zoom of the desk magnifies the scroll view: at 75 % and 200 % every page of a long script still lays out in order
+    /// (no two rows over each other, the fragments cover the visible rectangle in magnified coordinates) and the printed
+    /// pages (pagination) are the same as at 100 %.
+    @Test(arguments: [0.75, 2.0])
+    func zoomedDeskShowsNoOverprintAndNoBlankArea(_ zoom: Double) async throws {
+        EditorFixtures.registerFonts()
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("fs-zoom-\(UUID().uuidString).fountain")
+        try namedScript("realistic-script").write(to: file, atomically: true, encoding: .utf8)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let demo = try EditorDemo(file: file, state: [:])
+        defer { demo.window.close() }
+        await demo.show(state: [:])
+        let c = demo.controller
+        let pages = c.plan.pageCount
+        c.options.zoom = zoom
+        c.textView.layoutSubtreeIfNeeded()
+        #expect(abs(c.scrollView.magnification - zoom) < 0.0001)
+        #expect(c.plan.pageCount == pages, "zoom never changes the pagination")
+        var failures: [String] = []
+        for page in Array(1...pages) + [pages / 2, 2, pages - 1] {
+            demo.scrollToPage(page)
+            c.textView.layoutSubtreeIfNeeded()
+            c.layoutManager.textViewportLayoutController.layoutViewport()
+            demo.window.displayIfNeeded()
+            let clip = c.scrollView.contentView
+            let visTop = clip.bounds.minY - c.textView.textContainerOrigin.y
+            let visBottom = visTop + clip.bounds.height
+            guard let range = c.layoutManager.textViewportLayoutController.viewportRange else { failures.append("page \(page): no viewport"); continue }
+            let docStart = c.contentStorage.documentRange.location
+            let end = c.contentStorage.offset(from: docStart, to: range.endLocation)
+            var rows: [(top: CGFloat, bottom: CGFloat)] = []
+            var top = CGFloat.greatestFiniteMagnitude, bottom: CGFloat = 0
+            c.layoutManager.enumerateTextLayoutFragments(from: range.location, options: []) { f in
+                if c.contentStorage.offset(from: docStart, to: f.rangeInElement.location) > end { return false }
+                top = min(top, f.layoutFragmentFrame.minY)
+                bottom = max(bottom, f.layoutFragmentFrame.maxY)
+                let shifts = (f as? PagedFragment)?.lineShifts() ?? [CGFloat](repeating: 0, count: f.textLineFragments.count)
+                for (i, l) in f.textLineFragments.enumerated() {
+                    let text = (l.attributedString.string as NSString).substring(with: l.characterRange)
+                    guard l.typographicBounds.height > 1, !text.allSatisfy({ $0.isWhitespace || $0.isNewline }) else { continue }
+                    let rowTop = f.layoutFragmentFrame.minY + l.typographicBounds.minY + shifts[i]
+                    if rowTop + l.typographicBounds.height > visTop, rowTop < visBottom { rows.append((rowTop, rowTop + l.typographicBounds.height)) }
+                }
+                return true
+            }
+            rows.sort { $0.top < $1.top }
+            let bad = zip(rows, rows.dropFirst()).filter { $1.top < $0.bottom - 0.5 }.count
+            if bad > 0 { failures.append("page \(page): \(bad) overlapping row pairs") }
+            // At the end of the document the visible rectangle (taller when zoomed out) runs past the last line.
+            let atEnd = end >= c.textStorage.length - 1
+            if !c.viewportCoversVisible(top: top, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd) {
+                failures.append("page \(page): fragments do not cover the visible rectangle")
+            }
+        }
+        #expect(failures.isEmpty, "zoom \(zoom): \(failures.prefix(5))")
+    }
+
     /// The owner's report: scrolling is laggy on the last page. Stepping through the last three sheets down to the bottom, into
     /// the elastic bounce past it and back must never lay the document out again from the top (the checkpoint test took
     /// fragments TextKit had dropped for moved ones, and a last sheet that is only partly filled was never "the end"), and every

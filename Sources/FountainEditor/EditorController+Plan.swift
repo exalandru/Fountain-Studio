@@ -184,6 +184,8 @@ extension FountainEditorController {
     }
 
     func clipBoundsChanged() {
+        syncTextViewWidth()
+        refreshNoteViews()
         completionReposition()
         let clip = scrollView.contentView.bounds
         prepareLayout(forViewport: CGRect(x: clip.minX, y: clip.minY - textView.textContainerOrigin.y, width: clip.width, height: clip.height))
@@ -262,6 +264,28 @@ extension FountainEditorController {
     func settleAfterPass() {
         guard !isSettling, !isLoading, !lex.lines.isEmpty else { return }
         settleViewport(fromExplicit: false)
+    }
+
+    /// The text view got another width: the centred page (and the text column with it) moved. One viewport pass per
+    /// turn of the run loop (a live resize or a sidebar drag sends one width per event), never from inside the frame
+    /// change itself.
+    func columnMoved() {
+        guard !columnPassPending else { return }
+        columnPassPending = true
+        DispatchQueue.main.async { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.columnPassPending = false
+                self.textView.invalidateTextContainerOrigin()
+                self.layoutViewportNow()
+            }
+        }
+    }
+
+    /// One viewport pass now (a width change moved the text column), settled like any pass.
+    func layoutViewportNow() {
+        guard !isLoading, !isSettling, !lex.lines.isEmpty else { return }
+        settleViewport(fromExplicit: true)
     }
 
     func settleViewport(fromExplicit: Bool = true) {
@@ -446,9 +470,39 @@ extension FountainEditorController {
         if options.typewriter { height += scrollView.contentSize.height / 2 }
         textView.minSize = NSSize(width: 0, height: height)
         textView.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
-        if abs(textView.frame.height - height) > 0.5 {
-            textView.setFrameSize(NSSize(width: textView.frame.width, height: height))
+        let width = wantedTextViewWidth
+        if abs(textView.frame.height - height) > 0.5 || abs(textView.frame.width - width) > 0.5 {
+            textView.setFrameSize(NSSize(width: width, height: height))
         }
+    }
+
+    /// The text view is as wide as the visible area (in its own, zoomed, coordinates) but not narrower than the sheet.
+    var wantedTextViewWidth: CGFloat {
+        let visible = scrollView.contentView.bounds.width
+        let sheet = metrics.pageWidth + 32
+        // Sideways scrolling exists only while the sheet does not fit (zoomed in, narrow window).
+        let needsScroller = sheet > visible + 0.5
+        if scrollView.hasHorizontalScroller != needsScroller { scrollView.hasHorizontalScroller = needsScroller }
+        return needsScroller ? sheet : visible
+    }
+
+    /// The visible area changed width (the window, a sidebar, the zoom): the text view follows. The scroll view lays its
+    /// clip out after the host's `layout`, so this is also asked when the clip's bounds change.
+    func syncTextViewWidth() {
+        guard abs(textView.frame.width - wantedTextViewWidth) > 0.5 else { return }
+        textView.setFrameSize(NSSize(width: wantedTextViewWidth, height: textView.frame.height))
+    }
+
+    /// Zoom of the desk: the scroll view magnifies the whole document view (sheets, text, notes), so the printed page
+    /// and its pagination are untouched. The viewport is laid out again in the magnified coordinates.
+    func applyZoom() {
+        let z = ZoomSteps.nearest(options.zoom)
+        guard abs(scrollView.magnification - z) > 0.0001 else { return }
+        scrollView.magnification = z
+        applyGeometry()
+        layoutViewportNow()
+        textView.needsDisplay = true
+        refreshNoteViews()
     }
 
     // MARK: Paragraphs carried across a sheet gap

@@ -132,7 +132,7 @@ private struct EntryDetail: View {
                         .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
                         .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.handLift)
             }
         }
     }
@@ -150,7 +150,7 @@ private struct EntryDetail: View {
                         Button { actions.document_?.removeBibleAlias(entry.id, alias) } label: {
                             Image(systemName: "xmark").font(.system(size: 9, weight: .semibold))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.handLift)
                         .help(Loc.string("bible.alias.remove"))
                     }
                 }
@@ -216,6 +216,7 @@ private struct AppearanceRow: View {
         .contentShape(Rectangle())
         .onHover { hover = $0 }
         .onTapGesture(perform: open)
+        .handCursor()
         .help(Loc.string("bible.openInScript"))
     }
 }

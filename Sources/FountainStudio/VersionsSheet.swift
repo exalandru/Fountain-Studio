@@ -342,6 +342,7 @@ private struct VersionRowView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture { model.selectedID = row.id }
+        .handCursor()
         .onHover { hover = $0 }
         .confirmationDialog(Loc.format("versions.delete.confirm", row.name), isPresented: $confirmDelete) {
             Button(Loc.string("versions.delete"), role: .destructive) { model.delete(row) }
@@ -356,7 +357,7 @@ private struct VersionRowView: View {
                 .background(RoundedRectangle(cornerRadius: 6).fill(Theme.sunken))
                 .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Theme.line))
         }
-        .buttonStyle(.plain).help(Loc.string(help))
+        .buttonStyle(.hand).help(Loc.string(help))
     }
 }
 
@@ -402,7 +403,7 @@ private struct SceneRowView: View {
             .opacity(row.status == .same ? 0.45 : 1)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.hand)
         .onHover { hover = $0 }
     }
 }

@@ -42,7 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         // Mockup captures only: the assistant answers from memory (see AiRuntime). Never set in normal use.
-        if CommandLine.arguments.contains("--ai-stub") { AiRuntime.installStub() }
+        if CommandLine.arguments.contains("--ai-stub") { AiRuntime.installStub(withKey: !CommandLine.arguments.contains("--ai-stub-nokey")) }
         _ = FountainDocumentController()
         NSApp.mainMenu = MainMenu.build()
         Preferences.shared.applyAutosave()

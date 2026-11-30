@@ -118,7 +118,7 @@ private struct WelcomeButton: View {
             .background(RoundedRectangle(cornerRadius: Theme.radius).fill(primary ? (hover ? Color(hex: 0x7cc6ff) : Theme.accent) : (hover ? Theme.raised : Theme.sunken)))
             .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(primary ? Theme.accent : Theme.line))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.hand)
         .onHover { hover = $0 }
     }
 }
@@ -164,7 +164,7 @@ private struct RecentRow: View {
             .background(RoundedRectangle(cornerRadius: Theme.radius).fill(hover ? Theme.raised : .clear))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.hand)
         .onHover { hover = $0 }
     }
 }

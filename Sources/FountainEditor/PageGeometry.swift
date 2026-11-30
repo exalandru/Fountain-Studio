@@ -84,6 +84,33 @@ public struct EditorOptions: Sendable, Equatable {
     public var elementCycling = true
     /// Context-aware completion popup (Better Fountain parity, autocomplete.ts).
     public var autocomplete = true
+    /// Zoom of the desk (pages, text and margin furniture together; the printed page and its pagination do not change).
+    public var zoom = 1.0
 
     public init() {}
+}
+
+/// The zoom steps of the View menu, the Display popover and Settings: 75 … 200 %.
+public enum ZoomSteps {
+    public static let steps: [Double] = [0.75, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0]
+    public static var minimum: Double { steps.first! }
+    public static var maximum: Double { steps.last! }
+
+    /// The step nearest to `value` (a stored value that is not a step, or garbage, falls back to 100 %).
+    public static func nearest(_ value: Double) -> Double {
+        guard value.isFinite else { return 1 }
+        return steps.min { abs($0 - value) < abs($1 - value) } ?? 1
+    }
+
+    public static func larger(than value: Double) -> Double {
+        let v = nearest(value)
+        return steps.first { $0 > v + 0.0001 } ?? v
+    }
+
+    public static func smaller(than value: Double) -> Double {
+        let v = nearest(value)
+        return steps.last { $0 < v - 0.0001 } ?? v
+    }
+
+    public static func label(_ value: Double) -> String { "\(Int((nearest(value) * 100).rounded())) %" }
 }

@@ -34,6 +34,8 @@ public final class SessionModel {
         public var notes = false
         public var boneyard = false
         public var formatted = true
+        /// Zoom of the desk (1 = 100 %).
+        public var zoom = 1.0
         public var paperWhite = false
         /// The element bar at the bottom of the page (Settings > Editor).
         public var lineBar = true

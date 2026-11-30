@@ -1,5 +1,7 @@
 import AppKit
+import FountainCore
 import FountainEditor
+import FountainAppModel
 import FountainStore
 import NaturalLanguage
 import Observation
@@ -25,15 +27,55 @@ enum SpellingChoice {
     /// Languages offered besides the three modes (what `NSSpellChecker` can check).
     @MainActor static var languages: [String] { NSSpellChecker.shared.availableLanguages }
 
+    /// The choices of the Settings picker and of the status-bar menu: the three modes, then every language.
+    /// `separatorBefore` marks the first language.
+    @MainActor static func choices() -> [(id: String, title: String, separatorBefore: Bool)] {
+        var items: [(id: String, title: String, separatorBefore: Bool)] = [
+            (off, Loc.string("settings.spelling.off"), false),
+            (system, Loc.string("settings.spelling.system"), false),
+            (auto, Loc.string("settings.spelling.auto"), false),
+        ]
+        for (i, code) in languages.enumerated() { items.append((code, name(of: code), i == 0)) }
+        return items
+    }
+
+    /// The status-bar tag: the language actually in use ("Français · auto" under Automatic), or "off".
+    static func statusTitle(choice: String, checkerLanguage: String) -> String {
+        if choice == off { return Loc.string("status.spelling.off") }
+        let name = name(of: checkerLanguage)
+        return choice == auto ? Loc.format("status.spelling.auto", name) : name
+    }
+
     static func name(of code: String) -> String {
         let n = Locale.current.localizedString(forIdentifier: code) ?? code
         return n.prefix(1).uppercased() + n.dropFirst()
     }
 
-    /// The checker language that fits `text` best, among `available`: the dominant language of the text, as the checker
-    /// names it ("fr" → "fr", "en" → "en_GB" if that is all it offers). Nil when the text is too short to tell.
+    /// What the language recognizer reads: the prose of the script (action, dialogue, lyrics, synopses), without
+    /// sluglines, cues, transitions, title keys, notes or emphasis marks. A French script keeps English sluglines,
+    /// cues and transitions, which outweigh its prose when the whole text is read.
+    static func prose(of script: String) -> String {
+        var out = [String]()
+        var size = 0
+        for line in LexDocument(text: script).lines {
+            switch line.kind {
+            case .action, .dialogue, .lyrics, .synopsis: break
+            default: continue
+            }
+            let words = line.text.filter { $0 != "*" && $0 != "_" }
+            guard !words.isEmpty else { continue }
+            out.append(words)
+            size += words.count + 1
+            if size >= 20_000 { break }
+        }
+        return out.joined(separator: "\n")
+    }
+
+    /// The checker language that fits the prose of `text` best, among `available`: the dominant language of the
+    /// prose, as the checker names it ("fr" → "fr", "en" → "en_GB" if that is all it offers). Nil when there is too
+    /// little prose to tell.
     static func language(of text: String, available: [String]) -> String? {
-        let sample = String(text.prefix(20_000))
+        let sample = prose(of: text)
         guard sample.count >= 40 else { return nil }
         let recognizer = NLLanguageRecognizer()
         recognizer.processString(sample)

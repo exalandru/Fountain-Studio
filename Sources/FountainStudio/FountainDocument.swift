@@ -97,6 +97,7 @@ final class FountainDocument: NSDocument {
         d.notes = o.showNotes
         d.boneyard = o.showBoneyard
         d.formatted = o.formatted
+        d.zoom = o.zoom
         d.paperWhite = o.paper == .white
         return d
     }

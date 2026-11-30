@@ -204,7 +204,7 @@ struct AssistantSettingsPane: View {
                     .background(RoundedRectangle(cornerRadius: Theme.radius).fill(p.id == model.selectedID ? Theme.raised : .clear))
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.hand)
                 .padding(.horizontal, 8)
             }
             Spacer(minLength: 0)
@@ -271,7 +271,7 @@ struct AssistantSettingsPane: View {
                     .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
                     .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
                 }
-                .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+                .menuStyle(.button).buttonStyle(.hand).menuIndicator(.hidden).fixedSize()
             }
             row(Loc.string("assistant.settings.endpoint"), Loc.string("assistant.settings.endpointSub")) {
                 field(Binding(get: { model.profile.baseUrl }, set: { model.profile.baseUrl = $0 }), width: 280, mono: true,
@@ -286,7 +286,7 @@ struct AssistantSettingsPane: View {
                         Menu {
                             ForEach(model.models, id: \.self) { m in Button(m) { model.edit { $0.model = m } } }
                         } label: { Image(systemName: "chevron.down").font(.system(size: 10)).frame(width: Theme.hL, height: Theme.hL) }
-                            .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+                            .menuStyle(.button).buttonStyle(.hand).menuIndicator(.hidden).fixedSize()
                     }
                     IconButton(symbol: "arrow.clockwise", help: Loc.string("assistant.settings.refreshModels")) { model.refreshModels() }
                 }
@@ -310,23 +310,23 @@ struct AssistantSettingsPane: View {
             HStack(spacing: 6) {
                 SecureField(Loc.string("assistant.settings.keyPlaceholder"), text: Binding(get: { model.keyDraft }, set: { model.keyDraft = $0; model.editingKey = true }))
                     .textFieldStyle(.plain).font(Theme.mono(12.5))
-                    .padding(.horizontal, 10).frame(width: 220, height: Theme.hL)
+                    .padding(.horizontal, 10).frame(width: 200, height: Theme.hL)
                     .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
                     .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
                     .onSubmit { model.saveKey() }
                 SheetButton(title: Loc.string("assistant.settings.saveKey"), kind: .primary, disabled: model.keyDraft.isEmpty) { model.saveKey() }
+                if model.editingKey && model.hasKey {
+                    SheetButton(title: Loc.string("assistant.settings.keyCancel"), kind: .ghost) { model.keyDraft = ""; model.editingKey = false }
+                }
             }
         } else {
             HStack(spacing: 6) {
-                HStack(spacing: 8) {
-                    Image(systemName: "key").font(.system(size: 11)).foregroundStyle(Theme.faint)
-                    Text(Loc.string("assistant.settings.keyConfigured")).font(Theme.mono(12.5)).foregroundStyle(Theme.muted)
-                }
-                .padding(.horizontal, 10).frame(width: 220, height: Theme.hL, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
-                .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
+                Tag(
+                    text: Loc.string(model.keyIsSessionOnly ? "assistant.settings.keyStoredSession" : "assistant.settings.keyStored"),
+                    style: .live, symbol: "lock")
                 SheetButton(title: Loc.string("assistant.settings.changeKey"), kind: .ghost) { model.editingKey = true }
-                IconButton(symbol: "trash", help: Loc.string("assistant.settings.removeKey"), bare: true) { model.removeKey() }
+                SheetButton(title: Loc.string("assistant.settings.removeKeyShort"), kind: .ghost) { model.removeKey() }
+                    .help(Loc.string("assistant.settings.removeKey"))
             }
         }
     }

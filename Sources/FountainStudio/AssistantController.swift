@@ -48,7 +48,8 @@ final class AssistantController {
     unowned let window: DocumentWindowController
     private var tasks: [Section: Task<Void, Never>] = [:]
     @ObservationIgnored nonisolated(unsafe) private var observer: NSObjectProtocol?
-    private var panel: ToolPanel?
+    /// Where the author last dragged a tool popover: the next one opens there (the session's placement, per window).
+    private(set) var keptToolOrigin: CGPoint?
 
     init(window: DocumentWindowController) {
         self.window = window
@@ -372,6 +373,7 @@ final class AssistantController {
             elementKind: element?.kind.rawValue ?? "action", speaker: element?.speaker, anchor: session.selectionAnchor,
             tone: lastTone.lastTone, customStyle: lastTone.customStyle, snapshot: text)
         selection.owner = self
+        selection.origin = keptToolOrigin
         tool = selection
         if kind != .ask { selection.run() }
     }
@@ -379,18 +381,10 @@ final class AssistantController {
     func closeTool() {
         tool?.cancel()
         tool = nil
-        panel?.close()
-        panel = nil
     }
 
-    /// Takes the popover out of the page into a floating panel (a drag of its header, or the pin).
-    func detachTool(at screenOrigin: NSPoint? = nil) {
-        guard let tool, !tool.detached else { return }
-        tool.detached = true
-        let panel = ToolPanel(session: tool, owner: self, near: screenOrigin)
-        self.panel = panel
-        panel.orderFrontRegardless()
-    }
+    /// Remembers where the popover was left, for the next one.
+    func keepPlacement(of tool: ToolSession) { if let origin = tool.origin { keptToolOrigin = origin } }
 
     /// Replaces the selection the tool was opened on. One undo step; refused when the text there has changed.
     @discardableResult
@@ -445,8 +439,13 @@ final class ToolSession {
     var question = ""
     var tone: RewriteTone
     var customStyle: String
-    var pinned = false
-    var detached = false
+    /// Where the author dragged the card (top left, in the script area); nil until then.
+    var origin: CGPoint?
+    /// Where the area last drew the card, and its measured size and the area's size (kept by the area at each layout).
+    var placed: CGPoint = .zero
+    var cardSize: CGSize = .zero
+    var area: CGSize = .zero
+    @ObservationIgnored private var moveStart: CGPoint?
     var startedAt: Date?
     /// How long the last answer took, for the footer.
     var elapsed: TimeInterval?
@@ -473,6 +472,16 @@ final class ToolSession {
     }
 
     var busy: Bool { phase != .idle }
+
+    /// A drag of the header: the card follows the pointer, kept inside the area.
+    func move(by translation: CGSize) {
+        let start = moveStart ?? placed
+        moveStart = start
+        let size = cardSize == .zero ? CGSize(width: 380, height: estimatedHeight) : cardSize
+        origin = ToolPlacement.clamp(CGPoint(x: start.x + translation.width, y: start.y + translation.height), size: size, in: area)
+    }
+
+    func endMove() { moveStart = nil }
 
     /// About how tall the card is, for placing it (below the selection when it fits, above otherwise).
     var estimatedHeight: CGFloat {

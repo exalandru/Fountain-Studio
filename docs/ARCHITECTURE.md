@@ -507,9 +507,9 @@ through the D20 contiguous layout path).
 
 **Shortcuts** (Electron `src/main/menu.ts` where it had one): ⌘N ⌘O ⌘S ⇧⌘S ⌘W, ⇧⌘E (Export, disabled until Step 8), ⌘F find, ⌥⌘F
 replace (the editor's `NSTextFinder` bar), ⇧⌘F focus, ⇧⌘T typewriter. From the mockup: ⌘K palette (Electron had ⇧⌘P), ⌘1-⌘4 views
-(Electron had ⌥⌘T timeline and ⇧⌘B board), ⌘⇧O filter the navigator. Chosen here (the mockup draws no shortcut): ⌘0 / ⌥⌘0
-navigator / inspector, ⌥⌘1-⌥⌘6 line element (the palette mockup shows ⌘6 for Line -> Transition, which collides with ⌘1-⌘4 views).
-Not ported: font size ⌘+ / ⌘- (the page geometry is exact, there is no zoom), ⌥⌘R rewrite (Step 9), theme and language menus (Step 10).
+(Electron had ⌥⌘T timeline and ⇧⌘B board), ⌘⇧O filter the navigator. Chosen here (the mockup draws no shortcut): ⌃⌘S / ⌥⌘0
+navigator / inspector (⌘0 is Actual Size), ⌥⌘1-⌥⌘6 line element (the palette mockup shows ⌘6 for Line -> Transition, which collides with ⌘1-⌘4 views).
+Zoom ⌘+ / ⌘- / ⌘0 (see Display options). Not ported: ⌥⌘R rewrite (Step 9), theme and language menus (Step 10).
 
 **Differences from the mockup** (kept, listed in the Step 5 report): traffic lights are the native ones; the Focus tag shows
 words added since the window opened (the mockup's "words today" needs a stored tally); the scene inspector has no Revision
@@ -585,8 +585,15 @@ block drew a one-pixel dot at the top left of the sheet.
 **Display options.** Toolbar: Focus (⇧⌘F) and the eye button, which opens the popover of the mockup (Focus, Typewriter
 scrolling ⌥⌘T, Scene numbers, Sections & synopses, Notes, Boneyard, Paper Night / White, Text size). Every row is a command
 in the View menu too; the settings are remembered in `UserDefaults` (`display.*`; Focus is a mode and is not). Notes (markers and
-cards in the margin) default to ON now that they take no rows in the page. Text size is
-shown disabled: the editor's geometry is a fixed 12 pt sheet (no zoom yet).
+cards in the margin) default to ON now that they take no rows in the page. Formatted mode (rendered / raw
+markup, `display.formatted`) is the first row of the Show group. Text size is a ZOOM of the desk, not a font size: the editor's
+`NSScrollView` magnifies the whole document view (sheets, text, margin notes), so the printed page and its pagination (Core) are
+untouched. Steps 75 / 90 / 100 / 110 / 125 / 150 / 175 / 200 % (`ZoomSteps`), the popover's stepper, View > Zoom In ⌘+ / Zoom Out ⌘- /
+Actual Size ⌘0 and Settings > Editor > Zoom write ONE value (`display.zoom`) and every window applies it. The text view is as wide
+as the visible area in magnified coordinates but never narrower than the sheet (+ 32 pt); a sideways scroller exists only while the
+sheet does not fit. `session.sheetLeading/sheetWidth` (the floating bars' column) are reported in host coordinates, zoom and
+scroll applied; the line bar is at least as wide as its content and at most one unzoomed sheet. Witness: `zoomedDeskShowsNoOverprintAndNoBlankArea`
+(75 % and 200 %, every page of a long script: no overlapping rows, the fragments cover the visible rectangle, pagination unchanged).
 
 ## Board and Timeline (Step 6)
 
@@ -812,8 +819,12 @@ the last rewrite tone: `project.json` > `assistant` through `updateCompanions` (
 **Window side.** `AssistantController` (one per window): the Assistant tab's runs and phases, the tool popover (`ToolSession`), the
 reveal of a finding, the rename of a character from a name idea, bible drafting. A replacement of the selection is ONE
 `applyTextEdits` (one undo step), refused when the text under the selection changed. An analysis whose answer arrives after the
-script changed is discarded (the TypeScript `operation.stale`). `ToolPopoverCard` is the anchored popover (380 wide); dragging its
-header, or the pin, takes it into a floating `ToolPanel`. `AssistantSettingsSheet` applies every edit at once (no Save / Cancel).
+script changed is discarded (the TypeScript `operation.stale`). `ToolPopoverCard` is the popover (380 wide). Tool popovers are MOVABLE, settings sheets are fixed (ADR 0001 of the
+Electron build, tag `electron-final`): the header is a drag handle (grab cursor) and the card moves inside the script area. Position rule
+(`ToolPlacement`, pure, tested): it opens under the selection (above the selection bar when there is no room below); once dragged, its position
+is kept for the window's session and the next popover opens there; containment dominates persistence: the kept position is clamped into the
+area at every layout with the card's MEASURED size (shrinking the window pulls the card in, enlarging it again gives the position back; no
+presumed height). Not persisted across launches. (The earlier "detach into a floating panel" is gone.) `AssistantSettingsSheet` applies every edit at once (no Save / Cancel).
 
 **Stub for captures.** `--ai-stub` (never set in normal use) makes `AiRuntime` build the service on `StubScenario`: canned answers in
 the wire format of the active profile, profiles in a throw-away defaults domain, the key in memory. Capture states: `selecttext=TEXT`,
@@ -890,14 +901,18 @@ display options are NOT a second copy: Editor-pane toggles write the `display.*`
 (`DisplayDefaults`), and `.displayDefaultsSaved` / `.preferencesChanged` notifications keep Settings and every open window in step.
 `display.lineBar` (the element bar) exists only here. The Assistant pane is `AssistantSettingsPane` over `AssistantSettingsModel`
 (created when the pane is first shown); the document-window sheet of Step 9 is gone: the Assistant menu, the inspector's
-button and a refused analysis (no key) all call `openAssistantSettings()`, which shows this pane. Zoom is drawn
-disabled (the page is exact, there is no zoom: the same "arrives" state as the Display popover).
+button and a refused analysis (no key) all call `openAssistantSettings()`, which shows this pane. Zoom is the
+same stepper as the Display popover (`display.zoom`).
 
-**Spelling.** Default `auto`: `SpellingChoice.language(of:)` takes the dominant language of the script (NaturalLanguage, over the first
-20 000 characters, confidence > 0.5) among the languages `NSSpellChecker` offers and sets it. `NSSpellChecker`'s own automatic mode is used
-only when the text is too short to tell: it picks among the languages ticked in System Settings, which on an English-only Mac never includes
-French (that is why a French script was underlined word by word). The checker's language is one per app, so a window applies its own when it
-becomes key. Other choices: Off, Follow macOS (the `AppleLanguages` of the launch), or one language. Filtering, in the editor
+**Spelling.** Default `auto`: `SpellingChoice.language(of:)` takes the dominant language of the PROSE of the script (NaturalLanguage, over the first
+20 000 characters of action, dialogue, lyrics and synopses taken from the lexer, emphasis marks removed; confidence > 0.5) among the languages
+`NSSpellChecker` offers and sets it. Sluglines, cues, transitions, title keys and notes are not fed to the recognizer: on a French script
+with English-looking structure they outweigh the prose and the whole text reads as English (measured on the owner's script: `en` 0.99 on the
+whole text, `fr` 1.00 on the prose). `NSSpellChecker`'s own automatic mode is used
+only when there is too little prose to tell: it picks among the languages ticked in System Settings, which on an English-only Mac never includes
+French. The checker's language is one per app, so a window applies its own when it
+becomes key. The status bar's language tag shows the language in use (`Français · auto` under Automatic) and opens an AppKit menu with the same
+choices as Settings > General > Spelling (`SpellingChoice.choices()`, one source of truth: `Preferences.setSpelling`), the current one checked. Other choices: Off, Follow macOS (the `AppleLanguages` of the launch), or one language. Filtering, in the editor
 (`EditorController+Spelling.swift`, `NSTextViewDelegate.textView(_:shouldSetSpellingState:range:)`, which TextKit 2 calls): no dot on
 sluglines, cues, transitions, page breaks, title-page keys and the boneyard, and none on a word that is a character name or a word of a
 slugline anywhere in the script (derived from the lexed lines, dropped when the lexer state changes). Prose is checked.
@@ -940,3 +955,19 @@ Run from the repository root:
 
 `make app` copies the SwiftPM resource bundles (`FountainStudio_*.bundle`) into `Contents/Resources`,
 where `Bundle.module` looks for them.
+
+
+## Feedback batch 1 (owner trial)
+
+- **Sidebars** (`SidebarLayout`, `SidebarResizeHandle`): the navigator and the inspector are resized by dragging their inner edge (resize cursor);
+  defaults 272 / 340 (the mockup), min 220 / 280, max 480 / 560 and never more than 40 % of the window nor leaving the script column
+  360 pt; stored app-wide (`layout.navigatorWidth`, `layout.inspectorWidth`), a double click on the edge resets. `MainArea` sizes itself from the
+  editor alone (the floating bars are an overlay) so a narrow area never pushes the editor out of its column.
+- **Live resize**: the page is centred in the text view, so a new width moves the text column; `FountainTextView.setFrameSize` asks for ONE
+  viewport pass per run-loop turn (`columnMoved`), which makes the text follow the sheets during a window or sidebar drag.
+- **Pointer and hover**: every clickable control uses `HandButtonStyle` (`.hand`, or `.handLift` where the control draws no hover of its own):
+  pointing hand through `pointerStyle(.link)` (wins over the text view's I-beam cursor rects under the floating bars) and the lighter hover fill of
+  the mockup. Tap-gesture rows use `.handCursor()`. Text fields keep the I-beam.
+- **B / I / U** (`InlineFormatter`): adding a mark over text that already holds the same mark inside (a triple-clicked line with one bold word)
+  first drops the inner delimiters; before, `**Un **x** y**` was written, which no parser reads as bold, so its stars were shown in formatted
+  mode and every further click stacked more.

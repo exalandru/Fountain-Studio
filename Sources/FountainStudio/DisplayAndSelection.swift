@@ -1,4 +1,5 @@
 import FountainAppModel
+import FountainEditor
 import SwiftUI
 
 /// The Display options popover (mockup state `view`): 300 wide, under the eye button of the toolbar.
@@ -28,6 +29,7 @@ struct DisplayOptionsView: View {
             row(Loc.string("display.typewriter"), key: "⌥⌘T", on: d.typewriter, .typewriterMode)
             Rectangle().fill(Theme.lineSoft).frame(height: 1).padding(.vertical, 6)
             heading("display.show")
+            row(Loc.string("settings.formatted"), on: d.formatted, .toggleFormatted)
             row(Loc.string("display.sceneNumbers"), on: d.sceneNumbers, .toggleSceneNumbers)
             row(Loc.string("display.sectionsSynopses"), on: d.sectionsAndSynopses, .toggleSectionsAndSynopses)
             row(Loc.string("display.notes"), on: d.notes, .toggleNotes)
@@ -44,13 +46,10 @@ struct DisplayOptionsView: View {
             HStack {
                 Text(Loc.string("display.textSize")).font(Theme.fontSM()).foregroundStyle(Theme.text)
                 Spacer()
-                // Not built: the page geometry is exact (12 pt Courier on US Letter / A4), there is no zoom yet.
-                Text("−  100 %  +").font(Theme.fontXS()).foregroundStyle(Theme.faint)
-                    .padding(.horizontal, 10).frame(height: Theme.hS)
-                    .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
-                    .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
-                    .opacity(0.4)
-                    .help(Loc.string("display.textSize.arrives"))
+                StepperControl(
+                    value: ZoomSteps.label(d.zoom),
+                    minusDisabled: d.zoom <= ZoomSteps.minimum + 0.0001, plusDisabled: d.zoom >= ZoomSteps.maximum - 0.0001,
+                    minus: { actions.perform(.zoomOut) }, plus: { actions.perform(.zoomIn) })
             }
             .padding(.horizontal, 14).frame(minHeight: 36)
         }
@@ -75,7 +74,7 @@ struct Switch: View {
             }
             .animation(.easeOut(duration: 0.15), value: on)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.hand)
     }
 }
 
@@ -91,7 +90,7 @@ struct SelectionBar: View {
                 .foregroundStyle(lit ? Theme.accent : Theme.text)
                 .background(RoundedRectangle(cornerRadius: Theme.radius).fill(lit ? Theme.raised : .clear))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.handLift)
         .help(help)
     }
 
@@ -108,7 +107,7 @@ struct SelectionBar: View {
             .background(RoundedRectangle(cornerRadius: Theme.radius).fill(lit ? Theme.accentTint : .clear))
             .contentShape(RoundedRectangle(cornerRadius: Theme.radius))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.handLift)
         .help(Loc.string("assistant.\(kind.rawValue).help"))
     }
 

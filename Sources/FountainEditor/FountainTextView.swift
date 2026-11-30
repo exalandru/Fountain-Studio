@@ -24,7 +24,8 @@ public final class FountainTextView: NSTextView {
         usesFindBar = false
         isVerticallyResizable = false  // the frame height comes from the page model (applyGeometry)
         isHorizontallyResizable = false
-        autoresizingMask = [.width]
+        // The width is the editor's (`applyGeometry`): the visible width, but never narrower than the sheet.
+        autoresizingMask = []
         drawsBackground = true
         textContainerInset = .zero
         isEditable = true
@@ -49,8 +50,14 @@ public final class FountainTextView: NSTextView {
     }
 
     public override func setFrameSize(_ newSize: NSSize) {
+        let widthChanged = abs(newSize.width - frame.width) > 0.5
         super.setFrameSize(newSize)
         needsDisplay = true
+        // The page is centred in the view, so a new width moves the text column. TextKit places the fragments of the
+        // viewport from the container origin at its last pass and only passes again when the live resize ends: the
+        // sheets (drawn here) followed the window but the text stayed where it was. Pass again now, at every width
+        // the window takes during the drag.
+        if widthChanged, window != nil { controller?.columnMoved() }
         controller?.refreshNoteViews()
         controller?.completionReposition()
     }

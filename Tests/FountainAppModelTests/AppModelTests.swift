@@ -148,3 +148,89 @@ enum Fixture {
         #expect(model.wordsSinceOpen == "+2")
     }
 }
+
+/// French wording: a location of the script is a « lieu », never a « décor ».
+@Suite struct FrenchWordingTests {
+    private func french() throws -> [String: String] {
+        let bundle = FountainAppModelInfo.resourceBundle
+        let path = try #require(bundle.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: "fr"))
+        return try #require(NSDictionary(contentsOfFile: path) as? [String: String])
+    }
+
+    @Test func locationsAreLieuxInFrench() throws {
+        let fr = try french()
+        #expect(fr["navigator.locations"] == "Lieux")
+        #expect(fr["navigator.filter.locations"] == "Filtrer les lieux")
+        #expect(fr["board.group.location"] == "Lieu")
+        #expect(fr["board.locations"] == "%d lieux")
+        #expect(fr["board.locations.one"] == "%d lieu")
+        #expect(fr["timeline.lanes.locations"] == "Lieux")
+        #expect(fr["bible.tab.locations"] == "Lieux")
+        #expect(fr["bible.new.locations"] == "Nouveau lieu")
+        #expect(fr["bible.kind.location"] == "Lieu")
+        #expect(!fr.values.contains { $0.lowercased().contains("décor") })
+    }
+}
+
+/// Resizable sidebars: defaults are the mockup's, widths are clamped, stored app-wide and reset by a double click.
+@MainActor @Suite struct SidebarLayoutTests {
+    private func suite() -> (UserDefaults, String) {
+        let name = "fs-sidebar-test-\(UUID().uuidString)"
+        return (UserDefaults(suiteName: name)!, name)
+    }
+
+    @Test func defaultsClampStoreAndReset() {
+        let (d, name) = suite()
+        defer { d.removePersistentDomain(forName: name) }
+        let layout = SidebarLayout(defaults: d)
+        #expect(layout.navigator == 272 && layout.inspector == 340)
+        layout.set(.navigator, 10, windowWidth: 1440)
+        #expect(layout.navigator == SidebarLayout.navigatorMin)
+        layout.set(.navigator, 5000, windowWidth: 1440)
+        #expect(layout.navigator == 480)
+        layout.set(.inspector, 5000, windowWidth: 1000)
+        // 40 % of the window, and the script column keeps its room beside the navigator.
+        #expect(layout.inspector <= 400 && layout.inspector + layout.navigator + SidebarLayout.scriptMin <= 1000 + 0.5 || layout.inspector == SidebarLayout.inspectorMin)
+        layout.set(.navigator, 300, windowWidth: 1440)
+        #expect(SidebarLayout(defaults: d).navigator == 300, "stored app-wide: a new window reads it")
+        layout.reset(.navigator)
+        #expect(layout.navigator == 272)
+        #expect(SidebarLayout(defaults: d).navigator == 272)
+        d.set(Double.nan, forKey: "layout.inspectorWidth")
+        #expect(SidebarLayout(defaults: d).inspector == 340)
+        d.set(99999.0, forKey: "layout.inspectorWidth")
+        #expect(SidebarLayout(defaults: d).inspector == SidebarLayout.inspectorCap)
+    }
+}
+
+/// Tool popovers: placed under the selection, movable, never outside the window (ADR 0001, tool family).
+@Suite struct ToolPlacementTests {
+    let area = CGSize(width: 800, height: 700)
+    let card = CGSize(width: 380, height: 300)
+
+    @Test func opensUnderTheSelectionAndAboveWhenThereIsNoRoom() {
+        let low = ToolPlacement.anchored(selection: CGRect(x: 200, y: 100, width: 50, height: 20), size: card, in: area)
+        #expect(low == CGPoint(x: 170, y: 130))
+        let high = ToolPlacement.anchored(selection: CGRect(x: 200, y: 560, width: 50, height: 20), size: card, in: area)
+        #expect(high.y == 208 && high.x == 170)
+    }
+
+    @Test func aDraggedPositionIsKeptAndAlwaysContained() {
+        let selection = CGRect(x: 200, y: 100, width: 50, height: 20)
+        #expect(ToolPlacement.resolve(kept: CGPoint(x: 300, y: 200), selection: selection, size: card, in: area) == CGPoint(x: 300, y: 200))
+        // Thrown at each corner and far outside: it lands on the nearest inside position.
+        for (kept, expected) in [
+            (CGPoint(x: -500, y: -500), CGPoint(x: 8, y: 60)), (CGPoint(x: 5000, y: -500), CGPoint(x: 800 - 380 - 8, y: 60)),
+            (CGPoint(x: -500, y: 5000), CGPoint(x: 8, y: 700 - 300 - 8)), (CGPoint(x: 5000, y: 5000), CGPoint(x: 800 - 380 - 8, y: 700 - 300 - 8)),
+        ] {
+            #expect(ToolPlacement.resolve(kept: kept, selection: selection, size: card, in: area) == expected)
+        }
+        // A window shrunk below the popover's own size: still a valid (non-negative) position.
+        let tiny = ToolPlacement.clamp(CGPoint(x: 300, y: 300), size: card, in: CGSize(width: 300, height: 200))
+        #expect(tiny.x == 8 && tiny.y == 60)
+        // The kept position is not altered by a small window: enlarging gives it back.
+        let kept = CGPoint(x: 400, y: 300)
+        #expect(ToolPlacement.resolve(kept: kept, selection: .zero, size: card, in: CGSize(width: 500, height: 400)) != kept)
+        #expect(ToolPlacement.resolve(kept: kept, selection: .zero, size: card, in: area) == kept)
+    }
+}
