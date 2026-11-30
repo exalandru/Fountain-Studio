@@ -18,6 +18,7 @@ extension DocumentWindowController: NSMenuItemValidation {
         case .save: document_?.save(nil)
         case .saveAs: document_?.saveAs(nil)
         case .revert: document_?.revertToSaved(nil)
+        case .exportPDF: openExport()
         case .find, .replace:
             window?.makeFirstResponder(tv)
             let item = NSMenuItem()

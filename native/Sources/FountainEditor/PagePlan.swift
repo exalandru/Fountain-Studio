@@ -43,37 +43,6 @@ public struct PagePlan: Sendable, Equatable {
     public init() {}
 }
 
-/// Title page content, as `src/main/pdf/render.ts` places it: Title (bold, upper case), Credit, Author(s) and Source
-/// centred below one another from 38 % of the sheet height; Contact and Copyright bottom left; every other key
-/// bottom right as `key: value`. Inline emphasis marks are not drawn.
-public struct TitleBlock: Sendable, Equatable {
-    public var title: [String] = []
-    public var credit: [String] = []
-    public var authors: [String] = []
-    public var source: [String] = []
-    public var footerLeft: [String] = []
-    public var details: [(key: String, value: [String])] = []
-
-    public static func == (a: TitleBlock, b: TitleBlock) -> Bool {
-        a.title == b.title && a.credit == b.credit && a.authors == b.authors && a.source == b.source
-            && a.footerLeft == b.footerLeft && a.details.count == b.details.count
-            && zip(a.details, b.details).allSatisfy { $0.key == $1.key && $0.value == $1.value }
-    }
-
-    init(_ fields: OrderedMap<[String]>) {
-        func values(_ key: String) -> [String] { (fields[key] ?? []).map(stripEmphasis) }
-        title = values("title")
-        credit = values("credit")
-        authors = values("author").isEmpty ? values("authors") : values("author")
-        source = values("source")
-        footerLeft = values("contact") + values("copyright")
-        let ignored: Set<String> = ["title", "credit", "author", "authors", "source", "contact", "copyright"]
-        for (key, value) in fields.entries where !ignored.contains(key) && !value.isEmpty {
-            details.append((key, value.map(stripEmphasis)))
-        }
-    }
-}
-
 /// Planner inputs that depend on what the editor displays.
 public struct PlanOptions: Sendable, Equatable {
     public var format: PageFormat

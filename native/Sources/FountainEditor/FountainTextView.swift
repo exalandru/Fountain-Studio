@@ -356,46 +356,22 @@ extension FountainEditorController {
         if options.showSceneNumbers { drawSceneNumbers(frames: frames, contentLeft: contentLeft, palette: palette) }
     }
 
-    /// The title page, laid out as the PDF does (see `TitleBlock`). 1 em = 12 pt printed, so PDF points / 12 are em.
+    /// The title page, laid out as the PDF does: `TitleBlock.lines` (Core) is the one layout, in em.
     func drawTitlePage(_ t: TitleBlock, in sheet: NSRect, palette: PaperPalette) {
-        let m = metrics
-        let em = m.em
-        func attrs(bold: Bool, align: NSTextAlignment) -> [NSAttributedString.Key: Any] {
+        let em = metrics.em
+        for line in t.lines(format: metrics.format, cellWidth: CellWidthProvider.shared.function) where !line.text.isEmpty {
             let p = NSMutableParagraphStyle()
-            p.alignment = align
+            p.alignment = line.alignment == .center ? .center : (line.alignment == .right ? .right : .left)
             p.minimumLineHeight = em
             p.maximumLineHeight = em
-            p.lineBreakMode = .byWordWrapping
-            return [.font: EditorFonts.font(size: em, bold: bold, italic: false), .foregroundColor: palette.ink.nsColor, .paragraphStyle: p]
-        }
-        let columnX = sheet.minX + 6 * em
-        let columnW = (m.pageWidthEm - 12) * em
-        var y = sheet.minY + m.pageHeight * 0.38
-        func block(_ lines: [String], bold: Bool, upper: Bool = false) {
-            guard !lines.isEmpty else { return }
-            let text = (upper ? lines.map { $0.uppercased() } : lines).joined(separator: "\n")
-            let a = attrs(bold: bold, align: .center)
-            let r = (text as NSString).boundingRect(
-                with: NSSize(width: columnW, height: .greatestFiniteMagnitude), options: [.usesLineFragmentOrigin], attributes: a)
-            (text as NSString).draw(in: NSRect(x: columnX, y: y, width: columnW, height: ceil(r.height)), withAttributes: a)
-            y += ceil(r.height) + em
-        }
-        // (An empty Title still takes its place, as in the PDF.)
-        let titleText = t.title.isEmpty ? [""] : t.title
-        block(titleText, bold: true, upper: true)
-        block(t.credit, bold: false)
-        block(t.authors, bold: false)
-        block(t.source, bold: false)
-        let footerY = sheet.minY + m.pageHeight - 11 * em
-        if !t.footerLeft.isEmpty {
-            let text = t.footerLeft.joined(separator: "\n")
-            (text as NSString).draw(in: NSRect(x: columnX, y: footerY, width: columnW / 2, height: 11 * em), withAttributes: attrs(bold: false, align: .left))
-        }
-        if !t.details.isEmpty {
-            let text = t.details.map { "\($0.key): \($0.value.joined(separator: "\n"))" }.joined(separator: "\n")
-            (text as NSString).draw(
-                in: NSRect(x: sheet.minX + m.pageWidth / 2, y: footerY, width: columnW / 2, height: 11 * em),
-                withAttributes: attrs(bold: false, align: .right))
+            p.lineBreakMode = .byClipping
+            let a: [NSAttributedString.Key: Any] = [
+                .font: EditorFonts.font(size: em, bold: line.bold, italic: false), .foregroundColor: palette.ink.nsColor,
+                .paragraphStyle: p,
+            ]
+            (line.text as NSString).draw(
+                in: NSRect(x: sheet.minX + CGFloat(line.xEm) * em, y: sheet.minY + CGFloat(line.yEm) * em, width: CGFloat(line.widthEm) * em, height: em),
+                withAttributes: a)
         }
     }
 

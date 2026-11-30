@@ -98,6 +98,8 @@ public final class SessionModel {
     public var bibleSearch = ""
     public var bibleSelection: String?
     public var displayOptionsOpen = false
+    /// The Export PDF sheet (state in the window controller's `ExportModel`).
+    public var exportOpen = false
     public var paletteOpen = false {
         didSet { if paletteOpen != oldValue, paletteOpen { paletteQuery = "" } }
     }

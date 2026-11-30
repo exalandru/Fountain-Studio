@@ -2,6 +2,7 @@
 # Launches the BUILT app (dist/Fountain Studio.app) through LaunchServices (so it becomes the active app
 # and its window draws as key) on a file in a given shell state, captures the window with screencapture
 # and stops ONLY the process it launched (found by its unique --ready-file argument).
+# CAPTURE_EXTRA_ARGS="-AppleShowScrollBars Always": extra app arguments (legacy scrollers for the layout checks).
 # Usage: scripts/shell-capture.sh <name> <state k=v,...> [file]
 # Output: build/agents/step5/shots/<name>.png (+ .ready)
 set -euo pipefail
@@ -24,7 +25,7 @@ APP="$PWD/dist/Fountain Studio.app"
 READY="$OUT/$NAME.ready"
 rm -f "$READY"
 open -n "$APP" --args -ApplePersistenceIgnoreState YES -AppleLanguages "(en)" -AppleLocale en_US \
-    --open "$FILE" --shell-state "$STATE" --ready-file "$READY"
+    --open "$FILE" --shell-state "$STATE" --ready-file "$READY" ${CAPTURE_EXTRA_ARGS:-}
 PID=""
 for _ in $(seq 1 100); do
     PID="$(pgrep -n -f "Contents/MacOS/FountainStudio.*--ready-file $READY" || true)"

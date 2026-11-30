@@ -1,6 +1,6 @@
 # Architecture (native port)
 
-Status: Step 7 (Bible, stored Board / Timeline choices) is implemented (section below). Steps 1, 2a and 2b done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard; companion-folder models, Electron import mapping, assistant prompts and parsers). Step 3 (FountainEditor: TextKit 2 editor engine, premise step) is accepted. Step 4a (documents) and Step 5 (window shell) are implemented (sections below); Step 4b (companion folder, backups, import, recovery) is not started. Store, AI and PDF are still empty. Decisions: `docs/adr/0002-native-port.md`.
+Status: Step 8a (PDF export, section "PDF export" below) and Step 7 (Bible, stored Board / Timeline choices) are implemented. Steps 1, 2a and 2b done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard; companion-folder models, Electron import mapping, assistant prompts and parsers). Step 3 (FountainEditor: TextKit 2 editor engine, premise step) is accepted. Step 4a (documents) and Step 5 (window shell) are implemented (sections below); Step 4b (companion folder, backups, import, recovery) is not started. Store and AI are still empty (PDF: Step 8a). Decisions: `docs/adr/0002-native-port.md`.
 
 ## Targets
 
@@ -11,7 +11,7 @@ SwiftPM, Swift 6 language mode, macOS 15, zero external dependencies, no Xcode p
 | `FountainCore` | library | Lexer, parser, inline, pagination, stats, diff, repetition, revision, corkboard operations, Codable models of the companion folder, AI prompts and response parsers. Foundation only. | none |
 | `FountainStore` | library | Atomic writes, backup rotation, companion folder, versions directory, Save As copy, file presenters. | Core |
 | `FountainAI` | library | Provider adapters on URLSession, streaming, Keychain. | Core |
-| `FountainPDF` | library | CoreGraphics / CoreText renderer fed by Core's pagination. | Core |
+| `FountainPDF` | library | CoreGraphics / CoreText renderer fed by Core's pagination (`makePDFPlan`, `layoutPDFPages`, `renderPDF`, `makePrintOperation`). | Core |
 | `FountainEditor` | library | TextKit 2 text view, styling, page geometry, margin drawing, line bar model. | Core, AppKit |
 | `FountainAppModel` | library | GUI logic without SwiftUI (palette ranking, inspector selection, view state). Also owns the UI string catalog. | Core |
 | `FountainStudio` | executable | SwiftUI shell, `NSDocument`, windows, sheets, settings, theme, bundled fonts. Product `FountainStudioApp` (the name `fountain` is reserved for a future CLI). | all |
@@ -513,8 +513,8 @@ pairs on the owner's script) is gone. Witnesses: `NoOverprintTests`, `displayedB
 (a sheet that opens with the `NAME (CONT'D)` cue has that row first) and `WindowedLayoutTests.realisticScriptShowsNoOverprintedRows`
 on `realistic-script`, red on the Step 3 sources (12 failures in a clean copy of HEAD) and green now.
 
-**Title page.** The title block is displayed as the PDF lays it out (`TitleBlock` in `PagePlan`, drawn by
-`FountainEditorController.drawTitlePage`): Title bold upper case, Credit, Author(s), Source centred from 38 % of the sheet
+**Title page.** The title block is displayed as the PDF lays it out (`TitleBlock` in `FountainCore/PrintLayout.swift`, whose `lines(format:cellWidth:)` is the one layout; the editor draws it in
+`FountainTextView.drawTitlePage`, the PDF as its first page): Title bold upper case, Credit, Author(s), Source centred from 38 % of the sheet
 height; Contact and Copyright bottom left; every other key bottom right as `key: value`; its own sheet without page number;
 the body starts on the next sheet. Display only (I2): the title lines are collapsed (`titleRevealed`), the plan carries
 the fields. Editing: a click on the drawn title page (or `editTitlePage()`) shows the raw `Key: value` lines and puts the
@@ -626,8 +626,52 @@ back on open and on an external reload without being reported as changes.
 **Layout pitfalls found in this step.** (1) A `ScrollView` whose content overflows by a few points with `.scrollIndicators(.hidden)` still
 gets a legacy scroller on some systems: the content width flips by the scroller's width, the text re-wraps, overflow appears and disappears, and
 the layout never settles (the app stops responding, release build only). The inspector uses `.never`; the same risk exists in any scrolling
-column whose height depends on its width (the Scene inspector is short enough not to meet it). (2) A `Grid` with vertical-axis `TextField`s sizes
+column whose height DEcreases when its width does (a 4:3 portrait; the Bible). The Scene inspector is text only (narrower = taller, so a scroller
+cannot make the content fit again) and was checked in the release build with synopses of 3 to 14 sentences (`build/agents/step8a/shots/legacy*`): no hang. A legacy scroller could not be
+forced on a SwiftUI `ScrollView` from inside the process (the `-AppleShowScrollBars Always` argument and `NSScroller` styles reach only the editor's
+AppKit scroll view), so the Scene inspector (and the Export sheet's option column) now use `.never` as well, the same defence as the Bible inspector. (2) A `Grid` with vertical-axis `TextField`s sizes
 its cells exponentially; the inspector uses `Column` / `KeyValueRow` (custom layouts, `Components.swift`) instead of nested alignment stacks.
+
+## PDF export (Step 8a)
+
+**One plan.** `makePDFPlan(screenplay, options:, cellWidth:)` calls Core's `paginateScreenplay` with the editor's `CellWidthProvider` (CoreText advances), i.e.
+the call `makePagePlan` makes for the editor's sheets: the wrapped lines, the page breaks, `(MORE)` / `NAME (CONT'D)` and the page labels are Core's; the
+renderer never wraps or breaks a line (D18, printed = displayed). `PDFPlan` holds the screenplay, the `PaginationResult` and the pages printed.
+Notes (`includeNotes`) are added as `note` elements (`screenplayWithNotes`, port of `withNotes`), sections are never printed, synopses on request,
+boneyards never. Sides (`content == .sides`) paginate only the elements inside the selected scenes (a new pagination: the pages of the sides count from 1,
+scene numbers stay the script's) and carry no title page; `titlePageOnly` prints the title sheet alone (an empty title block still prints its empty Title).
+
+**Layout (Core, `PrintLayout.swift`).** `PrintColumn.of(kind)` (the 36 em text column: character 13.2 em, dialogue 6, parenthetical 9.6, transition
+right-aligned at 26.4...36, centred 0...36) is the editor's `ElementColumn` too (the editor's table now delegates to it); `TitleBlock.lines` is the title sheet.
+`layoutPDFPages` turns a plan into `PDFRun`s (text, x, top, alignment, a style per character: bold / italic / underline from the inline spans), pure data the
+renderer draws and the tests read. 1 em = 12 pt; text starts 72 pt from the top (6 em), the page label sits at 36 pt (right edge at pageWidth - 72);
+scene numbers (None / Left / Right / Both, bold) at x = 72 and pageWidth - 102 as in `render.ts`; a page label is `N.` from page 2 (page 1 and the title page carry none, as the
+editor's sheets do). `renderPDF` draws each run as one CTLine (Courier Prime, falling back to Courier like the editor), underline through CoreText, watermark rotated
+35 degrees at 12 % opacity, Letter 612 x 792 / A4 595.28 x 841.89 pt. Text stays text (PDFKit extracts it). Fonts are embedded by CoreGraphics.
+
+**Export sheet (`ExportSheet.swift`, `ExportModel.swift`).** An overlay of the shell (like the palette; `session.exportOpen`, `DocumentWindowController.exportModel`):
+1180 x 760 under the toolbar, window dimmed `rgba(5,7,10,.55)` (the 3 px blur of the mockup is not drawn), header (title, document tag, Script / Sides / Title page only),
+preview (PDFView, single page, page navigator capsule), options column 380 (Paper, Contents: scene numbers, bold headings, notes, synopses, title page, watermark;
+Range: All / Pages from-to / Selected scenes with a scene list), footer (page count, format, Cancel, Print..., Export...). Every change re-plans and re-renders off the main
+actor (debounced 120 ms, stale results dropped by generation) and the PDFView shows the very bytes Export... writes. Export... is an `NSSavePanel` sheet; Print... is
+`makePrintOperation(for:)` (PDFKit's `printOperation`, run modally on the window). Opening: File > Export PDF... (⇧⌘E), the toolbar button, the palette.
+Capture states: `export=1`, `exportformat=a4`, `exportmode=script|sides|titlePage`, `exportscenes=2+3`, `exportwm=TEXT`, `exportnotes=1`, `exportpage=N`, `exportto=file.pdf`.
+Not built: the `pdfrev` revision group (`PDFOptions` has no revision fields yet; the options column scrolls, so the group fits under Range).
+
+**Witnesses** (`Tests/FountainPDFTests`, reports in `build/agents/step8a/tests/`): (1) on every corpus fixture, Letter and A4: the PDF's page count equals the plan's and the editor's
+`makePagePlan` page count, every page label equals the editor's, the first line of every page is a break of the editor plan (a spacing key or a split element) and is the first row of the layout
+and on the page; (2) text extraction of every page has exactly the characters of the layout (scene numbers, labels, title page included), and without scene numbers the body reads in
+the plan's order; (3) `compare-electron.txt` against Electron PDFs rendered from `src/main/pdf/render.ts` for the same fixtures (below); notes, emphasis, sides, title only, watermark
+and `NSPrintOperation` to a file are tested separately. PDFKit's reading order is not geometric (a label or a margin number may come anywhere), so the tests compare character bags and
+the order of body text, not rows.
+
+**Differences from the Electron PDF** (measured: 11 013 matched lines on the corpus have the same position, 2 252 are 7.2 pt right, a few dozen differ by a line):
+parenthetical column 9.6 em (the editor's, mockup) against Electron's 9 em: +7.2 pt; centred text is centred in the 36 em column (Electron: 61 characters); A4 keeps the 60 character
+column at 1.5 in from the left, so its right margin is 55 pt instead of 72 and a transition ends at 540 pt (+16.7 pt); action, headings, sections and synopses wrap at 60 characters (D17), so
+`complet` is 4 pages in Letter against Electron's 3; lyrics are preceded by a blank line (Core's documented divergence); the title block strips emphasis marks (Electron prints
+`_**TITLE**_`); page labels `2.` from page 2 (Electron prints `1`, `2`... on every page including the first); `(MORE)` is left-aligned in the dialogue column (Electron: right-aligned);
+fonts fall back through CoreText (emoji, combining marks) where pdfkit has no fallback, so the Unicode fixtures (`astral`, `nfd`) differ in glyphs; dual dialogue is printed one speech
+after the other (Core's paginator has no dual layout; Electron the same). Notes are printed in the text flow as Electron does (grey italic), not in the margin as the mockup's hint says.
 
 ## Autocomplete (Step 3c)
 

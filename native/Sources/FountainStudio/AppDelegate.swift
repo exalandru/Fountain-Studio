@@ -139,6 +139,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     if let q = state["search"] { doc.session.bibleSearch = q }
                     if let n = state["entry"], let e = doc.session.bible.entries.first(where: { $0.name == n }) { doc.session.bibleSelection = e.id }
                     if state["display"] != nil { doc.session.displayOptionsOpen = true }
+                    // `legacyscrollers=1`: every scroll view of the window gets the legacy (always visible) scroller, to check
+                    // layouts against a width that flips with the scroller (see ARCHITECTURE, layout pitfalls).
+                    if state["legacyscrollers"] != nil, let root = wc.window?.contentView {
+                        try? await Task.sleep(for: .milliseconds(300))
+                        func apply(_ v: NSView) {
+                            if let sv = v as? NSScrollView { sv.scrollerStyle = .legacy; sv.autohidesScrollers = false; sv.hasVerticalScroller = true }
+                            v.subviews.forEach(apply)
+                        }
+                        apply(root)
+                    }
+                    // Export PDF sheet: `export=1`, `exportformat=a4`, `exportmode=script|sides|titlePage`, `exportscenes=1+3`,
+                    // `exportwm=TEXT`, `exportnotes=1`, `exportpage=N` (preview page, 1-based), `exportto=/path.pdf` (writes the file).
+                    if state["export"] != nil {
+                        wc.openExport()
+                        if let m = wc.exportModel {
+                            if state["exportformat"] == "a4" { m.options.format = .a4 }
+                            if let mode = state["exportmode"] {
+                                m.options.content = mode == "sides" ? .sides : (mode == "titlePage" ? .titlePageOnly : .script)
+                            }
+                            if let ids = state["exportscenes"] { m.options.sceneSelection = Set(ids.split(separator: "+").map(String.init)) }
+                            if let w = state["exportwm"] { m.options.watermark = w }
+                            if state["exportnotes"] != nil { m.options.includeNotes = true }
+                            if let n = state["exportpagesfrom"].flatMap({ Int($0) }) { m.pagesOnly = true; m.pageFrom = n; m.pageTo = state["exportpagesto"].flatMap { Int($0) } ?? n }
+                            try? await Task.sleep(for: .milliseconds(200))
+                            await m.waitUntilRendered()
+                            if let n = state["exportpage"].flatMap({ Int($0) }) { m.go(to: n - 1) }
+                            if let out = state["exportto"] { try? m.data.write(to: URL(fileURLWithPath: out)) }
+                        }
+                    }
                     if let len = state["select"].flatMap({ Int($0) }) {
                         // The first words of the scene's first action line.
                         let ns = doc.controller.text as NSString

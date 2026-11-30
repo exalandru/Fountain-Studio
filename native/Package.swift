@@ -53,6 +53,10 @@ let package = Package(
             dependencies: ["FountainEditor", "FountainCore"]
         ),
         .testTarget(
+            name: "FountainPDFTests",
+            dependencies: ["FountainPDF", "FountainEditor", "FountainCore"]
+        ),
+        .testTarget(
             name: "FountainAppModelTests",
             dependencies: ["FountainAppModel", "FountainCore"],
             resources: [.copy("../Fixtures")]

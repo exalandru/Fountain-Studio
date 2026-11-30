@@ -55,6 +55,7 @@ public enum LineElementCommand: Int, Sendable, CaseIterable {
 /// shows `shortcut` (display form) and runs the same action.
 public enum AppCommand: Hashable, Sendable {
     case newDocument, openDocument, save, saveAs, revert
+    case exportPDF
     case find, replace
     case showView(ShellView)
     case toggleNavigator, toggleInspector
@@ -74,6 +75,7 @@ public enum AppCommand: Hashable, Sendable {
         case .save: return "menu.file.save"
         case .saveAs: return "menu.file.saveAs"
         case .revert: return "menu.file.revert"
+        case .exportPDF: return "menu.file.exportPdf"
         case .find: return "menu.edit.find"
         case .replace: return "menu.edit.replace"
         case .showView(let v): return "cmd.show." + v.rawValue
@@ -109,6 +111,8 @@ public enum AppCommand: Hashable, Sendable {
         case .save: return ("s", true, false, false, false)
         case .saveAs: return ("s", true, true, false, false)
         case .revert: return nil
+        // The shortcut of the File menu item since Step 5 (the Electron menu has none).
+        case .exportPDF: return ("e", true, true, false, false)
         case .find: return ("f", true, false, false, false)
         case .replace: return ("f", true, false, true, false)
         case .showView(let v):
@@ -136,6 +140,7 @@ public enum AppCommand: Hashable, Sendable {
         case .newDocument: return "doc.badge.plus"
         case .openDocument: return "folder"
         case .save, .saveAs, .revert: return "square.and.arrow.down"
+        case .exportPDF: return "square.and.arrow.up"
         case .find, .replace: return "magnifyingglass"
         case .showView(let v): return v.symbol
         case .toggleNavigator: return "sidebar.left"
@@ -164,7 +169,7 @@ public enum AppCommand: Hashable, Sendable {
 
     /// Commands the palette offers (menu-only items such as Save As stay in the menu).
     public static let palette: [AppCommand] =
-        [.newDocument, .openDocument, .save, .find]
+        [.newDocument, .openDocument, .save, .exportPDF, .find]
         + ShellView.allCases.map { .showView($0) }
         + [.toggleNavigator, .toggleInspector, .focusMode, .typewriterMode,
            .toggleSceneNumbers, .toggleSectionsAndSynopses, .toggleNotes, .toggleBoneyard, .toggleFormatted,

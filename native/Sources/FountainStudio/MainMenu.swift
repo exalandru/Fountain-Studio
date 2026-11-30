@@ -92,9 +92,7 @@ enum MainMenu {
         add(m, "menu.file.saveAs", #selector(NSDocument.saveAs(_:)), "s", [.command, .shift])
         add(m, "menu.file.revert", #selector(NSDocument.revertToSaved(_:)))
         m.addItem(.separator())
-        // Export arrives with Step 8: drawn, not runnable.
-        let export = add(m, "menu.file.exportPdf", nil, "e", [.command, .shift])
-        export.isEnabled = false
+        command(m, .exportPDF)
         return m
     }
 

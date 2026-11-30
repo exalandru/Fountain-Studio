@@ -16,6 +16,8 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     /// Held directly: window callbacks (`windowDidUpdate`) can arrive while the document is going away.
     let session: SessionModel
     let controller: FountainEditorController
+    /// State of the Export PDF sheet while it is open.
+    var exportModel: ExportModel?
 
     static let defaultSize = NSSize(width: 1440, height: 900)
 

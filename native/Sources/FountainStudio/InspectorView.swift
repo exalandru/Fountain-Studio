@@ -32,7 +32,8 @@ struct InspectorView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Theme.s3)
             }
-            .scrollIndicators(.hidden)
+            // Never shown, as in the Bible inspector: a legacy scroller that takes layout width must not exist here either.
+            .scrollIndicators(.never)
         }
         .frame(maxHeight: .infinity)
         .background(Theme.panel)

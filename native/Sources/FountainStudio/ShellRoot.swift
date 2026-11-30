@@ -47,6 +47,9 @@ struct ShellRoot: View {
             if session.paletteOpen {
                 PaletteView(session: session, actions: actions)
             }
+            if session.exportOpen, let model = actions.exportModel {
+                ExportSheetView(model: model, actions: actions)
+            }
         }
         .padding(.top, session.topInset)
         .background(Theme.bg)

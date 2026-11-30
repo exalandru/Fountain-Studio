@@ -60,14 +60,9 @@ struct ElementColumn: Equatable {
     var alignment: NSTextAlignment
 
     static func of(_ kind: LineKind) -> ElementColumn {
-        switch kind {
-        case .character: return .init(leftEm: 13.2, widthEm: 22.8, alignment: .left)
-        case .dialogue, .lyrics: return .init(leftEm: 6, widthEm: 21, alignment: .left)
-        case .parenthetical: return .init(leftEm: 9.6, widthEm: 15.6, alignment: .left)
-        case .transition: return .init(leftEm: 26.4, widthEm: 9.6, alignment: .right)
-        case .centered: return .init(leftEm: 0, widthEm: 36, alignment: .center)
-        default: return .init(leftEm: 0, widthEm: 36, alignment: .left)
-        }
+        let c = PrintColumn.of(ElementKind(rawValue: kind.rawValue))
+        let alignment: NSTextAlignment = c.alignment == .center ? .center : (c.alignment == .right ? .right : .left)
+        return .init(leftEm: CGFloat(c.leftEm), widthEm: CGFloat(c.widthEm), alignment: alignment)
     }
 }
 
