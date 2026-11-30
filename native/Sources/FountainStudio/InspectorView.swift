@@ -7,8 +7,12 @@ struct InspectorView: View {
     let actions: DocumentWindowController
 
     var body: some View {
+        if session.view == .bible { BibleInspector(session: session, actions: actions) } else { sceneInspector }
+    }
+
+    private var sceneInspector: some View {
         @Bindable var s = session
-        VStack(spacing: 0) {
+        return VStack(spacing: 0) {
             Segmented(
                 items: InspectorTab.allCases.map {
                     .init(value: $0, title: Loc.string($0.titleKey), disabled: $0 == .assistant, help: $0 == .assistant ? Loc.string("assistant.arrives") : "")

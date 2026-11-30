@@ -186,6 +186,8 @@ extension DocumentWindowController: NSMenuItemValidation {
             return isEnabled(box.command)
         }
         if item.action == #selector(focusNavigatorFilter(_:)) { return true }
+        // Paste reaches the window controller only when nothing editable has the focus: it is for the Bible's portraits.
+        if item.action == #selector(paste(_:)) { return session.view == .bible && session.bibleSelection != nil && !session.bibleReadOnly }
         return responds(to: item.action)
     }
 }

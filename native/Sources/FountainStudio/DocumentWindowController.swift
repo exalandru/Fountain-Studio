@@ -60,6 +60,12 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
             self?.session.sheetLeading = left
             self?.session.sheetWidth = width
         }
+        // The script view owns the keyboard; the other views must not leave it to the editor underneath
+        // (⌘V in the Bible would paste into the hidden script).
+        session.onViewChanged = { [weak self] view in
+            guard let self, let window = self.window, !self.session.paletteOpen else { return }
+            if view == .script { window.makeFirstResponder(self.controller.textView) } else { window.makeFirstResponder(window.contentView) }
+        }
         session.documentName = document.displayName ?? ""
         window.center()
         positionTrafficLights()

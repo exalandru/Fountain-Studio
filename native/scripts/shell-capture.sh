@@ -14,6 +14,12 @@ mkdir -p "$OUT" "$PWD/build/agents/step5/work"
 # The app autosaves in place: always open a COPY, never a fixture.
 cp "$FILE" "$PWD/build/agents/step5/work/$(basename "$FILE")"
 FILE="$PWD/build/agents/step5/work/$(basename "$FILE")"
+# CAPTURE_COMPANIONS=<folder>: a companion folder to copy beside the copy (replacing any left by an earlier run).
+if [ -n "${CAPTURE_COMPANIONS:-}" ]; then
+    DEST="${FILE%.fountain}.fountainstudio"
+    rm -rf "$DEST"
+    cp -R "$CAPTURE_COMPANIONS" "$DEST"
+fi
 APP="$PWD/dist/Fountain Studio.app"
 READY="$OUT/$NAME.ready"
 rm -f "$READY"

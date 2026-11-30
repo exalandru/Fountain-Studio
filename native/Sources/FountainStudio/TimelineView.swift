@@ -266,8 +266,14 @@ private struct TimelineScene: View {
         }
         .padding(.horizontal, pad).padding(.vertical, 6).padding(.top, 3)
         .frame(width: width, height: Self.height, alignment: .topLeading)
-        .background(Theme.panel)
-        .background(c.opacity(hover || lifted ? 0.32 : 0.22))
+        // `color-mix(in srgb, var(--c) 22%, var(--panel))` (32 % on hover); the selected block adds the accent tint.
+        // (Two `.background`s stack the LATER one behind: a panel applied first would hide the tint.)
+        .background(
+            ZStack {
+                Theme.panel
+                c.opacity(hover || lifted ? 0.32 : 0.22)
+                if selected { Theme.accentTint }
+            })
         .overlay(alignment: .top) { Rectangle().fill(c).frame(height: 3) }
         .clipShape(RoundedRectangle(cornerRadius: 6))
         .overlay { if selected { RoundedRectangle(cornerRadius: 6).strokeBorder(Theme.accent, lineWidth: 2) } }

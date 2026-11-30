@@ -78,7 +78,7 @@ struct Tag: View {
 
 /// `.seg`: segmented control, 32 high, selected segment raised.
 struct Segmented<Value: Hashable>: View {
-    struct Item { let value: Value; let title: String; var symbol: String?; var disabled = false; var help = "" }
+    struct Item { let value: Value; let title: String; var symbol: String?; var disabled = false; var help = ""; var count: Int? }
     let items: [Item]
     @Binding var selection: Value
     var full = false
@@ -95,6 +95,7 @@ struct Segmented<Value: Hashable>: View {
                     HStack(spacing: 7) {
                         if let symbol = item.symbol { Image(systemName: symbol).font(.system(size: Theme.iconS - 1)) }
                         Text(item.title).font(Theme.fontSM()).lineLimit(1).fixedSize()
+                        if let count = item.count { Text("\(count)").font(Theme.mono(Theme.fontXSSize)).foregroundStyle(Theme.faint) }
                     }
                     .padding(.horizontal, 12)
                     .frame(maxWidth: full ? .infinity : nil)
@@ -193,4 +194,53 @@ struct Blur: NSViewRepresentable {
 
 extension View {
     func shadow(_ s: Theme.Shadow) -> some View { shadow(color: s.color, radius: s.radius, y: s.y) }
+}
+
+/// A column of full-width children, `spacing` apart. A custom layout instead of `VStack(alignment: .leading)`:
+/// SwiftUI answers the explicit-alignment questions of nested stacks by laying the children out again at every
+/// level, and a deep inspector (stacks in stacks in stacks) then stops responding. Nothing here asks.
+struct Column: Layout {
+    var spacing: CGFloat = 0
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 300
+        var height: CGFloat = 0
+        for (i, s) in subviews.enumerated() {
+            if i > 0 { height += spacing }
+            height += s.sizeThatFits(ProposedViewSize(width: width, height: nil)).height
+        }
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for s in subviews {
+            let h = s.sizeThatFits(ProposedViewSize(width: bounds.width, height: nil)).height
+            s.place(at: CGPoint(x: bounds.minX, y: y), anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: h))
+            y += h + spacing
+        }
+    }
+}
+
+/// A label column of fixed width and a value that takes the rest (the mockup's `.kv` row), tops aligned.
+struct KeyValueRow: Layout {
+    var labelWidth: CGFloat = 96
+    var gap: CGFloat = 12
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard subviews.count == 2 else { return .zero }
+        let width = proposal.width ?? 300
+        let value = subviews[1].sizeThatFits(ProposedViewSize(width: max(width - labelWidth - gap, 1), height: nil))
+        let label = subviews[0].sizeThatFits(ProposedViewSize(width: labelWidth, height: nil))
+        return CGSize(width: width, height: max(value.height, label.height))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard subviews.count == 2 else { return }
+        let valueWidth = max(bounds.width - labelWidth - gap, 1)
+        subviews[0].place(at: bounds.origin, anchor: .topLeading, proposal: ProposedViewSize(width: labelWidth, height: nil))
+        subviews[1].place(
+            at: CGPoint(x: bounds.minX + labelWidth + gap, y: bounds.minY), anchor: .topLeading,
+            proposal: ProposedViewSize(width: valueWidth, height: nil))
+    }
 }

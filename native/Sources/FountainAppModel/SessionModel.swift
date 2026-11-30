@@ -51,7 +51,11 @@ public final class SessionModel {
     public var statusMessage: String?
 
     // View state
-    public var view: ShellView = .script
+    public var view: ShellView = .script {
+        didSet { if view != oldValue { onViewChanged?(view) } }
+    }
+    /// Called when the view changes: the window moves the keyboard focus (the hidden editor must not keep it).
+    public var onViewChanged: ((ShellView) -> Void)?
     public var showNavigator = true
     public var showInspector = true
     public var navigatorTab: NavigatorTab = .scenes
@@ -59,9 +63,40 @@ public final class SessionModel {
     public var inspectorTab: InspectorTab = .scene
     public var focusMode = false
     /// Board and Timeline view state.
-    public var boardGrouping: BoardGrouping = .act
-    public var boardFilter = ""
-    public var timelineLanes: TimelineLanes = .characters
+    /// Persisted per script in `project.json` (`onViewChoicesChanged`); `restoreViewChoices` loads them.
+    public var boardGrouping: BoardGrouping = .act {
+        didSet { if boardGrouping != oldValue { viewChoicesChanged() } }
+    }
+    public var boardFilter = "" {
+        didSet { if boardFilter != oldValue { viewChoicesChanged() } }
+    }
+    public var timelineLanes: TimelineLanes = .characters {
+        didSet { if timelineLanes != oldValue { viewChoicesChanged() } }
+    }
+    /// Called after the author changes grouping, filter, lanes or colour mode (not when they are restored).
+    public var onViewChoicesChanged: (() -> Void)?
+    private var restoringViewChoices = false
+    private func viewChoicesChanged() { if !restoringViewChoices { onViewChoicesChanged?() } }
+
+    /// Puts back what `project.json` holds for this script, without reporting it as a change.
+    public func restoreViewChoices(grouping: BoardGrouping, filter: String, lanes: TimelineLanes, colour: SceneColourMode) {
+        restoringViewChoices = true
+        defer { restoringViewChoices = false }
+        boardGrouping = grouping
+        boardFilter = filter
+        timelineLanes = lanes
+        colourMode = colour
+    }
+
+    // Bible (mirror of `bible.json`, kept by the document; the selection and the tab are window state)
+    public var bible = BibleFile()
+    /// The project is read-only (a newer format): the Bible shows but does not edit.
+    public var bibleReadOnly = false
+    /// Incremented when a portrait file changes, so thumbnails reload.
+    public var bibleImageRevision = 0
+    public var bibleTab: BibleTab = .characters
+    public var bibleSearch = ""
+    public var bibleSelection: String?
     public var displayOptionsOpen = false
     public var paletteOpen = false {
         didSet { if paletteOpen != oldValue, paletteOpen { paletteQuery = "" } }
@@ -72,7 +107,7 @@ public final class SessionModel {
     /// Incremented to move the keyboard focus to the navigator filter (⌘⇧O).
     public var filterFocusRequest = 0
     public var colourMode: SceneColourMode = .intExt {
-        didSet { if colourMode != oldValue { reanalyze() } }
+        didSet { if colourMode != oldValue { reanalyze(); viewChoicesChanged() } }
     }
     public var format: PageFormat = .letter {
         didSet { if format != oldValue { reanalyze() } }

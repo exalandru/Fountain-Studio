@@ -1,6 +1,6 @@
 # Architecture (native port)
 
-Status: Steps 1, 2a and 2b done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard; companion-folder models, Electron import mapping, assistant prompts and parsers). Step 3 (FountainEditor: TextKit 2 editor engine, premise step) is accepted. Step 4a (documents) and Step 5 (window shell) are implemented (sections below); Step 4b (companion folder, backups, import, recovery) is not started. Store, AI and PDF are still empty. Decisions: `docs/adr/0002-native-port.md`.
+Status: Step 7 (Bible, stored Board / Timeline choices) is implemented (section below). Steps 1, 2a and 2b done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard; companion-folder models, Electron import mapping, assistant prompts and parsers). Step 3 (FountainEditor: TextKit 2 editor engine, premise step) is accepted. Step 4a (documents) and Step 5 (window shell) are implemented (sections below); Step 4b (companion folder, backups, import, recovery) is not started. Store, AI and PDF are still empty. Decisions: `docs/adr/0002-native-port.md`.
 
 ## Targets
 
@@ -158,7 +158,7 @@ are parameters, never read from the clock.
 
 Not ported: `sanitizeAiConfig`, request limits and endpoint origin checks of `ai/` (provider configuration,
 Step 9), snapshot catalog diagnosis and repair over a directory (Step 8; the rule is in `FORMAT.md`, the
-pure naming pieces are here), bible facts / reconciliation / grouping (Step 7).
+pure naming pieces are here), bible facts / reconciliation (Step 7: in `FountainAppModel/BibleModel.swift`, because they derive from the `ScriptAnalysis`; the Electron location grouping suggestions are not ported).
 
 ## FountainEditor (Step 3)
 
@@ -372,12 +372,13 @@ imported UTI `com.exalandru.fountainstudio.fountain-screenplay` of `Info.plist` 
 | `AtomicFile` | Temp + fsync + rename + dir fsync (the Electron `atomic.ts`). |
 | `CompanionStore` | Reads / writes `project.json`, `bible.json`, `versions/index.json` through the Core models (unknown fields kept, `.damaged` copy, read-only on a newer `format`, lazy creation) and plain files under `bible/`, `versions/`. |
 | `BackupChain` | `backups/backup-N.fountain` rotation with a pending copy (rotation after the publish, recovery after a kill). |
+| `BiblePortrait` | Portrait normaliser (ImageIO): longest edge 2048 px, HEIC 0.85 (PNG fallback), at most 2 MB (Step 7). |
 | `DocumentSaver` | The order of one save around the caller's text publish; Save As folder copy (`CompanionFolder`). |
 | `ElectronMigration` | The one-way import (isolated, deletable). |
 
 `FountainDocument` wires it: `read(from:url)` opens the companions (importing first when needed, recovering a pending
 backup), `writeSafely(to:ofType:for:)` runs `DocumentSaver` with NSDocument's own safe write as the text publish,
-`updateCompanions` is the door for companion changes (marks dirty, counts as an edit, refused read-only),
+`updateCompanions` is the door for companion changes (marks dirty, counts as an edit, refused read-only, one pending operation per file; Bible edits and the stored view choices go through it, Step 7),
 `CompanionPresenter` + app activation + pre-save check detect external edits, `move(to:)` renames the folder.
 Untitled documents autosave elsewhere (text only, companions untouched); a recovered document (system relaunch from
 the autosave file) takes the companions from beside its real script. The Electron import shows a status-bar message
@@ -577,12 +578,56 @@ double click opens, dragging a scene reorders with the same slot logic (the hori
 these views reach the editor's undo manager through `windowWillReturnUndoManager`.
 
 **Differences from the mockup, on purpose.** "Story time" (Fountain has no story time) and the dashed "New scene" tile are
-drawn dimmed and disabled; the Colour / grouping / lanes choices are session state, not yet in `project.json` (the companion
-view state arrives with the bible step). An empty act (a section with no scene) shows its header and the dimmed tile but has no card to drop on, so a scene cannot be
+drawn dimmed and disabled; the Colour / grouping / lanes / filter choices are stored per script in `project.json` (Step 7, below). An empty act (a section with no scene) shows its header and the dimmed tile but has no card to drop on, so a scene cannot be
 dropped into it. No autoscroll while dragging past the edge of the viewport (wheel / trackpad scrolling works during a drag).
+
+**Timeline blocks** are filled with `color-mix(scene colour 22 %, panel)` (32 % on hover); the selected block adds the accent
+tint and a 2 pt accent border. (Step 6 stacked two `.background`s in the wrong order, the later one is BEHIND: the opaque
+panel hid the tint, the blocks looked neutral.)
 
 **Measured** (release build, 3-page and 139-page generated scripts, `--shell-state openviews=9`, view switch from Script to the
 first drawn frame, `SHELLPERF open …` lines in `build/agents/step6/perf*.log`): see the step report.
+
+## Bible and stored view choices (Step 7)
+
+**Bible view** (`BibleView`, `BibleInspector`; mockup state `bible`). A 4-column gallery (`LazyVGrid`, adaptive 220) of portrait cards:
+4:3 portrait (initials on a gradient of the name's colour until an image exists), name, two lines of prose, tags (scene count,
+"Suggested", "Not in the script"); the portrait button appears on hover. Header: Characters / Locations / Notes with counts (sheets
++ suggestions; notes = objects and notions) and a search field (names, aliases and prose, accents ignored). The last tile is the dashed
+"New …" card (a popover asks for the name; the AI "Suggest a name" button is drawn dimmed, Step 9). The inspector (no tabs) shows the
+selected sheet: portrait with replace / remove, the name (edited in place), tags, "Also called" (aliases as chips, add / remove), the prose
+fields of the kind, "Appears in" (colour bar, `number · title`, length; a click goes to the scene) and "Delete sheet". Text values commit on
+Return or when the field loses the focus, so one edit is one undo step.
+
+**Where the logic lives.** `FountainAppModel/BibleModel.swift`: pure functions of the `BibleFile` and the `ScriptAnalysis`
+(`BibleModel.appearances / suggestions / isOrphan / cards / counts`, `BibleEdits.add / rename / addAlias / removeAlias / setField / setImage /
+delete`), tested without a window. `FountainStore/BiblePortrait.swift`: the image normaliser (ImageIO). The window state
+(`session.bible`, `bibleSelection`, `bibleTab`, `bibleSearch`, `bibleReadOnly`) mirrors `bible.json`; the document refreshes the mirror after
+every companion change and reload.
+
+**One door.** Every Bible edit is `FountainDocument.editBible`, which calls `updateCompanions` (marks `.bible`, with the portrait writes and
+removals) and registers ONE undo step in the document's undo manager; the undo handler calls the same function with the previous sheets and the
+previous bytes of the files the edit touched, so an undo restores portraits too (and its inverse is the redo). `updateCompanions` keeps one pending
+operation per file (a write cancels a pending removal of the path and vice versa: the Store writes first and removes last, so both would delete
+the file). Pending portrait bytes are readable before the save (`bibleImageData`). Order on disk is unchanged: plain files, then `bible.json`.
+Portraits arrive by the file panel, a drop on a card or on the inspector portrait (file URL or image data) or ⌘V (the window controller's `paste:`,
+reached only when nothing editable has the focus; enabled in the Bible view with a selected sheet). Verified with real events: a 17 MB 3600 x 2400
+PNG dragged from another process's window onto a card became a 1.2 MB 2048 x 1365 HEIC in `bible/`, and a pasted image replaced it.
+
+**Keyboard focus.** `SessionModel.onViewChanged`: leaving the script view moves the first responder off the editor (it stays in the hierarchy under
+the other views; ⌘V used to go to it), returning puts it back.
+
+**View choices per script.** Grouping, filter, lanes and colour mode go through `FountainDocument.viewChoicesChanged` into `project.json`
+(FORMAT.md: `view.corkboard.{grouping, filter, colorMode}`, `view.timeline.{lanes, colorMode}`; minor additions to format 1). With no companion
+folder on disk (and no other companion change pending) the choice stays in memory (`viewStateHeld`) and does not mark the document edited: the
+folder is created only by a real companion change, which carries the held choice along (a save into an existing folder does too). They are read
+back on open and on an external reload without being reported as changes.
+
+**Layout pitfalls found in this step.** (1) A `ScrollView` whose content overflows by a few points with `.scrollIndicators(.hidden)` still
+gets a legacy scroller on some systems: the content width flips by the scroller's width, the text re-wraps, overflow appears and disappears, and
+the layout never settles (the app stops responding, release build only). The inspector uses `.never`; the same risk exists in any scrolling
+column whose height depends on its width (the Scene inspector is short enough not to meet it). (2) A `Grid` with vertical-axis `TextField`s sizes
+its cells exponentially; the inspector uses `Column` / `KeyValueRow` (custom layouts, `Components.swift`) instead of nested alignment stacks.
 
 ## Autocomplete (Step 3c)
 

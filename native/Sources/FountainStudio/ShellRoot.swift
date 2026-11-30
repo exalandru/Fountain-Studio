@@ -114,6 +114,7 @@ struct MainArea: View {
                 switch session.view {
                 case .board: BoardView(session: session, actions: actions)
                 case .timeline: TimelineView(session: session, actions: actions)
+                case .bible: BibleView(session: session, actions: actions)
                 default: EmptyViewState(view: session.view)
                 }
             }

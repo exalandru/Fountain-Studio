@@ -98,8 +98,8 @@ Delivered by a file presenter on the folder (coordinated writes), when the app b
   "view": {
     "sidebar":   { "visible": true, "activeTab": "structure", "width": 280, "filter": "", "showSynopses": true },
     "preview":   { "visible": true, "width": 320, "syncScroll": false, "activeTab": "statistics" },
-    "timeline":  { "visible": true, "uniformWidth": false, "colorMode": "intExt", "zoom": 1 },
-    "corkboard": { "visible": false, "colorMode": "intExt", "cardWidth": 240 }
+    "timeline":  { "visible": true, "uniformWidth": false, "colorMode": "intExt", "zoom": 1, "lanes": "characters" },
+    "corkboard": { "visible": false, "colorMode": "intExt", "cardWidth": 240, "grouping": "act", "filter": "" }
   },
   "revision": { "versionId": null, "lockedAt": null, "colour": "blue" },
   "assistant": {
@@ -127,9 +127,12 @@ Every key may be absent (the default shown is used). Types and limits:
 | `view.timeline.visible` / `uniformWidth` | bool | true / false | |
 | `view.timeline.colorMode` | `intExt` `timeOfDay` | intExt | |
 | `view.timeline.zoom` | number | 1 | `round(zoom * 100)` clamped 50...250, divided by 100 (0.5...2.5); non-finite -> 1 |
+| `view.timeline.lanes` | `colour` `characters` `locations` | characters | what the rows under the scenes show (**minor addition to format 1**, Step 7; the Electron build did not store it) |
 | `view.corkboard.visible` | bool | false | |
 | `view.corkboard.colorMode` | `intExt` `timeOfDay` `none` | intExt | |
 | `view.corkboard.cardWidth` | integer | 240 | clamped 180...420 |
+| `view.corkboard.grouping` | `act` `location` `character` | act | how the Board groups its cards (**minor addition**, Step 7) |
+| `view.corkboard.filter` | string | "" | the Board's filter text, at most 200 units (**minor addition**, Step 7) |
 | `revision.versionId` | string or null | null | an id (`[A-Za-z0-9_-]{1,80}`) of an entry of `versions/index.json`; anything else -> null (the script reads as unlocked) |
 | `revision.lockedAt` | number or null | null | kept only with a valid `versionId`, and only if finite |
 | `revision.colour` | `white` `blue` `pink` `yellow` `green` `goldenrod` `buff` `salmon` `cherry` | blue | |
@@ -137,6 +140,15 @@ Every key may be absent (the default shown is used). Types and limits:
 | `assistant.rewrite.customStyle` | string | "" | at most 500 units |
 | `assistant.inconsistencies`, `assistant.repetitions` | `{ items, analyzedAt }` | empty | see below |
 | `assistant.voiceConsistency` | object: character name -> `{ items, analyzedAt }` | {} | at most 300 entries, taken in `Object.entries` order (integer-like keys first); a name is cut to 200 units; an empty name, a non-object value and the name `__proto__` are dropped |
+
+**Board and Timeline choices (Step 7).** The window has ONE scene colour mode, shared by the navigator, the Board and
+the Timeline (mockup `board`). It is stored in `view.corkboard.colorMode` (the three-valued one) and, unless it is
+`none`, mirrored into `view.timeline.colorMode`; on open `view.corkboard.colorMode` is the one read. Grouping,
+filter and lanes are stored per script, next to it. They are written when the author changes them, with the same
+laziness as everything else: with no companion folder on disk, a choice is kept in memory only; it goes to
+`project.json` with the next companion change (a sheet, a portrait, ...) or with a save into an existing folder.
+Switching a view mode never creates the folder and never marks an untouched script as edited; with the folder
+present it is a companion change like any other (the document becomes "edited" and autosaves it).
 
 `items` is a list of at most 500 findings; `analyzedAt` a finite number or null.
 
@@ -176,9 +188,22 @@ outside the lists, is dropped; a reference with a missing or non-string part is 
 | `draftedAt` | finite number or null (the time of the last AI draft into the sheet) |
 | `updatedAt` | finite number, default 0 |
 
-Facts about a sheet (scene count, speeches, words, appearances) are never stored: they are derived
-from the parse (invariant I4). Portraits are plain image files in `bible/`, size-capped by the Store
-(2 MB, as the Electron build); the Electron WebP files are kept as they are, hence `webp`.
+Facts about a sheet (scene count, lines, appearances) are never stored: they are derived from the parse
+(invariant I4). A character appears in the scenes where it or one of its aliases speaks (or has a cue), a
+location in the scenes whose parsed location is one of its names, compared in upper case; objects and notions
+have no counterpart in the parse and show none. Names of the script that no sheet of the same kind covers (name
+or alias) are offered as suggestions, and a sheet of a character or location whose names the script no longer
+uses is marked "not in the script" (the Electron `reconcileBible`).
+
+**Portraits.** Plain image files in `bible/`, named `<id>.<ext>`. Whatever the author drops, pastes or chooses
+(any image the system decodes, a Finder file or image data) is normalised by `BiblePortrait` before it is stored:
+orientation applied, downscaled so the longest edge is at most **2048 px** (never enlarged), re-encoded as HEIC
+at quality 0.85 (PNG when HEIC cannot be encoded), and shrunk again (edge x 3/4, down to 256 px) until the file is
+at most **2 MB** (`CompanionStore.maxImageBytes`, as the Electron build); a file that cannot fit is refused and
+nothing is written. The 2048 px edge is a provisional number: neither the plan nor this file named one (the
+Electron build stored 512 px squares). The Electron WebP files are kept as they are, hence `webp`. Replacing a
+portrait with another extension removes the old file; deleting a sheet removes its portrait; both are part of
+the same companion write and of the same undo step (an undo puts the previous bytes back).
 
 ## `versions/index.json` and the version files
 

@@ -134,6 +134,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     if let l = state["lanes"].flatMap(TimelineLanes.init(rawValue:)) { doc.session.timelineLanes = l }
                     if let c = state["colour"].flatMap(SceneColourMode.init(rawValue:)) { doc.session.colourMode = c }
                     if let f = state["filter"] { doc.session.boardFilter = f }
+                    // Bible: `bibletab=characters|locations|notes`, `search=text`, `entry=NAME` (selects that sheet).
+                    if let t = state["bibletab"].flatMap(BibleTab.init(rawValue:)) { doc.session.bibleTab = t }
+                    if let q = state["search"] { doc.session.bibleSearch = q }
+                    if let n = state["entry"], let e = doc.session.bible.entries.first(where: { $0.name == n }) { doc.session.bibleSelection = e.id }
                     if state["display"] != nil { doc.session.displayOptionsOpen = true }
                     if let len = state["select"].flatMap({ Int($0) }) {
                         // The first words of the scene's first action line.

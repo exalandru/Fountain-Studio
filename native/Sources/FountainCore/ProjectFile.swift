@@ -5,10 +5,17 @@ import Foundation
 // `src/shared/appdata/index.ts` (`parseAppData`); what changes is the container: `format`
 // instead of `version`, grouped sections, and unknown fields are kept instead of dropped.
 
+/// A filter text as `project.json` keeps it: at most 200 UTF-16 units.
+public func sanitizeViewFilter(_ text: String) -> String { jsPrefix(text, 200) }
+
 public enum SidebarTab: String, Sendable, CaseIterable { case structure, locations, characters }
 public enum PreviewTab: String, Sendable, CaseIterable { case statistics, preview, syntax }
 public enum TimelineColourMode: String, Sendable, CaseIterable { case intExt, timeOfDay }
 public enum CorkboardColourMode: String, Sendable, CaseIterable { case intExt, timeOfDay, none }
+/// How the Board groups its cards (a minor addition to format 1: the Electron build did not store it).
+public enum CorkboardGrouping: String, Sendable, CaseIterable { case act, location, character }
+/// What the Timeline's rows show (a minor addition to format 1).
+public enum TimelineLanesChoice: String, Sendable, CaseIterable { case colour, characters, locations }
 
 public enum RewriteTone: String, Sendable, CaseIterable {
     case neutral, concise, cinematic, dramatic, comic, formal, colloquial, custom
@@ -216,10 +223,12 @@ public struct TimelineState: Equatable, Sendable {
     public var colorMode = TimelineColourMode.intExt
     /// 0.5...2.5, in steps of 0.01.
     public var zoom = 1.0
+    /// What the rows under the scenes show; default characters.
+    public var lanes = TimelineLanesChoice.characters
     public var extra = OrderedMap<JSONValue>()
     public init() {}
 
-    static let known = ["visible", "uniformWidth", "colorMode", "zoom"]
+    static let known = ["visible", "uniformWidth", "colorMode", "zoom", "lanes"]
 
     static func parse(_ value: JSONValue?) -> TimelineState {
         let rec = Rec(value)
@@ -230,6 +239,7 @@ public struct TimelineState: Equatable, Sendable {
         if let zoom = rec.finite("zoom") {
             s.zoom = Double(clampedInt(zoom * 100, fallback: 100, min: 50, max: 250)) / 100
         }
+        if let l = rec.string("lanes").flatMap(TimelineLanesChoice.init(rawValue:)) { s.lanes = l }
         s.extra = rec.extra(known: known)
         return s
     }
@@ -239,6 +249,7 @@ public struct TimelineState: Equatable, Sendable {
             [
                 ("visible", .bool(visible)), ("uniformWidth", .bool(uniformWidth)),
                 ("colorMode", .string(colorMode.rawValue)), ("zoom", .number(zoom)),
+                ("lanes", .string(lanes.rawValue)),
             ], extra: extra)
     }
 }
@@ -248,10 +259,14 @@ public struct CorkboardState: Equatable, Sendable {
     public var colorMode = CorkboardColourMode.intExt
     /// 180...420.
     public var cardWidth = 240
+    /// Board grouping; default act.
+    public var grouping = CorkboardGrouping.act
+    /// The Board's filter text; at most 200 characters.
+    public var filter = ""
     public var extra = OrderedMap<JSONValue>()
     public init() {}
 
-    static let known = ["visible", "colorMode", "cardWidth"]
+    static let known = ["visible", "colorMode", "cardWidth", "grouping", "filter"]
 
     static func parse(_ value: JSONValue?) -> CorkboardState {
         let rec = Rec(value)
@@ -259,6 +274,8 @@ public struct CorkboardState: Equatable, Sendable {
         if let v = rec.bool("visible") { s.visible = v }
         if let m = rec.string("colorMode").flatMap(CorkboardColourMode.init(rawValue:)) { s.colorMode = m }
         s.cardWidth = clampedInt(rec.number("cardWidth"), fallback: 240, min: 180, max: 420)
+        if let g = rec.string("grouping").flatMap(CorkboardGrouping.init(rawValue:)) { s.grouping = g }
+        if let f = rec.string("filter") { s.filter = jsPrefix(f, 200) }
         s.extra = rec.extra(known: known)
         return s
     }
@@ -267,7 +284,8 @@ public struct CorkboardState: Equatable, Sendable {
         jsonObject(
             [
                 ("visible", .bool(visible)), ("colorMode", .string(colorMode.rawValue)),
-                ("cardWidth", jsonNumber(cardWidth)),
+                ("cardWidth", jsonNumber(cardWidth)), ("grouping", .string(grouping.rawValue)),
+                ("filter", .string(filter)),
             ], extra: extra)
     }
 }

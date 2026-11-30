@@ -77,6 +77,7 @@ final class FountainDocument: NSDocument {
         // The words at the right of the completion rows come from the UI catalog (EN + FR, I9).
         controller.completionTagLabel = { Loc.string("completion.tag." + $0.rawValue) }
         session.format = controller.options.format
+        session.onViewChoicesChanged = { [weak self] in self?.viewChoicesChanged() }
         session.display = Self.display(of: controller.options)
         // Edits by tools that do not coordinate their writes are caught when the app comes back to the front.
         activationObserver = NotificationCenter.default.addObserver(
@@ -164,6 +165,9 @@ final class FountainDocument: NSDocument {
                 return
             }
             syncCompanionsWithFileURL()
+            if viewStateHeld, FileManager.default.fileExists(atPath: CompanionLayout(script: url).folder.path) {
+                companionsDirty.insert(.project)
+            }
             let copying = operation == .saveAsOperation || operation == .saveToOperation
             let source = copying ? fileURL.flatMap { Self.sameFile($0, url) ? nil : $0 } : nil
             let request = DocumentSaveRequest(
@@ -175,7 +179,7 @@ final class FountainDocument: NSDocument {
             }
             if operation != .saveToOperation {
                 companionStorage = result.set
-                if result.companionsWritten { companionsDirty = []; companionChanges = CompanionFileChanges() }
+                if result.companionsWritten { companionsDirty = []; companionChanges = CompanionFileChanges(); viewStateHeld = false }
                 companionBaseline = CompanionStore.fingerprint(CompanionLayout(script: url))
                 askedAboutCompanions = nil
                 companionsSource = url
@@ -217,12 +221,73 @@ final class FountainDocument: NSDocument {
     ) throws {
         syncCompanionsWithFileURL()
         if let n = companionStorage.newerFormat { throw DocumentError.companionsReadOnly(format: n) }
-        let marked = change(&companionStorage)
+        var marked = change(&companionStorage)
         guard !marked.isEmpty || !files.isEmpty else { return }
+        // A view choice made while no folder existed waits in memory; another companion write carries it along.
+        if viewStateHeld { marked.insert(.project); viewStateHeld = false }
         companionsDirty.formUnion(marked)
-        companionChanges.writes += files.writes
-        companionChanges.removals += files.removals
+        // One pending operation per file (the Store writes first, removes last): the newest wins.
+        for write in files.writes {
+            companionChanges.removals.removeAll { $0 == write.path }
+            companionChanges.writes.removeAll { $0.path == write.path }
+            companionChanges.writes.append(write)
+        }
+        for path in files.removals {
+            companionChanges.writes.removeAll { $0.path == path }
+            if !companionChanges.removals.contains(path) { companionChanges.removals.append(path) }
+        }
         updateChangeCount(.changeDone)
+        companionsDidChange(reloaded: false)
+    }
+
+    /// A view choice (grouping, filter, lanes, colour) changed in memory while no companion folder existed:
+    /// the folder is not created for it (FORMAT.md), the choice goes to disk with the next companion write.
+    private(set) var viewStateHeld = false
+
+    /// Mirrors the companions into the window state. `reloaded`: the folder was (re)read, so the view choices
+    /// stored in `project.json` are put back too.
+    private func companionsDidChange(reloaded: Bool) {
+        session.bible = companionStorage.bible
+        session.bibleReadOnly = companionStorage.isReadOnly
+        if let selected = session.bibleSelection, !session.bible.entries.contains(where: { $0.id == selected }) {
+            session.bibleSelection = nil
+        }
+        if reloaded {
+            session.bibleImageRevision += 1
+            let v = companionStorage.project.view
+            session.restoreViewChoices(
+                grouping: BoardGrouping(rawValue: v.corkboard.grouping.rawValue) ?? .act, filter: v.corkboard.filter,
+                lanes: TimelineLanes(rawValue: v.timeline.lanes.rawValue) ?? .characters,
+                colour: SceneColourMode(rawValue: v.corkboard.colorMode.rawValue) ?? .intExt)
+        }
+    }
+
+    /// The window's Board / Timeline choices -> `project.json` (`view.corkboard`, `view.timeline`), per script.
+    /// No folder is created for them: with none on disk and no other companion change pending they stay in memory
+    /// (`viewStateHeld`) until a companion write or a save into an existing folder takes them along.
+    func viewChoicesChanged() {
+        syncCompanionsWithFileURL()
+        guard companionStorage.newerFormat == nil else { return }
+        let grouping = CorkboardGrouping(rawValue: session.boardGrouping.rawValue) ?? .act
+        let lanes = TimelineLanesChoice(rawValue: session.timelineLanes.rawValue) ?? .characters
+        let colour = CorkboardColourMode(rawValue: session.colourMode.rawValue) ?? .intExt
+        let apply: (inout CompanionSet) -> Void = { set in
+            set.project.view.corkboard.grouping = grouping
+            set.project.view.corkboard.filter = sanitizeViewFilter(self.session.boardFilter)
+            set.project.view.corkboard.colorMode = colour
+            set.project.view.timeline.lanes = lanes
+            if let mode = TimelineColourMode(rawValue: colour.rawValue) { set.project.view.timeline.colorMode = mode }
+        }
+        var probe = companionStorage
+        apply(&probe)
+        guard probe.project != companionStorage.project else { return }
+        let folderExists = fileURL.map { FileManager.default.fileExists(atPath: CompanionLayout(script: $0).folder.path) } ?? false
+        if folderExists || !companionsDirty.isEmpty || !companionChanges.isEmpty {
+            try? updateCompanions({ apply(&$0); return .project })
+        } else {
+            apply(&companionStorage)
+            viewStateHeld = true
+        }
     }
 
     /// Reads the folder beside `url`, importing the Electron companions first when there is no folder yet.
@@ -246,6 +311,8 @@ final class FountainDocument: NSDocument {
         companionChanges = CompanionFileChanges()
         askedAboutCompanions = nil
         if let n = companionStorage.newerFormat { session.statusMessage = Loc.format("document.companions.newer", n) }
+        viewStateHeld = false
+        companionsDidChange(reloaded: true)
         registerCompanionPresenter(for: url)
     }
 
@@ -302,6 +369,8 @@ final class FountainDocument: NSDocument {
         askedAboutCompanions = nil
         session.statusMessage = loaded.set.newerFormat.map { Loc.format("document.companions.newer", $0) }
             ?? Loc.string("document.companions.reloaded")
+        viewStateHeld = false
+        companionsDidChange(reloaded: true)
         registerCompanionPresenter()
         companionsReloaded += 1
     }

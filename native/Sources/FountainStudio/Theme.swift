@@ -110,3 +110,24 @@ extension Theme {
         return String(n.split(separator: " ").compactMap(\.first).prefix(2))
     }
 }
+
+extension Theme {
+    private static let avatarHexes: [UInt32] = [0x5eb8ff, 0xa78bfa, 0x4ade80, 0xfbbf24, 0xf472b6, 0x2dd4bf, 0xf87171]
+
+    /// `c` over the window background: the dark, desaturated stops of the mockup's portrait placeholders
+    /// (`linear-gradient(160deg, #14273f, #1d3a5c 45%, #2a2035)` for THE TRAVELLER).
+    private static func shade(_ hex: UInt32, _ amount: Double) -> Color {
+        let bg: (Double, Double, Double) = (0x0d, 0x11, 0x17)
+        func mix(_ shift: UInt32, _ base: Double) -> Double { base + (Double((hex >> shift) & 0xff) - base) * amount }
+        return Color(.sRGB, red: mix(16, bg.0) / 255, green: mix(8, bg.1) / 255, blue: mix(0, bg.2) / 255, opacity: 1)
+    }
+
+    /// The placeholder behind the initials until a portrait is dropped: a stable colour per name.
+    static func portraitGradient(_ name: String) -> LinearGradient {
+        let i = name.unicodeScalars.reduce(0) { $0 + Int($1.value) } % avatarHexes.count
+        let c = avatarHexes[i], tail = avatarHexes[(i + 1) % avatarHexes.count]
+        return LinearGradient(
+            stops: [.init(color: shade(c, 0.2), location: 0), .init(color: shade(c, 0.36), location: 0.45), .init(color: shade(tail, 0.16), location: 1)],
+            startPoint: UnitPoint(x: 0.32, y: 0), endPoint: UnitPoint(x: 0.68, y: 1))
+    }
+}
