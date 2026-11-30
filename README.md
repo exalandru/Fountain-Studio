@@ -111,15 +111,17 @@ Contributing notes:
 
 ## Licence
 
-Fountain Studio - desktop screenwriting application for the Fountain format. Copyright (C) 2026 Corin Alexandru
+Copyright 2026 Corin Alexandru.
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License
-as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this project except in compliance with the
+License. You may obtain a copy of the License in [LICENSE](LICENSE) or at
+[https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
-This program is distributed in the hope that it will be useful, but **without any warranty**; without even the implied warranty of
-merchantability or fitness for a particular purpose. See the GNU Affero General Public License for more details.
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an
+**"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND**, either express or implied. See the License for the specific
+language governing permissions and limitations under the License.
 
-You should have received a copy of the GNU Affero General Public License along with this program. The full text is in
-[LICENSE](LICENSE); if not, see [https://www.gnu.org/licenses/](https://www.gnu.org/licenses/).
+Releases up to and including the tag `electron-final` were published under the GNU Affero General Public License v3.0 or later;
+copies obtained under those terms keep them.
 
 Third-party components: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
