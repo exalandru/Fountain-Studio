@@ -106,6 +106,10 @@ public struct ScriptAnalysis: Sendable, Equatable {
     public var characters: [OutlineCharacter] = []
     public var locations: [OutlineLocation] = []
     public var stats = StatsSummary()
+    /// The Stats tab: the Core statistics of the same pagination, with the figures the tab derives from them.
+    public var digest = StatsDigest()
+    /// The Core statistics themselves (what Export CSV / JSON write); nil before the first analysis.
+    public var statistics: ScreenplayStatistics?
     /// Page label and start offset, per page.
     public var pageLabels: [String] = []
     public var pageStarts: [Int] = []
@@ -190,6 +194,9 @@ public struct ScriptAnalysis: Sendable, Equatable {
             let first = l.sceneIndexes.first.flatMap { $0 < rows.count ? rows[$0].offset : nil } ?? 0
             return OutlineLocation(name: l.name, count: l.count, mixed: l.mixed, firstOffset: first)
         }
+
+        digest = StatsDigest(statistics: st, scenes: rows, items: items, characters: characters)
+        statistics = st
 
         title = sp.titlePage.fields["title"]?.first.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) } ?? ""
         let draft = sp.titlePage.fields["revision"]?.first ?? sp.titlePage.fields["draft date"]?.first ?? ""

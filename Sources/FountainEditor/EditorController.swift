@@ -48,7 +48,7 @@ public struct EditorCounters: Sendable, Equatable {
 @MainActor
 public final class FountainEditorController: NSObject, NSTextStorageDelegate, NSTextLayoutManagerDelegate, NSTextContentStorageDelegate, NSTextViewDelegate {
     public let textView: FountainTextView
-    public let scrollView: NSScrollView
+    public let scrollView: DeskScrollView
     public let textStorage: NSTextStorage
     public let contentStorage: NSTextContentStorage
     public let layoutManager: NSTextLayoutManager
@@ -60,6 +60,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     /// Words the spell checker leaves alone (character names, locations), derived from `lex` on demand.
     var spellingExceptionWords: Set<String>?
     var columnPassPending = false
+    var isSyncingWidth = false
     public internal(set) var plan = PagePlan()
     public internal(set) var counters = EditorCounters()
     public private(set) var metrics: EditorMetrics
@@ -171,11 +172,12 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
         self.contentStorage = contentStorage
         self.layoutManager = layoutManager
         self.textStorage = contentStorage.textStorage ?? NSTextStorage()
-        let scroll = NSScrollView(frame: frame)
+        let scroll = DeskScrollView(frame: frame)
         self.scrollView = scroll
         super.init()
 
         textView.controller = self
+        scroll.onTile = { [weak self] in self?.syncTextViewWidth() }
         textView.delegate = self
         layoutManager.delegate = self
         contentStorage.delegate = self
@@ -715,5 +717,19 @@ public enum PlanDiagnostics {
         lock.lock()
         flags = []
         lock.unlock()
+    }
+}
+
+/// The editor's scroll view. The text view is as wide as the clip (never narrower than the sheet) and the sideways scroller
+/// exists only while the magnified sheet does not fit: both depend on the clip's width, which AppKit changes in `tile()`
+/// without always posting a bounds change (a scroller style flip overlay <-> legacy takes 15 pt, a scroller toggling, the
+/// zoom). The controller therefore re-checks the invariant after every tile.
+@MainActor
+public final class DeskScrollView: NSScrollView {
+    var onTile: (() -> Void)?
+
+    public override func tile() {
+        super.tile()
+        onTile?()
     }
 }

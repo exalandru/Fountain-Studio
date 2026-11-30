@@ -335,6 +335,8 @@ struct SheetButton: View {
     var symbol: String?
     var kind: Kind = .normal
     var disabled = false
+    /// `.btn.s`: 28 high (inspector rows).
+    var small = false
     let action: () -> Void
     @State private var hover = false
 
@@ -344,7 +346,7 @@ struct SheetButton: View {
                 if let symbol { Image(systemName: symbol).font(.system(size: Theme.iconS - 1)) }
                 Text(title).font(Theme.fontSM(kind == .primary ? .semibold : .regular)).lineLimit(1).fixedSize()
             }
-            .padding(.horizontal, 14).frame(height: Theme.hL)
+            .padding(.horizontal, small ? 10 : 14).frame(height: small ? Theme.hS : Theme.hL)
             .foregroundStyle(kind == .primary ? Color(hex: 0x06121f) : (hover ? Theme.text : (kind == .ghost ? Theme.muted : Theme.text)))
             .background(RoundedRectangle(cornerRadius: Theme.radius).fill(fill))
             .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(kind == .normal ? Theme.line : .clear))

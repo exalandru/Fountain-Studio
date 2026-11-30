@@ -164,6 +164,62 @@ import Testing
         #expect(c.counters.nestedViewportPasses == 0 && c.counters.layoutDiscontinuities == 0, "in-order layout disturbed: nested \(c.counters.nestedViewportPasses) discontinuities \(c.counters.layoutDiscontinuities)")
     }
 
+    /// The owner's capture: at rest, with the sheet fitting the editor area, a sideways scroller whose knob spans the whole
+    /// track was visible. The document view must never be wider than the clip when the (magnified) sheet fits, whatever
+    /// sequence of widths the window went through (a sidebar opening is a width change of the editor area).
+    @Test(arguments: [1.0, 1.25])
+    func sheetThatFitsNeverGetsASidewaysScroller(_ zoom: Double) async throws {
+        EditorFixtures.registerFonts()
+        let c = makeEditor(try EditorFixtures.text("generated-120pages")) { $0.showNotes = false }
+        c.options.zoom = zoom
+        let window = EditorWindow.make(controller: c, size: NSSize(width: 1100, height: 900), title: "fit")
+        window.makeKeyAndOrderFront(nil)
+        defer { window.close() }
+        await c.waitForPlan()
+        let sheet = c.metrics.pageWidth + 32
+        var failures: [String] = []
+        func check(_ label: String, width: CGFloat) {
+            window.setContentSize(NSSize(width: width, height: 900))
+            window.contentView?.layoutSubtreeIfNeeded()
+            window.displayIfNeeded()
+            RunLoop.current.run(until: Date().addingTimeInterval(0.05))
+            let clip = c.scrollView.contentView.bounds.width
+            let doc = c.scrollView.documentView?.frame.width ?? 0
+            let fits = sheet <= clip + 0.5
+            if fits, doc > clip + 0.01 || c.scrollView.hasHorizontalScroller {
+                failures.append("\(label) w\(Int(width)): doc \(doc) clip \(clip) scroller \(c.scrollView.hasHorizontalScroller)")
+            }
+            if !fits, !c.scrollView.hasHorizontalScroller { failures.append("\(label) w\(Int(width)): needs a scroller (sheet \(sheet), clip \(clip))") }
+        }
+        let minFit = (sheet * zoom).rounded(.up) + 2
+        for w in [1100, 1440, 800, 600, 1000, 1440, 900, 1300].map(CGFloat.init) { check("seq", width: max(w, 300)) }
+        for w in [minFit - 3, minFit + 1, minFit + 40, minFit - 1, minFit] { check("edge", width: w) }
+        // Zoom steps taken while the window is open: back to the tested zoom from every other step, at several widths.
+        for other in [0.75, 1.5, 2.0, 1.25, 1.0] where other != zoom {
+            for w in [1100, 1440].map(CGFloat.init) {
+                window.setContentSize(NSSize(width: w, height: 900))
+                c.options.zoom = other
+                window.displayIfNeeded()
+                c.options.zoom = zoom
+                check("zoom \(other)->\(zoom)", width: w)
+            }
+        }
+        // The scroller style flips at run time (a mouse after a trackpad): the legacy vertical scroller takes 15 pt of the clip.
+        c.scrollView.scrollerStyle = .legacy
+        for w in ([minFit + 5, minFit + 20, minFit + 100, minFit - 10, minFit + 14, 1440] as [CGFloat]) { check("legacy", width: w) }
+        c.scrollView.scrollerStyle = .overlay
+        for w in ([minFit + 5, minFit + 20, minFit + 100] as [CGFloat]) { check("overlay again", width: w) }
+        // Whatever left the document view wider than the clip or the scroller on while the sheet fits (a clip change AppKit
+        // did not announce), the next layout of the scroll view puts it right.
+        window.setContentSize(NSSize(width: 1440, height: 900))
+        window.displayIfNeeded()
+        c.scrollView.hasHorizontalScroller = true
+        c.textView.setFrameSize(NSSize(width: c.scrollView.contentView.bounds.width + 39, height: c.textView.frame.height))
+        c.scrollView.tile()
+        check("after a missed clip change", width: 1440)
+        #expect(failures.isEmpty, "zoom \(zoom): \(failures)")
+    }
+
     /// Zoom of the desk magnifies the scroll view: at 75 % and 200 % every page of a long script still lays out in order
     /// (no two rows over each other, the fragments cover the visible rectangle in magnified coordinates) and the printed
     /// pages (pagination) are the same as at 100 %.

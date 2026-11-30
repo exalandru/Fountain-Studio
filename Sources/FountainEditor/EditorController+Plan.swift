@@ -489,6 +489,9 @@ extension FountainEditorController {
     /// The visible area changed width (the window, a sidebar, the zoom): the text view follows. The scroll view lays its
     /// clip out after the host's `layout`, so this is also asked when the clip's bounds change.
     func syncTextViewWidth() {
+        guard !isSyncingWidth else { return }
+        isSyncingWidth = true
+        defer { isSyncingWidth = false }
         guard abs(textView.frame.width - wantedTextViewWidth) > 0.5 else { return }
         textView.setFrameSize(NSSize(width: wantedTextViewWidth, height: textView.frame.height))
     }

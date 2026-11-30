@@ -31,6 +31,25 @@ import FountainCore
         #expect(statistics.characters[0].speeches == 2)
     }
 
+    /// The Stats tab ranks characters by dialogue lines and shows the total: both come from the parse, never from the view.
+    @Test func countsDialogueLinesPerCharacterFromTheParse() {
+        let sp = parseScreenplay(
+            "INT. KITCHEN - DAY\n\nALICE\nOne line.\n\nBOB\nFirst line\nsecond line\nthird line\n\nALICE\nAgain.\n\nEXT. STREET - NIGHT\n\nBOB\n(quietly)\nOne more.\n")
+        let statistics = calculateStatistics(sp).statistics
+        let alice = statistics.characters.first { $0.name == "ALICE" }
+        let bob = statistics.characters.first { $0.name == "BOB" }
+        #expect(alice?.lines == 2)
+        #expect(bob?.lines == 4, "three source lines plus one; a parenthetical is not dialogue")
+        #expect(statistics.dialogueLineCount == 6)
+        #expect(statistics.dialogueLineCount == statistics.characters.reduce(0) { $0 + $1.lines })
+    }
+
+    @Test func dialogueLinesStayOutOfTheExports() {
+        let statistics = calculateStatistics(Self.screenplay).statistics
+        #expect(!statisticsToJson(statistics).contains("dialogueLineCount"))
+        #expect(!statisticsToCsv(statistics).contains("dialogue_line"))
+    }
+
     @Test func exportsDeterministicCsvAndJson() throws {
         let statistics = calculateStatistics(Self.screenplay).statistics
         let csv = statisticsToCsv(statistics)

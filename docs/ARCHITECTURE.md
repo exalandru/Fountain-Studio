@@ -489,6 +489,7 @@ so scroll position and layout survive).
 
 | File | Role |
 |---|---|
+| `AppModel/StatsDigest.swift`, `StatsChartLayout.swift` | The Stats tab's figures (key figures, action / dialogue and INT-EXT / day-night splits, scene-length columns grouped by act, characters ranked by dialogue lines) derived in `ScriptAnalysis` from the Core statistics, and the chart's column geometry shared by drawing and hit test. |
 | `AppModel/ScriptAnalysis.swift` | Pure: Core parse + pagination + statistics -> navigator items (sections and scenes in source order), characters, locations, page starts, stats tags, per-scene length / page / characters / notes. Computed off the main actor from a snapshot of the lexed document. |
 | `AppModel/SessionModel.swift` | `@Observable`: the latest analysis, caret offset -> current scene, page / scene status, navigator filter (accents and case ignored), view state (view, navigator / inspector, tabs, focus, palette). `textChanged` debounces 250 ms and supersedes stale results by generation. |
 | `AppModel/Palette.swift`, `Commands.swift` | `PaletteEngine` (subsequence match on folded text, ranges for the highlight, groups Scenes / Characters / Commands / Assistant, capped), `AppCommand` (title key, SF Symbol, key equivalent shared by the menu and the palette), `ShellView`, tabs. |
@@ -971,3 +972,20 @@ where `Bundle.module` looks for them.
 - **B / I / U** (`InlineFormatter`): adding a mark over text that already holds the same mark inside (a triple-clicked line with one bold word)
   first drops the inner delimiters; before, `**Un **x** y**` was written, which no parser reads as bold, so its stars were shown in formatted
   mode and every further click stacked more.
+
+## Feedback batch 2
+
+- **Sideways scroller** (`DeskScrollView`): the text view is as wide as the clip (never narrower than the sheet) and the scroller exists
+  only while the magnified sheet does not fit. Both depend on the clip's width, which AppKit changes in `NSScrollView.tile()` (a scroller
+  style flip overlay <-> legacy takes 15 pt after a mouse event, a scroller toggling, the zoom) without always announcing it as a bounds
+  change. The controller now re-checks after every `tile()` (`onTile` -> `syncTextViewWidth`, re-entrancy guarded), so a document view
+  wider than the clip, or a scroller left on while the sheet fits, cannot outlive the next layout of the scroll view.
+  Witness: `WindowedLayoutTests.sheetThatFitsNeverGetsASidewaysScroller` (100 % and 125 %, width sequences, zoom steps, legacy style).
+- **Stats tab** (`StatsTab`, mockup `fs-main.html#stats`): every figure is `session.analysis.digest` (`StatsDigest`), computed with the
+  analysis (off the main actor, debounced like the navigator) from `calculateStatistics` of the production pagination. Core gained
+  `CharacterStatistic.lines` and `ScreenplayStatistics.dialogueLineCount` (source lines of dialogue per speaker, from the parse; not in
+  the CSV / JSON, which keep the reference shape). Scene colours come from `sceneColourKind` / `Theme.sceneColour`. The chart is a
+  `Canvas` (one column per scene stays cheap at 1000 scenes) with the hover tooltip, click = `goTo(offset:)` like the navigator and the
+  current scene outlined; acts are the shallowest section level. A character row opens its Bible sheet (the sheet covering the name or an
+  alias; with none, the Bible's Characters tab filtered on the name). "Change..." opens Settings > General (the minutes-per-page row).
+  Export CSV / JSON are `statisticsToCsv` / `statisticsToJson` of the same analysis through an `NSSavePanel`.

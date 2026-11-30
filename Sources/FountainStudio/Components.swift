@@ -91,6 +91,8 @@ struct Tag: View {
     /// Shrinks with a tail ellipsis instead of keeping its ideal width (a tag beside a fixed button in a
     /// fixed-width column: an ideal width wider than the column widens the whole column and clips it).
     var truncates = false
+    /// A figure after the text, in the mono face (`INT <12>` of the Stats legends).
+    var detail: String?
 
     private var fg: Color {
         switch style {
@@ -116,6 +118,7 @@ struct Tag: View {
             if let dot { Circle().fill(dot).frame(width: 7, height: 7) }
             if let symbol { Image(systemName: symbol).font(.system(size: 10, weight: .medium)) }
             Text(text).font(mono ? Theme.mono(Theme.fontXSSize) : Theme.fontXS()).lineLimit(1).truncationMode(.tail)
+            if let detail { Text(detail).font(Theme.mono(Theme.fontXSSize)).lineLimit(1).padding(.leading, -2) }
         }
         .padding(.horizontal, 9)
         .frame(height: height)

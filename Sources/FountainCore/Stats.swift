@@ -2,7 +2,7 @@ import Foundation
 
 // Port of src/shared/stats/index.ts: every metric derives from the production pagination.
 
-public struct SceneStatistic: Sendable {
+public struct SceneStatistic: Sendable, Equatable {
     public var number: String
     public var heading: String
     public var pages: Double
@@ -10,11 +10,14 @@ public struct SceneStatistic: Sendable {
     public var estimatedMinutes: Double
 }
 
-public struct CharacterStatistic: Sendable {
+public struct CharacterStatistic: Sendable, Equatable {
     public var name: String
     public var speeches: Int
     public var words: Int
     public var scenes: Int
+    /// Source lines of the character's dialogue (a one-line speech counts 1): what the Stats tab ranks by. Not part of the
+    /// JSON / CSV exports, which keep the reference shape.
+    public var lines = 0
 }
 
 public struct IntExtCounts: Sendable, Equatable {
@@ -43,7 +46,7 @@ public struct TimeOfDayCounts: Sendable, Equatable {
     }
 }
 
-public struct ScreenplayStatistics: Sendable {
+public struct ScreenplayStatistics: Sendable, Equatable {
     public var format: PageFormat
     public var pageCount: Int
     public var sceneCount: Int
@@ -51,6 +54,8 @@ public struct ScreenplayStatistics: Sendable {
     public var characterCount: Int
     public var locationCount: Int
     public var speechCount: Int
+    /// Source lines of all dialogue (the sum of the characters' `lines`); not part of the exports.
+    public var dialogueLineCount = 0
     public var minutesPerPage: Double
     public var estimatedMinutes: Double
     public var actionLines: Int
@@ -152,12 +157,18 @@ public func calculateStatistics(
         wordCount += countWords(element.text)
     }
 
+    var dialogueLinesBySpeaker: [String: Int] = [:]
+    for element in screenplay.elements where element.kind == .dialogue {
+        guard let speaker = element.speaker, !speaker.isEmpty else { continue }
+        dialogueLinesBySpeaker[speaker, default: 0] += max(element.lineCount, 1)
+    }
     let characters = stableSorted(screenplay.characters.values) { left, right in
         right.speeches != left.speeches
             ? right.speeches - left.speeches : jsLocaleCompare(left.name, right.name)
     }.map {
         CharacterStatistic(
-            name: $0.name, speeches: $0.speeches, words: $0.words, scenes: $0.sceneIndexes.count)
+            name: $0.name, speeches: $0.speeches, words: $0.words, scenes: $0.sceneIndexes.count,
+            lines: dialogueLinesBySpeaker[$0.name] ?? 0)
     }
 
     let pageCount = pagination.pages.count
@@ -169,6 +180,7 @@ public func calculateStatistics(
         characterCount: screenplay.characters.count,
         locationCount: screenplay.locations.count,
         speechCount: screenplay.characters.values.reduce(0) { $0 + $1.speeches },
+        dialogueLineCount: characters.reduce(0) { $0 + $1.lines },
         minutesPerPage: minutesPerPage,
         estimatedMinutes: statRound(Double(pageCount) * minutesPerPage),
         actionLines: actionLines,

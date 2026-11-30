@@ -24,10 +24,7 @@ struct InspectorView: View {
                     switch session.inspectorTab {
                     case .assistant: AssistantTab(session: session, actions: actions)
                     case .scene: SceneInspector(scene: session.currentScene, revision: session.revision, revisedOffsets: session.revisedOffsets)
-                    case .stats:
-                        FlowLayout(spacing: 6) {
-                            ForEach(session.analysis.stats.tags, id: \.self) { Tag(text: $0, mono: true) }
-                        }
+                    case .stats: StatsTab(session: session, actions: actions)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
