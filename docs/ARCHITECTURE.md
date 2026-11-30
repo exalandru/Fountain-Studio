@@ -1,6 +1,29 @@
 # Architecture (native port)
 
-Status: every step of the port is implemented (Steps 0 to 10). The Electron sources were removed from the repository after the port; they remain at the tag `electron-final`. Decisions: `docs/adr/0002-native-port.md`.
+Status: every step of the port is implemented (Steps 0 to 10). The Electron sources were removed from the repository after the port; they remain at the tag `electron-final`. Decisions: section "Decisions" below (the D numbers used throughout).
+
+## Decisions
+
+The D numbers cited in this document and in source comments. Gaps (D2, D8–D11) were process choices of the port.
+
+| # | Decision |
+|---|---|
+| D1 | One SwiftPM package, zero external dependencies, no Xcode project. Libraries `FountainCore` (Foundation only), `FountainStore`, `FountainAI`, `FountainPDF`, `FountainEditor`, `FountainAppModel`, executable `FountainStudio`. Rejected: one app target (domain testable only through the UI), an Xcode project (breaks the `make` workflow). |
+| D3 | The TypeScript build of the Electron app is the oracle, never a source to translate blindly: its outputs are the goldens (section "Oracle"). |
+| D4 | `NSDocument` on the plain `.fountain` file, companions beside it, no App Sandbox (distribution outside the App Store). Rejected: a file package wrapping the script (the script must stay a plain file); SwiftUI `DocumentGroup` (value snapshots do not fit incremental edits and a shared undo manager). |
+| D5 | Editor: TextKit 2, one text container, pages drawn by the view. Page breaks are paragraph spacing at break lines; page backgrounds, numbers and revision marks are drawn outside the text storage; notes and boneyard are hidden with attributes, never by editing the text. |
+| D6 | Localization: a String Catalog (EN, FR) compiled by `swift build`; a test diffs the key sets. |
+| D7 | Settings: app-wide in `UserDefaults`, per script in the companion folder; assistant profiles in `UserDefaults`, keys in the Keychain. |
+| D12 | Companion folder `<script>.fountainstudio/` beside the script (`project.json`, `bible.json`, `bible/`, `versions/`, `backups/`), versioned by a `format` field, not a package. Electron companions are imported once, one way. Details: `docs/FORMAT.md`. |
+| D13 | Notes in the right margin (marker on the page, card beside it); never laid out in the page, so the screen pagination is the printed one. |
+| D14 | ⇥ / ↩ follow Final Draft conventions. |
+| D15 | Lyrics get their leading blank line (fixes a TypeScript bug; intentional golden divergence, listed by name). |
+| D16 | Scene colour is automatic only (INT / EXT, time of day, none). |
+| D17 | Action prints 60 characters wide (6 in column, Courier 10 cpi), fixing the TypeScript 61; intentional golden divergence. |
+| D18 | Printed = displayed: pagination wraps like the typesetter (word wrap at the last fitting space, grapheme break for overlong words, widths measured in Courier cells through CoreText). |
+| D19 | Lazy viewport-bounded revalidation of the page plan. Superseded by D20. |
+| D20 | Exact page layout: the text is laid out contiguously from a valid watermark to the viewport before it is shown; whole at open, then catch-up in short slices interleaved with typing; a far jump may cost about 250 ms. TextKit 1 rejected. |
+| D21 | Keystroke cost is accepted to grow with the laid-out tail (TextKit 2 updates every fragment below the caret): exact positions on screen take priority. |
 
 ## Targets
 

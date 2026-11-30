@@ -99,7 +99,7 @@ guard stops the run and its helper processes on a timeout or a memory ceiling.
 | `Sources/FountainStudio` | the app: documents, windows, shell, settings |
 | `Tests/` | one test target per library; `Fixtures/` and `Golden/` shared |
 | `scripts/` | test guard, captures, benchmarks, disk image |
-| `docs/` | `ARCHITECTURE.md`, `FORMAT.md` (companion folder), `PARITY-QUIRKS.md`, `compatibility.md`, ADRs |
+| `docs/` | `ARCHITECTURE.md`, `FORMAT.md` (companion folder), `PARITY-QUIRKS.md`, `compatibility.md` |
 | `assets/` | app icon and its source, disk image background, the demo script of the screenshots |
 
 Contributing notes:

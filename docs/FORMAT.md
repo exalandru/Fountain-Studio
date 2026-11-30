@@ -2,7 +2,7 @@
 
 Status: format 1. Implemented in `FountainCore` (`ProjectFile.swift`, `BibleFile.swift`,
 `VersionsIndex.swift`, `JSON.swift`, `CompanionSupport.swift`); read and written on disk by
-`FountainStore` (Step 4b: `CompanionStore`, `BackupChain`, `DocumentSaver`, `ElectronMigration`; Step 8b: `VersionStore`). Decision: plan D12.
+`FountainStore` (Step 4b: `CompanionStore`, `BackupChain`, `DocumentSaver`, `ElectronMigration`; Step 8b: `VersionStore`). Decision: D12 (`ARCHITECTURE.md`, Decisions).
 
 Everything the app adds to a screenplay lives in one folder beside it:
 
@@ -303,7 +303,7 @@ them; the report must be empty for every row below).
 | `script.fountain.snapshots/<name>.fountain` | the version text | `versions/<name>.fountain` (copied) |
 | `script.fountain.snapshots/index.json.damaged` | forensic copy | not imported (stays beside the old files) |
 | `script.fountain.bak`, `.bak2` … | save backups | not imported: `backups/` starts empty and is the Store's (Step 4b) |
-| `settings.json` (app-wide) | preferences | not a companion: `UserDefaults` (plan D7) |
+| `settings.json` (app-wide) | preferences | not a companion: `UserDefaults` (D7) |
 
 **Result: every field of the Electron companion models has a destination in D12; no STOP.** Two
 placements are choices of this step, within the field-level latitude of D12: the assistant's memory
