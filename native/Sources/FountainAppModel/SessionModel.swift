@@ -100,6 +100,23 @@ public final class SessionModel {
     public var displayOptionsOpen = false
     /// The Export PDF sheet (state in the window controller's `ExportModel`).
     public var exportOpen = false
+    /// The Versions sheet (state in the window controller's `VersionsModel`).
+    public var versionsOpen = false
+
+    /// The script is locked for production (mirror of `project.json`'s `revision` and the locked draft's name).
+    public struct RevisionStatus: Equatable, Sendable {
+        public var colour: RevisionColour
+        public var lockedAt: Double
+        public var baselineName: String
+        public init(colour: RevisionColour, lockedAt: Double, baselineName: String) {
+            self.colour = colour
+            self.lockedAt = lockedAt
+            self.baselineName = baselineName
+        }
+    }
+    public var revision: RevisionStatus?
+    /// UTF-16 offsets of the source lines that differ from the locked draft (what the editor marks with `*`).
+    public var revisedOffsets: [Int] = []
     public var paletteOpen = false {
         didSet { if paletteOpen != oldValue, paletteOpen { paletteQuery = "" } }
     }

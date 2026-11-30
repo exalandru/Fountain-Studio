@@ -215,3 +215,38 @@ public func pageLabel(base: Int, overflow: Int) -> String {
     if overflow <= 0 { return String(base) }
     return String(base) + sceneLetter(overflow - 1)
 }
+
+// MARK: Locked pages
+
+/// `lockedPageStarts` of `src/main/pdf/render.ts`: where each page of the locked draft begins, in lines of today's
+/// screenplay (1-based). Nothing is stored at lock time: the locked draft is paginated again with the same options and
+/// the diff moves its page starts onto the current text.
+public func lockedPageStarts(baseline: String, current: String, options: PaginationOptions, includeNotes: Bool) -> [Int] {
+    let parsed = parseScreenplay(baseline)
+    let screenplay = includeNotes ? screenplayWithNotes(parsed) : parsed
+    let pagination = paginateScreenplay(screenplay, options: options)
+    let alignment = alignLines(baseline: baseline, current: current)
+    return pagination.pages.map { page in
+        let first = page.items.first(where: { $0.elementIndex != nil })
+        let element = first?.elementIndex.map { screenplay.elements[$0] }
+        // `Element.line` is 0-based; a locked start counts from 1.
+        let line = (element?.line ?? 0) + 1
+        return alignment[line] ?? line
+    }
+}
+
+/// The paper colour of a revision as the editor draws its mark and its header: a strong version of the paper tint
+/// (display only, the paper itself stays the theme's). `white` has none (nil: the ink colour).
+public func revisionInkHex(_ colour: RevisionColour) -> String? {
+    switch colour {
+    case .white: return nil
+    case .blue: return "#5eb8ff"
+    case .pink: return "#f472b6"
+    case .yellow: return "#e8c63a"
+    case .green: return "#4ade80"
+    case .goldenrod: return "#d4a017"
+    case .buff: return "#c9a46a"
+    case .salmon: return "#fa8072"
+    case .cherry: return "#e0566e"
+    }
+}

@@ -271,11 +271,43 @@ private func breaksAround(_ c: Character) -> Bool {
     }
 }
 
+/// French typography (print fix B): a plain space before `?` `!` `:` `;` `»` and after `«` is not a line-break
+/// opportunity, so the mark never starts a line alone. The characters stay what the author typed (I2); the editor shows
+/// the same spaces as no-break spaces (display only) and the paginator treats them as such, so displayed = printed.
+public func isFrenchGlueSpace(previous: Unicode.Scalar?, space: Unicode.Scalar, next: Unicode.Scalar?) -> Bool {
+    guard space.value == 0x20 else { return false }
+    if let previous, previous.value == 0xAB { return true }
+    if let next {
+        switch next.value {
+        case 0x3F, 0x21, 0x3A, 0x3B, 0xBB: return true
+        default: return false
+        }
+    }
+    return false
+}
+
+/// The UTF-16 offsets in `text` of the spaces `isFrenchGlueSpace` holds together with a neighbour.
+public func frenchGlueSpaceOffsets(_ text: some StringProtocol) -> [Int] {
+    var out: [Int] = []
+    var offset = 0
+    var previous: Unicode.Scalar?
+    let scalars = Array(text.unicodeScalars)
+    for (i, s) in scalars.enumerated() {
+        if s.value == 0x20, isFrenchGlueSpace(previous: previous, space: s, next: i + 1 < scalars.count ? scalars[i + 1] : nil) {
+            out.append(offset)
+        }
+        previous = s
+        offset += s.value > 0xFFFF ? 2 : 1
+    }
+    return out
+}
+
 /// `wrapLine`, following the typesetter (decision D18, Q-wrap-typesetter): the line is filled as far
 /// as it fits, measured in cells per grapheme (trailing white space hangs and does not count); it
 /// breaks at the last white space that fits (or between ideographs), and a word that does not fit on
 /// a line of its own is cut by grapheme. The TS cut mid-word when the last space lay in the first 45 %
 /// of the line (`boundary > width * 0.45`), and counted code points and UTF-16 units, not graphemes.
+/// French punctuation spaces (`isFrenchGlueSpace`) are part of the word they glue.
 func wrapLine(_ line: String, width: Int, cells: CellWidth? = nil) -> [String] {
     // At least one byte per grapheme: a line of `width` bytes or fewer cannot be longer.
     if cells == nil && line.utf8.count <= width { return [line] }
@@ -284,6 +316,14 @@ func wrapLine(_ line: String, width: Int, cells: CellWidth? = nil) -> [String] {
     if n == 0 { return [line] }
     let w: [Double] = cells.map { f in chars.map { f($0) } } ?? [Double](repeating: 1, count: n)
     let limit = Double(width) + 1e-4
+    // A space the line may break at: a break space that French punctuation does not hold in place.
+    let breakable: [Bool] = chars.indices.map { j in
+        guard isBreakSpace(chars[j]) else { return false }
+        guard chars[j] == " " else { return true }
+        let prev = j > 0 ? chars[j - 1].unicodeScalars.last : nil
+        let next = j + 1 < n ? chars[j + 1].unicodeScalars.first : nil
+        return !isFrenchGlueSpace(previous: prev, space: " ", next: next)
+    }
 
     var output: [String] = []
     var start = 0
@@ -295,13 +335,13 @@ func wrapLine(_ line: String, width: Int, cells: CellWidth? = nil) -> [String] {
         var j = start
         while j < n {
             let c = chars[j]
-            if isBreakSpace(c) {
-                if j > start && !isBreakSpace(chars[j - 1]) { lastBreak = j }
+            if breakable[j] {
+                if j > start && !breakable[j - 1] { lastBreak = j }
                 pending += w[j]
                 j += 1
                 continue
             }
-            if j > start, !isBreakSpace(chars[j - 1]), breaksAround(c) || breaksAround(chars[j - 1]) { lastBreak = j }
+            if j > start, !breakable[j - 1], breaksAround(c) || breaksAround(chars[j - 1]) { lastBreak = j }
             if content + pending + w[j] > limit { break }
             content += pending + w[j]
             pending = 0
@@ -314,10 +354,10 @@ func wrapLine(_ line: String, width: Int, cells: CellWidth? = nil) -> [String] {
         }
         let headEnd = lastBreak > start ? lastBreak : max(hardEnd, start + 1)
         var end = headEnd
-        while end > start, isBreakSpace(chars[end - 1]) { end -= 1 }
+        while end > start, breakable[end - 1] { end -= 1 }
         output.append(String(chars[start..<end]))
         start = headEnd
-        while start < n, isBreakSpace(chars[start]) { start += 1 }
+        while start < n, breakable[start] { start += 1 }
         if start >= n { return output }
     }
 }

@@ -1,6 +1,8 @@
 import AppKit
 import FountainAppModel
+import FountainCore
 import FountainEditor
+import FountainPDF
 
 @main
 enum AppMain {
@@ -95,6 +97,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSDocumentController.shared.newDocument(nil)
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(1200))
+                // `new=1,versions=1`: the Versions sheet of an unsaved document (mockup state `vempty`).
+                if state["versions"] != nil, let doc = NSDocumentController.shared.documents.first as? FountainDocument {
+                    doc.shellWindowController?.openVersions()
+                    try? await Task.sleep(for: .milliseconds(300))
+                }
                 if let w = NSDocumentController.shared.documents.first?.windowControllers.first?.window { self.report(w) }
             }
             return
@@ -161,6 +168,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                             if let ids = state["exportscenes"] { m.options.sceneSelection = Set(ids.split(separator: "+").map(String.init)) }
                             if let w = state["exportwm"] { m.options.watermark = w }
                             if state["exportnotes"] != nil { m.options.includeNotes = true }
+                            // Revision group (the script must be locked): `exportcolour=pink`, `exportrevmode=header|page|both`,
+                            // `exportrevmarks=0`, `exportrevlocked=0`, `exportrevonly=1`.
+                            if let c = state["exportcolour"].flatMap(RevisionColour.init(rawValue:)) { m.revisionColour = c }
+                            if let r = state["exportrevmode"].flatMap(PDFRevision.ColourMode.init(rawValue:)) { m.revisionColourMode = r }
+                            if state["exportrevmarks"] == "0" { m.revisionMarks = false }
+                            if state["exportrevlocked"] == "0" { m.revisionLockedPages = false }
+                            if state["exportrevonly"] != nil { m.revisionOnlyRevised = true }
+                            if state["exportscroll"] != nil { try? await Task.sleep(for: .milliseconds(300)); m.scrollToRevision += 1 }
                             if let n = state["exportpagesfrom"].flatMap({ Int($0) }) { m.pagesOnly = true; m.pageFrom = n; m.pageTo = state["exportpagesto"].flatMap { Int($0) } ?? n }
                             try? await Task.sleep(for: .milliseconds(200))
                             await m.waitUntilRendered()
@@ -168,6 +183,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                             if let out = state["exportto"] { try? m.data.write(to: URL(fileURLWithPath: out)) }
                         }
                     }
+                    // Versions sheet: `versions=1`, `versionsel=<n>` (select the n-th version, 1-based), `versionscene=<n>` (the n-th row
+                    // of the scene list), `versiontake=NAME` (takes a version of the text as it is), `versionsrestore=version|scene`.
+                    if state["versions"] != nil {
+                        if let name = state["versiontake"] { doc.takeVersion(named: name) }
+                        wc.openVersions()
+                        if let m = wc.versionsModel {
+                            if let n = state["versionsel"].flatMap({ Int($0) }), m.rows.indices.contains(n - 1) { m.selectedID = m.rows[n - 1].id }
+                            try? await Task.sleep(for: .milliseconds(600))
+                            if let n = state["versionscene"].flatMap({ Int($0) }) { m.selectedRow = n - 1 }
+                            try? await Task.sleep(for: .milliseconds(200))
+                        }
+                    }
+                    // Production revision: `lock=1` locks the script, `issue=1` issues a revision, `type=TEXT` (below) then changes the text after
+                    // the lock, which marks the changed lines.
+                    if state["lock"] != nil { doc.lockForProduction() }
+                    if state["issue"] != nil { doc.issueRevision() }
                     if let len = state["select"].flatMap({ Int($0) }) {
                         // The first words of the scene's first action line.
                         let ns = doc.controller.text as NSString

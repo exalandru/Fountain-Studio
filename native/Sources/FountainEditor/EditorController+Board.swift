@@ -22,8 +22,16 @@ extension FountainEditorController {
     /// are applied from the end of the text backwards so that each one keeps the others' offsets valid.
     @discardableResult
     func apply(plan: SceneMovePlan, actionName: String) -> Bool {
+        applyTextEdits(plan.changes, caret: plan.caret, actionName: actionName)
+    }
+
+    /// Applies a batch of edits given in the coordinates of the CURRENT text (non-overlapping), as ONE undo step through
+    /// the editor's undo manager (I4): the Board's reorder, the production numbering, a version restore. The caret goes
+    /// to `caret` (clamped). False, and nothing changed, when an edit lies outside the text or the view refuses it.
+    @discardableResult
+    public func applyTextEdits(_ changes: [TextEdit], caret: Int, actionName: String) -> Bool {
         let length = textStorage.length
-        let edits = plan.changes.sorted { $0.range.lowerBound > $1.range.lowerBound }
+        let edits = changes.sorted { $0.range.lowerBound > $1.range.lowerBound }
         guard edits.allSatisfy({ $0.range.upperBound <= length }) else { return false }
         undoManager.beginUndoGrouping()
         defer { undoManager.endUndoGrouping() }
@@ -33,7 +41,7 @@ extension FountainEditorController {
             textStorage.replaceCharacters(in: range, with: edit.replacement)
             textView.didChangeText()
         }
-        textView.setSelectedRange(NSRange(location: min(plan.caret, textStorage.length), length: 0))
+        textView.setSelectedRange(NSRange(location: min(max(caret, 0), textStorage.length), length: 0))
         undoManager.setActionName(actionName)
         return true
     }

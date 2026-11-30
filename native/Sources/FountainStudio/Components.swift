@@ -42,6 +42,8 @@ struct Tag: View {
     var style: Style = .plain
     var mono = false
     var dot: Color?
+    /// An SF Symbol before the text (the lock of the revision tag).
+    var symbol: String?
     var height: CGFloat = Theme.hTag
 
     private var fg: Color {
@@ -66,6 +68,7 @@ struct Tag: View {
     var body: some View {
         HStack(spacing: 6) {
             if let dot { Circle().fill(dot).frame(width: 7, height: 7) }
+            if let symbol { Image(systemName: symbol).font(.system(size: 10, weight: .medium)) }
             Text(text).font(mono ? Theme.mono(Theme.fontXSSize) : Theme.fontXS()).lineLimit(1)
         }
         .padding(.horizontal, 9)

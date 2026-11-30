@@ -2,7 +2,7 @@
 
 Status: format 1. Implemented in `FountainCore` (`ProjectFile.swift`, `BibleFile.swift`,
 `VersionsIndex.swift`, `JSON.swift`, `CompanionSupport.swift`); read and written on disk by
-`FountainStore` (Step 4b: `CompanionStore`, `BackupChain`, `DocumentSaver`, `ElectronMigration`). Decision: plan D12.
+`FountainStore` (Step 4b: `CompanionStore`, `BackupChain`, `DocumentSaver`, `ElectronMigration`; Step 8b: `VersionStore`). Decision: plan D12.
 
 Everything the app adds to a screenplay lives in one folder beside it:
 
@@ -41,7 +41,7 @@ leaves it editable (the script is the author's, invariant I2; nothing of the fol
 
 **Damaged file** (not JSON, no `format`, a `versions/index.json` without `versions`): read as the default; the first
 write over `project.json` / `bible.json` first keeps the unreadable bytes once in `<file>.damaged` (never
-overwritten later). A damaged `versions/index.json` is never overwritten by the Store (repair is Step 8).
+overwritten later). A damaged `versions/index.json` is never overwritten by the Store; the explicit repair (Step 8b, below) is the only way out.
 
 **Backups** (`backups/backup-1.fountain` newest ... `backup-N.fountain`): the Electron policy, `.bak ... .bakN`
 moved inside the folder. `N` = the `backupCount` preference (0...20, default 3; 0 = none). A save that changes the
@@ -239,8 +239,9 @@ implements the naming, `createdAt(fromStamp:)` and `parse(fileName:)` (the ident
 ### Damaged index and repair
 
 The index is a cache of the `.fountain` files; the files are never touched by a repair. Equivalent of the
-TypeScript rule (`inspectSnapshotCatalog`, `repairSnapshotIndex`), implemented by the Store in Step 8
-over these pure pieces:
+TypeScript rule (`inspectSnapshotCatalog`, `repairSnapshotIndex`), implemented in Step 8b: the decisions are pure
+(`FountainCore/VersionCatalog.swift`: `inspectVersionCatalog`, `repairedVersionsIndex`), the disk side is
+`FountainStore/VersionStore.swift` (`inspect` reads and never writes; `repair` is the only write of `versions/index.json` outside `updateCompanions`):
 
 1. The index is *damaged* when it is missing while `.fountain` files exist, unreadable as JSON, or has no
    `versions` list (`unreadable` / `invalidSchema`). A newer `format` is not damage: it is refused.
@@ -254,6 +255,23 @@ over these pure pieces:
 4. Before replacing a damaged index, its bytes are kept once in `versions/index.json.damaged`; an existing
    `.damaged` file is never overwritten by a later failure. If the new index cannot be written and read
    back identically, the previous index bytes are restored.
+
+### Taking, renaming and deleting (Step 8b)
+
+A take puts a new entry FIRST (`date` = now in ms, `file` from the naming above, `stats` measured from the text: bytes, lines = number of `\n` plus
+one (0 for an empty text), scenes) and writes the version file in the same companion write as the index. At 50 versions it refuses (`limitReached`:
+the author chooses what to delete, nothing is dropped silently). A rename keeps `id` and `date` and recomputes `name` and `file` (a new file with the
+new slug; the old one is removed in the same write); an empty name keeps the old one. A delete removes the entry and the file. The version locked by
+`project.json` `revision.versionId` cannot be deleted until the script is unlocked. While the index is damaged none of these runs. An index written
+by a newer format is refused, never repaired.
+
+### The production revision (Step 8b)
+
+`project.json` `revision` is `{ versionId, lockedAt, colour }` as above. Lock sets `versionId` to a new version of the NUMBERED text, `lockedAt` to its
+date and `colour` to `blue`. Issue takes a new version (`<Colour> revision`), makes it the locked draft and moves `colour` to the next one (blue, pink,
+yellow, green, goldenrod, buff, salmon, cherry, blue). Unlock clears `versionId` and `lockedAt` and keeps `colour`. The marks and the locked page
+starts are never stored: they are computed from the locked draft and the text. When `versionId` does not resolve (damaged index, missing file) the
+script reads as unlocked and nothing is overwritten.
 
 ## Electron inventory
 

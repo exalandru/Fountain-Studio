@@ -186,9 +186,28 @@ final class LineStyler {
             }
         }
 
+        // Print fix A: the dual-dialogue `^` ending a cue is syntax. Hidden like the other markup when formatted (the
+        // sheet then shows the cue as it prints), muted otherwise. Attributes only.
+        if (input.displayKind ?? line.kind) == .character, let range = dualMarkerRange(Array(line.raw.utf16)) {
+            let r = NSRange(location: line.from + range.location, length: range.length)
+            out.append((r, options.formatted ? hide : [.foregroundColor: color(palette.faint.nsColor, dim: input.dim)]))
+        }
+
         // Hidden annotations last: they win over everything else.
         for r in input.hiddenRanges { out.append((r, hide)) }
         return out
+    }
+
+    /// ` ^` at the end of a character cue (the space before it included), as a UTF-16 range inside the raw line.
+    private func dualMarkerRange(_ u: [UInt16]) -> NSRange? {
+        var end = u.count
+        while end > 0, u[end - 1] == 0x20 || u[end - 1] == 0x09 { end -= 1 }
+        guard end > 1, u[end - 1] == 0x5E else { return nil }
+        var start = end - 1
+        while start > 0, u[start - 1] == 0x20 || u[start - 1] == 0x09 { start -= 1 }
+        // A cue made of the marker alone has no name to keep.
+        guard start > 0 else { return nil }
+        return NSRange(location: start, length: end - start)
     }
 
     /// ` #12A#` at the end of a heading, as UTF-16 range inside the raw line.

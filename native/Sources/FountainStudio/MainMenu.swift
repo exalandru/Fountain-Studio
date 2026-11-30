@@ -93,6 +93,12 @@ enum MainMenu {
         add(m, "menu.file.revert", #selector(NSDocument.revertToSaved(_:)))
         m.addItem(.separator())
         command(m, .exportPDF)
+        m.addItem(.separator())
+        command(m, .showVersions)
+        m.addItem(.separator())
+        command(m, .lockProduction)
+        command(m, .issueRevision)
+        command(m, .unlockProduction)
         return m
     }
 

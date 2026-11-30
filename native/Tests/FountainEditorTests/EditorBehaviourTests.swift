@@ -182,7 +182,7 @@ import Testing
 
     /// Displayed page starts equal pagination's: the first element of each page sits on the first
     /// text line of its sheet (notes and boneyard hidden). Every fixture converges 100%.
-    @Test(arguments: EditorFixtures.names + ["typesetter-script", "realistic-script", "notes-script"])
+    @Test(arguments: EditorFixtures.names + ["typesetter-script", "realistic-script", "notes-script", "french-script"])
     func displayedBreaksConvergeToPagination(_ name: String) throws {
         let text = try namedScript(name)
         let c = makeEditor(text)  // Notes on (the default): margin notes take no rows, D13
@@ -220,7 +220,7 @@ import Testing
 
     /// D18, element by element: the lines the paginator counts for an element equal the lines TextKit
     /// lays out for its source lines (elements whose printed text equals their source: no emphasis marks).
-    @Test(arguments: EditorFixtures.names + ["typesetter-script", "realistic-script"])
+    @Test(arguments: EditorFixtures.names + ["typesetter-script", "realistic-script", "french-script"])
     func paginatorWrapsLikeTheTypesetter(_ name: String) throws {
         let text = try namedScript(name)
         let c = makeEditor(text) { $0.showNotes = false }
@@ -600,6 +600,7 @@ func namedScript(_ name: String) throws -> String {
     case "carried-script": return CarriedScript.text()
     case "realistic-script": return RealisticScript.text()
     case "notes-script": return NotesScript.text()
+    case "french-script": return FrenchScript.text()
     default: return try EditorFixtures.text(name)
     }
 }
@@ -1043,5 +1044,31 @@ enum TypesetterScript {
         #expect(c.encodedBytes() == (try EditorFixtures.bytes(name)))
         let sp = parseScreenplay(c.lex)
         #expect((c.plan.title != nil) == !sp.titlePage.fields.isEmpty)
+    }
+}
+
+
+/// Synthetic French script (print fix B): action lines of 44...64 characters and dialogue lines of 24...38 characters that
+/// end in `?` `!` `:` `;` `»` or carry `«`, so each mark falls at, before and after the wrap column; plus dual-dialogue cues.
+enum FrenchScript {
+    static func text() -> String {
+        func filler(_ n: Int) -> String {
+            var s = String(("abcde " as String).prefix(6))
+            while s.count < n { s += "abcde " }
+            var out = String(s.prefix(n))
+            if out.hasSuffix(" ") { out = String(out.dropLast()) + "x" }
+            return out
+        }
+        let tails = [" fois ?", " fois !", " fois :", " fois ;", " « fin »", " fin »", " « fin", " fois ?!"]
+        var out = ["INT. CINÉMA - NUIT", ""]
+        for n in 44...64 {
+            for tail in tails { out += [filler(n) + tail, ""] }
+        }
+        for (k, n) in (24...38).enumerated() {
+            for (j, tail) in tails.enumerated() { out += ["JULIE" + ((k + j) % 3 == 0 ? " ^" : ""), filler(n) + tail, ""] }
+        }
+        out += ["JULIE", "Tu te souviens de la première fois ?", ""]
+        out += ["MARC (V.O.) ^", "Comment oublier ; vraiment : « jamais » !", ""]
+        return out.joined(separator: "\n") + "\n"
     }
 }

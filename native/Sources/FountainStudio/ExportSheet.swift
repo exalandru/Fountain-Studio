@@ -13,9 +13,14 @@ extension DocumentWindowController {
         guard let window, !session.exportOpen else { return }
         let scene = session.analysis.scenes.last(where: { $0.offset <= session.caret })?.number
         let name = (document_?.displayName ?? session.documentName)
+        var revision: ExportModel.RevisionContext?
+        if let doc = document_, let locked = doc.lockedVersion, let baseline = doc.versionText(locked) {
+            let r = doc.companions.project.revision
+            revision = ExportModel.RevisionContext(baseline: baseline, colour: r.colour, lockedAt: r.lockedAt ?? locked.date)
+        }
         let model = ExportModel(
             text: controller.text, name: name, currentScene: scene,
-            format: controller.options.format)
+            format: controller.options.format, revision: revision)
         exportModel = model
         session.exportOpen = true
         session.paletteOpen = false
@@ -114,6 +119,9 @@ struct ExportSheetView: View {
         return HStack(spacing: Theme.s2) {
             Text(Loc.string("export.title")).font(Theme.fontLG(.semibold)).foregroundStyle(Theme.text)
             Tag(text: model.documentName, mono: true)
+            if let ctx = model.revisionContext {
+                Tag(text: Loc.format("revision.statusTag", Loc.string("revision.colour." + ctx.colour.rawValue)), style: .acc, symbol: "lock")
+            }
             Spacer()
             Segmented(
                 items: [
@@ -130,7 +138,7 @@ struct ExportSheetView: View {
 
     private var options: some View {
         @Bindable var m = model
-        return ScrollView {
+        return ScrollViewReader { proxy in ScrollView {
             VStack(spacing: Theme.s3) {
                 group("export.group.paper") {
                     row("export.format") {
@@ -172,10 +180,56 @@ struct ExportSheetView: View {
                     if model.range == .pages { pageFields }
                     if model.range == .scenes { sceneList }
                 }
+                if let ctx = model.revisionContext { revisionGroup(ctx).id("revision") }
             }
             .padding(Theme.s3)
         }
         .scrollIndicators(.never)
+        .onChange(of: model.scrollToRevision) { _, _ in proxy.scrollTo("revision", anchor: .bottom) }
+        }
+    }
+
+    /// The Revision group (mockup state `pdfrev`): colour, how it shows, asterisks, locked page numbers, revised pages only.
+    private func revisionGroup(_ ctx: ExportModel.RevisionContext) -> some View {
+        @Bindable var m = model
+        let date = { () -> String in
+            let f = DateFormatter()
+            f.dateFormat = "dd/MM/yy"
+            return f.string(from: Date(timeIntervalSince1970: ctx.lockedAt / 1000))
+        }()
+        return group("export.group.revision") {
+            VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(Loc.string("export.revision.colour")).font(Theme.fontSM()).foregroundStyle(Theme.text)
+                    Text(Loc.format("export.revision.current", Loc.string("revision.colour." + ctx.colour.rawValue).capitalized, date))
+                        .font(Theme.fontXS()).foregroundStyle(Theme.faint)
+                }
+                HStack(spacing: 8) {
+                    ForEach(RevisionColour.allCases, id: \.self) { colour in
+                        let on = model.revisionColour == colour
+                        Button { model.revisionColour = colour } label: {
+                            Circle().fill(Color(hexString: colour.paper)).frame(width: 20, height: 20)
+                                .overlay(Circle().strokeBorder(Color.white.opacity(0.12)))
+                                .padding(3)
+                                .overlay(Circle().strokeBorder(on ? Color(hex: 0x8fcbff) : .clear, lineWidth: 2))
+                        }
+                        .buttonStyle(.plain).help(Loc.string("revision.colour." + colour.rawValue).capitalized)
+                    }
+                }
+            }
+            .padding(.vertical, 10)
+            row("export.revision.showAs") {
+                Segmented(
+                    items: [
+                        .init(value: PDFRevision.ColourMode.header, title: Loc.string("export.revision.header")),
+                        .init(value: .page, title: Loc.string("export.revision.tint")),
+                        .init(value: .both, title: Loc.string("export.revision.both")),
+                    ], selection: $m.revisionColourMode)
+            }
+            switchRow("export.revision.marks", on: $m.revisionMarks)
+            switchRow("export.revision.lockedPages", hint: "export.revision.lockedPages.hint", on: $m.revisionLockedPages)
+            switchRow("export.revision.onlyRevised", on: $m.revisionOnlyRevised)
+        }
     }
 
     private var pageFields: some View {
@@ -221,6 +275,7 @@ struct ExportSheetView: View {
             HStack(spacing: Theme.s1) {
                 Tag(text: Loc.count("export.pages", model.pageCount), mono: true)
                 Tag(text: Loc.string(model.options.format == .letter ? "export.format.letter" : "export.format.a4"), mono: true)
+                if model.revisionContext != nil { Tag(text: Loc.count("export.revisedPages", model.revisedPages), mono: true) }
             }
             Spacer()
             SheetButton(title: Loc.string("export.cancel"), kind: .ghost) { actions.closeExport() }

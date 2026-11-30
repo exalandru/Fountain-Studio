@@ -1,6 +1,6 @@
 # Architecture (native port)
 
-Status: Step 8a (PDF export, section "PDF export" below) and Step 7 (Bible, stored Board / Timeline choices) are implemented. Steps 1, 2a and 2b done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard; companion-folder models, Electron import mapping, assistant prompts and parsers). Step 3 (FountainEditor: TextKit 2 editor engine, premise step) is accepted. Step 4a (documents) and Step 5 (window shell) are implemented (sections below); Step 4b (companion folder, backups, import, recovery) is not started. Store and AI are still empty (PDF: Step 8a). Decisions: `docs/adr/0002-native-port.md`.
+Status: Step 8b (Versions, production revisions, print fixes A and B: section "Versions and production revisions (Step 8b)" below), Step 8a (PDF export, section "PDF export" below) and Step 7 (Bible, stored Board / Timeline choices) are implemented. Steps 1, 2a and 2b done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard; companion-folder models, Electron import mapping, assistant prompts and parsers). Step 3 (FountainEditor: TextKit 2 editor engine, premise step) is accepted. Step 4a (documents) and Step 5 (window shell) are implemented (sections below); Step 4b (companion folder, backups, import, recovery) is not started. Store and AI are still empty (PDF: Step 8a). Decisions: `docs/adr/0002-native-port.md`.
 
 ## Targets
 
@@ -656,7 +656,7 @@ Range: All / Pages from-to / Selected scenes with a scene list), footer (page co
 actor (debounced 120 ms, stale results dropped by generation) and the PDFView shows the very bytes Export... writes. Export... is an `NSSavePanel` sheet; Print... is
 `makePrintOperation(for:)` (PDFKit's `printOperation`, run modally on the window). Opening: File > Export PDF... (⇧⌘E), the toolbar button, the palette.
 Capture states: `export=1`, `exportformat=a4`, `exportmode=script|sides|titlePage`, `exportscenes=2+3`, `exportwm=TEXT`, `exportnotes=1`, `exportpage=N`, `exportto=file.pdf`.
-Not built: the `pdfrev` revision group (`PDFOptions` has no revision fields yet; the options column scrolls, so the group fits under Range).
+The `pdfrev` revision group is built in Step 8b (below).
 
 **Witnesses** (`Tests/FountainPDFTests`, reports in `build/agents/step8a/tests/`): (1) on every corpus fixture, Letter and A4: the PDF's page count equals the plan's and the editor's
 `makePagePlan` page count, every page label equals the editor's, the first line of every page is a break of the editor plan (a spacing key or a split element) and is the first row of the layout
@@ -672,6 +672,74 @@ column at 1.5 in from the left, so its right margin is 55 pt instead of 72 and a
 `_**TITLE**_`); page labels `2.` from page 2 (Electron prints `1`, `2`... on every page including the first); `(MORE)` is left-aligned in the dialogue column (Electron: right-aligned);
 fonts fall back through CoreText (emoji, combining marks) where pdfkit has no fallback, so the Unicode fixtures (`astral`, `nfd`) differ in glyphs; dual dialogue is printed one speech
 after the other (Core's paginator has no dual layout; Electron the same). Notes are printed in the text flow as Electron does (grey italic), not in the margin as the mockup's hint says.
+
+## Versions and production revisions (Step 8b)
+
+**Where the logic lives.** Pure rules in `FountainCore`: `VersionCatalog.swift` (inspect / repair decisions of the versions folder, take / rename /
+delete plans, the 50-version limit), `VersionComparison.swift` (the Versions sheet's scene rows, paragraph and word diffs, and the two restore
+edits), `Revision.swift` (`lockedPageStarts`, `revisionInkHex`, next to the numbering and colours). Disk: `FountainStore/VersionStore.swift`
+(read-only `inspect`, explicit `repair`). The document: `FountainStudio/FountainDocument+Versions.swift`. The sheet: `VersionsSheet.swift`,
+`VersionsModel.swift`.
+
+**One door.** Take, rename, delete, lock, issue and unlock are `updateCompanions` calls: they mark `.versions` / `.project`, carry the version
+texts as `versions/<file>` writes and removals, and reach the disk with the next save in the Store's order (version texts, `versions/index.json`,
+`project.json`, removals). A rename writes the new file and removes the old one in the same change (the slug is part of the name). The only write
+outside the door is the explicit repair of a damaged index, because a damaged index is not loadable; a pending version change makes the repair
+refuse ("save first"). While `versions/index.json` is damaged the document refuses every version change (`VersionError.indexDamaged`); the Store
+refuses too (`CompanionStoreError.damagedVersionsIndex`).
+
+**Restores are text edits (I4).** "Restore this version" is ONE edit replacing the whole text with the version's. "Restore this scene" is ONE edit
+that replaces the scene's range (modified) or inserts the scene where it stood (removed: in front of the first following scene that still exists, else
+at the end after a blank line), with the text's own line ending. Both go through `FountainEditorController.applyTextEdits` (the Board's mechanism, made
+public): one undo group, so one undo brings the previous text back. Witnesses: `VersionCatalogTests` (the edits applied to strings),
+`RevisionEditorTests`, `DocumentVersionsTests` (the NSDocument's undo manager: one undo is the edited text, the next undo is the earlier edit).
+
+**Damaged index repair.** Every case of `test/unit/snapshot-repair.test.ts` is a test in `VersionRepairTests` (a table over the real folder): file
+names round-trip; unknown orphans are rejected; a healthy empty history is not a corrupt index; diagnose lists the recoverable versions without writing
+and without trusting them; a missing index; a metadata mismatch is reported and not normalised; repair keeps the ids and leaves `index.json.damaged`
+once; a stray file is never adopted; a production revision keeps its version id through corrupt then repair; ambiguous ids refuse (index untouched,
+no `.damaged`); a second repair never overwrites the first `.damaged`; version changes are refused while damaged and accepted after repair (the native
+equivalent of the Electron "Save As refused while damaged": Save As here copies the folder as it is). Added: a newer-format index is refused, not
+repaired; a failed write of the repaired index puts the damaged bytes back.
+
+**Production revisions.** Lock: scenes numbered `1...n` (one undo step), a version of the NUMBERED text, `project.json` `revision = {versionId,
+lockedAt, colour: blue}`. Issue: new scenes lettered (`12A`, one undo step), a version named `<Colour> revision`, the colour moves on (blue, pink,
+yellow, green, goldenrod, buff, salmon, cherry, blue: `RevisionColour.next`), the new version becomes the locked draft. Unlock: `versionId` and
+`lockedAt` cleared, numbers and versions stay. The locked draft cannot be deleted while locked. Commands: File > Versions, Lock / Issue / Unlock
+(File menu), the palette, the toolbar clock button.
+
+**Marks in the editor (display only, I2).** `FountainEditorController.revision` (`EditorRevision`: locked text, colour, header) makes the controller
+diff the text with the locked draft off the main actor (`revisedLines`, 350 ms after the last edit, superseded results dropped); the text view draws a
+bold `*` in the revision's strong tint (`revisionInkHex`) in the right margin beside each changed line, and the header on every sheet at 3 em from the
+top and 6 em from the left (the PDF's position). Nothing is written to the text. The status bar shows `Locked · <Colour> revision`; the scene inspector
+has a Revision line (`Unchanged since <locked draft>` / `Revised since ...`).
+
+**PDF revision options (`pdfrev`).** `PDFOptions.revision: PDFRevision?` (locked text, current text, colour, composed header, mode header / page /
+both, marks, locked pages, only revised pages). Same page plan: `makePDFPlan` derives the revised elements (`revisedLines`, `revisedElements`), the
+locked page starts (`lockedPageStarts`: the locked draft paginated again with the same options, its page starts moved onto today's text by the line
+diff and passed to `paginateScreenplay` as `lockedPageStarts`, so overflow pages are `12A`) and the pages kept by "revised pages only".
+`layoutPDFPages` adds the header (x 72 pt, top 36 pt), a `*` at `pageWidth - 64` pt (Electron's `MARK_X`) beside each printed line of a revised element,
+and the paper tint (white = none, header-only = none); `renderPDF` paints the tint first. The Export sheet shows the Revision group (colour swatches,
+Header / Tint / Both, marks, locked page numbers, revised pages only) and the `Locked · <colour> revision` / `N revised pages` tags only when the
+script is locked. There is no Electron PDF golden of a revision (the Electron renderer needs its own process): the rules are table tests derived from
+`render.ts` (`PDFRevisionTests`); the revision goldens (`*.revision.json`, the `lockedPageStarts` variants of `*.pagination.json`) keep guarding Core.
+
+**Print fix A, dual dialogue marker.** A cue ending in ` ^` printed the caret (Electron too). `printedCueText` (Core, `PrintLayout.swift`) drops the
+marker and the space before it from the printed cue line; the source keeps it (I2). The editor styles the ` ^` as markup: hidden when the formatted
+view is on, muted otherwise (`LineStyler`). The side-by-side dual layout is not built.
+
+**Print fix B, French typography.** A plain space before `?` `!` `:` `;` `»` and after `«` is not a line-break opportunity. Core: `wrapLine` treats
+such a space as glue (`isFrenchGlueSpace`), so the paginator never leaves a mark alone on a line (the reported `...première fois ?`) and never ends a
+line with `«`. Editor: `NSTextContentStorageDelegate.textContentStorage(_:textParagraphWith:)` hands TextKit a displayed paragraph in which those
+spaces are no-break spaces (U+00A0: one UTF-16 unit, one Courier cell, same offsets); the storage, which is the file, is untouched (I2; witness:
+no U+00A0 in `c.text`, `textView.string == text`). MEASURED on this system (macOS 27.2): TextKit 2's own line breaker already keeps those marks with
+the word before them (`theTypesetterAloneKeepsTheMarksTogetherOnThisSystem`: with the substitution off, no displayed line starts with a mark in
+`french-script`). So the lone `?` seen in review was the PAGINATOR counting a break that the typesetter did not take (a wrap difference between the
+plan and the display); the substitution is a guarantee for systems whose breaker lacks those rules, not the cure observed here. Witnesses:
+`displayedBreaksConvergeToPagination` and `paginatorWrapsLikeTheTypesetter` run on the new synthetic `french-script` (action lines of 44 to 64
+characters x 8 tails, dialogue cues of 24 to 38 characters x 8 tails, with and without `^`), `FrenchTypographyTests` (no displayed line starts with a
+mark or ends with `«`; the displayed lines equal the paginator's wrapped lines line by line, with the substitution on AND off; bytes untouched) and
+`FrenchTypographyCoreTests` (the glue table, the reported case, a sweep over every line length). They go red with `isFrenchGlueSpace` disabled.
 
 ## Autocomplete (Step 3c)
 

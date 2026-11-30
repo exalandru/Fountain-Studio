@@ -329,6 +329,7 @@ extension FountainEditorController {
             if d == 0, let title = plan.title, !titleRevealed {
                 drawTitlePage(title, in: rect, palette: palette)
             }
+            if revision != nil, !(d == 0 && plan.title != nil && !titleRevealed) { drawRevisionHeader(on: rect, palette: palette) }
             if d < plan.pageLabels.count, let label = plan.pageLabels[d] {
                 let r = NSRect(x: rect.maxX - 6 * m.em - 80, y: rect.minY + 3 * m.em, width: 80, height: m.em * 1.2)
                 let p = NSMutableParagraphStyle()
@@ -354,6 +355,7 @@ extension FountainEditorController {
         let frames = viewportFrames(visible: dirty)
         drawCurrentSceneBar(frames: frames, pageLeft: pageLeft, context: context, dirty: dirty)
         if options.showSceneNumbers { drawSceneNumbers(frames: frames, contentLeft: contentLeft, palette: palette) }
+        drawRevisionMarks(frames: frames, contentLeft: contentLeft, palette: palette)
     }
 
     /// The title page, laid out as the PDF does: `TitleBlock.lines` (Core) is the one layout, in em.
@@ -383,6 +385,10 @@ extension FountainEditorController {
         for (line, number) in zip(plan.sceneLines, plan.sceneNumbers) {
             guard let f = frames.byLine[line], line < lex.lines.count, !collapsed[line] else { continue }
             (number as NSString).draw(at: NSPoint(x: contentLeft - 4.8 * metrics.em, y: f.minY), withAttributes: attrs)
+            // A locked script carries its numbers in both margins (mockup `rev`, UI-DIRECTION).
+            if revision != nil {
+                (number as NSString).draw(at: NSPoint(x: contentLeft + (metrics.columnWidthEm + 3.4) * metrics.em, y: f.minY), withAttributes: attrs)
+            }
         }
     }
 

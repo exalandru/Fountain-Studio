@@ -120,7 +120,8 @@ enum PDFFixtures {
                 // Without the numbers in the margins, the body reads in the plan's order.
                 if d >= (plan.title == nil ? 0 : 1) {
                     let page = plan.pagination.pages[plan.pageIndexes[d - (plan.title == nil ? 0 : 1)]]
-                    let lines = page.items.flatMap(\.lines).map(PDFFixtures.compact).joined()
+                    // Print fix A: a cue's dual-dialogue `^` is syntax and is not printed.
+                    let lines = page.items.flatMap { $0.kind == .character ? $0.lines.map(printedCueText) : $0.lines }.map(PDFFixtures.compact).joined()
                     let label = d > (plan.title == nil ? 0 : 1) ? page.number + "." : ""
                     var body = PDFFixtures.compact(plainPages.page(at: d)?.string ?? "")
                     // PDFKit's reading order may put the label row anywhere between two body rows: take it out wherever it is.

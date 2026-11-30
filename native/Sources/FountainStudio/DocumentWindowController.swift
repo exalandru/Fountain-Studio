@@ -18,6 +18,8 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     let controller: FountainEditorController
     /// State of the Export PDF sheet while it is open.
     var exportModel: ExportModel?
+    /// State of the Versions sheet while it is open.
+    var versionsModel: VersionsModel?
 
     static let defaultSize = NSSize(width: 1440, height: 900)
 

@@ -28,6 +28,8 @@ public struct PDFPageLayout: Sendable {
     public var width: Double
     public var height: Double
     public var runs: [PDFRun]
+    /// Paper tint (`#rrggbb`) of a revision page, nil for white paper.
+    public var tint: String?
     /// Rows in reading order: runs sharing a top, left to right.
     public var rows: [String] {
         let groups = Dictionary(grouping: runs, by: { ($0.top * 100).rounded() })
@@ -50,7 +52,7 @@ public func layoutPDFPages(_ plan: PDFPlan, options: PDFOptions) -> [PDFPageLayo
                 text: line.text, x: line.xEm * pt, top: line.yEm * pt, width: line.widthEm * pt, alignment: line.alignment,
                 styles: Array(repeating: PDFStyle(bold: line.bold), count: line.text.count))
         }
-        pages.append(PDFPageLayout(width: width, height: height, runs: runs))
+        pages.append(PDFPageLayout(width: width, height: height, runs: runs, tint: options.revision?.paperTint))
     }
 
     let contentLeft = 9 * pt
@@ -64,6 +66,9 @@ public func layoutPDFPages(_ plan: PDFPlan, options: PDFOptions) -> [PDFPageLayo
         // The label, not the position: page 1 carries none (the editor's rule), the others `2.`.
         if wanted, index > 0 {
             runs.append(PDFRun(text: page.number + ".", x: width - 6 * pt - 36, top: 3 * pt, width: 36, alignment: .right, styles: [PDFStyle()]))
+        }
+        if wanted, let revision = options.revision, revision.showsHeader {
+            runs.append(PDFRun(text: revision.header, x: 6 * pt, top: 3 * pt, width: width - 18 * pt, alignment: .left, styles: Array(repeating: PDFStyle(), count: revision.header.count)))
         }
         var y = 6 * pt
         for item in page.items {
@@ -94,7 +99,9 @@ public func layoutPDFPages(_ plan: PDFPlan, options: PDFOptions) -> [PDFPageLayo
                     }
                 }
             }
-            for line in item.lines {
+            for rawLine in item.lines {
+                // Print fix A: the dual-dialogue `^` of a cue is syntax, not printed.
+                let line = item.kind == .character ? printedCueText(rawLine) : rawLine
                 let chars = Array(line)
                 var own = Array(repeating: PDFStyle(bold: bold, italic: italic), count: chars.count)
                 if let e = item.elementIndex, let at = find(chars, in: plain, from: cursors[e, default: 0]) {
@@ -103,11 +110,15 @@ public func layoutPDFPages(_ plan: PDFPlan, options: PDFOptions) -> [PDFPageLayo
                 }
                 if wanted {
                     runs.append(PDFRun(text: line, x: x, top: y, width: w, alignment: column.alignment, styles: own, grey: item.kind == .note))
+                    // A revision mark beside every printed line of a revised element (Electron `MARK_X` = 64 pt).
+                    if options.revision?.marks == true, let e = item.elementIndex, plan.revisedElements.contains(e) {
+                        runs.append(PDFRun(text: "*", x: width - 64, top: y, width: 10, alignment: .left, styles: [PDFStyle()]))
+                    }
                 }
                 y += pt
             }
         }
-        if wanted { pages.append(PDFPageLayout(width: width, height: height, runs: runs)) }
+        if wanted { pages.append(PDFPageLayout(width: width, height: height, runs: runs, tint: options.revision?.paperTint)) }
     }
     return pages
 }
@@ -186,6 +197,11 @@ private func draw(_ run: PDFRun, in context: CGContext, pageHeight: Double) {
     CTLineDraw(line, context)
 }
 
+private func cgColor(hex: String) -> CGColor? {
+    guard hex.count == 7, hex.hasPrefix("#"), let v = UInt32(hex.dropFirst(), radix: 16) else { return nil }
+    return CGColor(srgbRed: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+}
+
 private func drawWatermark(_ text: String, in context: CGContext, width: Double, height: Double) {
     let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty else { return }
@@ -217,6 +233,10 @@ public func renderPDF(_ plan: PDFPlan, options: PDFOptions) -> Data {
     guard let context = CGContext(consumer: consumer, mediaBox: &box, info as CFDictionary) else { return Data() }
     for layout in layouts {
         context.beginPDFPage(nil)
+        if let tint = layout.tint, let color = cgColor(hex: tint) {
+            context.setFillColor(color)
+            context.fill(CGRect(origin: .zero, size: paper))
+        }
         drawWatermark(options.watermark, in: context, width: paper.width, height: paper.height)
         for run in layout.runs { draw(run, in: context, pageHeight: paper.height) }
         context.endPDFPage()

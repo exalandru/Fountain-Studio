@@ -14,7 +14,16 @@ import PDFKit
 final class ExportModel {
     enum Range: Hashable { case all, pages, scenes }
 
+    /// The locked draft of a production revision (the script is locked): what the Revision group of the sheet compares with.
+    struct RevisionContext: Equatable {
+        var baseline: String
+        var colour: RevisionColour
+        var lockedAt: Double
+    }
+
     let documentName: String
+    let revisionContext: RevisionContext?
+    @ObservationIgnored private let text: String
     let scenes: [(number: String, heading: String)]
     let hasTitlePage: Bool
     @ObservationIgnored private let screenplay: Screenplay
@@ -26,6 +35,16 @@ final class ExportModel {
     var pageFrom = 1 { didSet { if pageFrom != oldValue { schedule() } } }
     var pageTo = 1 { didSet { if pageTo != oldValue { schedule() } } }
     var currentPage = 0
+    /// Incremented to scroll the options column down to the Revision group (the capture hook).
+    var scrollToRevision = 0
+    /// The Revision group's choices (only offered, and only applied, when the script is locked).
+    var revisionColour: RevisionColour { didSet { if revisionColour != oldValue { schedule() } } }
+    var revisionColourMode = PDFRevision.ColourMode.both { didSet { if revisionColourMode != oldValue { schedule() } } }
+    var revisionMarks = true { didSet { if revisionMarks != oldValue { schedule() } } }
+    var revisionLockedPages = true { didSet { if revisionLockedPages != oldValue { schedule() } } }
+    var revisionOnlyRevised = false { didSet { if revisionOnlyRevised != oldValue { schedule() } } }
+    /// Pages of the script that hold a revised line (the footer's `3 revised pages`).
+    private(set) var revisedPages = 0
 
     private(set) var document: PDFDocument?
     private(set) var data = Data()
@@ -34,8 +53,11 @@ final class ExportModel {
     private(set) var scriptPages = 1
     private(set) var rendering = true
 
-    init(text: String, name: String, currentScene: String?, format: PageFormat = .letter) {
+    init(text: String, name: String, currentScene: String?, format: PageFormat = .letter, revision: RevisionContext? = nil) {
         documentName = name
+        self.text = text
+        revisionContext = revision
+        revisionColour = revision?.colour ?? .blue
         let sp = parseScreenplay(text)
         screenplay = sp
         scenes = sp.scenes.map { ($0.number, $0.heading) }
@@ -73,6 +95,16 @@ final class ExportModel {
             o.pageFrom = pageFrom
             o.pageTo = max(pageFrom, pageTo)
         }
+        if let ctx = revisionContext {
+            var r = PDFRevision(
+                baseline: ctx.baseline, current: text, colour: revisionColour,
+                header: FountainDocument.revisionHeader(colour: revisionColour, lockedAt: ctx.lockedAt))
+            r.colourMode = revisionColourMode
+            r.marks = revisionMarks
+            r.lockedPages = revisionLockedPages
+            r.onlyRevisedPages = revisionOnlyRevised
+            o.revision = r
+        }
         return o
     }
 
@@ -86,14 +118,15 @@ final class ExportModel {
         task = Task { [weak self] in
             if !immediately { try? await Task.sleep(for: .milliseconds(120)) }
             if Task.isCancelled { return }
-            let result = await Task.detached(priority: .userInitiated) { () -> (Data, Int, Int) in
+            let result = await Task.detached(priority: .userInitiated) { () -> (Data, Int, Int, Int) in
                 let plan = makePDFPlan(sp, options: o, cellWidth: CellWidthProvider.shared.function)
-                return (renderPDF(plan, options: o), plan.pageCount, plan.pagination.pages.count)
+                return (renderPDF(plan, options: o), plan.pageCount, plan.pagination.pages.count, plan.revisedPageCount)
             }.value
             guard let self, self.generation == mine, !Task.isCancelled else { return }
             self.data = result.0
             self.pageCount = result.1
             self.scriptPages = max(1, result.2)
+            self.revisedPages = result.3
             self.document = PDFDocument(data: result.0)
             self.pageFrom = min(max(1, self.pageFrom), self.scriptPages)
             self.pageTo = min(max(self.pageFrom, self.pageTo), self.scriptPages)

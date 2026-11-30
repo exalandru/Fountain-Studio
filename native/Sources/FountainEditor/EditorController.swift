@@ -46,7 +46,7 @@ public struct EditorCounters: Sendable, Equatable {
 /// whose `NSTextStorage` holds exactly the file text, plus the model that keeps its attributes and
 /// page layout in step with the incremental lexer and Core's pagination.
 @MainActor
-public final class FountainEditorController: NSObject, NSTextStorageDelegate, NSTextLayoutManagerDelegate {
+public final class FountainEditorController: NSObject, NSTextStorageDelegate, NSTextLayoutManagerDelegate, NSTextContentStorageDelegate {
     public let textView: FountainTextView
     public let scrollView: NSScrollView
     public let textStorage: NSTextStorage
@@ -106,6 +106,17 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     var lastViewportTop: CGFloat = 0
     nonisolated let sheetGaps = SheetGaps()
     var lastCaretLine = 0
+    /// Production revision shown in the margin (display only, I2): the locked draft, its colour and header. Setting it
+    /// computes the revised lines in the background; the marks are drawn by the view, never part of the text.
+    public var revision: EditorRevision? {
+        didSet { if revision != oldValue { revisionChanged() } }
+    }
+    /// 0-based source lines that differ from the locked draft.
+    public internal(set) var revisedLines = Set<Int>()
+    /// Called when `revisedLines` changed (the window's inspector follows).
+    public var onRevisionMarksChanged: (() -> Void)?
+    var revisionTask: Task<Void, Never>?
+    var revisionGeneration = 0
     /// The caret is in the title block (or the author asked to edit it): its source lines are shown.
     var titleRevealed = false
     /// An explicit request (click on the drawn title page, command) that holds until the caret has been in the block.
@@ -161,6 +172,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
 
         textView.controller = self
         layoutManager.delegate = self
+        contentStorage.delegate = self
         textStorage.delegate = self
         scroll.hasVerticalScroller = true
         scroll.hasHorizontalScroller = false
@@ -211,6 +223,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
         refreshNoteViews()
         undoManager.removeAllActions()
         schedulePlan(immediately: false)
+        if revision != nil { scheduleRevisionMarks(immediately: true) }
         onSelectionOrTextChanged?()
     }
 
@@ -476,6 +489,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
         }
         refreshAnticipatedCue()
         schedulePlan(immediately: false)
+        if revision != nil { scheduleRevisionMarks() }
     }
 
     /// The line above an empty caret line, when it is a cue the lexer reads as Action only for want of a
@@ -606,6 +620,41 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
         textView.needsDisplay = true
         onSelectionOrTextChanged?()
         if options.typewriter { scrollCaretToTypewriterPosition() }
+    }
+
+    // MARK: NSTextContentStorageDelegate: French typography (print fix B)
+
+    /// A plain space before `?` `!` `:` `;` `»` or after `«` must not be a line-break opportunity (`isFrenchGlueSpace`, the
+    /// rule the paginator wraps with). TextKit 2 has no line-break hook, so the PARAGRAPH IT LAYS OUT shows those spaces as
+    /// no-break spaces (U+00A0, one UTF-16 unit, one Courier cell): the characters in the storage - the file, I2 - are
+    /// untouched, offsets are identical, copy gives the original text. Only paragraphs that contain such a space are replaced.
+    /// Switch of the display substitution (tests prove the witness fails without it).
+    public nonisolated(unsafe) static var displaysFrenchGlue = true
+
+    public nonisolated func textContentStorage(_ textContentStorage: NSTextContentStorage, textParagraphWith range: NSRange) -> NSTextParagraph? {
+        nonisolated(unsafe) var result: NSTextParagraph?
+        guard Self.displaysFrenchGlue else { return nil }
+        MainActor.assumeIsolated {
+            let ns = textStorage.string as NSString
+            guard range.length > 1, NSMaxRange(range) <= ns.length else { return }
+            var units = [unichar](repeating: 0, count: range.length)
+            ns.getCharacters(&units, range: range)
+            // Cheap test first: a space next to one of the marks.
+            var found = false
+            for i in 0..<(units.count - 1) {
+                if units[i] == 0x20 {
+                    switch units[i + 1] { case 0x3F, 0x21, 0x3A, 0x3B, 0xBB: found = true; default: break }
+                } else if units[i] == 0xAB, units[i + 1] == 0x20 { found = true }
+                if found { break }
+            }
+            guard found else { return }
+            let display = textStorage.attributedSubstring(from: range).mutableCopy() as! NSMutableAttributedString
+            for offset in frenchGlueSpaceOffsets(String(decoding: units, as: UTF16.self)) {
+                display.replaceCharacters(in: NSRange(location: offset, length: 1), with: "\u{00A0}")
+            }
+            result = NSTextParagraph(attributedString: display)
+        }
+        return result
     }
 
     // MARK: NSTextLayoutManagerDelegate

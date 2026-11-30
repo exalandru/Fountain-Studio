@@ -26,7 +26,7 @@ struct ToolbarView: View {
                 IconButton(symbol: "viewfinder", help: Loc.string("toolbar.focus") + " (⇧⌘F)", on: session.focusMode) { actions.perform(.focusMode) }
                 IconButton(symbol: "eye", help: Loc.string("toolbar.display"), on: session.displayOptionsOpen) { session.displayOptionsOpen.toggle() }
                 Rectangle().fill(Theme.line).frame(width: 1, height: 20).padding(.horizontal, 2)
-                IconButton(symbol: "clock.arrow.circlepath", help: Loc.string("toolbar.versions.arrives"), disabled: true) {}
+                IconButton(symbol: "clock.arrow.circlepath", help: Loc.string("toolbar.versions"), on: session.versionsOpen) { actions.perform(.showVersions) }
                 IconButton(symbol: "square.and.arrow.up", help: Loc.string("toolbar.export") + " (⇧⌘E)", on: session.exportOpen) { actions.perform(.exportPDF) }
                 Rectangle().fill(Theme.line).frame(width: 1, height: 20).padding(.horizontal, 2)
                 IconButton(symbol: "sparkles", help: Loc.string("assistant.arrives"), disabled: true) {}

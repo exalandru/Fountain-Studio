@@ -22,7 +22,7 @@ struct InspectorView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.s3) {
                     switch session.inspectorTab {
-                    case .scene, .assistant: SceneInspector(scene: session.currentScene)
+                    case .scene, .assistant: SceneInspector(scene: session.currentScene, revision: session.revision, revisedOffsets: session.revisedOffsets)
                     case .stats:
                         FlowLayout(spacing: 6) {
                             ForEach(session.analysis.stats.tags, id: \.self) { Tag(text: $0, mono: true) }
@@ -43,6 +43,18 @@ struct InspectorView: View {
 
 private struct SceneInspector: View {
     let scene: OutlineScene?
+    let revision: SessionModel.RevisionStatus?
+    let revisedOffsets: [Int]
+
+    /// Some changed line of the locked draft's comparison lies inside the scene (the offsets are sorted).
+    private func isRevised(_ sc: OutlineScene) -> Bool {
+        var lo = 0, hi = revisedOffsets.count
+        while lo < hi {
+            let mid = (lo + hi) / 2
+            if revisedOffsets[mid] < sc.offset { lo = mid + 1 } else { hi = mid }
+        }
+        return lo < revisedOffsets.count && revisedOffsets[lo] < sc.end
+    }
 
     private func label(_ key: String) -> some View {
         Text(Loc.string(key)).font(Theme.fontXS()).foregroundStyle(Theme.muted).padding(.bottom, 6)
@@ -100,6 +112,13 @@ private struct SceneInspector: View {
                                 .overlay(alignment: .leading) { Rectangle().fill(Theme.warn).frame(width: 2) }
                         }
                     }
+                }
+            }
+            if let revision {
+                let revised = isRevised(sc)
+                VStack(alignment: .leading, spacing: 0) {
+                    label("revision.inspector.title")
+                    Tag(text: Loc.format(revised ? "revision.inspector.revised" : "revision.inspector.unchanged", revision.baselineName), style: revised ? .warn : .plain)
                 }
             }
         } else {

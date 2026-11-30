@@ -19,6 +19,10 @@ extension DocumentWindowController: NSMenuItemValidation {
         case .saveAs: document_?.saveAs(nil)
         case .revert: document_?.revertToSaved(nil)
         case .exportPDF: openExport()
+        case .showVersions: session.versionsOpen ? closeVersions() : openVersions()
+        case .lockProduction: document_?.lockForProduction()
+        case .issueRevision: document_?.issueRevision()
+        case .unlockProduction: document_?.unlockProduction()
         case .find, .replace:
             window?.makeFirstResponder(tv)
             let item = NSMenuItem()
@@ -114,6 +118,8 @@ extension DocumentWindowController: NSMenuItemValidation {
         case .formatBold, .formatItalic, .formatUnderline: return session.view == .script
         case .textSmaller, .textLarger: return false
         case .save, .saveAs: return true
+        case .lockProduction: return session.revision == nil
+        case .issueRevision, .unlockProduction: return session.revision != nil
         case .revert: return document_.map { $0.fileURL != nil && $0.isDocumentEdited } ?? false
         default: return true
         }

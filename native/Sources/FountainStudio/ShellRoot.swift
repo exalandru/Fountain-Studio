@@ -50,6 +50,9 @@ struct ShellRoot: View {
             if session.exportOpen, let model = actions.exportModel {
                 ExportSheetView(model: model, actions: actions)
             }
+            if session.versionsOpen, let model = actions.versionsModel {
+                VersionsSheetView(model: model, actions: actions)
+            }
         }
         .padding(.top, session.topInset)
         .background(Theme.bg)
@@ -203,6 +206,11 @@ struct StatusBar: View {
             Text(session.sceneStatus).font(Theme.mono(Theme.fontXSSize)).foregroundStyle(Theme.muted)
             Tag(text: "≈ " + Loc.format("stats.minutes", session.analysis.stats.minutes), mono: true, height: 20)
             Tag(text: Loc.format("stats.words", StatsSummary.grouped(session.analysis.stats.words)), mono: true, height: 20)
+            if let revision = session.revision {
+                Tag(
+                    text: Loc.format("revision.statusTag", Loc.string("revision.colour." + revision.colour.rawValue)),
+                    style: .acc, symbol: "lock", height: 20)
+            }
             if let message = session.statusMessage { Text(message).font(Theme.fontXS()).foregroundStyle(Theme.warn) }
             Spacer()
             Tag(

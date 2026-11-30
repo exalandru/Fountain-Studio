@@ -221,7 +221,7 @@ public struct ScriptAnalysis: Sendable, Equatable {
     // MARK: Formatting (the mockup's helpers)
 
     /// `title(h)` of the mockup: location, title-cased.
-    static func sceneTitle(_ scene: Scene) -> String {
+    public static func sceneTitle(_ scene: Scene) -> String {
         let base = scene.location.trimmingCharacters(in: .whitespaces)
         return titleCase(base.isEmpty ? scene.heading : base)
     }

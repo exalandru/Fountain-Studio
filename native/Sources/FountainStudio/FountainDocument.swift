@@ -45,6 +45,8 @@ final class FountainDocument: NSDocument {
         return companionStorage
     }
     private var companionStorage = CompanionSet()
+    /// What `syncRevision` last put into the editor (the locked draft is not re-read for an unrelated companion change).
+    var revisionKey = ""
     /// JSON files with changes not yet on disk, and plain files (portraits, version texts) waiting to go with them.
     private(set) var companionsDirty: CompanionDirty = []
     private(set) var companionChanges = CompanionFileChanges()
@@ -74,6 +76,7 @@ final class FountainDocument: NSDocument {
         super.init()
         undoManager = controller.undoManager
         controller.onTextChanged = { [weak self] in self?.textDidChange() }
+        controller.onRevisionMarksChanged = { [weak self] in self?.revisionMarksChanged() }
         // The words at the right of the completion rows come from the UI catalog (EN + FR, I9).
         controller.completionTagLabel = { Loc.string("completion.tag." + $0.rawValue) }
         session.format = controller.options.format
@@ -240,6 +243,19 @@ final class FountainDocument: NSDocument {
         companionsDidChange(reloaded: false)
     }
 
+    /// The explicit repair rewrote `versions/index.json` on disk: the document takes the repaired index and its bytes as
+    /// the baseline (not an external edit).
+    func versionsIndexRepaired() {
+        guard let url = fileURL else { return }
+        let loaded = CompanionStore.load(CompanionLayout(script: url))
+        companionStorage.versions = loaded.set.versions
+        companionStorage.health[.versionsIndex] = loaded.set.health[.versionsIndex]
+        companionBaseline.versionsIndex = loaded.fingerprint.versionsIndex
+        askedAboutCompanions = nil
+        revisionKey = ""
+        companionsDidChange(reloaded: false)
+    }
+
     /// A view choice (grouping, filter, lanes, colour) changed in memory while no companion folder existed:
     /// the folder is not created for it (FORMAT.md), the choice goes to disk with the next companion write.
     private(set) var viewStateHeld = false
@@ -247,6 +263,8 @@ final class FountainDocument: NSDocument {
     /// Mirrors the companions into the window state. `reloaded`: the folder was (re)read, so the view choices
     /// stored in `project.json` are put back too.
     private func companionsDidChange(reloaded: Bool) {
+        if reloaded { revisionKey = "" }
+        defer { syncRevision() }
         session.bible = companionStorage.bible
         session.bibleReadOnly = companionStorage.isReadOnly
         if let selected = session.bibleSelection, !session.bible.entries.contains(where: { $0.id == selected }) {

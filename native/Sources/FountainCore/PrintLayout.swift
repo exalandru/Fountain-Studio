@@ -154,3 +154,14 @@ public func screenplayWithNotes(_ screenplay: Screenplay) -> Screenplay {
     }.map(\.element)
     return result
 }
+
+/// A character cue as it is printed (print fix A): the dual-dialogue marker `^` ending a cue (`STEEL ^`,
+/// `JULIE (V.O.) ^`) is Fountain syntax, not text. The source keeps it (I2); the PDF drops it with the space before it.
+public func printedCueText(_ line: String) -> String {
+    var units = Array(line.utf16)
+    while let last = units.last, isJSSpace(last) { units.removeLast() }
+    guard units.last == 0x5E, units.count > 1 else { return line }
+    units.removeLast()
+    while let last = units.last, isJSSpace(last) { units.removeLast() }
+    return String(decoding: units, as: UTF16.self)
+}
