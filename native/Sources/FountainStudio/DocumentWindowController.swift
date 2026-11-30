@@ -20,8 +20,6 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     var exportModel: ExportModel?
     /// State of the Versions sheet while it is open.
     var versionsModel: VersionsModel?
-    /// State of the Assistant settings sheet while it is open.
-    var assistantSettings: AssistantSettingsModel?
     /// The assistant of this window: the inspector tab, the selection tools. Created on first use.
     private(set) lazy var assistant = AssistantController(window: self)
 
@@ -99,6 +97,31 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
                 self.positionTrafficLights()
             }
         }
+        // Settings (⌘,): the display options, the line bar, spelling and the runtime estimate follow the stored values.
+        applyPreferences()
+        preferencesObserver = NotificationCenter.default.addObserver(forName: .preferencesChanged, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.applyPreferences() }
+        }
+    }
+
+    private var preferencesObserver: NSObjectProtocol?
+
+    /// Re-reads the preferences into this window: the same stored values the View menu writes.
+    func applyPreferences() {
+        let prefs = Preferences.shared
+        prefs.reload()
+        var o = controller.options
+        DisplayDefaults.load(into: &o)
+        if o != controller.options { controller.options = o }
+        session.display.lineBar = prefs.lineBar
+        session.minutesPerPage = prefs.minutesPerPage
+        mirrorDisplay()
+        applySpelling()
+    }
+
+    /// The spell checker's language is the app's: this window's own (found from its text under `auto`) is set when it applies.
+    func applySpelling() {
+        SpellingChoice.apply(Preferences.shared.spelling, to: controller.textView, text: controller.text)
     }
 
     private var keyMonitor: Any?
@@ -116,7 +139,8 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
         assistant.cancelAll()
-        assistantSettings?.cancel()
+        if let preferencesObserver { NotificationCenter.default.removeObserver(preferencesObserver) }
+        preferencesObserver = nil
         if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
         keyMonitor = nil
     }
@@ -132,7 +156,10 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? { controller.undoManager }
 
     func windowDidResize(_ notification: Notification) { positionTrafficLights() }
-    func windowDidBecomeKey(_ notification: Notification) { positionTrafficLights() }
+    func windowDidBecomeKey(_ notification: Notification) {
+        positionTrafficLights()
+        applySpelling()
+    }
     func windowDidEndLiveResize(_ notification: Notification) { positionTrafficLights() }
     func windowDidExitFullScreen(_ notification: Notification) { positionTrafficLights() }
 

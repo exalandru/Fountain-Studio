@@ -32,6 +32,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return args[i + 1]
     }
 
+    /// `--flag=value`: a value that is a separate argument can be taken by AppKit for a document to open (a modal
+    /// "could not be opened" alert then blocks the launch), so flags whose value is not a path use this form.
+    private static func inlineValue(of flag: String) -> String? {
+        CommandLine.arguments.lazy.compactMap { $0.hasPrefix(flag + "=") ? String($0.dropFirst(flag.count + 1)) : nil }.first
+    }
+
     private var isDebugEditor: Bool { Self.value(after: "--editor-demo") != nil || Self.value(after: "--editor-bench") != nil }
 
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -39,7 +45,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if CommandLine.arguments.contains("--ai-stub") { AiRuntime.installStub() }
         _ = FountainDocumentController()
         NSApp.mainMenu = MainMenu.build()
+        Preferences.shared.applyAutosave()
+        observers.append(NotificationCenter.default.addObserver(forName: .preferencesChanged, object: nil, queue: .main) { _ in
+            MainActor.assumeIsolated { Preferences.shared.applyAutosave() }
+        })
     }
+
+    /// ⌘, : the Settings window.
+    @objc func showSettings(_ sender: Any?) { SettingsWindowController.shared.show() }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         if isDebugEditor { runEditorDebug(); return }
@@ -48,6 +61,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let closing = n.object as? NSWindow
             MainActor.assumeIsolated { self?.windowClosed(closing) }
         })
+        // Mockup captures: `--open-settings=general|editor|assistant` shows that pane of the Settings window.
+        if let pane = Self.inlineValue(of: "--open-settings").flatMap(SettingsPane.init(rawValue:)) {
+            SettingsWindowController.shared.show(pane)
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(900))
+                if let w = SettingsWindowController.shared.window { self.report(w) }
+            }
+            return
+        }
         if let file = Self.value(after: "--open") {
             let state = Self.parse(Self.value(after: "--shell-state"))
             openForCapture(URL(fileURLWithPath: file), state: state)
@@ -152,7 +174,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     // layouts against a width that flips with the scroller (see ARCHITECTURE, layout pitfalls).
                     if state["legacyscrollers"] != nil, let root = wc.window?.contentView {
                         try? await Task.sleep(for: .milliseconds(300))
-                        func apply(_ v: NSView) {
+                        @MainActor func apply(_ v: NSView) {
                             if let sv = v as? NSScrollView { sv.scrollerStyle = .legacy; sv.autohidesScrollers = false; sv.hasVerticalScroller = true }
                             v.subviews.forEach(apply)
                         }
@@ -236,7 +258,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                             if let first = doc.session.assistant.inconsistencies.items.first, let ref = first.references.first { a.reveal(ref, findingID: first.id) }
                         case "settings":
                             wc.openAssistantSettings()
-                            if state["test"] != nil { wc.assistantSettings?.testConnection(); await Self.settle { wc.assistantSettings?.test != .testing } }
+                            if state["test"] != nil, let model = SettingsWindowController.shared.state.assistant {
+                                model.testConnection()
+                                await Self.settle { model.test != .testing }
+                            }
                         default: break
                         }
                     }

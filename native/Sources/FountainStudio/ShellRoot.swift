@@ -47,9 +47,6 @@ struct ShellRoot: View {
             if session.paletteOpen {
                 PaletteView(session: session, actions: actions)
             }
-            if session.assistantSettingsOpen, let model = actions.assistantSettings {
-                AssistantSettingsSheet(model: model, actions: actions)
-            }
             if session.exportOpen, let model = actions.exportModel {
                 ExportSheetView(model: model, actions: actions)
             }
@@ -120,7 +117,8 @@ struct MainArea: View {
                     }
                 }
                 ElementBar(session: session, actions: actions)
-                    .opacity(session.focusMode ? 0 : 1)
+                    .opacity(session.focusMode || !session.display.lineBar ? 0 : 1)
+                    .allowsHitTesting(session.display.lineBar && !session.focusMode)
                     // Docked: the bar's left edge is the sheet's, its bottom edge the bottom of the script view.
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(.leading, session.sheetWidth > 0 ? session.sheetLeading : max(0, (800 - actions.controller.metrics.pageWidth) / 2))
@@ -210,9 +208,7 @@ struct StatusBar: View {
 
     private var language: String {
         let code = NSSpellChecker.shared.language()
-        let locale = Locale(identifier: code)
         let name = Locale.current.localizedString(forIdentifier: code) ?? code
-        _ = locale
         return name.prefix(1).uppercased() + name.dropFirst()
     }
 

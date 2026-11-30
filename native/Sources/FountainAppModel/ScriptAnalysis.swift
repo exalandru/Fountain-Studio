@@ -114,16 +114,16 @@ public struct ScriptAnalysis: Sendable, Equatable {
 
     public init() {}
 
-    public init(document: LexDocument, format: PageFormat = .letter, colourMode: SceneColourMode = .intExt) {
-        self.init(screenplay: parseScreenplay(document), format: format, colourMode: colourMode)
+    public init(document: LexDocument, format: PageFormat = .letter, colourMode: SceneColourMode = .intExt, minutesPerPage: Double = 1) {
+        self.init(screenplay: parseScreenplay(document), format: format, colourMode: colourMode, minutesPerPage: minutesPerPage)
     }
 
-    public init(text: String, format: PageFormat = .letter, colourMode: SceneColourMode = .intExt) {
-        self.init(screenplay: parseScreenplay(text), format: format, colourMode: colourMode)
+    public init(text: String, format: PageFormat = .letter, colourMode: SceneColourMode = .intExt, minutesPerPage: Double = 1) {
+        self.init(screenplay: parseScreenplay(text), format: format, colourMode: colourMode, minutesPerPage: minutesPerPage)
     }
 
-    public init(screenplay sp: Screenplay, format: PageFormat = .letter, colourMode: SceneColourMode = .intExt) {
-        let result = calculateStatistics(sp, format: format)
+    public init(screenplay sp: Screenplay, format: PageFormat = .letter, colourMode: SceneColourMode = .intExt, minutesPerPage: Double = 1) {
+        let result = calculateStatistics(sp, format: format, minutesPerPage: minutesPerPage)
         let pagination = result.pagination
         let st = result.statistics
 

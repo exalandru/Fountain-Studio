@@ -1,6 +1,6 @@
 # Architecture (native port)
 
-Status: Step 9 (Assistant: section "Assistant (Step 9)" below), Step 8b (Versions, production revisions, print fixes A and B: section "Versions and production revisions (Step 8b)" below), Step 8a (PDF export, section "PDF export" below) and Step 7 (Bible, stored Board / Timeline choices) are implemented. Steps 1, 2a and 2b done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard; companion-folder models, Electron import mapping, assistant prompts and parsers). Step 3 (FountainEditor: TextKit 2 editor engine, premise step) is accepted. Step 4a (documents) and Step 5 (window shell) are implemented (sections below); Step 4b (companion folder, backups, import, recovery) is not started. (Store: Step 4; PDF: Step 8a; AI: Step 9.) Decisions: `docs/adr/0002-native-port.md`.
+Status: Step 10, partial (Settings window, spelling language, packaging, 0 warnings; Electron removal and the merge are not done: section "Settings, spelling, packaging (Step 10)" below), Step 9 (Assistant: section "Assistant (Step 9)" below), Step 8b (Versions, production revisions, print fixes A and B: section "Versions and production revisions (Step 8b)" below), Step 8a (PDF export, section "PDF export" below) and Step 7 (Bible, stored Board / Timeline choices) are implemented. Steps 1, 2a and 2b done (FountainCore: lexer, parser, inline, incremental re-lex; pagination, stats, diff, repetition, revision, corkboard; companion-folder models, Electron import mapping, assistant prompts and parsers). Step 3 (FountainEditor: TextKit 2 editor engine, premise step) is accepted. Step 4a (documents) and Step 5 (window shell) are implemented (sections below); Step 4b (companion folder, backups, import, recovery) is not started. (Store: Step 4; PDF: Step 8a; AI: Step 9.) Decisions: `docs/adr/0002-native-port.md`.
 
 ## Targets
 
@@ -852,6 +852,46 @@ because of the idle-wake state described under "Keystroke cost" (the same keys w
 not in the state of the D21 figures above (tight top 20.1 / 20.6 there, 7.2 here), so the figures compare on / off in one run,
 not with D21's.
 
+## Settings, spelling, packaging (Step 10)
+
+**Settings window** (⌘, , `SettingsWindow.swift`, mockup states `general` / `editor` / `assistant`): 760 × 620, three panes in a segmented
+control, no Save / Cancel, every control stores at once. `Preferences` (main actor, `@Observable`) is the one model over one
+`UserDefaults`; the stored keys are `appLanguage` (+ `AppleLanguages`, applied by AppKit at the next launch only), `spellingLanguage`,
+`autosaveSeconds` (0 / 30 / 60 / 300; 0 = written when the document closes), `backupCount` (0...20, read by `FountainDocument` through
+`Preferences.shared`), `minutesPerPage` (0.1...10, feeds `calculateStatistics` through `SessionModel.minutesPerPage`) and the display keys. The
+display options are NOT a second copy: Editor-pane toggles write the `display.*` keys the View menu and the Display popover write
+(`DisplayDefaults`), and `.displayDefaultsSaved` / `.preferencesChanged` notifications keep Settings and every open window in step.
+`display.lineBar` (the element bar) exists only here. The Assistant pane is `AssistantSettingsPane` over `AssistantSettingsModel`
+(created when the pane is first shown); the document-window sheet of Step 9 is gone: the Assistant menu, the inspector's
+button and a refused analysis (no key) all call `openAssistantSettings()`, which shows this pane. Zoom is drawn
+disabled (the page is exact, there is no zoom: the same "arrives" state as the Display popover).
+
+**Spelling.** Default `auto`: `SpellingChoice.language(of:)` takes the dominant language of the script (NaturalLanguage, over the first
+20 000 characters, confidence > 0.5) among the languages `NSSpellChecker` offers and sets it. `NSSpellChecker`'s own automatic mode is used
+only when the text is too short to tell: it picks among the languages ticked in System Settings, which on an English-only Mac never includes
+French (that is why a French script was underlined word by word). The checker's language is one per app, so a window applies its own when it
+becomes key. Other choices: Off, Follow macOS (the `AppleLanguages` of the launch), or one language. Filtering, in the editor
+(`EditorController+Spelling.swift`, `NSTextViewDelegate.textView(_:shouldSetSpellingState:range:)`, which TextKit 2 calls): no dot on
+sluglines, cues, transitions, page breaks, title-page keys and the boneyard, and none on a word that is a character name or a word of a
+slugline anywhere in the script (derived from the lexed lines, dropped when the lexer state changes). Prose is checked.
+
+**Launch arguments and AppKit.** A launch argument whose value is a separate word (`--open-settings assistant`) is taken by AppKit for a
+document to open: a modal "could not be opened" alert then blocks the launch and no window is reported (the hang of the first Settings
+capture; the disk was not involved). Flags whose value is not a path use `--flag=value` (`--open-settings=assistant`).
+
+**Packaging.** `make dmg` = `make app` + `scripts/make-dmg.sh` -> `dist-dmg/Fountain-Studio-<CFBundleShortVersionString>.dmg` (UDZO, ad-hoc signed,
+not notarized; the app inside is ad-hoc signed, the Makefile has no Developer ID). Three stages (UDRW, Finder AppleScript for the window,
+UDZO), `.VolumeIcon.icns` from `assets/AppIcon.icns` written after the Finder pass, background `assets/dmg/background*.png` committed and
+redrawn only by `make dmg-background` (`scripts/dmg-background.py`, refuses to draw over the icon lane; the icon panel is light because
+Finder draws icon captions dark). `make dmg DIST=<dir>` builds and packs elsewhere (a running `dist/` app is untouched).
+
+**I5 re-measured at Step 10** (`APP=<copy with its own bundle id> scripts/shell-bench.sh`, release, generated-120pages, n = 240, three runs,
+median of medians, p95 range; the owner's app was running on the same machine; spelling on, default `auto`): tight top 26.0 (p95 28.2-29.5),
+middle 17.7 (19.4-19.6), end 9.6 (9.9-11.6); with a run loop turn per key top 30.5 (33.3-34.5), middle 23.0 (24.2-26.0), end 14.3 (15.3-17.2).
+Key 0 of the end run: 178-200 ms, once per jump (unchanged). One run with spelling off: tight 24.2 / 16.7 / 8.5, run loop turn 26.9 / 19.9 / 12.4:
+continuous spell checking costs about 1.5-3 ms per key. Against the Step 5 re-run (21.5 / 13.6 / 7.3, 23.4 / 13.5 / 9.6) the machine was slower
+in the same way as at Step 5 (spelling off, tight: +2.6 / +3.1 / +1.2); recorded, not asserted.
+
 ## Build
 
 Run from `native/`:
@@ -861,11 +901,13 @@ Run from `native/`:
     make app               # dist/Fountain Studio.app, release, ad-hoc signed
     make run               # build and open
     make install           # copies into /Applications, REPLACING an installed app
-    make dmg               # TODO (Step 10)
+    make dmg               # Step 10: dist-dmg/Fountain-Studio-<version>.dmg (DIST=<dir> to build elsewhere)
+    make dmg-background    # Step 10: redraw assets/dmg/background*.png
     make editor-demo       # Step 3: open the editor test window (FILE=, STATE= optional)
     make editor-bench      # Step 3: release timings (I5)
     scripts/shell-capture.sh <name> <state> [file]   # Step 5: capture the built app (build/agents/step5/shots)
-    scripts/shell-bench.sh [file] [keys]             # Step 5: keystroke timings in the full shell
+    scripts/shell-bench.sh [file] [keys]             # Step 5: keystroke timings in the full shell (APP=, BENCH_DIR=)
+    scripts/step10-capture.sh <name> <en|fr> <args>  # Step 10: capture a window of a copy with its own bundle id
     make clean
     scripts/make-icon.sh   # regenerates assets/AppIcon.icns from ../build/icon.png
 

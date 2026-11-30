@@ -35,6 +35,8 @@ public final class SessionModel {
         public var boneyard = false
         public var formatted = true
         public var paperWhite = false
+        /// The element bar at the bottom of the page (Settings > Editor).
+        public var lineBar = true
         public init() {}
     }
     public var display = Display()
@@ -101,8 +103,6 @@ public final class SessionModel {
     /// What the assistant remembers about this script (mirror of `project.json`'s `assistant`: findings, voice
     /// analyses, structural repetitions, the last rewrite tone), kept by the document.
     public var assistant = AssistantState()
-    /// The Assistant settings sheet (profiles, connection, reasoning, limits).
-    public var assistantSettingsOpen = false
     /// The Export PDF sheet (state in the window controller's `ExportModel`).
     public var exportOpen = false
     /// The Versions sheet (state in the window controller's `VersionsModel`).
@@ -136,6 +136,10 @@ public final class SessionModel {
     public var format: PageFormat = .letter {
         didSet { if format != oldValue { reanalyze() } }
     }
+    /// Estimated screenplay minutes of one page (Settings > General; the runtime tags follow it).
+    public var minutesPerPage: Double = 1 {
+        didSet { if minutesPerPage != oldValue { reanalyze() } }
+    }
 
     /// Delay between the last edit and the analysis (it runs off the main actor).
     public var analysisDelay: Duration = .milliseconds(250)
@@ -160,8 +164,8 @@ public final class SessionModel {
         task?.cancel()
         analysisGeneration += 1
         let generation = analysisGeneration
-        let (format, mode) = (self.format, self.colourMode)
-        let result = await Task.detached(priority: .userInitiated) { ScriptAnalysis(document: document, format: format, colourMode: mode) }.value
+        let (format, mode, minutes) = (self.format, self.colourMode, self.minutesPerPage)
+        let result = await Task.detached(priority: .userInitiated) { ScriptAnalysis(document: document, format: format, colourMode: mode, minutesPerPage: minutes) }.value
         if generation == analysisGeneration { apply(result) }
     }
 
@@ -178,12 +182,12 @@ public final class SessionModel {
         task?.cancel()
         analysisGeneration += 1
         let generation = analysisGeneration
-        let (format, mode) = (self.format, self.colourMode)
+        let (format, mode, minutes) = (self.format, self.colourMode, self.minutesPerPage)
         guard let document = latest else { return }
         task = Task { [weak self] in
             if delay > .zero { try? await Task.sleep(for: delay) }
             if Task.isCancelled { return }
-            let result = await Task.detached(priority: .userInitiated) { ScriptAnalysis(document: document, format: format, colourMode: mode) }.value
+            let result = await Task.detached(priority: .userInitiated) { ScriptAnalysis(document: document, format: format, colourMode: mode, minutesPerPage: minutes) }.value
             guard let self, !Task.isCancelled, generation == self.analysisGeneration else { return }
             self.apply(result)
         }

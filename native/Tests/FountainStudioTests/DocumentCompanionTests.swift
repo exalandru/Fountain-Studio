@@ -29,10 +29,11 @@ import Testing
     }
 
     /// Keeps the app-wide `backupCount` preference out of the tests.
-    static func withBackupCount<T>(_ n: Int?, _ body: () throws -> T) rethrows -> T {
-        let saved = UserDefaults.standard.object(forKey: "backupCount")
-        if let n { UserDefaults.standard.set(n, forKey: "backupCount") } else { UserDefaults.standard.removeObject(forKey: "backupCount") }
-        defer { if let saved { UserDefaults.standard.set(saved, forKey: "backupCount") } else { UserDefaults.standard.removeObject(forKey: "backupCount") } }
+    /// Runs `body` with the backup count Settings stores (nil: the default), through the same `Preferences` the documents read.
+    @MainActor static func withBackupCount<T>(_ n: Int?, _ body: () throws -> T) rethrows -> T {
+        let saved = Preferences.shared.backupCount
+        Preferences.shared.setBackupCount(n ?? BackupChain.defaultCount)
+        defer { Preferences.shared.setBackupCount(saved) }
         return try body()
     }
 

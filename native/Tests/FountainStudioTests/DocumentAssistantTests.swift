@@ -43,7 +43,7 @@ import Testing
         /// (it would freeze the whole test process), and the window is gone.
         @MainActor func finish() {
             wc.assistant.cancelAll()
-            wc.closeAssistantSettings()
+            SettingsWindowController.shared.window?.close()
             doc.updateChangeCount(.changeCleared)
             wc.window?.close()
             doc.close()
@@ -225,9 +225,9 @@ import Testing
         defer { r.finish() }
         r.wc.assistant.start(.coherence)
         #expect(r.stub.requests.isEmpty)
-        #expect(r.doc.session.assistantSettingsOpen)
+        #expect(SettingsWindowController.shared.state.pane == .assistant)
+        #expect(SettingsWindowController.shared.window?.isVisible == true)
         #expect(r.wc.assistant.run(.coherence).error == Loc.string("ai.error.noKey"))
-        r.wc.closeAssistantSettings()
     }
 
     // MARK: Findings
@@ -364,13 +364,12 @@ import Testing
         #expect(r.wc.assistant.bibleDrafts[id]?.error == Loc.format("bible.draftNoContext", "Nobody"))
     }
 
-    // MARK: Settings sheet
+    // MARK: Settings pane
 
     @Test func theSettingsStoreAtOnceTheKeyInTheKeychainStoreAndTheTestUsesTheStub() async throws {
         let r = try await Self.rig(["ok"], withKey: false)
         defer { r.finish() }
-        r.wc.openAssistantSettings()
-        let model = try #require(r.wc.assistantSettings)
+        let model = AssistantSettingsModel()
         model.setProvider(.anthropic)
         #expect(model.profile.baseUrl == "https://api.anthropic.com" && model.profile.model == "claude-opus-5")
         model.edit { $0.reasoningEnabled = true; $0.reasoningEffort = .high }
@@ -387,6 +386,5 @@ import Testing
         if case .connected(let name, _) = model.test { #expect(name == "stub-model") } else { Issue.record("expected a connection, got \(model.test)") }
         #expect(r.stub.requests.count == 1 && r.stub.requests[0].command == "ai.testConnection")
         #expect(r.stub.requests[0].plan.headers["x-api-key"] == "TEST-KEY-NOT-REAL")
-        r.wc.closeAssistantSettings()
     }
 }

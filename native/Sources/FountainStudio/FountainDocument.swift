@@ -60,11 +60,8 @@ final class FountainDocument: NSDocument {
 
     /// The write door. A test seam: fault-injection tests give it a hook.
     var storeIO = StoreIO()
-    /// Backups kept beside the script (the Electron `backupCount`: 0...20, default 3).
-    var backupCount: Int {
-        get { UserDefaults.standard.object(forKey: "backupCount") as? Int ?? BackupChain.defaultCount }
-        set { UserDefaults.standard.set(BackupChain.clamp(newValue), forKey: "backupCount") }
-    }
+    /// Backups kept beside the script (0...20, default 3): the value Settings > General stores.
+    var backupCount: Int { Preferences.shared.backupCount }
     /// Asked when companion files changed on disk while the document holds unsaved companion changes.
     var confirmCompanionReload: (FountainDocument) -> Bool = { document in document.askToReloadCompanions() }
 

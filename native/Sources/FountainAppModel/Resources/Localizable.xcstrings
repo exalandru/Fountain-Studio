@@ -573,7 +573,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%d min"
+            "value": "%d min"
           }
         }
       }
@@ -1117,7 +1117,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demander à propos de « %@ »"
+            "value": "Demander à propos de « %@ »"
           }
         }
       }
@@ -1485,7 +1485,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir récent"
+            "value": "Ouvrir un document récent"
           }
         }
       }
@@ -2141,7 +2141,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "« %@ » a été modifié par une autre application."
+            "value": "« %@ » a été modifié par une autre application."
           }
         }
       }
@@ -2157,7 +2157,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous avez des modifications non enregistrées. Recharger les perd."
+            "value": "Vous avez des modifications non enregistrées. Recharger les fera perdre."
           }
         }
       }
@@ -2381,7 +2381,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La taille du texte viendra plus tard : la page est mise en page à 12 pt sur une feuille fixe"
+            "value": "La taille du texte viendra plus tard : la page est mise en page à 12 pt sur une feuille fixe"
           }
         }
       }
@@ -2525,7 +2525,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Papier : Nuit"
+            "value": "Papier : Nuit"
           }
         }
       }
@@ -2541,7 +2541,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Papier : Blanc"
+            "value": "Papier : Blanc"
           }
         }
       }
@@ -2781,7 +2781,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fichiers de projet d’une version plus récente (format %d) : lecture seule. Le scénario reste modifiable."
+            "value": "Fichiers de projet d’une version plus récente (format %d) : lecture seule. Le scénario reste modifiable."
           }
         }
       }
@@ -2813,7 +2813,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les fichiers de projet de « %@ » ont été modifiés par une autre application."
+            "value": "Les fichiers de projet de « %@ » ont été modifiés par une autre application."
           }
         }
       }
@@ -2829,7 +2829,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le dossier de projet n’a pas pu suivre le scénario : %@"
+            "value": "Le dossier de projet n’a pas pu suivre le scénario : %@"
           }
         }
       }
@@ -2845,7 +2845,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copie de sauvegarde non renouvelée : %@"
+            "value": "Copie de sauvegarde non renouvelée : %@"
           }
         }
       }
@@ -2861,7 +2861,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vos anciens fichiers de projet n’ont pas pu être importés ; ils sont intacts et on réessaiera."
+            "value": "Vos anciens fichiers de projet n’ont pas pu être importés ; ils sont intacts et on réessaiera."
           }
         }
       }
@@ -2877,7 +2877,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anciens fichiers de projet importés : %@, %@. Les anciens fichiers n’ont pas été modifiés."
+            "value": "Anciens fichiers de projet importés : %@, %@. Les anciens fichiers n’ont pas été modifiés."
           }
         }
       }
@@ -4413,7 +4413,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce projet vient d’une version plus récente : la bible est en lecture seule"
+            "value": "Ce projet vient d’une version plus récente : la bible est en lecture seule"
           }
         }
       }
@@ -4989,7 +4989,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Intertitres en gras"
+            "value": "Titres de scène en gras"
           }
         }
       }
@@ -5485,7 +5485,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rangées à côté du scénario · %@"
+            "value": "Conservées à côté du scénario · %@"
           }
         }
       }
@@ -5581,7 +5581,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alors"
+            "value": "Avant"
           }
         }
       }
@@ -5629,7 +5629,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "« %@ » comparée à maintenant"
+            "value": "« %@ » comparée à maintenant"
           }
         }
       }
@@ -5789,7 +5789,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restaurer remplace le texte ; ⌘Z le ramène."
+            "value": "Restaurer remplace le texte ; ⌘Z le ramène."
           }
         }
       }
@@ -5901,7 +5901,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer la version « %@ » ? Son fichier est retiré du dossier."
+            "value": "Supprimer la version « %@ » ? Son fichier est retiré du dossier."
           }
         }
       }
@@ -6045,7 +6045,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les versions sont des fichiers Fountain ordinaires rangés dans un dossier à côté du scénario : elles ont besoin d’un emplacement sur le disque. Enregistrez une fois, puis prenez une version avant chaque grosse modification."
+            "value": "Les versions sont des fichiers Fountain ordinaires rangés dans un dossier à côté du scénario : elles ont besoin d’un emplacement sur le disque. Enregistrez une fois, puis prenez une version avant chaque grosse modification."
           }
         }
       }
@@ -6093,7 +6093,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La limite de %ld versions est atteinte : supprimez-en une d’abord."
+            "value": "La limite de %ld versions est atteinte : supprimez-en une d’abord."
           }
         }
       }
@@ -6125,7 +6125,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La liste des versions est endommagée : réparez-la d’abord."
+            "value": "La liste des versions est endommagée : réparez-la d’abord."
           }
         }
       }
@@ -6141,7 +6141,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette version est le brouillon verrouillé de la révision de production : déverrouillez d’abord."
+            "value": "Cette version est le brouillon verrouillé de la révision de production : déverrouillez d’abord."
           }
         }
       }
@@ -6173,7 +6173,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrez d’abord le scénario : des changements de versions attendent d’être écrits."
+            "value": "Enregistrez d’abord le scénario : des changements de versions attendent d’être écrits."
           }
         }
       }
@@ -6189,7 +6189,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La liste n’a pas pu être réparée : rien n’a été modifié."
+            "value": "La liste n’a pas pu être réparée : rien n’a été modifié."
           }
         }
       }
@@ -6445,7 +6445,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verrouillé : %ld scènes numérotées. La révision passe en %@."
+            "value": "Verrouillé : %ld scènes numérotées. La révision courante est %@."
           }
         }
       }
@@ -6461,7 +6461,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pages %@ émises. La prochaine révision sera %@."
+            "value": "Révision %@ émise. La prochaine révision sera %@."
           }
         }
       }
@@ -6493,7 +6493,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrez d’abord le scénario : la version verrouillée est rangée à côté."
+            "value": "Enregistrez d’abord le scénario : la version verrouillée est rangée à côté."
           }
         }
       }
@@ -6621,7 +6621,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inchangée depuis « %@ »"
+            "value": "Inchangée depuis « %@ »"
           }
         }
       }
@@ -6637,7 +6637,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Révisée depuis « %@ »"
+            "value": "Révisée depuis « %@ »"
           }
         }
       }
@@ -6685,7 +6685,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Actuelle : %@, %@"
+            "value": "Actuelle : %@, %@"
           }
         }
       }
@@ -6717,7 +6717,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Entête"
+            "value": "En-tête"
           }
         }
       }
@@ -6903,13 +6903,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Settings…"
+            "value": "Assistant Settings…"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réglages…"
+            "value": "Réglages de l’assistant…"
           }
         }
       }
@@ -7533,7 +7533,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le passage cité est introuvable ; la scène est affichée."
+            "value": "Le passage cité est introuvable ; la scène est affichée."
           }
         }
       }
@@ -8306,38 +8306,6 @@
         }
       }
     },
-    "assistant.settings.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Assistant"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Assistant"
-          }
-        }
-      }
-    },
-    "assistant.settings.stored": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Key in the macOS Keychain"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clé dans le Trousseau macOS"
-          }
-        }
-      }
-    },
     "assistant.settings.profiles": {
       "localizations": {
         "en": {
@@ -8493,7 +8461,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rangée dans le Trousseau macOS"
+            "value": "Stockée dans le Trousseau macOS"
           }
         }
       }
@@ -8973,7 +8941,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le scénario ne dit encore rien de %@ : il n’y a rien dont s’inspirer."
+            "value": "Le scénario ne dit encore rien de %@ : il n’y a rien dont s’inspirer."
           }
         }
       }
@@ -9021,7 +8989,647 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rédiger les champs du bible"
+            "value": "Rédiger les champs de la bible"
+          }
+        }
+      }
+    },
+    "menu.app.settings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages…"
+          }
+        }
+      }
+    },
+    "settings.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
+          }
+        }
+      }
+    },
+    "settings.general": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Général"
+          }
+        }
+      }
+    },
+    "settings.editor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éditeur"
+          }
+        }
+      }
+    },
+    "settings.assistant": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assistant"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assistant"
+          }
+        }
+      }
+    },
+    "settings.group.application": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application"
+          }
+        }
+      }
+    },
+    "settings.language": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue"
+          }
+        }
+      }
+    },
+    "settings.language.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interface only. The script is never translated."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interface seulement. Le scénario n’est jamais traduit."
+          }
+        }
+      }
+    },
+    "settings.language.system": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow macOS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivre macOS"
+          }
+        }
+      }
+    },
+    "settings.language.en": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    },
+    "settings.language.fr": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Français"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Français"
+          }
+        }
+      }
+    },
+    "settings.language.relaunch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takes effect the next time Fountain Studio opens."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pris en compte à la prochaine ouverture de Fountain Studio."
+          }
+        }
+      }
+    },
+    "settings.spelling": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spelling"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orthographe"
+          }
+        }
+      }
+    },
+    "settings.spelling.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checks the script as you type."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifie le scénario pendant la frappe."
+          }
+        }
+      }
+    },
+    "settings.spelling.off": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivée"
+          }
+        }
+      }
+    },
+    "settings.spelling.system": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow macOS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivre macOS"
+          }
+        }
+      }
+    },
+    "settings.spelling.auto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic by language"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatique selon la langue"
+          }
+        }
+      }
+    },
+    "settings.group.saving": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement"
+          }
+        }
+      }
+    },
+    "settings.autosave": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autosave"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement automatique"
+          }
+        }
+      }
+    },
+    "settings.autosave.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writes the .fountain file in place. Off: only when you close or quit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrit le fichier .fountain sur place. Désactivé : seulement à la fermeture."
+          }
+        }
+      }
+    },
+    "settings.autosave.off": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun"
+          }
+        }
+      }
+    },
+    "settings.autosave.30": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 s"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 s"
+          }
+        }
+      }
+    },
+    "settings.autosave.60": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 min"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 min"
+          }
+        }
+      }
+    },
+    "settings.autosave.300": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 min"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 min"
+          }
+        }
+      }
+    },
+    "settings.backups": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backups kept"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegardes conservées"
+          }
+        }
+      }
+    },
+    "settings.backups.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".bak copies beside the script"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies .bak à côté du scénario"
+          }
+        }
+      }
+    },
+    "settings.group.estimates": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimates"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimations"
+          }
+        }
+      }
+    },
+    "settings.minutesPerPage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes per page"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes par page"
+          }
+        }
+      }
+    },
+    "settings.minutesPerPage.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used for the runtime in the status bar and the statistics."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sert au calcul de la durée estimée (barre d’état, statistiques)."
+          }
+        }
+      }
+    },
+    "settings.group.page": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page"
+          }
+        }
+      }
+    },
+    "settings.zoom": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        }
+      }
+    },
+    "settings.typewriter.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keeps the current line at mid-height."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garde la ligne courante à mi-hauteur."
+          }
+        }
+      }
+    },
+    "settings.lineBar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line bar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barre de ligne"
+          }
+        }
+      }
+    },
+    "settings.lineBar.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The element bar at the bottom of the page."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La barre des éléments au pied de la page."
+          }
+        }
+      }
+    },
+    "settings.group.show": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in the script"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans le scénario"
+          }
+        }
+      }
+    },
+    "settings.notes.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[[ … ]]"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[[ … ]]"
+          }
+        }
+      }
+    },
+    "settings.sections.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "# and = lines"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lignes # et ="
+          }
+        }
+      }
+    },
+    "settings.boneyard.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/* … */"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/* … */"
+          }
+        }
+      }
+    },
+    "settings.formatted": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formatted mode"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode formaté"
+          }
+        }
+      }
+    },
+    "settings.formatted.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hides the Fountain markers (*, _, @ …)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masque les marques Fountain (*, _, @ …)."
           }
         }
       }

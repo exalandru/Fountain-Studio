@@ -1,16 +1,19 @@
 #!/bin/bash
 # I5 in the full shell: opens FILE in the BUILT app, types in it at top / middle / end, prints the
 # timings and stops ONLY the process it launched. Usage: scripts/shell-bench.sh [file] [keys]
+# Env: APP=<built .app> (default dist/), BENCH_DIR=<scratch dir> (default build/agents/step5). A copy with its own bundle id
+# (scripts/step10-capture.sh makes one) keeps the run off the owner's preferences.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 FILE="$(cd "$(dirname "${1:-Tests/Fixtures/generated-120pages.fountain}")" && pwd)/$(basename "${1:-Tests/Fixtures/generated-120pages.fountain}")"
 KEYS="${2:-240}"
-mkdir -p "$PWD/build/agents/step5/work"
+BENCH_DIR="${BENCH_DIR:-$PWD/build/agents/step5}"
+mkdir -p "$BENCH_DIR/work"
 # The app autosaves in place: always open a COPY, never a fixture.
-cp "$FILE" "$PWD/build/agents/step5/work/$(basename "$FILE")"
-FILE="$PWD/build/agents/step5/work/$(basename "$FILE")"
+cp "$FILE" "$BENCH_DIR/work/$(basename "$FILE")"
+FILE="$BENCH_DIR/work/$(basename "$FILE")"
 APP="${APP:-$PWD/dist/Fountain Studio.app}"
-READY="$PWD/build/agents/step5/shell-bench.ready"
+READY="$BENCH_DIR/shell-bench.ready"
 rm -f "$READY"
 open -n "$APP" --args -ApplePersistenceIgnoreState YES -AppleLanguages "(en)" --open "$FILE" --shell-state "bench=$KEYS" --ready-file "$READY"
 PID=""

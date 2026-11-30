@@ -46,7 +46,7 @@ public struct EditorCounters: Sendable, Equatable {
 /// whose `NSTextStorage` holds exactly the file text, plus the model that keeps its attributes and
 /// page layout in step with the incremental lexer and Core's pagination.
 @MainActor
-public final class FountainEditorController: NSObject, NSTextStorageDelegate, NSTextLayoutManagerDelegate, NSTextContentStorageDelegate {
+public final class FountainEditorController: NSObject, NSTextStorageDelegate, NSTextLayoutManagerDelegate, NSTextContentStorageDelegate, NSTextViewDelegate {
     public let textView: FountainTextView
     public let scrollView: NSScrollView
     public let textStorage: NSTextStorage
@@ -54,7 +54,11 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     public let layoutManager: NSTextLayoutManager
     public let undoManager = UndoManager()
 
-    public internal(set) var lex: LexDocument
+    public internal(set) var lex: LexDocument {
+        didSet { spellingExceptionWords = nil }
+    }
+    /// Words the spell checker leaves alone (character names, locations), derived from `lex` on demand.
+    var spellingExceptionWords: Set<String>?
     public internal(set) var plan = PagePlan()
     public internal(set) var counters = EditorCounters()
     public private(set) var metrics: EditorMetrics
@@ -171,6 +175,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
         super.init()
 
         textView.controller = self
+        textView.delegate = self
         layoutManager.delegate = self
         contentStorage.delegate = self
         textStorage.delegate = self

@@ -145,7 +145,7 @@ public enum AppCommand: Hashable, Sendable {
         case .textLarger: return ("+", true, false, false, false)
         case .paperNight, .paperWhite, .toggleSectionsAndSynopses: return nil
         case .showAssistant: return ("a", true, false, true, false)  // ⌥⌘A
-        case .assistantSettings: return (",", true, false, false, false)
+        case .assistantSettings: return nil  // ⌘, is the app's Settings window
         case .runSynonyms, .runRewrite, .runAsk: return nil
         }
     }

@@ -4,7 +4,7 @@ import FountainCore
 import Observation
 import SwiftUI
 
-/// State of the Assistant settings sheet. There is no Save / Cancel: every edit is applied at once through
+/// State of the Assistant pane of the Settings window. There is no Save / Cancel: every edit is applied at once through
 /// `AiProfileStore.apply` (profiles in UserDefaults, the key in the Keychain), the way the mockup says.
 @MainActor
 @Observable
@@ -156,80 +156,35 @@ final class AssistantSettingsModel {
 
     func cancel() { testTask?.cancel() }
 
-    /// Stores what was typed in the fields that apply on Return (the endpoint, the model) when the sheet closes.
+    /// Stores what was typed in the fields that apply on Return (the endpoint, the model) when the pane is left or the window closes.
     func commit() { store() }
 }
 
-// MARK: The sheet
+// MARK: Opening
 
 extension DocumentWindowController {
-    func openAssistantSettings() {
-        guard let window, !session.assistantSettingsOpen else { return }
-        assistantSettings = AssistantSettingsModel()
-        session.assistantSettingsOpen = true
-        session.paletteOpen = false
-        session.displayOptionsOpen = false
-        window.makeFirstResponder(window.contentView)
-    }
-
-    func closeAssistantSettings() {
-        guard session.assistantSettingsOpen else { return }
-        assistantSettings?.commit()
-        assistantSettings?.cancel()
-        session.assistantSettingsOpen = false
-        assistantSettings = nil
-        if session.view == .script { window?.makeFirstResponder(controller.textView) }
-    }
+    /// The Assistant pane of the Settings window (the menu, the inspector's button and a refused analysis all come here).
+    func openAssistantSettings() { SettingsWindowController.shared.show(.assistant) }
 }
 
-struct AssistantSettingsSheet: View {
+/// The profiles list and the groups of the Assistant settings (Settings > Assistant).
+struct AssistantSettingsPane: View {
     let model: AssistantSettingsModel
-    let actions: DocumentWindowController
 
     var body: some View {
-        ZStack(alignment: .top) {
-            Color(red: 5 / 255, green: 7 / 255, blue: 10 / 255).opacity(0.55)
-                .contentShape(Rectangle())
-                .onTapGesture { actions.closeAssistantSettings() }
-            VStack(spacing: 0) {
-                header
-                HStack(spacing: 0) {
-                    profiles.frame(width: 200)
-                    ScrollView {
-                        VStack(spacing: Theme.s2) {
-                            connection
-                            reasoning
-                            limits
-                        }
-                        .padding(Theme.s3)
-                    }
-                    .scrollIndicators(.never)
-                    .background(Theme.bg)
+        HStack(spacing: 0) {
+            profiles.frame(width: 220)
+            ScrollView {
+                VStack(spacing: Theme.s2) {
+                    connection
+                    reasoning
+                    limits
                 }
+                .padding(Theme.s3)
             }
-            .frame(width: 760, height: 620)
+            .scrollIndicators(.never)
             .background(Theme.bg)
-            .clipShape(RoundedRectangle(cornerRadius: Theme.radiusXl))
-            .overlay(RoundedRectangle(cornerRadius: Theme.radiusXl).strokeBorder(Theme.line, lineWidth: 1))
-            .shadow(Theme.shadowLg)
-            .frame(maxWidth: .infinity, alignment: .center)
-            .padding(.top, Theme.toolbarH + 8)
         }
-        .onExitCommand { actions.closeAssistantSettings() }
-    }
-
-    // MARK: Header and profiles
-
-    private var header: some View {
-        HStack(spacing: Theme.s2) {
-            Text(Loc.string("assistant.settings.title")).font(Theme.fontLG(.semibold)).foregroundStyle(Theme.text)
-            Tag(text: Loc.string("assistant.settings.stored"), symbol: "key")
-            Spacer()
-            IconButton(symbol: "xmark", help: Loc.string("assistant.close"), bare: true) { actions.closeAssistantSettings() }
-        }
-        .padding(.horizontal, Theme.s4).frame(height: 56)
-        .background(Theme.panel)
-        .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
     }
 
     private var profiles: some View {
@@ -241,7 +196,7 @@ struct AssistantSettingsSheet: View {
                         RoundedRectangle(cornerRadius: 2).fill(Theme.avatarColours[index % Theme.avatarColours.count]).frame(width: 3, height: 30)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(p.name).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
-                            Text(Loc.string("ai.provider." + p.provider.rawValue) + " · " + p.model).font(Theme.fontXS()).foregroundStyle(Theme.faint).lineLimit(1)
+                            Text(Loc.string("ai.provider." + p.provider.rawValue).components(separatedBy: " (")[0] + " · " + p.model).font(Theme.fontXS()).foregroundStyle(Theme.faint).lineLimit(1)
                         }
                         Spacer(minLength: 0)
                     }

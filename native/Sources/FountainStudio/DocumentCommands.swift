@@ -62,7 +62,7 @@ extension DocumentWindowController: NSMenuItemValidation {
             if session.view == .bible { session.view = .script }
             session.showInspector = true
             session.inspectorTab = .assistant
-        case .assistantSettings: session.assistantSettingsOpen ? closeAssistantSettings() : openAssistantSettings()
+        case .assistantSettings: openAssistantSettings()
         case .runSynonyms: assistant.openTool(.synonyms)
         case .runRewrite: assistant.openTool(.rewrite)
         case .runAsk: assistant.openTool(.ask)
@@ -85,6 +85,12 @@ extension DocumentWindowController: NSMenuItemValidation {
 
     /// Mirrors the editor options into the session (the popover reads them) and remembers them.
     func displayChanged() {
+        mirrorDisplay()
+        DisplayDefaults.save(controller.options)
+    }
+
+    /// Mirrors the editor options into the session without storing anything.
+    func mirrorDisplay() {
         let o = controller.options
         var d = session.display
         d.typewriter = o.typewriter
@@ -95,7 +101,6 @@ extension DocumentWindowController: NSMenuItemValidation {
         d.formatted = o.formatted
         d.paperWhite = o.paper == .white
         session.display = d
-        DisplayDefaults.save(o)
     }
 
     /// Selection tool state: shown above a non-empty selection of the script view.
@@ -207,10 +212,11 @@ extension DocumentWindowController: NSMenuItemValidation {
     }
 }
 
-/// The Display options, remembered per app (UserDefaults, `display.*`).
+/// The Display options, remembered per app (UserDefaults, `display.*`). Settings > Editor stores the same values.
 enum DisplayDefaults {
-    static func load(into o: inout EditorOptions) {
-        let d = UserDefaults.standard
+    static let lineBarKey = "display.lineBar"
+
+    static func load(into o: inout EditorOptions, from d: UserDefaults = .standard) {
         func bool(_ key: String, _ fallback: Bool) -> Bool { d.object(forKey: "display." + key) as? Bool ?? fallback }
         o.typewriter = bool("typewriter", false)
         o.showSceneNumbers = bool("sceneNumbers", true)
@@ -223,8 +229,9 @@ enum DisplayDefaults {
         o.paper = (d.string(forKey: "display.paper") == "white") ? .white : .night
     }
 
-    static func save(_ o: EditorOptions) {
-        let d = UserDefaults.standard
+    static func loadLineBar(from d: UserDefaults = .standard) -> Bool { d.object(forKey: lineBarKey) as? Bool ?? true }
+
+    static func save(_ o: EditorOptions, to d: UserDefaults = .standard) {
         d.set(o.typewriter, forKey: "display.typewriter")
         d.set(o.showSceneNumbers, forKey: "display.sceneNumbers")
         d.set(o.showSections, forKey: "display.sections")
@@ -233,5 +240,7 @@ enum DisplayDefaults {
         d.set(o.showBoneyard, forKey: "display.boneyard")
         d.set(o.formatted, forKey: "display.formatted")
         d.set(o.paper == .white ? "white" : "night", forKey: "display.paper")
+        // The Settings window follows the View menu and the Display popover.
+        NotificationCenter.default.post(name: .displayDefaultsSaved, object: d)
     }
 }
