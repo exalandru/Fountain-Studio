@@ -163,4 +163,97 @@ import Testing
         #expect(failures.isEmpty, "\(script) notes \(notes): \(failures.prefix(5))")
         #expect(c.counters.nestedViewportPasses == 0 && c.counters.layoutDiscontinuities == 0, "in-order layout disturbed: nested \(c.counters.nestedViewportPasses) discontinuities \(c.counters.layoutDiscontinuities)")
     }
+
+    /// The owner's report: scrolling is laggy on the last page. Stepping through the last three sheets down to the bottom, into
+    /// the elastic bounce past it and back must never lay the document out again from the top (the checkpoint test took
+    /// fragments TextKit had dropped for moved ones, and a last sheet that is only partly filled was never "the end"), and every
+    /// step shows the fragments a fresh layout puts there, without two rows over each other.
+    @Test(arguments: ["partly-filled-last-sheet/last sheets/10", "full-last-sheet/last sheets/40", "partly-filled-last-sheet/middle/40"])
+    func scrollingThroughTheLastSheetsNeverLaysTheDocumentOutAgain(_ scenario: String) async throws {
+        let parts = scenario.split(separator: "/").map(String.init)
+        let (variant, region, stepSize) = (parts[0], parts[1], CGFloat(Double(parts[2])!))
+        var text = try EditorFixtures.text("generated-120pages")
+        if variant == "partly-filled-last-sheet" {
+            // Cut after an action paragraph so the last sheet is about a third full.
+            let cut = (text as NSString).range(of: "\n\n", options: [], range: NSRange(location: text.utf16.count * 7 / 10, length: 400)).location
+            text = (text as NSString).substring(to: cut + 2)
+        }
+        let c = makeEditor(text) { $0.showNotes = false }
+        let window = EditorWindow.make(controller: c, size: NSSize(width: 1100, height: 900), title: "last sheets")
+        defer { window.close() }
+        await c.layOutWholeDocument()
+        window.makeKeyAndOrderFront(nil)
+        await c.waitForPlan()
+        while c.layoutValidOffset < c.textStorage.length { c.catchUpSlice() }
+        let fresh = makeEditor(text) { $0.showNotes = false }
+        fresh.computePlanNow()
+        fresh.layoutManager.ensureLayout(for: fresh.contentStorage.documentRange)
+        var expected: [Int: Double] = [:]
+        let fs = fresh.contentStorage.documentRange.location
+        fresh.layoutManager.enumerateTextLayoutFragments(from: fs, options: [.ensuresLayout]) { f in
+            expected[fresh.contentStorage.offset(from: fs, to: f.rangeInElement.location)] = Double(f.layoutFragmentFrame.minY)
+            return true
+        }
+        let clip = c.scrollView.contentView
+        let docStart = c.contentStorage.documentRange.location
+        let maxY = max(0, c.textView.frame.height - clip.bounds.height)
+        let sheet = c.metrics.pageTop(1) - c.metrics.pageTop(0)
+        var ys: [CGFloat] = []
+        let first = region == "middle" ? maxY / 2 : maxY - 3 * sheet
+        let last = region == "middle" ? maxY / 2 + 3 * sheet : maxY + 60
+        var y = first
+        while y < last { ys.append(y); y += stepSize }
+        let path = ys + ys.reversed()
+        clip.setBoundsOrigin(NSPoint(x: 0, y: path[0]))
+        c.scrollView.reflectScrolledClipView(clip)
+        window.displayIfNeeded()
+        while c.layoutValidOffset < c.textStorage.length { c.catchUpSlice() }
+        c.resetCounters()
+        var failures: [String] = []
+        var checkedFragments = 0
+        for (n, y) in path.enumerated() {
+            clip.setBoundsOrigin(NSPoint(x: 0, y: y))
+            c.scrollView.reflectScrolledClipView(clip)
+            window.displayIfNeeded()
+            EditorBench.turn()
+            // (Let the other tests of the suite use the main actor: their plan waits have a deadline.)
+            if n % 4 == 3 { try? await Task.sleep(for: .milliseconds(3)) }
+            guard let range = c.layoutManager.textViewportLayoutController.viewportRange else { failures.append("step \(n): no viewport"); continue }
+            let end = c.contentStorage.offset(from: docStart, to: range.endLocation)
+            let visTop = clip.bounds.minY - c.textView.textContainerOrigin.y
+            let visBottom = visTop + clip.bounds.height
+            var rows: [(top: CGFloat, bottom: CGFloat)] = []
+            var off = 0
+            c.layoutManager.enumerateTextLayoutFragments(from: range.location, options: []) { f in
+                let o = c.contentStorage.offset(from: docStart, to: f.rangeInElement.location)
+                if o > end { return false }
+                checkedFragments += 1
+                if let e = expected[o], abs(e - Double(f.layoutFragmentFrame.minY)) > 4 { off += 1 }
+                let shifts = (f as? PagedFragment)?.lineShifts() ?? [CGFloat](repeating: 0, count: f.textLineFragments.count)
+                for (i, l) in f.textLineFragments.enumerated() {
+                    let text = (l.attributedString.string as NSString).substring(with: l.characterRange)
+                    guard l.typographicBounds.height > 1, !text.allSatisfy({ $0.isWhitespace || $0.isNewline }) else { continue }
+                    let top = f.layoutFragmentFrame.minY + l.typographicBounds.minY + shifts[i]
+                    if top + l.typographicBounds.height > visTop, top < visBottom { rows.append((top, top + l.typographicBounds.height)) }
+                }
+                return true
+            }
+            rows.sort { $0.top < $1.top }
+            let overlaps = zip(rows, rows.dropFirst()).filter { $1.top < $0.bottom - 0.5 }.count
+            if off > 0 || overlaps > 0 { failures.append("step \(n) at \(Int(y)): \(off) fragments off their fresh position, \(overlaps) overlapping rows") }
+        }
+        print("LAST-SHEETS \(region) \(variant) step \(Int(stepSize)): \(path.count) steps, \(checkedFragments) fragments checked; tail invalidations \(c.counters.tailInvalidations), layout extensions \(c.counters.layoutExtensions), viewport repasses \(c.counters.viewportRepasses)")
+        #expect(failures.isEmpty, "\(failures.prefix(5))")
+        if region == "middle" {
+            // TextKit re-bases a few fragments of the visible rectangle at some places of the middle of the script (caught by the
+            // check against the in-order layout, which re-lays the text out once there): a handful of times, never per step.
+            #expect(c.counters.tailInvalidations * 50 < path.count, "the document was laid out again again and again while scrolling: tail invalidations \(c.counters.tailInvalidations) in \(path.count) steps")
+        } else {
+            #expect(c.counters.tailInvalidations == 0 && c.counters.layoutExtensions == 0, "the document was laid out again while scrolling: tail invalidations \(c.counters.tailInvalidations), layout extensions \(c.counters.layoutExtensions)")
+            #expect(c.counters.viewportRepasses == 0, "viewport passes repeated while scrolling: \(c.counters.viewportRepasses)")
+        }
+        #expect(c.counters.nestedViewportPasses == 0, "nested viewport passes")
+        // (The middle's re-layout at those spots counts one discontinuity: the chunk after the pass that moved the fragments.)
+        if region != "middle" { #expect(c.counters.layoutDiscontinuities == 0, "in-order layout disturbed") }
+    }
 }

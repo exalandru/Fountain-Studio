@@ -252,6 +252,22 @@ viewport's end offset alone (a viewport whose last fragments are not laid out en
 (3) `counters.layoutDiscontinuities` (the first fragment of a chunk must start where the previous chunk ended) is asserted 0
 by the windowed tests, so a disturbed layout cannot pass again.
 
+**Scrolling on the last page (root cause, fixed).** Scrolling near the end of the script cost a full re-layout per scroll
+step (100-170 ms, `tailInvalidations` 1 per step). It was never TextKit moving frames at the end; `settleViewport` misread
+two things as a pass that had moved the in-order layout. (1) `checkpointsHold` asked `textLayoutFragment(for:)` for the chunk
+starts near the viewport; TextKit drops the fragments away from the viewport, and what that returns for them is an unplaced
+fragment (`state == .none`, frame y 0), compared with the recorded y as if it had moved. `laidOutFragmentY` now compares only
+fragments in `state == .layoutAvailable`. (2) `reachesDocumentEnd` required the last fragment to reach the bottom of the last
+SHEET; a last sheet that is only partly filled (every real script) leaves padding below the last fragment, so a visible
+rectangle reaching into it (the last page, the elastic bounce) was never "covered", used four passes and the last-resort full
+re-layout at every step. The end of the text is now where the in-order layout put it (`layoutValidY` once the layout is valid
+to the end of the text); a visible rectangle above the first fragment (visTop < 0) counts as covered. Measured with
+`BENCH_SCROLL` (`make editor-bench`): scrolling in 2 / 10 / 40 pt steps through the last three sheets, past the bottom and back:
+no tail invalidation, no repass, median 0.3-0.6 ms and p95 under 10 ms per step, on the 120-page script, a short one and a 120-page script cut so that its last sheet is a third full (the first step after the positioning jump can take 40 ms: the display it had pending). Tests:
+`WindowedLayoutTests.scrollingThroughTheLastSheetsNeverLaysTheDocumentOutAgain`. Residual: in the middle of the 120-page script
+one spot (about y 69900) still makes TextKit re-base fragments beyond the viewport by 5-15 pt, which is caught and costs one
+66 ms re-layout per crossing, not per step.
+
 The overprint failures of the realistic / notes scripts in a full run (about 1 in 9 `make test` runs; never in 54 isolated
 repeats) had another cause, found with the diagnostics the tests now print on failure: `CellWidthProvider.shared` is
 process-wide and its cache held `cells("é") = 1.004` in the failing runs. Root cause: the cache was keyed by `Character`,
@@ -278,7 +294,7 @@ convergence on four fixtures; 30 seeded random jumps after an edit at the top), 
 for every catch-up state 0 / 3 / 12 / 40 slices / complete, pages 1, 70, 137, 138, 139 and the last page: fragments
 cover the visible rectangle and equal a fresh layout; the demo's open path at pages 1, 70, 137-140),
 `catchUpReachesTheEndOfTheDocumentWithoutInput`, `theProgressIndicatorAppearsOnlyAboveTheThreshold`. Bench modes:
-`BENCH_D21`, `BENCH_JUMPS`, `BENCH_AFTER_APPLY`.
+`BENCH_D21`, `BENCH_JUMPS`, `BENCH_SCROLL` (with `BENCH_ONLY=scroll` it stops after the scroll bench), `BENCH_AFTER_APPLY`.
 
 **Keystroke cost (I5, recorded, not asserted).** Release build, on-screen window, `NSTextView.insertText` +
 viewport layout + display, generated-120pages, n = 240 per position, median / p95: tight typing top 2.24 / 2.53 ms,
@@ -320,7 +336,7 @@ Dialogue. Re-typing keeps the line's text, using the natural spelling when the l
 need a cue above (no forced form), so they are skipped (no edit) elsewhere. ↩ elsewhere than at the end of a
 non-empty line is the plain line break.
 
-**Known limits.** Keystrokes cost 6-22 ms at 120 pages once the document is laid out (D21, accepted, see above); a far jump costs up to about 260 ms; at the very end of the document TextKit moves frames with every pass (the layout is redone once per scroll position and then left as TextKit has it). Lines the paginator does not count (extra blank lines, hidden sections / synopses) are collapsed in the display, so a full sheet does not overflow; notes are never laid out (margin notes, below), so the displayed breaks equal Core's on every fixture, on `typesetter-script`, on `notes-script` and on the owner's real script (local check). Intentional divergences from the TS: lyrics get their
+**Known limits.** Keystrokes cost 6-22 ms at 120 pages once the document is laid out (D21, accepted, see above); a far jump costs up to about 260 ms. Lines the paginator does not count (extra blank lines, hidden sections / synopses) are collapsed in the display, so a full sheet does not overflow; notes are never laid out (margin notes, below), so the displayed breaks equal Core's on every fixture, on `typesetter-script`, on `notes-script` and on the owner's real script (local check). Intentional divergences from the TS: lyrics get their
 leading blank line (Q20), action, scene headings, centered text, sections and synopses wrap at 60 characters like
 the 36 em column (Q21), the wrap follows the typesetter with widths in cells (Q22, Q23). A tab is one cell wide in the editor (the paragraph style's default tab interval is 0.6 em), as the paginator
 counts it. Title block lines the parser does not take as keys are drawn as title text. A card edit of a margin note is one undo step per keystroke (no coalescing yet).

@@ -205,34 +205,49 @@ extension FountainEditorController {
         }
     }
 
-    /// The frames of the chunk starts near the visible rectangle are still where the in-order layout put them.
+    /// Where a fragment that starts at `offset` sits now, or nil when TextKit holds no laid-out fragment there (it drops
+    /// the ones away from the viewport: what is left is an unplaced fragment with `state == .none` at y = 0).
+    func laidOutFragmentY(at offset: Int) -> CGFloat? {
+        let docStart = contentStorage.documentRange.location
+        guard let loc = contentStorage.location(docStart, offsetBy: offset) else { return nil }
+        var found: CGFloat?
+        layoutManager.enumerateTextLayoutFragments(from: loc, options: []) { f in
+            if contentStorage.offset(from: docStart, to: f.rangeInElement.location) == offset, f.state == .layoutAvailable { found = f.layoutFragmentFrame.minY }
+            return false
+        }
+        return found
+    }
+
+    /// The frames of the chunk starts near the visible rectangle are still where the in-order layout put them. A fragment
+    /// TextKit no longer holds is not a moved one: it is laid out again from its neighbours when it is needed.
     func checkpointsHold(visTop: CGFloat, visBottom: CGFloat) -> Bool {
         let height = visBottom - visTop
-        let docStart = contentStorage.documentRange.location
         for probe in layoutProbes {
-            guard let loc = contentStorage.location(docStart, offsetBy: probe.offset), let f = layoutManager.textLayoutFragment(for: loc) else { continue }
-            if abs(f.layoutFragmentFrame.minY - probe.y) > 0.5 { return false }
+            guard let y = laidOutFragmentY(at: probe.offset) else { continue }
+            if abs(y - probe.y) > 0.5 { return false }
         }
         for cp in layoutCheckpoints where cp.y >= visTop - height && cp.y <= visBottom + height {
-            guard let loc = contentStorage.location(docStart, offsetBy: cp.offset),
-                let f = layoutManager.textLayoutFragment(for: loc)
-            else { continue }
-            if abs(f.layoutFragmentFrame.minY - cp.y) > 0.5 { return false }
+            guard let y = laidOutFragmentY(at: cp.offset) else { continue }
+            if abs(y - cp.y) > 0.5 { return false }
         }
         return true
     }
 
     /// The fragments shown reach the end of the document: the viewport ends at the end of the text AND its last fragment sits
-    /// at the bottom of the last sheet (a viewport that ends at the end of the text while the fragments stop short is a
-    /// layout that was invalidated below, not the end).
+    /// where the in-order layout put the end of the text (a viewport that ends at the end of the text while the fragments stop
+    /// short is a layout that was invalidated below, not the end). The end of the text is NOT the bottom of the last sheet: a
+    /// last sheet that is only partly filled leaves padding below the last fragment, and a visible rectangle that reaches into
+    /// it (the last page, the elastic bounce) has no more fragments to show.
     func reachesDocumentEnd(end: Int, bottom: CGFloat) -> Bool {
-        end >= textStorage.length && bottom >= textView.frame.height - textView.textContainerOrigin.y - 300
+        guard end >= textStorage.length else { return false }
+        if layoutValidOffset >= textStorage.length { return bottom >= layoutValidY - 1 }
+        return bottom >= textView.frame.height - textView.textContainerOrigin.y - 300
     }
 
     /// What TextKit lays out for a viewport covers the visible rectangle, except that the sheet gap at its
     /// top (a blank paragraph that carries the spacing) is not a fragment it needs to show.
     func viewportCoversVisible(top: CGFloat, bottom: CGFloat, visTop: CGFloat, visBottom: CGFloat, atEnd: Bool) -> Bool {
-        let topCovered = top <= visTop + 1
+        let topCovered = top <= max(visTop, 0) + 1
             || sheetGaps.gaps.contains { $0.top <= visTop + 1 + (metrics.em * 1.5) && $0.bottom + metrics.em * 1.5 >= top && top - visTop <= $0.bottom - $0.top + metrics.em * 3 }
         // (A viewport that starts far above the visible rectangle has an anchor fragment at an estimated position.)
         let sane = top >= visTop - (visBottom - visTop) * 2

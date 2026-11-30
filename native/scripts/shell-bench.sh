@@ -9,7 +9,7 @@ mkdir -p "$PWD/build/agents/step5/work"
 # The app autosaves in place: always open a COPY, never a fixture.
 cp "$FILE" "$PWD/build/agents/step5/work/$(basename "$FILE")"
 FILE="$PWD/build/agents/step5/work/$(basename "$FILE")"
-APP="$PWD/dist/Fountain Studio.app"
+APP="${APP:-$PWD/dist/Fountain Studio.app}"
 READY="$PWD/build/agents/step5/shell-bench.ready"
 rm -f "$READY"
 open -n "$APP" --args -ApplePersistenceIgnoreState YES -AppleLanguages "(en)" --open "$FILE" --shell-state "bench=$KEYS" --ready-file "$READY"

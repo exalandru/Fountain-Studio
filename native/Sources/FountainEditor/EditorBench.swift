@@ -333,6 +333,57 @@ public enum EditorBench {
                 }
             }
         }
+        if ProcessInfo.processInfo.environment["BENCH_SCROLL"] != nil {
+            // Scrolling in small steps (a trackpad: one run loop turn per step) through the last three sheets down to the
+            // bottom, past it (the elastic bounce) and back, and through three sheets in the middle for comparison.
+            // Per step: bounds change + display + one run loop turn; counters are the deltas of the step.
+            controller.planDelay = .milliseconds(10)
+            controller.schedulePlan(immediately: true)
+            await controller.waitForPlan()
+            let settleBy = clock.now + .seconds(20)
+            while controller.layoutValidOffset < controller.textStorage.length, clock.now < settleBy { Self.turn(for: 0.01) }
+            let clip = controller.scrollView.contentView
+            let docH = controller.textView.frame.height
+            let maxY = max(0, docH - clip.bounds.height)
+            let sheet = controller.metrics.pageTop(1) - controller.metrics.pageTop(0)
+            func scrollStep(_ y: CGFloat) -> (Double, Int, Int, Int) {
+                let c0 = controller.counters
+                let a = clock.now
+                clip.setBoundsOrigin(NSPoint(x: 0, y: y))
+                controller.scrollView.reflectScrolledClipView(clip)
+                window.displayIfNeeded()
+                Self.turn()
+                let t = ms(clock.now - a)
+                let c1 = controller.counters
+                return (t, c1.viewportRepasses - c0.viewportRepasses, c1.tailInvalidations - c0.tailInvalidations, c1.layoutExtensions - c0.layoutExtensions)
+            }
+            log("SCROLL document height \(Int(docH)), clip \(Int(clip.bounds.height)), max scroll \(Int(maxY)), sheet \(Int(sheet))")
+            for (region, from, to) in [("end", maxY - 3 * sheet, maxY + 60), ("middle", maxY / 2, min(maxY, maxY / 2 + 3 * sheet))] {
+                for stepSize in [CGFloat(2), 10, 40] {
+                    // Down, then back up to where it began.
+                    var ys: [CGFloat] = []
+                    var y = from
+                    while y < to { ys.append(y); y += stepSize }
+                    ys.append(to)
+                    let path = ys + ys.reversed()
+                    _ = scrollStep(from)
+                    let catchBy = clock.now + .seconds(20)
+                    while controller.layoutValidOffset < controller.textStorage.length, clock.now < catchBy { Self.turn(for: 0.01) }
+                    controller.resetCounters()
+                    var times: [Double] = []
+                    var repasses = 0, tails = 0, ext = 0, slow = 0
+                    var slowAt: [String] = []
+                    for (n, y) in path.enumerated() {
+                        let r = scrollStep(y)
+                        if (r.0 > 16 || r.2 > 0) && slowAt.count < 8 { slowAt.append("#\(n)@\(Int(y)):\(Int(r.0))ms/rep\(r.1)/tail\(r.2)/ext\(r.3)") }
+                        times.append(r.0); repasses += r.1; tails += r.2; ext += r.3
+                        if r.0 > 16 { slow += 1 }
+                    }
+                    log("SCROLL \(region) step \(Int(stepSize)) pt (\(path.count) steps): " + summary(times) + "; steps over 16 ms: \(slow); viewportRepasses \(repasses), tailInvalidations \(tails), layoutExtensions \(ext); discontinuities \(controller.counters.layoutDiscontinuities), nested \(controller.counters.nestedViewportPasses)" + (slowAt.isEmpty ? "" : "; first slow/invalidating steps: " + slowAt.joined(separator: " ")))
+                }
+            }
+        }
+        if ProcessInfo.processInfo.environment["BENCH_ONLY"] == "scroll" { window.close(); return out.joined(separator: "\n") }
         if ProcessInfo.processInfo.environment["BENCH_JUMPS"] != nil {
             // D20: what a far jump costs (contiguous layout down to the viewport), median / max of 7 each.
             let clip = controller.scrollView.contentView
