@@ -1,0 +1,919 @@
+# Architecture (native port)
+
+Status: every step of the port is implemented (Steps 0 to 10). The Electron sources were removed from the repository after the port; they remain at the tag `electron-final`. Decisions: `docs/adr/0002-native-port.md`.
+
+## Targets
+
+SwiftPM, Swift 6 language mode, macOS 15, zero external dependencies, no Xcode project.
+
+| Target | Kind | Owns | Depends on |
+|---|---|---|---|
+| `FountainCore` | library | Lexer, parser, inline, pagination, stats, diff, repetition, revision, corkboard operations, Codable models of the companion folder, AI prompts and response parsers. Foundation only. | none |
+| `FountainStore` | library | Atomic writes, backup rotation, companion folder, versions directory, Save As copy, file presenters. | Core |
+| `FountainAI` | library | Provider adapters on URLSession, streaming, Keychain. | Core |
+| `FountainPDF` | library | CoreGraphics / CoreText renderer fed by Core's pagination (`makePDFPlan`, `layoutPDFPages`, `renderPDF`, `makePrintOperation`). | Core |
+| `FountainEditor` | library | TextKit 2 text view, styling, page geometry, margin drawing, line bar model. | Core, AppKit |
+| `FountainAppModel` | library | GUI logic without SwiftUI (palette ranking, inspector selection, view state). Also owns the UI string catalog. | Core |
+| `FountainStudio` | executable | SwiftUI shell, `NSDocument`, windows, sheets, settings, theme, bundled fonts. Product `FountainStudioApp` (the name `fountain` is reserved for a future CLI). | all |
+
+Dependency direction: `FountainStudio` -> everything; `Store`, `AI`, `PDF`, `Editor`, `AppModel` -> `Core`;
+`Core` -> nothing. Libraries never depend on each other except through Core.
+
+Tests: `FountainEditorTests` (I2 on the editor, styling incrementality, undo, hiding, page plan convergence, typewriter, focus, line bar model), `FountainCoreTests` (golden presence, golden parity, ported vitest cases, incremental re-lex witness, I2 round-trip, recorded timings), `FountainAppModelTests`
+(localization key sets, I9; navigator lists, current scene, stats tags, palette ranking, session analysis), `FountainStudioTests` (NSDocument read / write on every fixture, external edits, navigator click).
+
+## Localization
+
+String Catalog `Sources/FountainAppModel/Resources/Localizable.xcstrings` (EN + FR). `swift build`
+compiles it into `en.lproj` / `fr.lproj` `Localizable.strings` inside the target's resource bundle
+(checked in Step 0). `LocalizationTests` diffs the compiled key sets: a key missing in one language fails.
+
+## Oracle
+
+The frozen TypeScript domain (`src/shared`) is the reference, never a source to translate blindly. The TypeScript sources and
+the oracle scripts are no longer in the tree: they are at the tag `electron-final` (every `src/…`, `test/…` and `scripts/oracle/…`
+path in this document and in source comments refers to that tag). The goldens are frozen; to regenerate them, check the tag out in a
+separate worktree (`git worktree add ../fs-electron electron-final`, then `npm ci` there) and run, from that worktree:
+
+    npx tsx scripts/oracle/dump.ts
+
+which writes `native/Tests/Fixtures/*.fountain` (oracle set) and `native/Tests/Golden/<fixture>.<module>.json` (in that worktree's
+layout; copy them to `Tests/` here)
+(modules: `lexer`, `parse`, `inline`, `pagination`, `stats`, `diff`, `repetition`, `revision`, `corkboard`, `ai`;
+the Step 2a modules and `ai` are written without indentation, they are large). Step 2b also writes
+`Tests/Fixtures/electron/{appdata,bible,snapshots}/*.json` (old-format files, valid and damaged),
+`Tests/Fixtures/ai/*.txt` (recorded provider answers) and their goldens
+(`electron-<kind>-<name>.sanitized.json`, `electron-snapshot-names.names.json`,
+`ai-response-<name>.parsers.json`, `ai-constants.static.json`, `ai-contract.cases.json`); the code is in
+`scripts/oracle/{electron,ai}.ts`.
+Step 3c adds `scripts/oracle/completion.ts` (run apart, with `--tsconfig tsconfig.base.json`): `Golden/completion-<name>.cases.json`,
+which `dump.ts` leaves in place.
+Swift tests consume them through SwiftPM resources (`Bundle.module`). Goldens are never edited by hand
+(see `Tests/Golden/README.md`). A missing golden fails the test.
+
+## Companion folder (D12)
+
+One folder beside the script, `<script name>.fountainstudio`, replaces the Electron companions:
+
+    The Last Signal.fountain            plain Fountain, the only authority for script content
+    The Last Signal.fountainstudio/
+      project.json    format version, revision state, view state, assistant memory
+      bible.json      entries; images referenced by file name
+      bible/          portraits (PNG, HEIC, or WebP imported from Electron; size-capped)
+      versions/       one plain .fountain per version + index.json
+      backups/        rotated copies of the last saves
+
+The exact schema, limits and the Electron inventory are in `FORMAT.md`. Created lazily. A newer major `format` is refused (read-only), unknown fields of the current version
+are preserved. The folder is not declared as a package: Finder shows a normal folder.
+Electron companions are imported once, one way, by an isolated module.
+
+## FountainCore (Step 1)
+
+Ports of `src/shared/fountain/*` (frozen TS), proven against the goldens (I1) and the vitest cases.
+
+| File | TS origin | Public API |
+|---|---|---|
+| `Mask.swift` | `mask.ts` | `maskAnnotations(_:)` (boneyard and notes become spaces, same UTF-16 length) |
+| `Lexer.swift` | `lexer.ts` | `lexDocument(masked:)`, `splitLines`, `splitCharacter`, `isUpperCase`, `LexedLine`, `LineKind` |
+| `Inline.swift` | `inline.ts` | `parseInline`, `inlineMarkerRanges`, `stripEmphasis` |
+| `Parse.swift` | `parse.ts` | `parseScreenplay(_:)` (text or `LexDocument`): `Screenplay` with elements, scenes, sections, characters, locations, diagnostics; `parseHeading`, `classifyTimeOfDay`, `countWords`, `tokenizeWords` |
+| `Text.swift` | `text/index.ts` | `foldDiacritics`, `foldedIncludes`, `foldedEquals` |
+| `IncrementalLexer.swift` | new | `LexDocument`, `TextEdit`, `RelexResult` |
+| `Source.swift` | oracle decoding | `decodeFountainText` (UTF-8, BOM kept as U+FEFF, never `String(contentsOf:)`) |
+| `JSSemantics.swift` | n/a | JS `trim`/`\s`/`\b`/`toUpperCase` semantics on UTF-16 units, `OrderedMap` (JS Map), `exactlyEqual` |
+
+Rules the code follows (do not break them in later steps):
+
+- Offsets are UTF-16 code units (JS string indices, `NSString` locations). The lexer works on `[UInt16]`.
+- `String ==` is canonical equivalence ("\u{E9}" == "e\u{301}"). Domain code compares code units
+  (`exactlyEqual`, unit arrays) and keys maps by exact bytes (`OrderedMap`). Tests do the same.
+- Text is never normalised; a BOM stays U+FEFF; CRLF and lone CR are kept (I2).
+- TS behaviour is replicated, quirks included; Unicode predicates follow the Swift runtime's Unicode
+  data (newer than Node's ICU for a few thousand rare scalars, see the step 1 report).
+
+### Incremental re-lex contract
+
+`LexDocument` holds the lexer result (source units, masked units, annotations, lines) plus the per-line
+lexer state. `mutating func apply(_ edit: TextEdit) -> RelexResult` replaces a UTF-16 range
+(scalar boundaries) and updates the result so that it EQUALS `LexDocument(text: newText)` in every field.
+
+- Masking restarts one unit before the edit (or at the start of the annotation containing it) and stops
+  at the first position after the edit where the previous scan was outside an annotation too; old
+  annotations after that point are reused, shifted.
+- Lexing restarts one line before the first changed line and stops at the first later line whose inputs
+  (state before it, emptiness of the previous line) equal the previous version's.
+- `RelexResult.changedLines` (new indices): lines before it are unchanged; lines at or after its upper
+  bound are the previous line `index - lineDelta`, identically lexed, with `from`/`to` shifted by
+  `offsetDelta` and `line` by `lineDelta`. `stats.linesClassified` is the work counter.
+- Cost: classification is local (2 lines for a character typed in an action line); the array splices
+  and offset shifts are O(lines) integer work. Edits that change masking (`/*`, `[[`) re-lex as far as
+  the masking really changes, up to the end of the document.
+- `apply(_:newText:)` verifies a caller-supplied text and returns nil without mutating on mismatch.
+- The parser is not incremental: `parseScreenplay(document)` derives the AST from a lexed document.
+
+## FountainCore derived models (Step 2a)
+
+Ports of `src/shared/{pagination,stats,diff,repetition,revision,corkboard}`: the vitest cases are ported as
+Swift Testing suites and every module has golden parity (I1) on 18 fixtures.
+
+| File | TS origin | Public API |
+|---|---|---|
+| `Pagination.swift` | `pagination/index.ts` | `paginateScreenplay(_:options:)` and `paginateScreenplay(elements:scenes:options:)`: they take an already parsed document, nothing is re-lexed or re-parsed. `PageFormat` (`letter` 54 lines, `a4` 58), `PaginationOptions` (sections, synopses, notes, `lockedPageStarts`), `PaginationResult` (pages with `number` / `lockIndex`, `scenePages`); `paginatePreview`, `estimateElementLines`, `wrapElement` |
+| `Stats.swift` | `stats/index.ts` | `calculateStatistics(_:format:minutesPerPage:)` or `calculateStatistics(_:pagination:minutesPerPage:)` (reuses a pagination the editor already holds), `statisticsToCsv`, `statisticsToJson` |
+| `Diff.swift` | `diff/index.ts` | `diffLines`, `collapseToHunks`, `diffScenes(before:after:)`; lines are interned by exact code units before the LCS |
+| `Repetition.swift` | `repetition/index.ts` | `findRepeatedPhrases(_:options:)`, `buildSceneDigest`, `SceneView` |
+| `Revision.swift` | `revision/index.ts` | `RevisionColour` (`paper`, `next`), `revisedLines`, `alignLines`, `revisedElements`, `sceneNumbering`, `planSceneNumbering` (returns `[TextEdit]`), `pageLabel` |
+| `Corkboard.swift` | `corkboard/index.ts` | `sceneBlocks`, `planSceneMove` returning a `SceneMovePlan`, `gapToTargetIndex`, `planSynopsisEdit` returning a `TextEdit?` |
+| `Edits.swift` | `apply()` of the TS tests | `[TextEdit].applied(to:)`: reference application of a batch in original coordinates (nil on overlap or out of bounds) |
+| `JSValues.swift` | n/a | `jsNumberString`, `jsParseNumber`, `jsRound`, `jsLocaleCompare`, `stableSorted`, `JSONOut` (`JSON.stringify` key order and number format) |
+
+### Corkboard contract (I4)
+
+A reorder is never a stored scene order. `planSceneMove` returns a `SceneMovePlan`: `changes` is a list of
+`TextEdit` (UTF-16 ranges in the ORIGINAL `.fountain` text, ascending, non-overlapping: one removal and one
+insertion) and `caret` is where the moved heading starts afterwards. The caller applies the whole batch in one
+transaction (one undo step). `planSceneNumbering` and `planSynopsisEdit` follow the same rule.
+Witness: `DerivedParityTests.corkboardMatchesGolden` applies the Swift edits to the fixture and compares the
+text with the TS output, code unit for code unit, for every golden move and synopsis edit.
+`LexDocument.apply` takes one edit at a time, so a batch has to be applied from the last edit to the first
+(or with `applied(to:)` on a plain string).
+
+Pagination timings (120 pages, parsed document) are recorded by `PerformanceRecordTests` (`PERF pagination` lines).
+
+## FountainCore companion models and assistant (Step 2b)
+
+Pure code, no file access (FountainStore, Step 4, reads and writes the files).
+
+| File | TS origin | Public API |
+|---|---|---|
+| `JSON.swift` | n/a | `JSONValue` (a `JSON.parse` value: ordered keys, last duplicate wins, strict grammar, depth <= 128), `encoded()` (sorted keys, 2 spaces, trailing newline); `Codable` |
+| `CompanionSupport.swift` | n/a | `CompanionError` (`unreadable`, `invalidFormat`, `newerFormat(Int)`, `invalidSchema`), `companionFormatVersion`, `isCompanionId`; internal `Rec`, `jsEntries` (JS property order) |
+| `ProjectFile.swift` | `appdata/index.ts` | `ProjectFile(decoding:)`, `encoded()`: `view`, `revision`, `assistant`; `Finding`, `FindingsState` |
+| `BibleFile.swift` | `bible/index.ts` | `BibleFile(decoding:)`, `canonicallyOrdered()`, `BibleEntry`, `sanitizeBibleName/Field`, `isBibleImageName` |
+| `VersionsIndex.swift` | `snapshots/index.ts` | `VersionsIndex(decoding:)`, `VersionEntry`, `VersionNaming` (slug, stamp, file name, `parse(fileName:)`, time zone explicit) |
+| `ElectronImport.swift` | `main/files/*` | `ElectronAppData.parse`, `ElectronBible.parse`, `ElectronSnapshotIndex.interpret` (the old sanitizers), `ElectronImport.run(_:)` -> `ElectronImportResult` (new models, `ImportFileCopy` plan, `ImportReport`) |
+| `AI.swift` | `ai/index.ts`, `ai/rewrite-contract.ts` | prompt constants and builders, `parseRewriteVariants`, `acceptRewriteVariants`, `parseShortSuggestions`, `parseCharacterNameSuggestions`, `parseInconsistencies(_:now:)`, `parseBibleDraft`, `chunkScenes`, `buildCharacterVoiceContext`, the rewrite contract |
+
+Rules: a decode throws only for what makes the file unusable as a whole (`CompanionError`); inside, every
+value is sanitised like the TypeScript did. Unknown fields are kept where `FORMAT.md` says. The importer reads
+the OLD files with the old rules (dropping unknown fields, which it reports) and is meant to be deleted
+once the owner's scripts are migrated. `Date.now()` (ids of findings) and the time zone (version file names)
+are parameters, never read from the clock.
+
+Not ported: `sanitizeAiConfig`, request limits and endpoint origin checks of `ai/` (provider configuration,
+Step 9), snapshot catalog diagnosis and repair over a directory (Step 8; the rule is in `FORMAT.md`, the
+pure naming pieces are here), bible facts / reconciliation (Step 7: in `FountainAppModel/BibleModel.swift`, because they derive from the `ScriptAnalysis`; the Electron location grouping suggestions are not ported).
+
+## FountainEditor (Step 3)
+
+An AppKit TextKit 2 editor, one `NSTextContainer`, hosted in a bare window (`EditorWindow`). The
+`NSTextStorage` of its `NSTextContentStorage` holds EXACTLY the file text (I2): everything below is
+attributes, view drawing or layout geometry, never characters.
+
+| File | Role |
+|---|---|
+| `EditorController.swift` | `FountainEditorController`: owns the view, storage, `LexDocument`, options; the edit path (storage delegate -> `LexDocument.apply` -> restyle `changedLines` +-1), counters |
+| `EditorController+Plan.swift` | page plan scheduling (debounced, off the main actor), geometry, hidden-text selection rules, typewriter, line bar actions (undoable edits), debug save |
+| `LineStyler.swift` | attributes per line: element columns, fonts, emphasis, hidden syntax, hidden annotations, focus dimming |
+| `PagePlan.swift` | `makePagePlan`: Core pagination -> per-line spacing, page labels, MORE / CONT'D flags, scene numbers (pure, `Sendable`) |
+| `PageGeometry.swift` | `EditorMetrics` (em scale, Letter / A4, margins), `ElementColumn`, `EditorOptions` |
+| `FountainTextView.swift` | `NSTextView` subclass: drawing of desk, sheets, page numbers, scene numbers, current-scene bar; ⇥ / ↩; selection filter |
+| `LineBarModel.swift` | pure line bar rules (current element, ⇥ cycle, ↩ next element, click on a segment) |
+| `EditorHost.swift` | scroll view + floating line bar + bare window |
+| `MarginNotes.swift` | margin notes (D13): note list, marker / card / popover views over the text view, card edits, page shift for the cards |
+| `EditorCompletion.swift` | The autocomplete popup and its keys (Step 3c, see "Autocomplete") |
+| `EditorDemo.swift`, `EditorBench.swift` | `--editor-demo <file>` / `--editor-bench <file>` debug entries (also `make editor-demo`, `make editor-bench`) |
+| `PaperPalette.swift`, `EditorFonts.swift` | the single definition of the paper tokens (the app's `Theme.Paper` is built from it); Courier Prime lookup |
+
+**Scale.** 1 em = 12 pt printed = 14.5 view points (`--page-fs` of the mockup, 1.2083x). Letter is 51 x 66 em,
+A4 49.61 x 70.16 em, margins 9 em left and 6 em top / right / bottom, text column 36 em (6 in) on both formats
+(A4 loses right margin rather than wrap differently from the paginator), 1 em line height (6 lines per inch).
+
+**Styling.** Each source line is one TextKit paragraph. `didProcessEditing` turns the storage edit into a
+`TextEdit`, `LexDocument.apply` returns `changedLines`, and only those lines (+-1 for the collapse rule) are
+restyled with `setAttributes`. A 1-character edit in an action line of the 120-page script classifies 2 lines and
+restyles 3 (witness in `StylingIncrementalityTests`). `counters` exposes the work.
+
+**Page breaks (D5).** Core pagination runs on a snapshot of the lexed document in a detached task (never the main
+thread), 150 ms after the last edit; a generation counter discards a result superseded by a newer edit
+(`stalePlansDiscarded`), otherwise the `PagePlan` is applied on the main actor. Breaks are rendered without
+characters, and WITHOUT exclusion paths (measured: any `exclusionPaths` makes TextKit 2's per-keystroke cost grow
+with the caret's distance from the document start: 2 / 18 / 101 ms at top / middle / end of 120 pages):
+(1) a sheet break is real paragraph spacing: at an element boundary the paginator chose, `paragraphSpacing` of the
+line BEFORE the break line is the free rows of the sheet plus the whole gap between the sheets (13.655 em: the
+24 pt desk gap and the margins, plus the (MORE) row and the next sheet's (CONT'D) row); TextKit positions everything
+below from it, so the break line lands exactly on the next sheet's text top and nothing needs moving;
+(2) a paragraph that the paginator splits across two sheets is laid out by `PagedFragment` (a custom
+`NSTextLayoutFragment` from `NSTextLayoutManagerDelegate`): the lines that would fall in the gap are drawn below
+it, and the same gap is added as paragraph spacing after the paragraph that holds the sheet's last line (the plan
+finds it from the wrapped line counts), so the paragraphs below start where the drawn text ends. The drawing never
+moves a line that TextKit does not know about: an earlier version enlarged the fragment frame instead, TextKit
+ignored the larger frame for the paragraphs below in some layout paths (a jump to the middle of the document),
+and every line after a forced page break was drawn on the same row (`NoOverprintTests`). Blank lines are never moved.
+
+**Contiguous layout (D20, D21).** Sheets are drawn at fixed positions from the plan, so the text must sit at its real
+position. TextKit 2 does not guarantee that: it lays a viewport out from an anchor estimated from the cached frames
+of the whole document and gives the anchor the estimated position. Measured on the 120-page script: stepping by
+660 pt through a laid-out document is exact, but a jump (forward or backward) or a move that follows a viewport
+elsewhere anchors at an estimate (30 of 30 shown fragments 3-75 em off), because TextKit drops the fragments away from
+the viewport when it moves; `ensureLayout` from the top to the target first makes it exact. Fragments laid out at an
+estimated position stay cached as valid, so layout must be invalidated before it is laid out in order (the earlier
+"175 s, no change" try returned them from the cache and walked from the start for every pass).
+
+Mechanism. `layoutValidOffset/Y` is the end of the contiguous layout known to be valid from the top.
+(1) `FountainTextView.viewportBounds(for:)` and the clip view's scroll notification call `prepareLayout`: a move of
+more than 1.2 viewports, or one beyond a valid end that is not the end of the text, drops the valid layout to the top
+(`invalidateLayoutTail` once, then chunks of 80 lines are only ensured, in order, down to half a viewport below the
+viewport). (2) TextKit's own scroll observer runs first and lays the viewport out from an estimate; the first pass
+after a jump relocates, the second uses the real frames. `settleViewport` (also at the end of every pass,
+`textViewportLayoutControllerDidLayout`) repeats the pass until the fragments shown cover the visible rectangle (a
+sheet gap at the top is not a fragment), the viewport does not start far above it, and the frames of probes (three
+fragments in the visible rectangle) and of the chunk starts nearby are where the in-order layout put them; if a pass
+moved them the layout is redone from the top (once per scroll position). This was the window defect of D21: the
+fragments shown sat 8000 pt above the visible rectangle (an empty sheet at pages 138 and 139) because the pass after the
+notification anchored at an estimate and nobody repeated it; headless tests called `layoutViewport` once and did not
+see it. (3) `apply(plan:)` drops the valid end to the first line whose spacing or split state changed, rewrites those
+spacing attributes and invalidates the tail. (4) The caret rectangle extends the layout through the caret first.
+(5) Catch-up (D21): after an edit, a plan and whenever the valid layout was dropped, `scheduleCatchUp` runs slices of at
+most 4 ms (20-line chunks) with a 1 ms pause between them on the main actor, so a key waits for at most one slice and
+the slice that follows comes after its display; it runs until the valid end is the end of the text. (6) Open:
+`layOutWholeDocument()` computes the plan and lays the whole document out before the first display; if that is
+predicted to take longer than 150 ms (`LayoutProgressPolicy`, unit-tested, 100 ms for a far jump) the host shows its
+window with a progress bar and the work goes on in slices. The jump path itself is synchronous; its progress bar
+uses the same policy.
+
+**Intermittent far-jump and overprint failures (root cause, fixed).** `-[NSTextView layout]` runs a viewport pass of its
+own; AppKit calls it from inside TextKit calls that the in-order layout makes (`ensureLayout` -> the view's
+`layoutSubtreeIfNeeded`) whenever a layout request is pending, which depends on whether a display cycle ran in between
+(about 1 open in 25 in one process; stack captured: `NSTextView.layout` <- `_NSViewLayout` <- `ensureLayout` <-
+`extendContiguousLayout`). That pass anchored at an estimate and laid fragments out at estimated positions IN THE MIDDLE of
+the in-order layout; they stayed in it and the later chunks were placed against them (the valid layout ended 5000-9000 pt
+above where it should), and `settleViewport` then called the viewport "covered" because `atEnd` was decided from the
+viewport's end offset alone (a viewport whose last fragments are not laid out ends at the end of the text too). Fixes:
+(1) `FountainTextView.layout()` is held back while the in-order layout runs (`isPreparing`) and asked for again after it
+(`layoutHeldBack` -> `needsLayout`); `counters.heldBackLayouts` counts them, `counters.nestedViewportPasses` must stay 0;
+(2) `reachesDocumentEnd`: the end of the text only counts when the last fragment also sits at the bottom of the last sheet;
+(3) `counters.layoutDiscontinuities` (the first fragment of a chunk must start where the previous chunk ended) is asserted 0
+by the windowed tests, so a disturbed layout cannot pass again.
+
+**Scrolling on the last page (root cause, fixed).** Scrolling near the end of the script cost a full re-layout per scroll
+step (100-170 ms, `tailInvalidations` 1 per step). It was never TextKit moving frames at the end; `settleViewport` misread
+two things as a pass that had moved the in-order layout. (1) `checkpointsHold` asked `textLayoutFragment(for:)` for the chunk
+starts near the viewport; TextKit drops the fragments away from the viewport, and what that returns for them is an unplaced
+fragment (`state == .none`, frame y 0), compared with the recorded y as if it had moved. `laidOutFragmentY` now compares only
+fragments in `state == .layoutAvailable`. (2) `reachesDocumentEnd` required the last fragment to reach the bottom of the last
+SHEET; a last sheet that is only partly filled (every real script) leaves padding below the last fragment, so a visible
+rectangle reaching into it (the last page, the elastic bounce) was never "covered", used four passes and the last-resort full
+re-layout at every step. The end of the text is now where the in-order layout put it (`layoutValidY` once the layout is valid
+to the end of the text); a visible rectangle above the first fragment (visTop < 0) counts as covered. Measured with
+`BENCH_SCROLL` (`make editor-bench`): scrolling in 2 / 10 / 40 pt steps through the last three sheets, past the bottom and back:
+no tail invalidation, no repass, median 0.3-0.6 ms and p95 under 10 ms per step, on the 120-page script, a short one and a 120-page script cut so that its last sheet is a third full (the first step after the positioning jump can take 40 ms: the display it had pending). Tests:
+`WindowedLayoutTests.scrollingThroughTheLastSheetsNeverLaysTheDocumentOutAgain`. Residual: in the middle of the 120-page script
+one spot (about y 69900) still makes TextKit re-base fragments beyond the viewport by 5-15 pt, which is caught and costs one
+66 ms re-layout per crossing, not per step.
+
+The overprint failures of the realistic / notes scripts in a full run (about 1 in 9 `make test` runs; never in 54 isolated
+repeats) had another cause, found with the diagnostics the tests now print on failure: `CellWidthProvider.shared` is
+process-wide and its cache held `cells("é") = 1.004` in the failing runs. Root cause: the cache was keyed by `Character`,
+whose equality is canonical, so a precomposed "é" (U+00E9, 1.000 cell) and "e" + U+0301 (1.004 cell: the combining accent
+is set from a fallback font) shared one entry and whichever was measured first in the process won for both. The suite runs
+the `nfd` fixture in some orders before the accented scripts, hence the intermittence. A 60-letter line then counted 60.2
+cells and the paginator wrapped it one row before TextKit did (`wrapDiff 9`), so the plan and the display disagreed at every
+following sheet. Fix: the cache is keyed by the exact Unicode scalars (`CellWidthTests` proves either measuring order gives
+each form its own width; it fails with a canonical key) and `paginatorWrapsLikeTheTypesetter` now also runs on `realistic-script`. No other static
+state is shared by the suites: the editor tests never read `UserDefaults` (the Display options are read by `DisplayDefaults`
+in the Studio target only, whose tests restore them).
+
+ACCEPTED (D21): every laid-out fragment below the caret is updated by TextKit at each edit, so keystrokes cost more
+the more of the document is laid out below the caret. Release, on-screen, generated-120pages, n = 240, median / p95:
+with the whole document laid out: top 20.1 / 20.6 ms, middle 12.5 / 13.2, end 5.7 / 5.8; while the catch-up runs
+(slice between keys): top 22.2 / 24.3, middle 12.8 / 15.9, end 6.3 / 9.8; first keys of the benchmark (catch-up idle,
+document partly laid out) top 8.5 / 9.0, middle 6.4 / 6.8, end 5.9 / 6.1 (tight figures before D21: 1.7 / 2.4 / 1.2).
+Open: plan + whole-document layout before the first display 145 ms (layout 107 ms, 26 slices), under the 150 ms
+threshold. After an edit at the top the plan applies 270 ms later and the document is fully laid out 495 ms after that
+(765 ms from the edit). Jumps (median / max of 7): top -> page 70 56 / 127 ms; top -> last page 104 / 191; last -> page
+70 backwards 126 / 184; top -> last page after an edit at the top and its plan 104 / 265 (one run over 250 ms).
+Witnesses: `NoOverprintTests` (static, 80 cases; after typing at 0.0 / 0.5 / 1.0 with a scroll-through and page-start
+convergence on four fixtures; 30 seeded random jumps after an edit at the top), `WindowedLayoutTests` (a real window:
+for every catch-up state 0 / 3 / 12 / 40 slices / complete, pages 1, 70, 137, 138, 139 and the last page: fragments
+cover the visible rectangle and equal a fresh layout; the demo's open path at pages 1, 70, 137-140),
+`catchUpReachesTheEndOfTheDocumentWithoutInput`, `theProgressIndicatorAppearsOnlyAboveTheThreshold`. Bench modes:
+`BENCH_D21`, `BENCH_JUMPS`, `BENCH_SCROLL` (with `BENCH_ONLY=scroll` it stops after the scroll bench), `BENCH_AFTER_APPLY`.
+
+**Keystroke cost (I5, recorded, not asserted).** Release build, on-screen window, `NSTextView.insertText` +
+viewport layout + display, generated-120pages, n = 240 per position, median / p95: tight typing top 2.24 / 2.53 ms,
+middle 2.44 / 2.64, end 1.45 / 1.53 (a stock TextKit 2 view: 1.32 / 1.73, so our view costs about 1.2-1.7x of it).
+Paced typing (30 ms between keys) costs 15-19 ms median at all three positions (about 1.4-1.7x of the stock view,
+which gives 11.1 ms in the same mode); disabling the plan, the sheet gaps or the drawing changes nothing, a busy wait
+instead of the sleep gives 3 ms again. The cause is the CPU's idle-wake state, not the editor: a plain arithmetic
+loop (no AppKit) takes 1.49 ms back to back and 4.16 ms right after a 30 ms sleep (2.8x), and the same wake penalty
+is in every code path that runs after the thread slept. The factor of our view over a stock `NSTextView` is
+constant (about 1.4-1.7x) in both modes and does not depend on the position in the document. Bench modes:
+`--editor-bench` with `BENCH_PACED`, `BENCH_STOCK`, `BENCH_CONTROL`, `BENCH_SOLO` (environment).
+
+**Hiding** (notes, boneyard, sections, synopses) is attributes only: hidden ranges get a 0.1 pt clear font, a line
+that shows nothing gets a 0.01 pt line height, and a blank line that follows hidden lines collapses when a blank
+precedes them (so the paginator's single blank line is what remains). The characters stay in the storage, copy is
+faithful, toggling returns the same bytes. The caret never rests inside hidden text: it is moved to the far edge
+(moving forward) or near edge (backward) of a hidden stretch, to the next visible line start or previous visible
+line end for hidden lines; a selection keeps hidden text it spans but its edges are visible. Typing next to hidden
+text edits only visible characters. At the very end of a document that ends with hidden lines the caret can sit
+after them.
+
+**Line bar (Final Draft conventions, owner decision 2026-11-29; the Electron build had none).** All are `TextEdit`s
+applied through the text view in one undo group.
+
+| Current element | ⇥ becomes | ⇧⇥ becomes | ↩ at end of line opens | separator |
+|---|---|---|---|---|
+| Scene | Action | Transition | Action | blank line |
+| Action | Character | Scene | Action | blank line |
+| Character | Transition | Action | Dialogue | one break |
+| Dialogue | Parenthetical | Parenthetical | Action | blank line |
+| Parenthetical | Dialogue | Dialogue | Dialogue | one break |
+| Transition | Scene | Character | Scene | blank line |
+
+A cue the user has just typed (upper case, extensions such as `(V.O.)` or `^`, after a blank line) is lexed as Action until a line follows it. `LineBarModel.anticipatesCharacter` runs the Core lexer on the document with a probe line after it (never a copy of the rule): ↩ at its end then inserts ONE break (Character → Dialogue), the line bar shows Character on it and Dialogue on the empty line below, and while the caret is on that empty line the cue is DRAWN as a Character (centred; attributes only, the text is unchanged). Leaving the empty line, or ↩ on it, falls back to what the lexer says (Action).\n\nAn EMPTY line takes the element its position implies: Dialogue under a Character or Parenthetical, Scene after a
+blank line that follows a Transition, else Action. ⇥ / ⇧⇥ on it inserts the starter of the target: `@` (Character),
+`()` with the caret inside (Parenthetical), `INT. ` (Scene), `>` (Transition); nothing when the target is Action or
+Dialogue. Re-typing keeps the line's text, using the natural spelling when the lexer reads it back as the target
+(upper-case for Character / Transition) and the forced form (`.` `!` `@` `>`) otherwise; Dialogue and Parenthetical
+need a cue above (no forced form), so they are skipped (no edit) elsewhere. ↩ elsewhere than at the end of a
+non-empty line is the plain line break.
+
+**Known limits.** Keystrokes cost 6-22 ms at 120 pages once the document is laid out (D21, accepted, see above); a far jump costs up to about 260 ms. Lines the paginator does not count (extra blank lines, hidden sections / synopses) are collapsed in the display, so a full sheet does not overflow; notes are never laid out (margin notes, below), so the displayed breaks equal Core's on every fixture, on `typesetter-script`, on `notes-script` and on the owner's real script (local check). Intentional divergences from the TS: lyrics get their
+leading blank line (Q20), action, scene headings, centered text, sections and synopses wrap at 60 characters like
+the 36 em column (Q21), the wrap follows the typesetter with widths in cells (Q22, Q23). A tab is one cell wide in the editor (the paragraph style's default tab interval is 0.6 em), as the paginator
+counts it. Title block lines the parser does not take as keys are drawn as title text. A card edit of a margin note is one undo step per keystroke (no coalescing yet).
+
+**Margin notes (Step 3b, D13).** A `[[note]]` is never laid out in the page: its characters are hidden with attributes exactly
+as Show Notes off did (0.1 pt clear font, a note-only line collapses), the plan is always computed without notes, I2 is
+untouched, and `EditorOptions.showNotes` now means "show the notes in the margin". `MarginNotes.swift`: `marginNotes` lists
+the closed `[[…]]` notes of the lexer; the card text is the note trimmed, a card edit replaces only that core (the brackets
+and the spaces around it stay), and `]]` and blank lines are refused (`] ]`, one newline). `NotesLayerView` is a layer over
+the text view (it scrolls with the page; reconciled with the viewport after each viewport pass, plan and resize) holding, for
+the notes of the viewport only: the marker (22 x 22, `text.bubble`, warn on a 14 % tint, 1.5 em from the sheet's right edge,
+centred on the row of the note, taken from the layout's text segment at the note's start), and, when the desk has room
+(`notesBesideThePage`, set by the shell while the inspector is hidden, and the text view at least a sheet + 270 pt wide), the
+card (230 wide, 28 pt from the sheet, `--panel`, 2 px warn border, 13 / 1.45, 8 pt above its row, pushed down by the card above)
+with its connector line; the sheet then moves left by half of the 270 pt (`pageLeft(width:)`, the mockup's `.noins`).
+With the inspector open the marker opens the same card in a popover. Focus hides markers and cards. A click on a card or a
+marker puts the caret on the note in the text: the note stays hidden (a revealed raw `[[…]]` would be rows the paginator does
+not count), so the caret goes to the note's start or, for a note-only (collapsed) line, to the nearest visible position
+(the hidden-text rule); the text is edited in the card, whose editor writes the change through the text view (undoable,
+`Edit Note`). Witnesses: `MarginNotesTests` (the option moves nothing: same plan and fragment positions on every fixture;
+marker / card geometry in a window; popover; an edit is one undo step; the caret is never inside a note),
+`displayedBreaksConvergeToPagination`, `NoOverprintTests` and `WindowedLayoutTests` on `realistic-script` and `notes-script`.
+
+## Documents (Step 4a)
+
+`FountainDocument` (`FountainStudio` target) is an `NSDocument` on the plain `.fountain` file (D4). The type is the
+imported UTI `com.exalandru.fountainstudio.fountain-screenplay` of `Info.plist` (`NSDocumentClass` =
+`FountainStudio.FountainDocument`; `FountainDocumentController` also maps the type). The document owns a
+`FountainEditorController` and a `SessionModel`; it makes one `DocumentWindowController` per screenplay.
+
+| Concern | Mechanism |
+|---|---|
+| Read (I2) | `read(from:ofType:)` decodes with Core's `decodeFountainText` (never `String(contentsOf:)`: a BOM stays U+FEFF) and loads the editor. A file whose bytes are not valid UTF-8 is REFUSED (`DocumentError.notUTF8`): decoding would replace the bad bytes with U+FFFD and the next save would write different bytes. |
+| Write (I2) | `data(ofType:)` returns the editor's storage as UTF-8 (`encodedBytes()`): LF / CRLF, BOM, NFD and a missing final newline are exactly what was read. Witness: `DocumentTests` round-trips every fixture through `read` / `data` and through `writeSafely` onto disk. |
+| New / Open / Open Recent / Save / Save As / Revert | The standard `NSDocumentController` / `NSDocument` actions, wired in `MainMenu`. Open Recent is filled by AppKit; the Welcome window lists the same recents. Dropping a `.fountain` on the Dock icon or a window is the standard `application(_:openFiles:)` of a document-typed app. |
+| Autosave | `autosavesInPlace`: edits are written to the file by NSDocument (an untitled document autosaves into the autosave folder until the first Save As). Tools that open a fixture must open a COPY: the app really writes. |
+| Edited state | `undoManager` is the editor's `UndoManager`; NSDocument counts changes from its undo groups (on the next run loop turn). The window shows the edited dot, `SessionModel.isEdited` feeds the toolbar subtitle and the status bar tag. |
+| Close guard | Standard: a named document autosaves, an untitled edited one asks Save / Don't Save. |
+| External edits | `presentedItemDidChange` (NSFilePresenter, replaces NSDocument's own reaction) calls `handleExternalChange`: bytes equal to the held text -> nothing; document not edited -> `revert(toContentsOf:)` (editor reloaded, undo cleared); edited -> `confirmReload` (an alert: Keep My Version / Reload from Disk), once per disk version. Keeping leaves `fileModificationDate` alone, so NSDocument's own conflict alert still guards the next save. |
+| Tabs | `tabbingMode = .preferred`, one `tabbingIdentifier`; the Window menu has the system tab items. With a tab bar the toolbar moves below it (`SessionModel.topInset`). |
+
+## Documents (Step 4b)
+
+`FountainStore` (Foundation + Core only) owns every byte written next to the script:
+
+| Type | Role |
+|---|---|
+| `StoreIO` | The only door to the disk (create dir, write, fsync, rename, fsync dir, remove, copy). An optional hook can fail, truncate (disk full) or "kill" any step: the fault-injection tests enumerate every step of a sequence. |
+| `AtomicFile` | Temp + fsync + rename + dir fsync (the Electron `atomic.ts`). |
+| `CompanionStore` | Reads / writes `project.json`, `bible.json`, `versions/index.json` through the Core models (unknown fields kept, `.damaged` copy, read-only on a newer `format`, lazy creation) and plain files under `bible/`, `versions/`. |
+| `BackupChain` | `backups/backup-N.fountain` rotation with a pending copy (rotation after the publish, recovery after a kill). |
+| `BiblePortrait` | Portrait normaliser (ImageIO): longest edge 2048 px, HEIC 0.85 (PNG fallback), at most 2 MB (Step 7). |
+| `DocumentSaver` | The order of one save around the caller's text publish; Save As folder copy (`CompanionFolder`). |
+| `ElectronMigration` | The one-way import (isolated, deletable). |
+
+`FountainDocument` wires it: `read(from:url)` opens the companions (importing first when needed, recovering a pending
+backup), `writeSafely(to:ofType:for:)` runs `DocumentSaver` with NSDocument's own safe write as the text publish,
+`updateCompanions` is the door for companion changes (marks dirty, counts as an edit, refused read-only, one pending operation per file; Bible edits and the stored view choices go through it, Step 7),
+`CompanionPresenter` + app activation + pre-save check detect external edits, `move(to:)` renames the folder.
+Untitled documents autosave elsewhere (text only, companions untouched); a recovered document (system relaunch from
+the autosave file) takes the companions from beside its real script. The Electron import shows a status-bar message
+(Theme `warn` colour, as the other status messages) and, when the report is not empty, one native alert sheet
+listing it (no mockup exists for it; `UI-DIRECTION.md` untouched).
+
+### Decision point: order of a save (plan Step 4 STOP)
+
+NSDocument publishes the text itself (`writeSafely`, which keeps metadata and its modification-date bookkeeping), so
+the text and the companion files cannot be one atomic transaction (two paths, two renames). The Store therefore orders
+the steps; this is a persistence decision the plan reserved, implemented provisionally and reported:
+
+    1 recover leftovers   2 copy previous text to .backup-pending   3 companions   4 publish text   5 rotate backups
+
+Why companions BEFORE the text: a step that throws AFTER NSDocument has published leaves NSDocument believing the file
+is unchanged (`fileModificationDate` not advanced, document still edited): its next save meets an unknown change on
+disk and raises its conflict alert. Witness: `SaveOrderEvidenceTests.aStepThatFailsAfterTheTextIsPublished...`. With
+companions first, a failing companion write aborts the save before the text moves (witness:
+`aCompanionWriteThatFailsAbortsTheSaveBeforeTheTextMoves...`), and the only step after the publish (the backup rotation)
+never throws: its pending copy survives and is finished by the next open or save. What a crash between 3 and 4
+leaves: new companions, old text (each file complete, every reference valid; companions never hold a hash or offset of
+the text). Alternative for the owner: text first, companions second (closer to "the script is the authority") at the
+price above. The order lives in `DocumentSaver.save`, one function.
+
+### Backups and the autosave cadence
+
+`autosavesInPlace` writes the file every few seconds of editing; the Electron policy (rotate on every save that changes
+the text, `backupCount` 3) applied literally makes the three backups the last three autosaves, i.e. the last minute.
+Decided (orchestrator, owner may revise): an explicit save (⌘S, close) always rotates; an autosave in place rotates only
+when the last rotation is `BackupChain.autosaveInterval` (10 min) old — slot 1's modification date is stamped with the
+rotation time. Three backups then span at least the last half hour of work, and NSDocument's own versions (Browse All
+Versions) cover the finer grain. Witness: `autosavesRotateAtMostOncePerIntervalAndAnExplicitSaveAlways` (red with the
+interval check removed).
+
+### Crash recovery
+
+- Titled document: `autosavesInPlace`, the file on disk holds the edits after each autosave; a new process opens them
+  (witness `autosaveInPlaceWritesTheEditsAndACrashedSessionReopens...`, which also checks the companion change made
+  before the autosave). The system version store (`NSFileVersion`, the Versions browser) records one version per
+  save (2 after two saves in `saveWritesVersionsInTheSystemVersionStore...`).
+- Untitled document: autosaved elsewhere (`autosavedContentsFileURL`); a document created from that file has the text
+  (`anUntitledDocumentAutosavedElsewhereReopens...`). The document needs a `fileType` (the document controller sets it
+  for a new document; the test does it by hand).
+- Titled document recovered from an autosave file (`init(for:withContentsOf:)`): text from the autosave file,
+  companions from beside the real script.
+- A killed save: `.backup-pending` finished or dropped, temporaries swept (see FORMAT.md).
+
+### Fault injection (I3)
+
+`AtomicFileTests` (fail / kill / disk full at each of the 5 steps), `CompanionStoreTests` (a companion set write killed,
+failed or truncated at every step: each file is the old or the new one, never damaged, every lock / portrait / version
+reference resolves, a plain retry converges), `BackupChainTests` (the whole save, text publish included, killed or failed
+at every step: text is the old or the complete new one, the previous text is still held by the text, the pending copy or
+slot 1, recover + retry converge with slot 1 = the old text), `SaveAsTests` (a Save As killed at every step leaves no
+half folder; the source is intact), `ElectronMigrationTests` (the import killed at every step leaves no half folder and
+the old files intact). `DocumentCompanionTests` covers the NSDocument seams. `OwnerWitnessTests` is the read-only
+witness on copies (runs only with `FS_OWNER_WITNESS=<dir>`).
+
+## Window shell (Step 5)
+
+The accepted mockup state `write`, built from `Theme.swift` tokens. UI logic that needs no window lives in
+`FountainAppModel` (tested); views are SwiftUI in `FountainStudio`; the editor is the AppKit `EditorHostView` hosted by an
+`NSViewRepresentable` (created once by the window controller, kept in the tree and hidden when another view is selected,
+so scroll position and layout survive).
+
+| File | Role |
+|---|---|
+| `AppModel/ScriptAnalysis.swift` | Pure: Core parse + pagination + statistics -> navigator items (sections and scenes in source order), characters, locations, page starts, stats tags, per-scene length / page / characters / notes. Computed off the main actor from a snapshot of the lexed document. |
+| `AppModel/SessionModel.swift` | `@Observable`: the latest analysis, caret offset -> current scene, page / scene status, navigator filter (accents and case ignored), view state (view, navigator / inspector, tabs, focus, palette). `textChanged` debounces 250 ms and supersedes stale results by generation. |
+| `AppModel/Palette.swift`, `Commands.swift` | `PaletteEngine` (subsequence match on folded text, ranges for the highlight, groups Scenes / Characters / Commands / Assistant, capped), `AppCommand` (title key, SF Symbol, key equivalent shared by the menu and the palette), `ShellView`, tabs. |
+| `AppModel/SceneColour.swift` | D16 colour classes (INT / EXT, time of day, none), as `scene-color.ts`. |
+| `Studio/ShellRoot.swift` | Toolbar / navigator / main / inspector / status bar, focus overlays, palette overlay, line bar, empty states. |
+| `Studio/ToolbarView, NavigatorView, InspectorView, PaletteView, WelcomeView` | The mockup parts. Scene rows are a colour bar and a name, no icons. The Assistant tab and the toolbar buttons of later steps (Versions, Export, Assistant) are drawn disabled with a tooltip. |
+| `Studio/Components.swift` | `IconButton` (32), `Tag` (22), `Segmented` (32), `FilterField`, `FlowLayout`, `Blur`. |
+| `Studio/DocumentWindowController.swift`, `DocumentCommands.swift`, `MainMenu.swift` | Window (hidden title bar, traffic lights re-centred in the 52 pt toolbar), `perform(AppCommand)` for the menu, toolbar and palette, menu validation (checkmarks), Esc leaves Focus. |
+| `Studio/AppDelegate.swift` | Plain AppKit entry (the SwiftUI `App` lifecycle is not used: documents are `NSDocument`). Welcome window when no document is open. Debug / capture launch arguments: `--open <file> --shell-state k=v,… --ready-file <path>`, `--editor-demo`, `--editor-bench`. |
+
+**Data flow.** keystroke -> text storage -> `LexDocument.apply` (incremental) -> `onTextChanged` -> `SessionModel.textChanged(lex)`
+-> (250 ms, detached) `ScriptAnalysis` -> navigator, inspector, status bar. Caret: `onSelectionOrTextChanged` ->
+`SessionModel.caretMoved` -> current scene (binary search on the analysis, no parse). Navigator / palette click:
+`DocumentWindowController.goTo(offset:)` -> `FountainEditorController.reveal(offset:)` (caret there, scrolled to the middle,
+through the D20 contiguous layout path).
+
+**Shortcuts** (Electron `src/main/menu.ts` where it had one): ⌘N ⌘O ⌘S ⇧⌘S ⌘W, ⇧⌘E (Export, disabled until Step 8), ⌘F find, ⌥⌘F
+replace (the editor's `NSTextFinder` bar), ⇧⌘F focus, ⇧⌘T typewriter. From the mockup: ⌘K palette (Electron had ⇧⌘P), ⌘1-⌘4 views
+(Electron had ⌥⌘T timeline and ⇧⌘B board), ⌘⇧O filter the navigator. Chosen here (the mockup draws no shortcut): ⌘0 / ⌥⌘0
+navigator / inspector, ⌥⌘1-⌥⌘6 line element (the palette mockup shows ⌘6 for Line -> Transition, which collides with ⌘1-⌘4 views).
+Not ported: font size ⌘+ / ⌘- (the page geometry is exact, there is no zoom), ⌥⌘R rewrite (Step 9), theme and language menus (Step 10).
+
+**Differences from the mockup** (kept, listed in the Step 5 report): traffic lights are the native ones; the Focus tag shows
+words added since the window opened (the mockup's "words today" needs a stored tally); the scene inspector has no Revision
+section and the synopsis is read-only (Step 8, and an edit is a text edit of Step 6); the palette has no "open beside";
+character rows go to the first cue (the mockup says "open in Bible", Step 7); the Assistant fallback row is drawn disabled.
+
+**Keystroke cost in the shell (I5).** `scripts/shell-bench.sh` opens a copy of the file in the BUILT app and runs the
+`EditorBench` loop inside the document window. Release, generated-120pages, n = 240, median / p95: tight top 27.9 / 29.6 ms,
+middle 19.1 / 20.7, end 10.4 / 11.5; with a run loop turn per key (SwiftUI processes the caret and analysis invalidation)
+top 31.8 / 33.5, middle 19.1 / 23.2, end 13.0 / 15.3. The bare editor window, same machine and minute (`BENCH_D21`, whole document
+laid out): top 29.4 / 31.0, middle 18.8 / 20.6, end 8.6 / 10.2. The shell adds nothing measurable at top and middle and about
+2 ms at the end of the document (4 ms more with the run loop turn); one key at the end costs 170 ms in each run (a plan
+application after the earlier positions were edited), not in the bare window. (The machine was slower than when D21 was
+recorded: 20 / 12.5 / 5.7 then.)
+
+Re-run after Step 3b and the layout fixes (release, same file, n = 240, median / p95): tight top 21.5 / 22.2, middle 13.6 / 14.2,
+end 7.3 / 7.4; with a run loop turn per key top 23.4 / 24.1, middle 13.5 / 16.4, end 9.6 / 10.1. The margin notes cost nothing
+measurable (the layer reconciles only the notes of the viewport). The one slow key at the end is key 0 of the run and nothing
+else (`slow keys [end]: key 0: 168 ms` / 177 ms, `tailInval=1 viewportRepasses=1 layoutExt=82`): the jump to the end drops the
+valid layout once and the first key lays the 82 chunks out in order; keys 1-239 are at the median. It happens once per jump,
+not per key.
+
+
+### Step 5 follow-ups (owner's hands-on test)
+
+**Overprinted rows on a real script.** Two causes, both invisible on every fixture, found on the owner's script (kept
+outside the repository) and reproduced by `RealisticScript` (a generated script of the same shape, own text: hidden
+sections and synopses, blank lines typed twice, adjacent `>centered<` lines, `**` / `*` marks, accents and quotes,
+(V.O.) / (CONT'D) cues, speeches split across sheets):
+1. A split paragraph's gap (`PagePlan.lineSpacing` after the paragraph that holds the sheet's last line) assumed the
+   sheet was filled exactly as the paginator counted it. The paginator counts one blank line between elements and none
+   between adjacent ones (two `>centered<` lines in a row), so a sheet shows `drift` rows more or fewer; the break
+   spacing for a split paragraph ignored it and every row below the gap sat one row off its sheet; the lines the
+   paragraph's gap then carried landed on rows already used (the first rows of the next sheet drawn on top of each
+   other). The spacing now subtracts the sheet's drift, as the non-split break already did.
+2. A hidden line is not zero-high (0.01 pt, `collapsedLineHeightPoints`). Hundreds of hidden section / synopsis /
+   blank lines add up to more than the 0.5 pt gap tolerance by the middle of a script, and the last row of a sheet is
+   then taken for a line crossing the gap and drawn on the next sheet. `compensateCollapsedHeights` reduces each
+   spacing by the height of the collapsed lines laid out since the previous one.
+Also: a second blank line in a row is collapsed (display only, `computeCollapsed` / `isBlankSource`: "blank" is what the
+source holds, a line with only a note is lexed `.empty` too), so the text is where the paginator counted it. Notes are
+never laid out (Step 3b, margin notes above), so the overflow a full sheet had with Show Notes on (507 overlapping row
+pairs on the owner's script) is gone. Witnesses: `NoOverprintTests`, `displayedBreaksConvergeToPagination`
+(a sheet that opens with the `NAME (CONT'D)` cue has that row first) and `WindowedLayoutTests.realisticScriptShowsNoOverprintedRows`
+on `realistic-script`, red on the Step 3 sources (12 failures in a clean copy of HEAD) and green now.
+
+**Title page.** The title block is displayed as the PDF lays it out (`TitleBlock` in `FountainCore/PrintLayout.swift`, whose `lines(format:cellWidth:)` is the one layout; the editor draws it in
+`FountainTextView.drawTitlePage`, the PDF as its first page): Title bold upper case, Credit, Author(s), Source centred from 38 % of the sheet
+height; Contact and Copyright bottom left; every other key bottom right as `key: value`; its own sheet without page number;
+the body starts on the next sheet. Display only (I2): the title lines are collapsed (`titleRevealed`), the plan carries
+the fields. Editing: a click on the drawn title page (or `editTitlePage()`) shows the raw `Key: value` lines and puts the
+caret in them; they fold again when the caret leaves the block (and the line after it). Inline emphasis marks are not drawn.
+
+**Window tabs.** Every document window has `tabbingMode = .preferred` and one `tabbingIdentifier`; New, Open, Open Recent
+and drops attach the new window to the frontmost document window with `addTabbedWindow(_:ordered:)` before showing it,
+whatever the system's "Prefer tabs" setting. With a tab bar the content starts under the title bar row AND the tab bar:
+`SessionModel.topInset` is the measured difference (`windowDidUpdate`), the shell's toolbar goes below it.
+`TabTests`: three documents -> one window with three tabs; closing one leaves two.
+
+**Formatting (B / I / U).** `InlineFormatter` (pure) wraps the selection in `**` / `*` / `_` or removes the marks that
+surround it, one undo step, selection kept on the inner text; the lit state is Core's inline spans of the selection's
+lines. Difference from the Electron `formatSelection`: the check counts the run of the marker character (Electron removes one
+star on each side of `**x**` when asked for italic, turning bold into italic; here it wraps: `***x***`). An empty
+selection does nothing and says so in the status bar. The selection bar (B I U, divider, Synonyms / Rewrite / Ask…
+disabled until Step 9) floats above a non-empty selection; ⌘B ⌘I ⌘U and the Format menu run the same command.
+
+**Line bar docking.** The shell's line bar is docked to the script view: as wide as the sheet (`SessionModel.sheetLeading` /
+`sheetWidth`, fed by `onSheetGeometryChanged`, so it follows the sheet when the cards move it), attached to the bottom edge of
+the view, rounded on top only (owner decision; the mockup draws the same bar as a floating pill). The selection bar's left edge is
+5 pt before the selection's. The caret is not drawn on a hidden line (`updateCaretColour`): the 0.01 pt row of the collapsed title
+block drew a one-pixel dot at the top left of the sheet.
+
+**Display options.** Toolbar: Focus (⇧⌘F) and the eye button, which opens the popover of the mockup (Focus, Typewriter
+scrolling ⌥⌘T, Scene numbers, Sections & synopses, Notes, Boneyard, Paper Night / White, Text size). Every row is a command
+in the View menu too; the settings are remembered in `UserDefaults` (`display.*`; Focus is a mode and is not). Notes (markers and
+cards in the margin) default to ON now that they take no rows in the page. Text size is
+shown disabled: the editor's geometry is a fixed 12 pt sheet (no zoom yet).
+
+## Board and Timeline (Step 6)
+
+Mockup states `board` and `timeline`, in the main area of the shell (`MainArea` swaps the editor for them; the editor stays
+in the tree, hidden). Nothing is stored: every card, band, lane and the playhead is derived from `session.analysis` (I4)
+and recomputed when it changes (off-main, as for the navigator); the views cost the editor nothing while Script is shown.
+
+| File | Role |
+|---|---|
+| `FountainAppModel/BoardModel.swift` | `BoardGrouping` (act / location / character), `BoardModel.groups` (acts = the text's own top-level sections, a scene before the first one gets an untitled group; sub-sections do not split an act; a scene is in every character group it speaks in; filter by heading, synopsis, number, cast), drop resolution (`dropTarget`, `isMove`), tested |
+| `FountainAppModel/TimelineModel.swift` | scene starts/lengths in eighths of a page, act band, lanes (characters by scene count then first appearance, locations, colour classes), playhead = caret position inside its scene, tested |
+| `FountainCore/Corkboard.swift` | `planSceneDrop(…, slot: .before(i) / .after(i))`: same block semantics as `planSceneMove` (a scene moves with its synopsis, notes, boneyard and trailing blank lines; the separator is rebuilt; CRLF kept; section headings never move) but tells the two sides of a section heading apart: "behind the last scene of Act 1" and "in front of the first scene of Act 2" are the same flat gap and two different text positions |
+| `FountainEditor/EditorController+Board.swift` | `moveScene(id:relativeTo:after:)`: resolves the ids against the text AS IT IS (the board can be one analysis behind), applies the plan's edits back to front inside one `UndoManager` group through the text view (`shouldChangeText` / `replaceCharacters` / `didChangeText`), puts the caret on the moved heading, one undo step (`SceneMoveUndoTests`) |
+| `FountainStudio/BoardView.swift`, `TimelineView.swift`, `ViewHeader.swift` | the SwiftUI views |
+
+**Board.** 220 pt-minimum adaptive columns (4 at the mockup's width), `LazyVStack` of acts, `LazyVGrid` per act: only the
+cards in view exist. Card = colour bar (3 pt, automatic colour, D16), number + length tag, title-cased location, synopsis
+(3 lines), setting tag (`INT · day`), up to four avatars; hover shows the "open in script" button, lifts the card by 1 pt and
+swaps the shadow. Click selects (the caret goes to the heading, the inspector and the status bar follow, the view stays);
+double click or the hover button opens the scene in Script. Header: scene / act count tags, Colour (INT / EXT · Time of day ·
+None, the session's `colourMode`, shared with the navigator), grouping, Filter popover. Drag (4 pt threshold, only in the Act
+grouping with no filter, because the other groupings are not the text's structure): the card follows the pointer, the
+nearest card centre and the side of the pointer choose a `SceneDropSlot` (Electron's `dropPointAt`), an accent bar is drawn in
+the gap, release performs ONE text edit. Gaps that change nothing (either side of the card, the neighbouring gap inside the same act)
+draw no bar. Card frames are collected with a preference key into a plain object (scrolling does not re-render).
+
+**Timeline.** Ruler (a page label every N pages so two never touch), act band, scene row, one lane per character /
+location / colour class, legend, playhead (2 pt line with a glow and a dot, x = scene start + caret fraction of the scene). Width =
+page length: the lanes fit the window, but a page is never narrower than 40 pt, so a long script scrolls sideways and
+opens with the playhead centred. Scenes are a `LazyHStack` (contiguous blocks), the lanes are ONE `Canvas`. Click selects,
+double click opens, dragging a scene reorders with the same slot logic (the horizontal position only). Undo / Redo (⌘Z, ⇧⌘Z) from
+these views reach the editor's undo manager through `windowWillReturnUndoManager`.
+
+**Differences from the mockup, on purpose.** "Story time" (Fountain has no story time) and the dashed "New scene" tile are
+drawn dimmed and disabled; the Colour / grouping / lanes / filter choices are stored per script in `project.json` (Step 7, below). An empty act (a section with no scene) shows its header and the dimmed tile but has no card to drop on, so a scene cannot be
+dropped into it. No autoscroll while dragging past the edge of the viewport (wheel / trackpad scrolling works during a drag).
+
+**Timeline blocks** are filled with `color-mix(scene colour 22 %, panel)` (32 % on hover); the selected block adds the accent
+tint and a 2 pt accent border. (Step 6 stacked two `.background`s in the wrong order, the later one is BEHIND: the opaque
+panel hid the tint, the blocks looked neutral.)
+
+**Measured** (release build, 3-page and 139-page generated scripts, `--shell-state openviews=9`, view switch from Script to the
+first drawn frame, `SHELLPERF open …` lines in `build/agents/step6/perf*.log`): see the step report.
+
+## Bible and stored view choices (Step 7)
+
+**Bible view** (`BibleView`, `BibleInspector`; mockup state `bible`). A 4-column gallery (`LazyVGrid`, adaptive 220) of portrait cards:
+4:3 portrait (initials on a gradient of the name's colour until an image exists), name, two lines of prose, tags (scene count,
+"Suggested", "Not in the script"); the portrait button appears on hover. Header: Characters / Locations / Notes with counts (sheets
++ suggestions; notes = objects and notions) and a search field (names, aliases and prose, accents ignored). The last tile is the dashed
+"New …" card (a popover asks for the name; the AI "Suggest a name" button is drawn dimmed, Step 9). The inspector (no tabs) shows the
+selected sheet: portrait with replace / remove, the name (edited in place), tags, "Also called" (aliases as chips, add / remove), the prose
+fields of the kind, "Appears in" (colour bar, `number · title`, length; a click goes to the scene) and "Delete sheet". Text values commit on
+Return or when the field loses the focus, so one edit is one undo step.
+
+**Where the logic lives.** `FountainAppModel/BibleModel.swift`: pure functions of the `BibleFile` and the `ScriptAnalysis`
+(`BibleModel.appearances / suggestions / isOrphan / cards / counts`, `BibleEdits.add / rename / addAlias / removeAlias / setField / setImage /
+delete`), tested without a window. `FountainStore/BiblePortrait.swift`: the image normaliser (ImageIO). The window state
+(`session.bible`, `bibleSelection`, `bibleTab`, `bibleSearch`, `bibleReadOnly`) mirrors `bible.json`; the document refreshes the mirror after
+every companion change and reload.
+
+**One door.** Every Bible edit is `FountainDocument.editBible`, which calls `updateCompanions` (marks `.bible`, with the portrait writes and
+removals) and registers ONE undo step in the document's undo manager; the undo handler calls the same function with the previous sheets and the
+previous bytes of the files the edit touched, so an undo restores portraits too (and its inverse is the redo). `updateCompanions` keeps one pending
+operation per file (a write cancels a pending removal of the path and vice versa: the Store writes first and removes last, so both would delete
+the file). Pending portrait bytes are readable before the save (`bibleImageData`). Order on disk is unchanged: plain files, then `bible.json`.
+Portraits arrive by the file panel, a drop on a card or on the inspector portrait (file URL or image data) or ⌘V (the window controller's `paste:`,
+reached only when nothing editable has the focus; enabled in the Bible view with a selected sheet). Verified with real events: a 17 MB 3600 x 2400
+PNG dragged from another process's window onto a card became a 1.2 MB 2048 x 1365 HEIC in `bible/`, and a pasted image replaced it.
+
+**Keyboard focus.** `SessionModel.onViewChanged`: leaving the script view moves the first responder off the editor (it stays in the hierarchy under
+the other views; ⌘V used to go to it), returning puts it back.
+
+**View choices per script.** Grouping, filter, lanes and colour mode go through `FountainDocument.viewChoicesChanged` into `project.json`
+(FORMAT.md: `view.corkboard.{grouping, filter, colorMode}`, `view.timeline.{lanes, colorMode}`; minor additions to format 1). With no companion
+folder on disk (and no other companion change pending) the choice stays in memory (`viewStateHeld`) and does not mark the document edited: the
+folder is created only by a real companion change, which carries the held choice along (a save into an existing folder does too). They are read
+back on open and on an external reload without being reported as changes.
+
+**Layout pitfalls found in this step.** (1) A `ScrollView` whose content overflows by a few points with `.scrollIndicators(.hidden)` still
+gets a legacy scroller on some systems: the content width flips by the scroller's width, the text re-wraps, overflow appears and disappears, and
+the layout never settles (the app stops responding, release build only). The inspector uses `.never`; the same risk exists in any scrolling
+column whose height DEcreases when its width does (a 4:3 portrait; the Bible). The Scene inspector is text only (narrower = taller, so a scroller
+cannot make the content fit again) and was checked in the release build with synopses of 3 to 14 sentences (`build/agents/step8a/shots/legacy*`): no hang. A legacy scroller could not be
+forced on a SwiftUI `ScrollView` from inside the process (the `-AppleShowScrollBars Always` argument and `NSScroller` styles reach only the editor's
+AppKit scroll view), so the Scene inspector (and the Export sheet's option column) now use `.never` as well, the same defence as the Bible inspector. (2) A `Grid` with vertical-axis `TextField`s sizes
+its cells exponentially; the inspector uses `Column` / `KeyValueRow` (custom layouts, `Components.swift`) instead of nested alignment stacks.
+
+## PDF export (Step 8a)
+
+**One plan.** `makePDFPlan(screenplay, options:, cellWidth:)` calls Core's `paginateScreenplay` with the editor's `CellWidthProvider` (CoreText advances), i.e.
+the call `makePagePlan` makes for the editor's sheets: the wrapped lines, the page breaks, `(MORE)` / `NAME (CONT'D)` and the page labels are Core's; the
+renderer never wraps or breaks a line (D18, printed = displayed). `PDFPlan` holds the screenplay, the `PaginationResult` and the pages printed.
+Notes (`includeNotes`) are added as `note` elements (`screenplayWithNotes`, port of `withNotes`), sections are never printed, synopses on request,
+boneyards never. Sides (`content == .sides`) paginate only the elements inside the selected scenes (a new pagination: the pages of the sides count from 1,
+scene numbers stay the script's) and carry no title page; `titlePageOnly` prints the title sheet alone (an empty title block still prints its empty Title).
+
+**Layout (Core, `PrintLayout.swift`).** `PrintColumn.of(kind)` (the 36 em text column: character 13.2 em, dialogue 6, parenthetical 9.6, transition
+right-aligned at 26.4...36, centred 0...36) is the editor's `ElementColumn` too (the editor's table now delegates to it); `TitleBlock.lines` is the title sheet.
+`layoutPDFPages` turns a plan into `PDFRun`s (text, x, top, alignment, a style per character: bold / italic / underline from the inline spans), pure data the
+renderer draws and the tests read. 1 em = 12 pt; text starts 72 pt from the top (6 em), the page label sits at 36 pt (right edge at pageWidth - 72);
+scene numbers (None / Left / Right / Both, bold) at x = 72 and pageWidth - 102 as in `render.ts`; a page label is `N.` from page 2 (page 1 and the title page carry none, as the
+editor's sheets do). `renderPDF` draws each run as one CTLine (Courier Prime, falling back to Courier like the editor), underline through CoreText, watermark rotated
+35 degrees at 12 % opacity, Letter 612 x 792 / A4 595.28 x 841.89 pt. Text stays text (PDFKit extracts it). Fonts are embedded by CoreGraphics.
+
+**Export sheet (`ExportSheet.swift`, `ExportModel.swift`).** An overlay of the shell (like the palette; `session.exportOpen`, `DocumentWindowController.exportModel`):
+1180 x 760 under the toolbar, window dimmed `rgba(5,7,10,.55)` (the 3 px blur of the mockup is not drawn), header (title, document tag, Script / Sides / Title page only),
+preview (PDFView, single page, page navigator capsule), options column 380 (Paper, Contents: scene numbers, bold headings, notes, synopses, title page, watermark;
+Range: All / Pages from-to / Selected scenes with a scene list), footer (page count, format, Cancel, Print..., Export...). Every change re-plans and re-renders off the main
+actor (debounced 120 ms, stale results dropped by generation) and the PDFView shows the very bytes Export... writes. Export... is an `NSSavePanel` sheet; Print... is
+`makePrintOperation(for:)` (PDFKit's `printOperation`, run modally on the window). Opening: File > Export PDF... (⇧⌘E), the toolbar button, the palette.
+Capture states: `export=1`, `exportformat=a4`, `exportmode=script|sides|titlePage`, `exportscenes=2+3`, `exportwm=TEXT`, `exportnotes=1`, `exportpage=N`, `exportto=file.pdf`.
+The `pdfrev` revision group is built in Step 8b (below).
+
+**Witnesses** (`Tests/FountainPDFTests`, reports in `build/agents/step8a/tests/`): (1) on every corpus fixture, Letter and A4: the PDF's page count equals the plan's and the editor's
+`makePagePlan` page count, every page label equals the editor's, the first line of every page is a break of the editor plan (a spacing key or a split element) and is the first row of the layout
+and on the page; (2) text extraction of every page has exactly the characters of the layout (scene numbers, labels, title page included), and without scene numbers the body reads in
+the plan's order; (3) `compare-electron.txt` against Electron PDFs rendered from `src/main/pdf/render.ts` for the same fixtures (below); notes, emphasis, sides, title only, watermark
+and `NSPrintOperation` to a file are tested separately. PDFKit's reading order is not geometric (a label or a margin number may come anywhere), so the tests compare character bags and
+the order of body text, not rows.
+
+**Differences from the Electron PDF** (measured: 11 013 matched lines on the corpus have the same position, 2 252 are 7.2 pt right, a few dozen differ by a line):
+parenthetical column 9.6 em (the editor's, mockup) against Electron's 9 em: +7.2 pt; centred text is centred in the 36 em column (Electron: 61 characters); A4 keeps the 60 character
+column at 1.5 in from the left, so its right margin is 55 pt instead of 72 and a transition ends at 540 pt (+16.7 pt); action, headings, sections and synopses wrap at 60 characters (D17), so
+`complet` is 4 pages in Letter against Electron's 3; lyrics are preceded by a blank line (Core's documented divergence); the title block strips emphasis marks (Electron prints
+`_**TITLE**_`); page labels `2.` from page 2 (Electron prints `1`, `2`... on every page including the first); `(MORE)` is left-aligned in the dialogue column (Electron: right-aligned);
+fonts fall back through CoreText (emoji, combining marks) where pdfkit has no fallback, so the Unicode fixtures (`astral`, `nfd`) differ in glyphs; dual dialogue is printed one speech
+after the other (Core's paginator has no dual layout; Electron the same). Notes are printed in the text flow as Electron does (grey italic), not in the margin as the mockup's hint says.
+
+## Versions and production revisions (Step 8b)
+
+**Where the logic lives.** Pure rules in `FountainCore`: `VersionCatalog.swift` (inspect / repair decisions of the versions folder, take / rename /
+delete plans, the 50-version limit), `VersionComparison.swift` (the Versions sheet's scene rows, paragraph and word diffs, and the two restore
+edits), `Revision.swift` (`lockedPageStarts`, `revisionInkHex`, next to the numbering and colours). Disk: `FountainStore/VersionStore.swift`
+(read-only `inspect`, explicit `repair`). The document: `FountainStudio/FountainDocument+Versions.swift`. The sheet: `VersionsSheet.swift`,
+`VersionsModel.swift`.
+
+**One door.** Take, rename, delete, lock, issue and unlock are `updateCompanions` calls: they mark `.versions` / `.project`, carry the version
+texts as `versions/<file>` writes and removals, and reach the disk with the next save in the Store's order (version texts, `versions/index.json`,
+`project.json`, removals). A rename writes the new file and removes the old one in the same change (the slug is part of the name). The only write
+outside the door is the explicit repair of a damaged index, because a damaged index is not loadable; a pending version change makes the repair
+refuse ("save first"). While `versions/index.json` is damaged the document refuses every version change (`VersionError.indexDamaged`); the Store
+refuses too (`CompanionStoreError.damagedVersionsIndex`).
+
+**Restores are text edits (I4).** "Restore this version" is ONE edit replacing the whole text with the version's. "Restore this scene" is ONE edit
+that replaces the scene's range (modified) or inserts the scene where it stood (removed: in front of the first following scene that still exists, else
+at the end after a blank line), with the text's own line ending. Both go through `FountainEditorController.applyTextEdits` (the Board's mechanism, made
+public): one undo group, so one undo brings the previous text back. Witnesses: `VersionCatalogTests` (the edits applied to strings),
+`RevisionEditorTests`, `DocumentVersionsTests` (the NSDocument's undo manager: one undo is the edited text, the next undo is the earlier edit).
+
+**Damaged index repair.** Every case of `test/unit/snapshot-repair.test.ts` is a test in `VersionRepairTests` (a table over the real folder): file
+names round-trip; unknown orphans are rejected; a healthy empty history is not a corrupt index; diagnose lists the recoverable versions without writing
+and without trusting them; a missing index; a metadata mismatch is reported and not normalised; repair keeps the ids and leaves `index.json.damaged`
+once; a stray file is never adopted; a production revision keeps its version id through corrupt then repair; ambiguous ids refuse (index untouched,
+no `.damaged`); a second repair never overwrites the first `.damaged`; version changes are refused while damaged and accepted after repair (the native
+equivalent of the Electron "Save As refused while damaged": Save As here copies the folder as it is). Added: a newer-format index is refused, not
+repaired; a failed write of the repaired index puts the damaged bytes back.
+
+**Production revisions.** Lock: scenes numbered `1...n` (one undo step), a version of the NUMBERED text, `project.json` `revision = {versionId,
+lockedAt, colour: blue}`. Issue: new scenes lettered (`12A`, one undo step), a version named `<Colour> revision`, the colour moves on (blue, pink,
+yellow, green, goldenrod, buff, salmon, cherry, blue: `RevisionColour.next`), the new version becomes the locked draft. Unlock: `versionId` and
+`lockedAt` cleared, numbers and versions stay. The locked draft cannot be deleted while locked. Commands: File > Versions, Lock / Issue / Unlock
+(File menu), the palette, the toolbar clock button.
+
+**Marks in the editor (display only, I2).** `FountainEditorController.revision` (`EditorRevision`: locked text, colour, header) makes the controller
+diff the text with the locked draft off the main actor (`revisedLines`, 350 ms after the last edit, superseded results dropped); the text view draws a
+bold `*` in the revision's strong tint (`revisionInkHex`) in the right margin beside each changed line, and the header on every sheet at 3 em from the
+top and 6 em from the left (the PDF's position). Nothing is written to the text. The status bar shows `Locked · <Colour> revision`; the scene inspector
+has a Revision line (`Unchanged since <locked draft>` / `Revised since ...`).
+
+**PDF revision options (`pdfrev`).** `PDFOptions.revision: PDFRevision?` (locked text, current text, colour, composed header, mode header / page /
+both, marks, locked pages, only revised pages). Same page plan: `makePDFPlan` derives the revised elements (`revisedLines`, `revisedElements`), the
+locked page starts (`lockedPageStarts`: the locked draft paginated again with the same options, its page starts moved onto today's text by the line
+diff and passed to `paginateScreenplay` as `lockedPageStarts`, so overflow pages are `12A`) and the pages kept by "revised pages only".
+`layoutPDFPages` adds the header (x 72 pt, top 36 pt), a `*` at `pageWidth - 64` pt (Electron's `MARK_X`) beside each printed line of a revised element,
+and the paper tint (white = none, header-only = none); `renderPDF` paints the tint first. The Export sheet shows the Revision group (colour swatches,
+Header / Tint / Both, marks, locked page numbers, revised pages only) and the `Locked · <colour> revision` / `N revised pages` tags only when the
+script is locked. There is no Electron PDF golden of a revision (the Electron renderer needs its own process): the rules are table tests derived from
+`render.ts` (`PDFRevisionTests`); the revision goldens (`*.revision.json`, the `lockedPageStarts` variants of `*.pagination.json`) keep guarding Core.
+
+**Print fix A, dual dialogue marker.** A cue ending in ` ^` printed the caret (Electron too). `printedCueText` (Core, `PrintLayout.swift`) drops the
+marker and the space before it from the printed cue line; the source keeps it (I2). The editor styles the ` ^` as markup: hidden when the formatted
+view is on, muted otherwise (`LineStyler`). The side-by-side dual layout is not built.
+
+**Print fix B, French typography.** A plain space before `?` `!` `:` `;` `»` and after `«` is not a line-break opportunity. Core: `wrapLine` treats
+such a space as glue (`isFrenchGlueSpace`), so the paginator never leaves a mark alone on a line (the reported `...première fois ?`) and never ends a
+line with `«`. Editor: `NSTextContentStorageDelegate.textContentStorage(_:textParagraphWith:)` hands TextKit a displayed paragraph in which those
+spaces are no-break spaces (U+00A0: one UTF-16 unit, one Courier cell, same offsets); the storage, which is the file, is untouched (I2; witness:
+no U+00A0 in `c.text`, `textView.string == text`). MEASURED on this system (macOS 27.2): TextKit 2's own line breaker already keeps those marks with
+the word before them (`theTypesetterAloneKeepsTheMarksTogetherOnThisSystem`: with the substitution off, no displayed line starts with a mark in
+`french-script`). So the lone `?` seen in review was the PAGINATOR counting a break that the typesetter did not take (a wrap difference between the
+plan and the display); the substitution is a guarantee for systems whose breaker lacks those rules, not the cure observed here. Witnesses:
+`displayedBreaksConvergeToPagination` and `paginatorWrapsLikeTheTypesetter` run on the new synthetic `french-script` (action lines of 44 to 64
+characters x 8 tails, dialogue cues of 24 to 38 characters x 8 tails, with and without `^`), `FrenchTypographyTests` (no displayed line starts with a
+mark or ends with `«`; the displayed lines equal the paginator's wrapped lines line by line, with the substitution on AND off; bytes untouched) and
+`FrenchTypographyCoreTests` (the glue table, the reported case, a sweep over every line length). They go red with `isFrenchGlueSpace` disabled.
+
+## Assistant (Step 9)
+
+`FountainAI` (Foundation + Security, depends on Core only) holds everything that talks to a model; the app target holds the
+views and the per-window controller. **No code path reaches a model unless the author pressed a button** (I7): every request
+goes through `AiClient`, which asks a transport to send it and names the command that caused it.
+
+| File | Role | TypeScript origin |
+|---|---|---|
+| `Profile.swift` | `ConnectionProfile`, `AiConfig` (same JSON shape as the Electron `ai-settings.json`), `sanitize`, presets, `aiEndpointOrigin` | `shared/ai/index.ts`, `origin.ts`, `providers/index.ts` |
+| `Providers.swift` | the four adapters (openai incl. Mistral and local `/v1` servers, anthropic, google, ollama): request plans, `parseFrame`, `degrade`; `compactJSON` writes bodies like `JSON.stringify` | `shared/ai/providers/*` |
+| `Stream.swift` | limits, `RequestGuard` (deadline, idle, byte / frame / content caps), SSE and NDJSON reader | `shared/ai/limits.ts`, `main/ai/guard.ts`, `stream.ts` |
+| `Client.swift` | `AiClient`: capability memo per (provider, URL, model), degradation ladder (4 attempts), `chat` / `testConnection` / `listModels`, error classification, origin check | `main/ai/proxy.ts` |
+| `Transport.swift` | `AiTransport`; `URLSessionTransport` (ephemeral, no cache / cookies / credentials, redirects refused, the command in a URLProtocol property that never goes on the wire) | `fetch` of `proxy.ts` |
+| `StubTransport.swift` | in-process transport replaying wire samples: what every test and every capture uses | n/a |
+| `Keys.swift` | `KeychainKeyStore` (generic passwords, `WhenUnlockedThisDeviceOnly`), `AiKeys` (memory fallback, reported), `AiProfileStore` (profiles in UserDefaults, key `assistant.config`) | `main/ai/settings.ts` |
+| `AiSettings.swift` | `apply`: `saveAiConfig` rules (a key leaves with its profile; M4: a key never follows a profile to another origin) | `main/ai/settings.ts` |
+| `Tasks.swift` | `AssistantTasks`: synonyms, rewrite, names, coherence (chunked above 50 000 tokens), voice, repetitions, bible draft, ask; one bounded repair; `buildBibleContext`; `partialVariants` (live preview) | the `*Panel.tsx` / `RewriteDialog` / `CharacterNameDialog` / `BiblePanel` flows |
+| `FindingLocator.swift` | a finding's reference -> a range of the script (exact, then folded, then leading words, then the scene) | n/a |
+
+**Stored where.** Profiles: UserDefaults (D7). Keys: Keychain only (service `io.fountainstudio.assistant`, account = profile id), or
+memory for the session when the Keychain refuses (the settings sheet says so). Findings, voice analyses, structural repetitions and
+the last rewrite tone: `project.json` > `assistant` through `updateCompanions` (`FountainDocument+Assistant.swift`), no undo step
+(they are a cache). The Electron `ai-settings.json` is NOT imported: the plan does not ask for it (its profile shape is accepted by
+`AiConfig.sanitize`, the secrets file is never read).
+
+**Window side.** `AssistantController` (one per window): the Assistant tab's runs and phases, the tool popover (`ToolSession`), the
+reveal of a finding, the rename of a character from a name idea, bible drafting. A replacement of the selection is ONE
+`applyTextEdits` (one undo step), refused when the text under the selection changed. An analysis whose answer arrives after the
+script changed is discarded (the TypeScript `operation.stale`). `ToolPopoverCard` is the anchored popover (380 wide); dragging its
+header, or the pin, takes it into a floating `ToolPanel`. `AssistantSettingsSheet` applies every edit at once (no Save / Cancel).
+
+**Stub for captures.** `--ai-stub` (never set in normal use) makes `AiRuntime` build the service on `StubScenario`: canned answers in
+the wire format of the active profile, profiles in a throw-away defaults domain, the key in memory. Capture states: `selecttext=TEXT`,
+`assistant=synonyms|rewrite|ask|review|settings` (+ `question=`, `voice=1`, `repetitions=1`, `names=1`, `test=1`).
+
+**Tests.** `FountainAITests`: wire parity against `Tests/Fixtures/ai-wire/*.json` (written by `native/scripts/oracle-ai-wire.ts` at the tag `electron-final`, which
+RUNS the TypeScript adapters, stream reader, sanitizer and `buildBibleContext`; 2 555 request plans, 800 degradation cases, 27
+recorded-shaped streams read whole, in 2 / 3 / 7 pieces and byte by byte), client behaviour on the stub (degradation memo, error
+classes, cancellation, deadline, idle, size limits, redirect refusal), a URLProtocol guard that fails any request not marked with a
+command (I7), Keychain round trip on a unique service, key never in UserDefaults / plans / errors, task flows with a fake
+completer. `FountainStudioTests/DocumentAssistantTests`: the tools through a real `NSDocument` (one undo step, stale refusal,
+findings in `project.json` and back, quote selected, nothing sent by opening / typing / selecting, nothing sent without a key).
+
+## Autocomplete (Step 3c)
+
+Port of `src/renderer/editor/autocomplete.ts` (the CodeMirror completion source) plus the part of `@codemirror/autocomplete`
+that decides what the author sees. Suggestions come from the document itself, offered by context.
+
+**Core (`FountainCore/Completion.swift`, pure).** `CompletionIndex` (characters, locations, times of day, most frequent
+first, ties by `localeCompare`) is `buildCompletionIndex(screenplay)`, the same function as `src/shared/analysis`. It is
+built in the page plan's detached task (`makePagePlan`), i.e. off the main thread, from the parse the plan already makes:
+no second parse, and the editor takes it with the plan (`completionIndex`). `completionSource(lines:lineIndex:textBefore:index:)`
+is the TS source, rule by rule and in the same order (title-page key at the top; inside a heading, a time of day after a
+` - `, a location after `INT.`/`EXT.`/`EST.`/`INT./EXT.`/`I/E.`/`.`; `@` forced character; start of a block: characters +
+`INT.` `EXT.` `EST.` `INT./EXT.` `I/E.` + transitions; anything else: nothing), with its `from`, its option list (label, type,
+boost `base - index`) and its `validFor` pattern. `rankCompletions` is CodeMirror's `sortOptions` + `FuzzyMatcher` (score + boost,
+ties by `localeCompare`, equal neighbours collapsed), including the quirk that the by-word buffer outlives a word.
+Differences from the TS, all deliberate: none in the rules; the index of the editor is the one of the LAST APPLIED PLAN (the TS
+index is the parse worker's last answer: both lag a keystroke or two behind the text).
+
+**Witness.** `scripts/oracle/completion.ts` (run with `npx tsx --tsconfig tsconfig.base.json scripts/oracle/completion.ts`, apart
+from `dump.ts` because it imports the renderer module through the path aliases) runs the REAL `fountainCompletion` source at
+every caret position of 20 documents (13 fixtures, 7 synthetic ones covering every branch) and writes
+`Golden/completion-<name>.cases.json` (8 678 probes: `from`, option labels / types / boosts in order, `validFor`).
+`CompletionParityTests` compares Swift to it at every probe; `CompletionContextTests` is the table of every branch with the TS
+line numbers; `CompletionRankingTests` works the scores out from `FuzzyMatcher`.
+
+**Editor (`FountainEditor/EditorCompletion.swift`).** A Theme-styled child window (blurred `.popover` material tinted `--panel`,
+1 px `--line`, radius 12, rows 28 pt = the S size, selection `--accent-tint` radius 8, the typed prefix in `--accent`, the kind
+tag muted at the right: Title page / Time / Location / Character / Scene / Transition, from the EN + FR catalog), at most 8 rows
+(it scrolls past them), under the start of the replaced text (above when the screen has no room). It is never key or main: the text
+view keeps the keyboard. NSTextView's stock `complete:` is not used (the F5 / ⌥⎋ key calls our own `startCompletion`).
+- *Opens* as in Electron (`activateOnTyping`): after text typed through `insertText`, a result stays while the typed text still
+  matches its `validFor` (only the filtering changes), is asked again when it no longer does, and closes on anything that is not
+  typing (caret moved, undo, paste, focus lost, Esc, a line break). Backspace keeps an open popup and never opens one. Nothing is
+  offered when the best option is already what is typed. `EditorOptions.autocomplete` (default on) switches it off.
+- *Keys, precedence:* popup visible -> the popup wins: ↑ ↓ ⇞ ⇟ move (wrap), ↩ and ⇥ accept, Esc closes, ⇧⇥ closes and then cycles
+  back as before. No popup -> every key is exactly what it was: Final Draft ↩ / ⇥ element cycling (D14), the anticipated-cue ↩,
+  the plain edit. A fully typed name leaves nothing to complete, so ↩ after `JULIE` is the anticipated-cue rule, not a held key.
+- *Accept* replaces `[from, caret)` by the label through `shouldChangeText` / `replaceCharacters` / `didChangeText`: ONE undo step
+  ("Complete"); the file keeps only that text (I2). A click on a row accepts it.
+- *Cost:* the model (rank, selection) is updated in the key; creating, moving and ordering the window out are posted to the next
+  run loop turn (`flushCompletionPanel`), because ordering a window out cost 2-6 ms inside the key.
+
+**Latency (I5, recorded, not asserted).** `BENCH_COMPLETION=1 BENCH_ONLY=1 make editor-bench` (release, generated-120pages,
+n = 240 per position, completion switched on and off ALTERNATELY inside one series so both arms share the document's layout
+state), insertText + layoutViewport + displayIfNeeded, median / p95 ms, off vs on: (a) lower-case action text, where the source
+answers "nothing" every time: top 7.2 / 8.1 vs 7.2 / 8.3, middle 9.6 / 10.1 vs 9.6 / 10.1, end 5.4 / 5.6 vs 5.4 / 5.5; (b) the
+letters J U L I E at the start of a block (popup opens, narrows, closes; 4 ms between keys): top 14.8 / 15.8 vs 14.6 / 15.7,
+middle 10.8 / 12.5 vs 10.3 / 12.2, end 9.6 / 12.8 vs 10.1 / 13.1. The completion work inside the key is 0.002-0.014 ms median
+(p95 <= 0.03, max 0.08); the popup window passes between keys cost 0.15-0.21 ms each. The paced series (b) is at its level
+because of the idle-wake state described under "Keystroke cost" (the same keys with no pause are the (a) level); the machine was
+not in the state of the D21 figures above (tight top 20.1 / 20.6 there, 7.2 here), so the figures compare on / off in one run,
+not with D21's.
+
+## Settings, spelling, packaging (Step 10)
+
+**Settings window** (⌘, , `SettingsWindow.swift`, mockup states `general` / `editor` / `assistant`): 760 × 620, three panes in a segmented
+control, no Save / Cancel, every control stores at once. `Preferences` (main actor, `@Observable`) is the one model over one
+`UserDefaults`; the stored keys are `appLanguage` (+ `AppleLanguages`, applied by AppKit at the next launch only), `spellingLanguage`,
+`autosaveSeconds` (0 / 30 / 60 / 300; 0 = written when the document closes), `backupCount` (0...20, read by `FountainDocument` through
+`Preferences.shared`), `minutesPerPage` (0.1...10, feeds `calculateStatistics` through `SessionModel.minutesPerPage`) and the display keys. The
+display options are NOT a second copy: Editor-pane toggles write the `display.*` keys the View menu and the Display popover write
+(`DisplayDefaults`), and `.displayDefaultsSaved` / `.preferencesChanged` notifications keep Settings and every open window in step.
+`display.lineBar` (the element bar) exists only here. The Assistant pane is `AssistantSettingsPane` over `AssistantSettingsModel`
+(created when the pane is first shown); the document-window sheet of Step 9 is gone: the Assistant menu, the inspector's
+button and a refused analysis (no key) all call `openAssistantSettings()`, which shows this pane. Zoom is drawn
+disabled (the page is exact, there is no zoom: the same "arrives" state as the Display popover).
+
+**Spelling.** Default `auto`: `SpellingChoice.language(of:)` takes the dominant language of the script (NaturalLanguage, over the first
+20 000 characters, confidence > 0.5) among the languages `NSSpellChecker` offers and sets it. `NSSpellChecker`'s own automatic mode is used
+only when the text is too short to tell: it picks among the languages ticked in System Settings, which on an English-only Mac never includes
+French (that is why a French script was underlined word by word). The checker's language is one per app, so a window applies its own when it
+becomes key. Other choices: Off, Follow macOS (the `AppleLanguages` of the launch), or one language. Filtering, in the editor
+(`EditorController+Spelling.swift`, `NSTextViewDelegate.textView(_:shouldSetSpellingState:range:)`, which TextKit 2 calls): no dot on
+sluglines, cues, transitions, page breaks, title-page keys and the boneyard, and none on a word that is a character name or a word of a
+slugline anywhere in the script (derived from the lexed lines, dropped when the lexer state changes). Prose is checked.
+
+**Launch arguments and AppKit.** A launch argument whose value is a separate word (`--open-settings assistant`) is taken by AppKit for a
+document to open: a modal "could not be opened" alert then blocks the launch and no window is reported (the hang of the first Settings
+capture; the disk was not involved). Flags whose value is not a path use `--flag=value` (`--open-settings=assistant`).
+
+**Packaging.** `make dmg` = `make app` + `scripts/make-dmg.sh` -> `dist-dmg/Fountain-Studio-<CFBundleShortVersionString>.dmg` (UDZO, ad-hoc signed,
+not notarized; the app inside is ad-hoc signed, the Makefile has no Developer ID). Three stages (UDRW, Finder AppleScript for the window,
+UDZO), `.VolumeIcon.icns` from `assets/AppIcon.icns` written after the Finder pass, background `assets/dmg/background*.png` committed and
+redrawn only by `make dmg-background` (`scripts/dmg-background.py`, refuses to draw over the icon lane; the icon panel is light because
+Finder draws icon captions dark). `make dmg DIST=<dir>` builds and packs elsewhere (a running `dist/` app is untouched).
+
+**I5 re-measured at Step 10** (`APP=<copy with its own bundle id> scripts/shell-bench.sh`, release, generated-120pages, n = 240, three runs,
+median of medians, p95 range; the owner's app was running on the same machine; spelling on, default `auto`): tight top 26.0 (p95 28.2-29.5),
+middle 17.7 (19.4-19.6), end 9.6 (9.9-11.6); with a run loop turn per key top 30.5 (33.3-34.5), middle 23.0 (24.2-26.0), end 14.3 (15.3-17.2).
+Key 0 of the end run: 178-200 ms, once per jump (unchanged). One run with spelling off: tight 24.2 / 16.7 / 8.5, run loop turn 26.9 / 19.9 / 12.4:
+continuous spell checking costs about 1.5-3 ms per key. Against the Step 5 re-run (21.5 / 13.6 / 7.3, 23.4 / 13.5 / 9.6) the machine was slower
+in the same way as at Step 5 (spelling off, tight: +2.6 / +3.1 / +1.2); recorded, not asserted.
+
+## Build
+
+Run from the repository root:
+
+    swift build            # debug build
+    make test              # all suites, through scripts/swift-test-guarded.sh (never a bare `swift test`)
+    make app               # dist/Fountain Studio.app, release, ad-hoc signed
+    make run               # build and open
+    make install           # copies into /Applications, REPLACING an installed app
+    make dmg               # Step 10: dist-dmg/Fountain-Studio-<version>.dmg (DIST=<dir> to build elsewhere)
+    make dmg-background    # Step 10: redraw assets/dmg/background*.png
+    make editor-demo       # Step 3: open the editor test window (FILE=, STATE= optional)
+    make editor-bench      # Step 3: release timings (I5)
+    scripts/shell-capture.sh <name> <state> [file]   # Step 5: capture the built app (build/agents/step5/shots)
+    scripts/shell-bench.sh [file] [keys]             # Step 5: keystroke timings in the full shell (APP=, BENCH_DIR=)
+    scripts/step10-capture.sh <name> <en|fr> <args>  # Step 10: capture a window of a copy with its own bundle id
+    make clean
+    scripts/make-icon.sh   # regenerates assets/AppIcon.icns from assets/icon/icon.png
+
+`make app` copies the SwiftPM resource bundles (`FountainStudio_*.bundle`) into `Contents/Resources`,
+where `Bundle.module` looks for them.

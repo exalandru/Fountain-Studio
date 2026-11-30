@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted — 2026-08-26.
+Accepted — 2026-08-26. Superseded by [ADR 0002](0002-native-port.md): it describes the Electron build, whose
+sources were removed (tag `electron-final`).
 
 First ADR in this repository. `docs/adr/` is created by this record.
 

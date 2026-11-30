@@ -7,59 +7,16 @@ on:
 
 jobs:
   verify:
-    name: Verification (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
-
+    name: Build and test (macOS)
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-          cache: npm
+      # Swift 6 toolchain (Xcode 16 or later).
+      - run: swift --version
 
-      - run: npm ci
+      - name: Release build, warnings are errors
+        run: swift build -c release -Xswiftc -warnings-as-errors
 
-      # Licence gate: no incompatible dependency may enter the tree (PLAN.md §2.1).
-      - run: npm run check:licenses
-
-      - run: npm run format:check
-
-      - run: npm run lint
-
-      - run: npm run typecheck
-
-      - run: npm test
-
-      - run: npm run build
-
-      # Installers (DMG / NSIS / AppImage) are built locally via `npm run build:mac|win|linux`.
-      # CI only verifies the electron-vite output in `out/`, which is what the E2E suite launches.
-      # Packaging needs platform signing secrets that are not wired for every push.
-
-      # End-to-end tests require a display server on Linux.
-      - name: E2E tests (Linux)
-        if: matrix.os == 'ubuntu-latest'
-        run: xvfb-run --auto-servernum npm run test:e2e
-
-      - name: E2E tests (macOS, Windows)
-        if: matrix.os != 'ubuntu-latest'
-        run: npm run test:e2e
-
-      # A failure before the E2E step leaves no Playwright output at all, so finding nothing
-      # here is normal rather than a second problem: `ignore` keeps that from being reported as
-      # a warning next to the real error.
-      - name: Failure logs
-        if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: results-${{ matrix.os }}
-          path: |
-            test-results/
-            playwright-report/
-          if-no-files-found: ignore
-          retention-days: 7
+      # Through the guarded runner: a hang or a runaway allocation fails the job instead of stalling it.
+      - run: make test

@@ -12,6 +12,11 @@ native macOS application (Swift) that keeps every capability of the Electron bui
 mockups, and keeps the screenplay a plain `.fountain` file. Sibling apps use pure SwiftPM, zero external
 dependencies, a library holding the testable logic, and a `make`-driven build.
 
+## Amendment — after the port
+
+The Electron sources were removed once every step was implemented (tag `electron-final`), and the package moved from
+`native/` to the repository root. Paths `native/…` below read from the root.
+
 ## Decision
 
 - **D1 — Package layout.** One SwiftPM package under `native/`, no external dependencies, no Xcode

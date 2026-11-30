@@ -1,12 +1,10 @@
-node_modules/
-out/
+# SwiftPM and make outputs
+.build/
+build/
 dist/
-.vite/
-test-results/
-playwright-report/
-tsconfig.*.tsbuildinfo
+dist-dmg/
+# Release builds of the former Electron app (kept locally, never tracked)
+dist-electron/
 
 .DS_Store
-icon.af~lock~
-
 *.log
