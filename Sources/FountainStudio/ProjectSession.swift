@@ -115,6 +115,7 @@ final class ProjectSession {
     var manifest: ManifestFile { files.manifest }
     var world: WorldFile { files.world }
     var canon: CanonFile { files.canon }
+    var ideas: IdeasFile { files.ideas }
     var isReadOnly: Bool { files.isReadOnly }
     /// The project's name: the manifest's, else the project folder's without its extension.
     var name: String {
@@ -226,6 +227,7 @@ final class ProjectSession {
         var manifest: ManifestFile?
         var world: WorldFile?
         var canon: CanonFile?
+        var ideas: IdeasFile?
         var images: [BibleImageChange] = []
         var folder = "bible/"
     }
@@ -272,6 +274,39 @@ final class ProjectSession {
         return apply(Edit(bible: bible, canon: canon), actionKey: actionKey)
     }
 
+    /// The same for `ideas.json` (plan step 9: create, edit, move, tag, delete a card): ONE undo step of the project's manager. The
+    /// sparring cache is not part of the step (see `apply`).
+    @discardableResult
+    func editIdeas(_ actionKey: String, _ change: (inout IdeasFile) -> Bool) -> Bool {
+        var next = files.ideas
+        guard change(&next) else { return false }
+        return apply(Edit(ideas: next), actionKey: actionKey)
+    }
+
+    /// An edit of the cards AND the sheets as one undo step ("→ Bible note": the sheet is made and the card removed).
+    @discardableResult
+    func editIdeasAndBible(_ actionKey: String, _ change: (inout IdeasFile, inout BibleFile) -> Bool) -> Bool {
+        var ideas = files.ideas
+        var bible = files.bible
+        guard change(&ideas, &bible) else { return false }
+        return apply(Edit(bible: bible, ideas: ideas), actionKey: actionKey)
+    }
+
+    /// The result of one sparring run: the list of one kind for one card and the date the run STARTED (a card edited meanwhile
+    /// is then newer than the result: it shows as stale). A cache, not an author's edit: no undo step is recorded and the cards
+    /// are not touched.
+    @discardableResult
+    func setSparring(card id: String, kind: SparringKind, list: SparringList) -> Bool {
+        if files.isReadOnly { say(readOnlyMessage); return false }
+        var entry = files.ideas.sparring[id] ?? SparringEntry()
+        entry.setList(list, for: kind)
+        files.ideas.sparring[id] = entry
+        dirty.insert(.ideas)
+        broadcast()
+        scheduleWrite()
+        return true
+    }
+
     /// The result of a canon extraction: the proposals cache and the date of the analysis. A cache, not an author's edit: no
     /// undo step is recorded (the facts and the rejected keys are not touched).
     @discardableResult
@@ -291,6 +326,7 @@ final class ProjectSession {
         let old = Edit(
             bible: edit.bible == nil ? nil : files.bible, manifest: edit.manifest == nil ? nil : files.manifest,
             world: edit.world == nil ? nil : files.world, canon: edit.canon == nil ? nil : files.canon,
+            ideas: edit.ideas == nil ? nil : files.ideas,
             images: edit.images.map { BibleImageChange(name: $0.name, data: plainData($0.name, in: edit.folder)) }, folder: edit.folder)
         var pending = ProjectFileChanges()
         for image in edit.images {
@@ -301,6 +337,8 @@ final class ProjectSession {
         if let manifest = edit.manifest { files.manifest = manifest; dirty.insert(.manifest) }
         if let world = edit.world { files.world = world; dirty.insert(.world) }
         if let canon = edit.canon { files.canon = canon; dirty.insert(.canon) }
+        // The sparring cache is not undoable: an edit (and its undo) changes the cards and leaves the cache as it is now.
+        if var ideas = edit.ideas { ideas.sparring = files.ideas.sparring; files.ideas = ideas; dirty.insert(.ideas) }
         // One pending operation per file (the Store writes first, removes last): the newest wins.
         for write in pending.writes {
             changes.removals.removeAll { $0 == write.path }

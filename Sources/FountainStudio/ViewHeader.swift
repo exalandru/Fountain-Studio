@@ -9,8 +9,9 @@ struct ViewHeader<Controls: View>: View {
 
     var body: some View {
         HStack(spacing: Theme.s2) {
-            Text(title).font(Theme.fontLG(.semibold)).foregroundStyle(Theme.text)
-            ForEach(tags, id: \.self) { Tag(text: $0) }
+            Text(title).font(Theme.fontLG(.semibold)).foregroundStyle(Theme.text).lineLimit(1).fixedSize(horizontal: true, vertical: false).layoutPriority(2)
+            // A tag gives way (tail ellipsis) before the controls overflow the header.
+            ForEach(tags, id: \.self) { Tag(text: $0, truncates: true) }
             Spacer(minLength: Theme.s2)
             controls()
         }

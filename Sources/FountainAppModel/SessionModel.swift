@@ -133,6 +133,13 @@ public final class SessionModel {
     public var bibleSelection: String?
     public var displayOptionsOpen = false
 
+    // Ideas view (plan step 9): window state only; the cards and the sparring cache are the project's (`ideas`).
+    /// The card shown selected (the inspector is its sparring partner): an id of `ideas.json`.
+    public var ideasSelection: String?
+    public var ideasKindFilter: IdeaKindFilter = .all
+    /// Only the cards tagged with this collection (nil = the whole project).
+    public var ideasCollection: String?
+
     // The project of the script (plan step 3a). Mirrors of the shared `ProjectSession`, set by the document; a loose
     // script leaves them nil and the Bible works on this script alone.
     /// The project's name (the manifest's, else the project folder's): nil for a loose script.

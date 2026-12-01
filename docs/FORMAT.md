@@ -455,6 +455,12 @@ schema is kept, neither in the `proposals` object nor in its items, and the `sou
 
 Preserved: the root and each card. **`sparring` is a cache**: nothing beyond the schema is kept.
 
+Usage (plan step 9). The Ideas view writes `cards` (order = the position in the column of the card's kind, renumbered 0…n−1 by a move; a kind change
+moves the card to another column and renumbers both) and, after a run of the sparring partner, `sparring[cardID].<kind>` = `{ items, analyzedAt }` where `analyzedAt` is the
+START of the run. `sources` of a contradiction are `{ script, scene, quote }` as the verification found them. **Stale results are derived, not stored**: a
+result is stale when the card's `updatedAt` is greater than the list's `analyzedAt` (a text, kind, sheet or collection edit moves `updatedAt`; a reorder does
+not); there is no new field. A card removed from the board leaves its `sparring` entry (a cache: it may name a card that does not exist).
+
 ### `bible.json` of a project: `relations`
 
 A minor addition to the bible's format 1 (it applies to every `bible.json` the app reads; the Electron importer

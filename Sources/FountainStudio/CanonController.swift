@@ -60,7 +60,8 @@ final class CanonController {
 
     var rows: [CanonRow] { CanonReview.rows(canon: session.canon, bible: session.bible) }
 
-    var visibleRows: [CanonRow] { CanonReview.filtered(rows, filter) }
+    /// The rows the list shows: the filter, then the Bible header's search (statement and sheet name, folded).
+    var visibleRows: [CanonRow] { CanonReview.searched(CanonReview.filtered(rows, filter), session.bibleSearch) }
 
     var conflictCount: Int { rows.filter(\.isConflict).count }
 

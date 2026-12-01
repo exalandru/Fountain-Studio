@@ -62,7 +62,7 @@ extension DocumentWindowController: NSMenuItemValidation {
             }
         case .commandPalette: session.paletteOpen.toggle()
         case .showAssistant:
-            if session.view == .bible { session.view = .script }
+            if session.view == .bible || session.view == .ideas { session.view = .script }
             session.showInspector = true
             session.inspectorTab = .assistant
         case .assistantSettings: openAssistantSettings()
@@ -178,6 +178,14 @@ extension DocumentWindowController: NSMenuItemValidation {
     func goTo(offset: Int) {
         if session.view != .script { session.view = .script }
         controller.reveal(offset: offset)
+    }
+
+    /// The Ideas view with `id` selected (the Context tab's related ideas): the filters are cleared so that the card shows.
+    func showIdea(_ id: String) {
+        session.ideasKindFilter = .all
+        session.ideasCollection = nil
+        session.ideasSelection = id
+        perform(.showView(.ideas))
     }
 
     /// A scene of another script of the project (the Bible's "Appears in"): that script opens like any other (a tab of

@@ -56,7 +56,8 @@ struct BibleView: View {
                     .font(Theme.fontLG(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
                 Tag(text: Loc.string("bible.projectWide"), symbol: "globe")
                 Spacer(minLength: Theme.s2)
-                if session.bibleTab.isGallery {
+                // The search field is on every segment that lists something: the sheets' galleries and the canon's proposals.
+                if session.bibleTab.isGallery || session.bibleTab == .canon {
                     FilterField(placeholder: Loc.string("bible.search"), text: search, focus: $searchFocused).frame(width: 220)
                 }
                 SheetButton(title: Loc.string("canon.extract"), symbol: "sparkles", kind: .normal) { session.bibleTab = .canon }

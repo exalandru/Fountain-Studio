@@ -118,6 +118,23 @@ enum StubScenario {
                 ]}
                 """
         }
+        // Sparring partner (plan step 9): a RECORDED reply per kind for the capture fixture. Questions and options are one line each; the
+        // contradictions cite the accepted fact's own source (and one cites a quote that is nowhere: it is dropped).
+        if starts(sparringSystemPrompt(.questions)) || starts(sparringSystemPrompt(.contradictions)) || starts(sparringSystemPrompt(.options)) {
+            if system.contains("check the idea against the accepted facts") {
+                return """
+                    {"items":[
+                    {"text":"Jonas’s radio already hums the pattern before anyone films it.","citations":[{"script":"Spin-off/Static — Ep. 1.fountain","scene":"INT. RADIO REPAIR SHOP - DAY","quote":"It hums before he plugs it in."}]},
+                    {"text":"The avenue’s lights blink once, together, whether or not Mara films them.","citations":[{"script":"Spin-off/Static — Ep. 1.fountain","scene":"EXT. CITY STREET - DAWN","quote":"the avenue's lights blink once, together"}]},
+                    {"text":"Ada hears it only at sunset, never at dawn.","citations":[{"script":"The Last Signal.fountain","scene":"EXT. ROOFTOP - SUNSET","quote":"The pattern changes at dawn."}]}
+                    ]}
+                    """
+            }
+            if system.contains("ask three to five sharp questions") {
+                return "{\"items\":[{\"text\":\"If it changes on camera, does it change when nobody films it?\",\"citations\":[]},{\"text\":\"Who decides it has changed: Mara, or the audience at home?\",\"citations\":[]},{\"text\":\"What does Jonas lose if the pattern stops being the same?\",\"citations\":[]}]}"
+            }
+            return "{\"items\":[{\"text\":\"Let the pattern change only when Mara looks away.\",\"citations\":[]},{\"text\":\"Make the change visible to the viewer but never to Mara.\",\"citations\":[]},{\"text\":\"Tie each change to one of Jonas’s radios.\",\"citations\":[]}]}"
+        }
         if PromptLocale.allCases.contains(where: { starts(structuralRepetitionSystemPrompt($0)) }) {
             return "{\"items\":[{\"type\":\"repetition\",\"severity\":\"minor\",\"description\":\"Two scenes end on someone leaving the cinema without anything changing.\",\"references\":[{\"sceneNumber\":\"1\",\"heading\":\"INT. CINÉMA LE ROYAL - HALL - JOUR\",\"quote\":\"Le hall sent la moquette humide.\"},{\"sceneNumber\":\"3\",\"heading\":\"EXT. RUE DU ROYAL - AUBE\",\"quote\":\"Le rideau de fer est baissé.\"}],\"suggestion\":\"Let the second one end on a decision.\"}]}"
         }

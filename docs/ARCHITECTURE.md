@@ -196,6 +196,8 @@ pure naming pieces are here), bible facts / reconciliation (Step 7: in `Fountain
 
 ## Projects (plan step 1)
 
+Status: the projects and second-brain plan (`.hermes/plans/2026-12-01_projects-and-second-brain.md`) is implemented through its last step (9: Ideas and the sparring partner, below). Its sections follow in step order.
+
 Pure models of the project folder (`<Name>.fountainproject/`, `docs/FORMAT.md` "Project folder (format 1)"), in
 `FountainCore`, Foundation only, no file access (the disk is Step 2, the session and UI Step 3). Plan:
 `.hermes/plans/2026-12-01_projects-and-second-brain.md`. (The disk side is the next section; the script companion became format 2 there.)
@@ -689,6 +691,67 @@ create-sheet-and-accept are each ONE step of the project undo manager; a test un
 after flush. Sources are looked up again in the text now (`CanonController.refreshSources`); a source that no longer resolves shows dimmed "Source
 not found" and STAYS in the file (I-P7 display rule); a click on a found one opens the script at the quote (`openScene`, step 3a).
 
+
+## Ideas and the sparring partner (plan step 9)
+
+The fifth view (`ShellView.ideas`, `lightbulb`, ⌘5 by the existing `⌘<position>` rule, also in the View menu and the palette) is the project's board of
+free cards; the inspector beside it is the sparring partner of the selected card. Members only: a loose script shows the 3b empty state adapted
+("Ideas live in a project" + Create project here…), with no inspector. A card is an IDEA: it enters a script only through → Scene, the bible only
+through → Bible note.
+
+**Board (`IdeasView`, pure part `IdeasBoard` / `IdeaEdits` in AppModel `IdeasModel.swift`).** Three columns by kind (`idea`, `whatIf`, `question`), each
+in the author's `order`; header: title, "N cards", the kind segment (All / Ideas / What-ifs / Questions: hides columns), the collection segment (Whole
+project / one per collection of the membership: only the cards tagged with it), "New idea". A column has its own "+" and a dashed "New …" tile; a new
+card is written in place (the draft becomes a card when committed with some text, so "add" is one undo step, never add + delete). A card: kind tag, text
+(inline edit by double click or the context menu; ↩ commits, esc cancels, losing focus commits), the avatars of its sheets, the collection tag in the colour
+of `CollectionPalette`, a tag button (popover: the bible's sheets with a folded search and the collection list), hover or selection shows → Scene and →
+Bible note. Dragging reuses the Board's machinery (named coordinate space, card frames collected by a preference key, an insertion bar) with its own pure
+`IdeasBoard.dropTarget` (nearest column by x, then the card by y): within a column = reorder, into another column = the kind changes. Only the cards whose
+position changes are written; `updatedAt` moves only when the KIND changes, so a reorder does not make results stale. Selection (`SessionModel.ideasSelection`,
+window state) shows the card's sparring partner; the Context tab's "Related ideas" (cards tagged with the scene's sheets) now click through to the Ideas view
+with that card selected (`showIdea`, which also clears the filters).
+
+**Undo (D-C, D24).** Every card edit (create, edit text, kind change by moving columns, reorder, tags, collection, delete) goes through
+`ProjectSession.editIdeas` and is ONE step of the project's undo manager; while the window shows the Ideas view `windowWillReturnUndoManager` returns the
+project's (the Bible view's rule). The sparring cache is NOT undoable: `apply` takes the new CARDS of an edit (and, for its undo, the old ones) and keeps the
+current `sparring` map, so an undo never takes results with it, and `setSparring` records no step (as `setProposals`).
+
+**→ Scene (`IdeaScene.stub`, `IdeasController.toScene`).** ONE text edit in the CURRENT script through `FountainEditorController.applyTextEdits` (the
+editor's own undo manager, one step, byte-exact undo): after the scene that holds the caret (the end of its last element, then the end of that line), a blank
+line, `INT. ` and a synopsis line `= <first line of the card>` (Fountain synopsis); the caret goes after `INT. `; the window switches to the Script view. The
+card stays. A caret before the first heading, or a script without a scene, appends at the end of the text; CRLF documents keep CRLF. Needs a project member,
+an editable text view and an unlocked file, and a card with text.
+
+**→ Bible note (`IdeaEdits.makeBibleNote`).** A CONCEPT sheet named after the card's first line (collapsed, cut to the sheet name limit) with the card's text in
+its main field (`definition`), and the card REMOVED (one home), in ONE project undo step (`editIdeasAndBible`). A concept sheet of that name that exists already
+takes the text after its own (a name is never two sheets). The window shows Bible › Notes with the sheet selected. A card without text, or a full bible, does nothing.
+
+**Sparring (`Sparring` in FountainAI, prompts and parser in Core `IdeasSparring.swift`, command `assistant.sparring`).** Per card three independent runs
+(`SparringKind`: Questions / Contradictions / Options), each only on its own Run button (I7; `IdeasController.start` is the only entry). One request per
+run: the user message is `<project>` = the SAME `AssistantController.requestContext()` as every command (I-P8, same switches), then `<idea kind sheets
+collection>` (text, kind, the names of the tagged sheets, the collection) and, for Contradictions only, `<canon>`: the accepted facts of the TAGGED sheets
+(Step 8, `sparringFacts`: accepted order, cut to `maxBibleContextCharacters`) with their sources, which are what a citation is copied from. Contradictions on a card
+whose sheets have no accepted fact send nothing and say so. Answer `{ "items": [ { "text", "citations": [ { "script", "scene", "quote" } ] } ] }` through
+`generateWithRepair` (one repair; still not the shape = `invalidResponse`, shown as an error, never as text). Questions and Options: creative, 0.7; Contradictions: factual, 0.2.
+
+**Parser rules (`parseSparringItems`).** Prose is refused: not a JSON object with an `items` array = nil (repair, then the error state); a non-empty list in which
+nothing is an item is nil too. An item is kept when it is an object with a non-empty `text` of ONE line: over 300 UTF-16 units (`maxSparringItemLength`) or
+holding a line break = DROPPED, never cut, and counted ("N items dropped: too long for one line"); at most 50 items (the `ideas.json` cap). Questions and
+Options carry no citation (any is ignored). Contradictions: every citation is resolved with `UniverseVerification.verify` (I-P7; no second resolver) against the
+scripts' text NOW; an item left without a citation the scripts back is dropped and counted ("N items dropped: no citation found in the scripts"). A kept
+contradiction stores `SourceRef { script path, scene heading as the script writes it, the quote as the script says it }`. The two counts live in the window
+(`IdeasController.dropped`), not in the file (no new field).
+
+**Cache and staleness.** The result of a run is `ideas.json` `sparring[cardID].<kind>` with `analyzedAt` = the START of the run, written through
+`ProjectSession.setSparring` (dirty `.ideas`, the flush rules of 3a). A result is STALE when `card.updatedAt > analyzedAt` (`isSparringStale`, derived: no
+stored flag): the list is shown dimmed under "Card changed since — Run again" and is never re-run by itself; a card edited while the model works is newer
+than the run that started before the edit, so it comes back stale; undoing the edit makes it current again. Text, kind, tags and collection are edits; a reorder
+is not. Sources are looked up in the text now (`IdeasController.refreshSources`, `CanonExtractor.resolve` over `verify`); a source the text no longer holds
+shows "source not found" and stays in the file; a click on a found one opens the script at the quote. A deleted card's cache entry stays (a cache; undo brings the
+card back with it; at most 2 000 entries are read).
+
+**Canon search.** The Bible header's search field is also on the Canon segment: `CanonReview.searched` keeps the proposals whose statement or sheet name (the
+sheet's own, or the name the proposal gives) contains the query, folded; it narrows the All / Conflicts / By sheet filter.
 
 ## FountainEditor (Step 3)
 

@@ -142,16 +142,21 @@ struct ContextTab: View {
         Column(spacing: 8) {
             sectionHead("context.ideas", count: ideas.count)
             ForEach(ideas) { idea in
-                Column(spacing: 6) {
-                    Text(idea.text).font(Theme.fontSM()).foregroundStyle(Theme.muted).lineSpacing(2.5)
-                        .fixedSize(horizontal: false, vertical: true)
-                    FlowLayout(spacing: 6) {
-                        Tag(text: Loc.string("context.idea." + idea.kind.rawValue), style: idea.kind == .idea ? .acc : .plain)
-                        ForEach(idea.names, id: \.self) { name in Avatar(name: name) }
+                Button { actions.showIdea(idea.id) } label: {
+                    Column(spacing: 6) {
+                        Text(idea.text).font(Theme.fontSM()).foregroundStyle(Theme.muted).lineSpacing(2.5)
+                            .fixedSize(horizontal: false, vertical: true)
+                        FlowLayout(spacing: 6) {
+                            Tag(text: Loc.string("context.idea." + idea.kind.rawValue), style: idea.kind == .idea ? .acc : .plain)
+                            ForEach(idea.names, id: \.self) { name in Avatar(name: name) }
+                        }
                     }
+                    .padding(.leading, 10).padding(.vertical, 2)
+                    .overlay(alignment: .leading) { Rectangle().fill(Theme.accentLine).frame(width: 2) }
+                    .contentShape(Rectangle())
                 }
-                .padding(.leading, 10).padding(.vertical, 2)
-                .overlay(alignment: .leading) { Rectangle().fill(Theme.accentLine).frame(width: 2) }
+                .buttonStyle(.hand)
+                .help(Loc.string("context.idea.open"))
             }
         }
     }

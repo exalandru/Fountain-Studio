@@ -383,6 +383,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                             try? await Task.sleep(for: .milliseconds(300))
                         }
                     }
+                    // Ideas (plan step 9, needs `--ai-stub`): `ideas=TEXT` selects the card whose text starts with TEXT (`_` = space) and `sparring=1`
+                    // makes the three runs of its sparring partner, each the one its Run button makes (the answers are RECORDED replies of the
+                    // stub), then looks the cited sources up. `ideaskind=idea|whatIf|question` and `ideascollection=NAME` set the header's filters.
+                    if state["ideas"] != nil || state["sparring"] != nil, AiRuntime.isStub, let project = doc.projectSession {
+                        await project.reindexNow()
+                        if let kind = state["ideaskind"].flatMap(IdeaKindFilter.init(rawValue:)) { doc.session.ideasKindFilter = kind }
+                        if let name = state["ideascollection"] { doc.session.ideasCollection = name.replacingOccurrences(of: "_", with: " ") }
+                        if let prefix = state["ideas"]?.replacingOccurrences(of: "_", with: " "),
+                            let card = doc.session.ideas.cards.first(where: { $0.text.hasPrefix(prefix) }) { doc.session.ideasSelection = card.id }
+                        if state["sparring"] != nil, let id = doc.session.ideasSelection {
+                            for kind in SparringKind.allCases {
+                                wc.ideasBoard.start(kind, card: id)
+                                await Self.settle { !wc.ideasBoard.isRunning(.init(card: id, kind: kind)) }
+                            }
+                            await wc.ideasBoard.refreshSources()
+                        }
+                        try? await Task.sleep(for: .milliseconds(400))
+                    }
                     if let q = state["askpalette"], AiRuntime.isStub {
                         doc.session.paletteOpen = true
                         doc.session.paletteQuery = q.replacingOccurrences(of: "_", with: " ")

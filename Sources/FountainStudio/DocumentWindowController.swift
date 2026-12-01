@@ -37,6 +37,8 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     /// "Ask the universe" (plan step 7): the question, the answers of this session. Created on first use.
     private(set) lazy var ask = AskController(window: self)
     private(set) lazy var canonReview = CanonController(window: self)
+    /// The Ideas view: the cards' edits and the sparring partner (plan step 9).
+    private(set) lazy var ideasBoard = IdeasController(window: self)
     /// What the last peek cost, from the ⌘-click to the card's model (plan step 5: instant, measured).
     var lastPeekModelTime: Duration?
 
@@ -175,6 +177,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         assistant.cancelAll()
         ask.cancel()
         canonReview.cancel()
+        ideasBoard.cancelAll()
         if let preferencesObserver { NotificationCenter.default.removeObserver(preferencesObserver) }
         preferencesObserver = nil
         if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
@@ -189,10 +192,10 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     }
 
     /// Undo / Redo follow the view (D-C). Script, Board and Timeline: their edits live in the editor's undo manager.
-    /// Bible, for a script that belongs to a project: the project's edits, ONE stack shared by every window of it
+    /// Bible and Ideas, for a script that belongs to a project: the project's edits, ONE stack shared by every window of it
     /// (a bible edit never sits in a script's undo history).
     func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? {
-        if session.view == .bible, let project = document_?.projectSession { return project.undoManager }
+        if session.view == .bible || session.view == .ideas, let project = document_?.projectSession { return project.undoManager }
         return controller.undoManager
     }
 

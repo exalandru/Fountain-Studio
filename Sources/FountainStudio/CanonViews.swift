@@ -31,6 +31,7 @@ struct CanonReviewView: View {
                     }
                 } else {
                     listHeader(rows)
+                    if visible.isEmpty { Message(text: Loc.string("bible.noMatch"), symbol: "magnifyingglass", tint: Theme.faint) }
                     Column(spacing: 12) {
                         ForEach(visible) { row in
                             ProposalCard(row: row, canon: canon, session: session, selected: canon.selected == row.id)

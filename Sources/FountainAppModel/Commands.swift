@@ -2,7 +2,7 @@ import Foundation
 
 /// The four views of the toolbar's switcher.
 public enum ShellView: String, Sendable, CaseIterable {
-    case script, board, timeline, bible
+    case script, board, timeline, bible, ideas
 
     public var titleKey: String { "view.\(rawValue)" }
     /// SF Symbol (UI-DIRECTION icon table).
@@ -12,12 +12,13 @@ public enum ShellView: String, Sendable, CaseIterable {
         case .board: return "square.grid.2x2"
         case .timeline: return "timeline.selection"
         case .bible: return "book.closed"
+        case .ideas: return "lightbulb"
         }
     }
     /// Shown in the empty state of the views that arrive later.
     public var arrivesKey: String? {
         switch self {
-        case .script: return nil
+        case .script, .ideas: return nil
         case .board: return "view.board.arrives"
         case .timeline: return "view.timeline.arrives"
         case .bible: return "view.bible.arrives"

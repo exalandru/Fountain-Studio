@@ -7,7 +7,7 @@ struct InspectorView: View {
     let actions: DocumentWindowController
 
     var body: some View {
-        if session.view == .bible { BibleInspector(session: session, actions: actions) } else { sceneInspector }
+        if session.view == .bible { BibleInspector(session: session, actions: actions) } else if session.view == .ideas { IdeasInspector(session: session, actions: actions) } else { sceneInspector }
     }
 
     private var sceneInspector: some View {

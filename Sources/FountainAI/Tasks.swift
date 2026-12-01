@@ -178,6 +178,20 @@ public enum AssistantTasks {
         ) { parseCanonFacts($0) }
     }
 
+    /// One run of the sparring partner (plan step 9): the project context, then the card's prompt (`buildSparringPrompt`); one answer,
+    /// at most one repair. A reply that is not the JSON shape after the repair throws `AssistantFailure.invalidResponse`: prose is never
+    /// shown. The citations are NOT checked here: `Sparring.run` verifies them against the scripts (I-P7).
+    static func sparring(
+        kind: SparringKind, prompt: String, projectContext: String, completer: any AiCompleter,
+        onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
+    ) async throws -> SparringRawAnswer {
+        try await generateWithRepair(
+            completer: completer, command: AiCommand.sparring, system: sparringSystemPrompt(kind),
+            userContent: ProjectContextBuilder.wrap(projectContext, around: prompt), repair: sparringRepairInstruction(kind),
+            mode: kind == .contradictions ? .factual : .creative, temperature: kind == .contradictions ? 0.2 : 0.7, onEvent: onEvent
+        ) { parseSparringItems($0) }
+    }
+
     private static func report(
         command: String, system: String, prompt: String, projectContext: String, completer: any AiCompleter, now: Int,
         onPhase: @escaping @Sendable (AssistantPhase) -> Void

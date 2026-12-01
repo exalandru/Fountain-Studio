@@ -51,6 +51,15 @@ public enum CanonReview {
         }
     }
 
+    /// The rows whose statement or sheet name contains `query` (case, accents and spacing folded). An empty query keeps every row.
+    public static func searched(_ rows: [CanonRow], _ query: String) -> [CanonRow] {
+        let needle = CanonKey.fold(query)
+        guard !needle.isEmpty else { return rows }
+        return rows.filter { row in
+            [row.proposal.text, row.proposal.sheetName, row.sheet?.name ?? ""].contains { CanonKey.fold($0).contains(needle) }
+        }
+    }
+
     /// The accepted facts of a sheet grouped by field: the kind's fields in their order, `fact`, then any other key in the
     /// order it was first accepted.
     public static func groups(of entry: BibleEntry, canon: CanonFile) -> [CanonFieldGroup] {
