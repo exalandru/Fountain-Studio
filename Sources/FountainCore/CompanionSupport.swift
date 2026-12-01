@@ -21,15 +21,16 @@ public enum CompanionError: Error, Equatable, Sendable {
     case invalidSchema
 }
 
-/// Parses `text`, checks the `format` gate and returns the root object.
-func companionRoot(_ text: String) throws -> OrderedMap<JSONValue> {
+/// Parses `text`, checks the `format` gate against `current` (the major version of the file being
+/// read: each file kind has its own) and returns the root object.
+func companionRoot(_ text: String, current: Int = companionFormatVersion) throws -> OrderedMap<JSONValue> {
     guard let value = try? JSONValue.parse(text), let root = value.objectValue else {
         throw CompanionError.unreadable
     }
     guard let format = root["format"]?.numberValue, format.isFinite, format >= 1,
         format == format.rounded(.towardZero)
     else { throw CompanionError.invalidFormat }
-    if format > Double(companionFormatVersion) {
+    if format > Double(current) {
         throw CompanionError.newerFormat(format >= Double(Int.max) ? Int.max : Int(format))
     }
     return root

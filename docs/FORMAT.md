@@ -4,6 +4,8 @@ Status: format 1. Implemented in `FountainCore` (`ProjectFile.swift`, `BibleFile
 `VersionsIndex.swift`, `JSON.swift`, `CompanionSupport.swift`); read and written on disk by
 `FountainStore` (Step 4b: `CompanionStore`, `BackupChain`, `DocumentSaver`, `ElectronMigration`; Step 8b: `VersionStore`). Decision: D12 (`ARCHITECTURE.md`, Decisions).
 
+The project folder (`<Name>.fountainproject/`, several scripts around one bible) is a second, newer format: see "Project folder (format 1)" below. Its models exist in `FountainCore` (Step 1 of the projects plan: `ProjectSupport.swift`, `ManifestFile.swift`, `WorldFile.swift`, `CanonFile.swift`, `IdeasFile.swift`, `ProjectMembership.swift`); nothing reads or writes it on disk yet.
+
 Everything the app adds to a screenplay lives in one folder beside it:
 
     The Last Signal.fountain               plain Fountain, the only authority for script content
@@ -187,6 +189,7 @@ outside the lists, is dropped; a reference with a missing or non-string part is 
 | `fields` | object; only the keys of the kind survive, string values only, each at most 4 000 units, newlines kept. Character: `role wants fears arc voice background`; location: `atmosphere meaning history`; object: `significance history`; concept: `definition rules` |
 | `draftedAt` | finite number or null (the time of the last AI draft into the sheet) |
 | `updatedAt` | finite number, default 0 |
+| `relations` | optional, written only when not empty: links to other sheets (see "`bible.json` of a project: `relations`") |
 
 Facts about a sheet (scene count, lines, appearances) are never stored: they are derived from the parse
 (invariant I4). A character appears in the scenes where it or one of its aliases speaks (or has a cue), a
@@ -272,6 +275,149 @@ date and `colour` to `blue`. Issue takes a new version (`<Colour> revision`), ma
 yellow, green, goldenrod, buff, salmon, cherry, blue). Unlock clears `versionId` and `lockedAt` and keeps `colour`. The marks and the locked page
 starts are never stored: they are computed from the locked draft and the text. When `versionId` does not resolve (damaged index, missing file) the
 script reads as unlocked and nothing is overwritten.
+
+## Project folder (format 1)
+
+Status: **models implemented (Step 1 of the projects plan), disk access not yet (Step 2)**. `FountainCore`
+reads, sanitises and encodes the files below and decides membership and location from a listing; nothing reads
+or writes a `.fountainproject` folder yet, and the script companion is unchanged (format 1, `project.json`).
+Plan: `.hermes/plans/2026-12-01_projects-and-second-brain.md`.
+
+A **project** is a universe: a Finder folder holding several scripts, one bible fed by all of them, a Brief, a
+world, accepted canon and an ideas board. The folder is marked by one `<Name>.fountainproject/` directory at its
+root.
+
+    The Last Signal/                         the project = this folder (any name)
+      The Last Signal.fountainproject/
+        manifest.json    name, Brief, collection notes, "What the assistant sees" switches, assistant memory
+        bible.json       the sheets (the bible's format, plus optional `relations`)
+        bible/           portraits
+        world.json       rules, chronology
+        canon.json       accepted facts, pending proposals (cache)
+        ideas.json       idea cards, sparring answers (cache)
+        moods/           mood images of the Brief
+      Main story/                            a collection = a subfolder of the project folder
+        The Last Signal.fountain
+        The Last Signal.fountainstudio/      the script's own companion (versions, backups)
+      Spin-off/
+        Static - Ep. 1.fountain
+
+The rules of "Rules common to the three JSON files" apply to `manifest.json`, `world.json`, `canon.json` and
+`ideas.json`: a required `format` integer (here `projectFormatVersion` = 1, independent of the companion's),
+`invalidFormat` / `newerFormat(n)` / `unreadable` as above, a wrong type reads as the default, strings are cut in
+UTF-16 units, lists are cut (the first N candidates are looked at, malformed ones dropped, so a malformed entry
+uses a slot), the bytes are deterministic. `bible.json` of a project keeps its own constant `bibleFormatVersion`
+(1): the companion format will move on its own and must not drag the project's bible with it.
+
+**Ids** are `[A-Za-z0-9_-]{1,80}`; in every list that has ids, a repeated id keeps the first entry and an entry
+dropped for another reason still claims its id (the bible's rule). Lists of sheet ids (`sheets`) keep each id once.
+
+**References are never offsets.** A `SourceRef` names a passage by script, scene heading and quote; it is resolved
+against the current text when it is shown (plan I-P7, D-F).
+
+| `SourceRef` field | Rule |
+|---|---|
+| `script` | a path relative to the project folder: non-empty, at most 1 024 units, no leading `/`, no `..` component, no NUL, ends with `.fountain` (exact case). It says nothing about whether the script exists |
+| `scene` | a string, the scene heading, cut to 300 units |
+| `quote` | a string, cut to 500 units |
+
+A reference whose `script` is invalid or whose `scene` / `quote` is not a string is dropped; unknown fields of a
+reference are not kept. A `sources` list keeps the first 20 candidates.
+
+### `manifest.json`
+
+| Field | Rule |
+|---|---|
+| `name` | string, whitespace collapsed, trimmed, at most 120 units, default `""` |
+| `brief.logline` | string, at most 1 000 units, newlines kept |
+| `brief.themes` | at most 50 `{ title <= 120, text <= 1 000 }`; a non-object is dropped |
+| `brief.toneKeywords` | at most 40 strings, each collapsed, trimmed, at most 40 units; empty ones and ones equal under `foldDiacritics` dropped |
+| `brief.references` | at most 50 `{ title <= 200, year <= 20, note <= 500 }`; `year` is a string |
+| `brief.moodImages` | at most 40 file names of `moods/`, each once. Only `mood-<id>.png`, `.heic` or `.webp` with `<id>` a valid id passes (no path, no `..`, no separator, no leading dot) |
+| `collections` | object keyed by the folder name of a collection (non-empty, at most 255 units, no `/`, no NUL, no leading dot) -> `{ note <= 4 000, format <= 60 }`; at most 100 entries (the first 100 of the file are looked at); a key that fails the rule or a value that is not an object is dropped |
+| `context` | the switches of "What the assistant sees": `brief world sheets canon ideas`, each a boolean, default `true`; a non-boolean reads as `true` |
+| `assistant` | the project assistant's memory: any JSON object, kept verbatim; anything else reads as `{}` |
+
+Preserved (kept verbatim, any JSON value): the root, `brief`, each value of `collections`, `context` (unknown
+parts). Not preserved: entries of `themes` and `references`.
+
+### `world.json`
+
+| Field | Rule |
+|---|---|
+| `rules` | at most 200 `{ id, text <= 1 000 }`, in the author's order. The one home of the world rules (the Brief only links to them) |
+| `events` | at most 500 `{ id, label <= 60, title <= 200, text <= 4 000, sheets, sources }`, in story order. `sheets`: at most 50 ids; `sources`: at most 20 references. A sheet id is not checked against the bible (a dangling one is reported by the UI) |
+
+There is no glossary: a glossary term is a `concept` sheet of the bible (plan I-P3). Preserved: the root, each rule,
+each event. Not preserved: the fields of a `SourceRef`.
+
+### `canon.json`
+
+| Field | Rule |
+|---|---|
+| `facts` | at most 5 000 `{ id, sheet, field, text, sources, acceptedAt }` |
+| `facts[].sheet` | a valid id (the sheet the fact is about); otherwise the fact is dropped |
+| `facts[].field` | one of the field keys of the sheet kinds (`role wants fears arc voice background atmosphere meaning history significance definition rules`) or `fact` (a fact that is not a field). The file does not know the sheet's kind, so the union is accepted; anything else drops the fact |
+| `facts[].text` | a string, at most 4 000 units, newlines kept; empty drops the fact |
+| `facts[].acceptedAt` | finite number (epoch ms), default 0 |
+| `proposals.items` | at most 500 `{ id, sheetName <= 120, field, text <= 4 000, sources <= 20, conflictsWith }`; `field` as above; `sheetName` collapsed and trimmed, not empty; `conflictsWith` a valid fact id or `null` (anything else reads as `null`) |
+| `proposals.analyzedAt` | finite number or `null` |
+| `proposals.rejected` | at most 5 000 strings, each cut to 200 units; non-strings and empty ones dropped; the keys of rejected proposals, so that a re-run does not propose them again |
+
+Preserved: the root and each fact. **`proposals` is a cache** (like the assistant's findings): nothing beyond the
+schema is kept, neither in the `proposals` object nor in its items, and the `sources` references lose unknown fields.
+
+### `ideas.json`
+
+| Field | Rule |
+|---|---|
+| `cards` | at most 2 000 `{ id, kind, text, sheets, collection, order, createdAt, updatedAt }` |
+| `cards[].kind` | `idea`, `whatIf`, `question`; anything else drops the card |
+| `cards[].text` | string, at most 4 000 units, default `""` |
+| `cards[].sheets` | at most 50 ids, each once |
+| `cards[].collection` | a collection folder name (same rule as the keys of `manifest.collections`) or `null`; anything else reads as `null` |
+| `cards[].order` | integer (a number is rounded and clamped to ±1 000 000 000), default 0 |
+| `cards[].createdAt`, `updatedAt` | finite number (epoch ms), default 0 |
+| `sparring` | object keyed by card id (a valid id; the card may not exist) -> `{ questions, contradictions, options }`, each `{ items, analyzedAt }`; at most 2 000 entries (the first 2 000 of the file are looked at) |
+| `sparring.*.items` | at most 50 `{ text, sources }`; **`text` at most 300 units: a longer item is dropped, never cut** (a line, not prose); an empty text drops the item; `sources` at most 20 references |
+| `sparring.*.analyzedAt` | finite number or `null` |
+
+Preserved: the root and each card. **`sparring` is a cache**: nothing beyond the schema is kept.
+
+### `bible.json` of a project: `relations`
+
+A minor addition to the bible's format 1 (it applies to every `bible.json` the app reads; the Electron importer
+does not read it). Each entry may carry `relations`, written only when not empty:
+
+| Field | Rule |
+|---|---|
+| `relations` | at most 50 `{ target, text }`; non-objects dropped |
+| `relations[].target` | a valid id; a relation to the entry's own id and a second relation to the same target are dropped (the first is kept). A target that is not a sheet of the bible is **kept**: resolving it is the UI's, which reports it |
+| `relations[].text` | string, at most 300 units, default `""` |
+
+Unknown fields of a relation are preserved.
+
+### Membership and location (plan I-P1, I-P2)
+
+Pure rules (`ProjectMembership.resolve`, `ProjectLocator.locate`) over a listing the caller makes.
+
+- **Scripts of a project** = the `.fountain` regular files below the project folder, except: everything inside a
+  `*.fountainstudio` or `*.fountainproject` folder (versions, backups, the project's own files); hidden entries
+  (the hidden flag, or a name starting with a dot) and everything below them; packages (`.rtfd`, `.app`…) and what
+  is inside them; symlinks (never followed, whatever they point to); the whole subtree of a subfolder that holds a
+  `*.fountainproject` of its own (a nested project owns it).
+- **Collection** of a script = the first component of its path when it is inside a subfolder, none at the root
+  (deeper folders belong to the first-level collection). Members are sorted by collection (the root first, then
+  `localizedStandardCompare`), then by file name the same way (numbers by value: `Ep. 2` before `Ep. 10`), then by
+  path.
+- **Report**: each excluded subtree is listed once, at its top, with a reason (`symlink`, `hidden`, `package`,
+  `companionFolder`, `projectFolder`, `nestedProject`); excluded plain files that are not `.fountain` are not listed.
+- **Project of a script** = the nearest ancestor folder (nearest first) holding any `*.fountainproject`: exactly one
+  -> that folder is the root; two or more -> `ambiguous`, reported, never guessed, and the walk does not continue
+  above it; none up to the walk bound -> a loose script. The bound (volume root, the user's home) is the caller's:
+  the chain it passes already stops there.
+- Suffixes (`.fountainstudio`, `.fountainproject`) are matched ignoring case; a script is a name ending in `.fountain`
+  exactly, as everywhere else.
 
 ## Electron inventory
 

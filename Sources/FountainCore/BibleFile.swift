@@ -47,6 +47,57 @@ public func isBibleImageName(_ image: String, id: String) -> Bool {
     bibleImageExtensions.contains { exactlyEqual(image, bibleImageName(id: id, ext: $0)) }
 }
 
+/// The current major version of `bible.json`. It equals `companionFormatVersion` today, but it is its
+/// own constant: the script companion's format is bumped on its own and the project's `bible.json`
+/// must not follow it.
+public let bibleFormatVersion = 1
+
+public let maxBibleRelations = 50
+public let maxBibleRelationLength = 300
+
+/// A link from one sheet to another ("sister of", "betrays"): the id of the other sheet and a short
+/// text. The target is NOT checked against the bible here (a deleted sheet leaves a dangling relation
+/// the UI reports); only a relation to the sheet itself and a repeated target are dropped.
+public struct BibleRelation: Equatable, Sendable {
+    public var target: String
+    /// At most 300 UTF-16 units.
+    public var text: String
+    /// Fields of the relation this version does not know, kept verbatim.
+    public var extra: OrderedMap<JSONValue>
+
+    public init(target: String, text: String = "", extra: OrderedMap<JSONValue> = OrderedMap()) {
+        self.target = target
+        self.text = text
+        self.extra = extra
+    }
+
+    static let known = ["target", "text"]
+
+    func toJSON() -> JSONValue {
+        jsonObject([("target", .string(target)), ("text", .string(text))], extra: extra)
+    }
+
+    /// At most the first 50 candidates; non-objects, invalid or repeated targets and the sheet's own
+    /// id are dropped.
+    static func parseList(_ value: JSONValue?, ownerId: String) -> [BibleRelation] {
+        guard let raw = value?.arrayValue else { return [] }
+        var seen: Set<ExactString> = [ExactString(value: ownerId)]
+        var out: [BibleRelation] = []
+        for candidate in raw.prefix(maxBibleRelations) {
+            guard isObjectLike(candidate) else { continue }
+            let rec = Rec(candidate)
+            guard let target = rec.string("target"), isBibleId(target),
+                seen.insert(ExactString(value: target)).inserted
+            else { continue }
+            out.append(
+                BibleRelation(
+                    target: target, text: jsPrefix(rec.string("text") ?? "", maxBibleRelationLength),
+                    extra: rec.extra(known: known)))
+        }
+        return out
+    }
+}
+
 /// One sheet of the bible.
 public struct BibleEntry: Equatable, Sendable {
     public var id: String
@@ -62,14 +113,18 @@ public struct BibleEntry: Equatable, Sendable {
     /// Epoch milliseconds of the last AI draft into this sheet.
     public var draftedAt: Double?
     public var updatedAt: Double
+    /// Links to other sheets (at most 50). Written only when not empty; read by `BibleFile` only (the
+    /// Electron importer keeps a `relations` field of an old file as an unknown one).
+    public var relations: [BibleRelation]
     /// Fields of the entry this version does not know, kept verbatim.
     public var extra: OrderedMap<JSONValue>
 
     public init(
         id: String, kind: BibleEntryKind, name: String, aliases: [String] = [], image: String? = nil,
         fields: OrderedMap<String> = OrderedMap(), draftedAt: Double? = nil, updatedAt: Double = 0,
-        extra: OrderedMap<JSONValue> = OrderedMap()
+        relations: [BibleRelation] = [], extra: OrderedMap<JSONValue> = OrderedMap()
     ) {
+        self.relations = relations
         self.id = id
         self.kind = kind
         self.name = name
@@ -82,17 +137,19 @@ public struct BibleEntry: Equatable, Sendable {
     }
 
     static let known = ["id", "kind", "name", "aliases", "image", "fields", "draftedAt", "updatedAt"]
+    static let knownWithRelations = known + ["relations"]
 
     func toJSON() -> JSONValue {
         var prose = OrderedMap<JSONValue>()
         for (key, value) in fields.entries { prose[key] = .string(value) }
-        return jsonObject(
-            [
-                ("id", .string(id)), ("kind", .string(kind.rawValue)), ("name", .string(name)),
-                ("aliases", .array(aliases.map { .string($0) })),
-                ("image", image.map { .string($0) } ?? .null), ("fields", .object(prose)),
-                ("draftedAt", jsonOptionalNumber(draftedAt)), ("updatedAt", .number(updatedAt)),
-            ], extra: extra)
+        var pairs: [(String, JSONValue)] = [
+            ("id", .string(id)), ("kind", .string(kind.rawValue)), ("name", .string(name)),
+            ("aliases", .array(aliases.map { .string($0) })),
+            ("image", image.map { .string($0) } ?? .null), ("fields", .object(prose)),
+            ("draftedAt", jsonOptionalNumber(draftedAt)), ("updatedAt", .number(updatedAt)),
+        ]
+        if !relations.isEmpty { pairs.append(("relations", .array(relations.map { $0.toJSON() }))) }
+        return jsonObject(pairs, extra: extra)
     }
 }
 
@@ -108,8 +165,8 @@ struct BibleReadNotes {
 /// Reads the `entries` array with the rules of `parseBible`. `isImageValid` is the only rule
 /// that differs between the Electron file and the companion folder.
 func parseBibleEntries(
-    _ value: JSONValue?, keepsUnknownFields: Bool, isImageValid: (String, String) -> Bool,
-    notes: inout BibleReadNotes
+    _ value: JSONValue?, keepsUnknownFields: Bool, readsRelations: Bool = false,
+    isImageValid: (String, String) -> Bool, notes: inout BibleReadNotes
 ) -> [BibleEntry] {
     guard let raw = value?.arrayValue else { return [] }
     var seen = Set<ExactString>()
@@ -161,12 +218,13 @@ func parseBibleEntries(
             if isImageValid(text, id) { image = text } else { notes.ignoredImages.append((id: id, value: text)) }
         }
 
-        let extra = entry.extra(known: BibleEntry.known)
+        let extra = entry.extra(known: readsRelations ? BibleEntry.knownWithRelations : BibleEntry.known)
         for key in extra.keys { notes.unknownFields.append("entries[\(position)].\(key)") }
         entries.append(
             BibleEntry(
                 id: id, kind: kind, name: name, aliases: aliases, image: image, fields: fields,
                 draftedAt: entry.finite("draftedAt"), updatedAt: entry.finite("updatedAt") ?? 0,
+                relations: readsRelations ? BibleRelation.parseList(entry["relations"], ownerId: id) : [],
                 extra: keepsUnknownFields ? extra : OrderedMap()))
     }
     return entries
@@ -189,17 +247,17 @@ public struct BibleFile: Equatable, Sendable, Codable {
     /// missing or invalid `entries` reads as an empty bible. A newer `format` throws
     /// `CompanionError.newerFormat`: the bible must then stay untouched on disk.
     public init(decoding text: String) throws {
-        let root = Rec(map: try companionRoot(text))
+        let root = Rec(map: try companionRoot(text, current: bibleFormatVersion))
         var notes = BibleReadNotes()
         entries = parseBibleEntries(
-            root["entries"], keepsUnknownFields: true,
+            root["entries"], keepsUnknownFields: true, readsRelations: true,
             isImageValid: { isBibleImageName($0, id: $1) }, notes: &notes)
         extra = root.extra(known: Self.known)
     }
 
     public func toJSON() -> JSONValue {
         jsonObject(
-            [("format", jsonNumber(companionFormatVersion)), ("entries", .array(entries.map { $0.toJSON() }))],
+            [("format", jsonNumber(bibleFormatVersion)), ("entries", .array(entries.map { $0.toJSON() }))],
             extra: extra)
     }
 

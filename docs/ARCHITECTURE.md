@@ -24,6 +24,13 @@ The D numbers cited in this document and in source comments. Gaps (D2, D8–D11)
 | D19 | Lazy viewport-bounded revalidation of the page plan. Superseded by D20. |
 | D20 | Exact page layout: the text is laid out contiguously from a valid watermark to the viewport before it is shown; whole at open, then catch-up in short slices interleaved with typing; a far jump may cost about 250 ms. TextKit 1 rejected. |
 | D21 | Keystroke cost is accepted to grow with the laid-out tail (TextKit 2 updates every fragment below the caret): exact positions on screen take priority. |
+| D22 | (planned; plan D-A) Shared state of a project = one `ProjectSession` per project root, a main-actor object ref-counted by the open documents, owning the project files, its own `UndoManager`, a debounced autosave and a file presenter. Rejected: each document writing the shared files (race, two undo stacks), a hidden `NSDocument`. |
+| D23 | (planned; plan D-B) The project index is derived and in memory (`ProjectIndex`: one `ScriptAnalysis` per member script plus cross-script tables), cached per file by (path, size, date) and per lex generation; never persisted (a persisted index would be a second authority, I4). |
+| D24 | (planned; plan D-C) Undo follows the view: Script view undoes the script, Bible / Ideas undo the project (`windowWillReturnUndoManager` returns the session's manager); a bible edit never sits in a script's undo history. |
+| D25 | (planned; plan D-D) Retrieval for Ask is lexical + entities, zero dependency: scenes of every member script scored by entity hits plus BM25 over folded words, packed under a character budget with `[script · Sc. n · heading]` tags. Embeddings rejected for now. |
+| D26 | (planned; plan D-E) Ask, canon extraction and sparring ask the model for JSON (`script`, `scene`, `quote` per claim), parsed with one bounded repair; every quote is verified by the locator before it is shown as cited. A plain-text answer is never shown as a cited answer. |
+| D27 | (models implemented in Step 1, resolution planned; plan D-F) References are `(script relative path, scene heading, quote)`, never offsets (`SourceRef`); resolved against the current text at display time; a moved script is found again by file name when exactly one candidate exists. |
+| D28 | (manifest implemented in Step 1, the `script.json` rename planned; plan D-G) Vocabulary: "project" names the universe. The project folder's state file is `manifest.json`; the script companion's `project.json` becomes `script.json` in companion format 2. |
 
 ## Targets
 
@@ -186,6 +193,29 @@ are parameters, never read from the clock.
 Not ported: `sanitizeAiConfig`, request limits and endpoint origin checks of `ai/` (provider configuration,
 Step 9), snapshot catalog diagnosis and repair over a directory (Step 8; the rule is in `FORMAT.md`, the
 pure naming pieces are here), bible facts / reconciliation (Step 7: in `FountainAppModel/BibleModel.swift`, because they derive from the `ScriptAnalysis`; the Electron location grouping suggestions are not ported).
+
+## Projects (plan step 1)
+
+Pure models of the project folder (`<Name>.fountainproject/`, `docs/FORMAT.md` "Project folder (format 1)"), in
+`FountainCore`, Foundation only, no file access (the disk is Step 2, the session and UI Step 3). Plan:
+`.hermes/plans/2026-12-01_projects-and-second-brain.md`. The script companion is unchanged.
+
+| File | Public API |
+|---|---|
+| `ProjectSupport.swift` | `projectFormatVersion` (1, independent of `companionFormatVersion`), `SourceRef` (`script`, `scene`, `quote`), `isProjectScriptPath`, `isCollectionFolderName`; internal helpers shared by the files (`projectRoot`, id claims, id and source list readers) |
+| `ManifestFile.swift` | `ManifestFile(decoding:)`, `encoded()`: `name`, `ProjectBrief` (`BriefTheme`, `BriefReference`), `collections` (`CollectionNote`), `ContextSwitches`, `assistant` (verbatim); `moodImageName(id:ext:)`, `isMoodImageName` |
+| `WorldFile.swift` | `WorldFile(decoding:)`: `WorldRule`, `WorldEvent` |
+| `CanonFile.swift` | `CanonFile(decoding:)`: `CanonFact`, `CanonProposals` / `CanonProposal` (a cache, not preserved), `canonFieldKeys`, `isCanonField` |
+| `IdeasFile.swift` | `IdeasFile(decoding:)`: `IdeaCard`, `IdeaKind`, `SparringEntry` / `SparringList` / `SparringItem` (a cache; an item over `maxSparringItemLength` = 300 units is dropped, not cut) |
+| `BibleFile.swift` (changed) | `BibleRelation`, `BibleEntry.relations` (optional, absent bytes stay absent), `bibleFormatVersion` (its own constant, 1: the codec no longer follows `companionFormatVersion`; bytes of every bible fixture verified identical) |
+| `ProjectMembership.swift` | `ProjectMembership.resolve(entries:)` over `ProjectEntry` -> `ProjectMember` (relative path, collection) and `ProjectExclusion` (reason); `ProjectLocator.locate(ancestors:)` over `ProjectAncestor` -> `ProjectLocation` (`project`, `ambiguous`, `loose`) |
+
+Every file decodes with the companion rules (`CompanionError`; wrong type -> default; strings cut in UTF-16 units;
+malformed entries dropped; a repeated id keeps the first), keeps unknown fields where `FORMAT.md` says (root, each
+rule / event / fact / card / relation, Brief, collection values) and encodes deterministically. `companionRoot` gained
+a `current:` parameter so each file kind is gated by its own constant. A reference never holds an offset (D27).
+Membership and location are decisions over a listing the caller made, so the symlink and walk-bound policy stays
+testable without a disk.
 
 ## FountainEditor (Step 3)
 
