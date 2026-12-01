@@ -509,7 +509,7 @@ click outside, typing. Instant: built synchronously from the index.
 "The bible lives in a project" empty state). Sections in order: In this scene (characters by first cue: role, relations among those present
 in both directions without duplicates, last appearance in ANOTHER script, one real line taken from that last appearance, else from anywhere but this scene), Location (atmosphere,
 other scripts), canon (accepted facts with source) and related ideas: each shown only when non-empty (both empty until steps 8/9), then
-the "Ask the universe" field, disabled (step 7). It rebuilds on a scene change, a new analysis or a project change only, never per keystroke.
+the "Ask the universe" field (enabled by plan step 7, see below). It rebuilds on a scene change, a new analysis or a project change only, never per keystroke.
 A character opens its peek; a last-appearance chip opens that script at that scene (3a's cross-script open).
 
 **Timings (release, copy of the capture bundle, the fixture "The Last Signal", MARA).** Click-to-card-model (resolution + `PeekModel.card`):
@@ -595,6 +595,53 @@ commands, the context inside the user message that reached the stub (between `<p
 model's text for the same state (and the command's prompt follows it); with the world and sheets switched off, neither appears anywhere in the
 request body, and the panel's text equals the request's again; with every part off the message has no `<project>` block; a loose script
 has no panel and no block. `ProjectContextInRequestsTests` (FountainAI) pins the wrapping per task, including the chunked coherence and the repair.
+
+## Ask the universe (plan step 7)
+
+A question about the whole project, answered with citations that are verified before they are shown. Nothing is persisted and nothing is
+sent unless the author presses the button (I7, I-P8).
+
+**Retrieval (`UniverseRetrieval`, AppModel, pure).** Candidates are the SCENES of every member script (heading line included, cut at the next
+heading; a scene longer than the budget is cut to it on a line). Score = lexical + entity. Lexical: the question's words folded
+(`foldDiacritics`, the folding of `SheetMention`; a word is a run of letters and digits, an apostrophe ends it) minus a fixed English + French
+stop-word list in the code (`stopWords`, folded); per distinct question word that a scene holds as a WHOLE word, `idf x tf*2.2/(tf+1.2)`
+(BM25 without length normalisation, `idf = ln(1 + scenes/df)`). A word inside another word never matches. Entity: a sheet (any kind) whose name or
+alias is in the question as whole words adds `entityBoost` (6.0) to every scene of any script that names it, once per sheet. Zero score = not a
+candidate. Order: score, then the script's place in the membership, then the scene's place in its script: deterministic. Passages are taken in
+that order until the next would pass `maxBibleContextCharacters` (12 000, the assistant context's budget; the first always goes in). No
+embeddings, no dependency (D-D). Each passage is labelled `[script path · script name · scene heading]`.
+
+**Request (`AssistantTasks.universe` in Tasks.swift, the task layer that wraps the context; prompts and `parseUniverseAnswer` in Core `UniverseAnswer.swift`).** One user message:
+`<project>` = `ProjectContextBuilder` output (the SAME call every command makes, `AssistantController.requestContext()`: same switches, the
+panel's text byte for byte), then the question and `<passages>`. The model answers
+`{"claims":[{"text","citations":[{"script","scene","quote"}]}],"notFound":bool}`; `generateWithRepair` gives one bounded repair; a reply that is
+not that shape after the repair is `AssistantFailure.invalidResponse` (the card shows the provider error, never a cited answer). Command name
+`assistant.universe`, factual mode, temperature 0.2.
+
+**Verification (`UniverseVerification`, FountainAI; I-P7, D-F).** Every citation is resolved against the text of the cited script NOW
+(`AskController.gatherTexts`: an open document's live text, else the file read like the indexer, off the main actor), after the answer arrived.
+The script: the cited path when it is a member's, else the ONE member with that file name (extension ignored: a moved script is found again; two
+candidates or none = unresolved). The scene: the scene(s) whose heading equals the cited one (case and accents folded; a heading can head
+several scenes, each is tried). The quote: the EXISTING locator `locate` (FindingLocator: exact, then without case / accents / curly quotes /
+spacing, then the leading words of a shortened quote) over THAT scene only, so a quote that lives in another scene is unresolved. An
+unresolved citation is dropped, a claim left with none is dropped and counted (`dropped`), and `notFound` is the model's flag or "no claim
+survived". The text a card shows is what the SCRIPT says at the located range, not the model's words (when the model quoted only a prefix, the tail
+it invented never shows). A click on a citation puts the caret at the located quote (`quoteOffset`), in a tab of this window for another script.
+
+**UI.** `AskBar` (Context tab, project members only; a loose script shows the 3b state and has no field): the field edits `AskController.draft`;
+↩ or the key button calls `start`, the one trigger. Below it "Runs only on ↩" and the provider tag. `AnswerCard` (under the scene header, mockup
+`.cx-ans`): the question, a dismiss ×, each claim with `CiteBlock`s ("script · Sc. n", the quote in the script's face; `arrow.right` for this
+script = go to the scene, `arrow.up.right` for another = `openScene(inScript:offset:)`, the step-3a path), the line "N claims dropped" when N > 0,
+the dashed "Not found in the canon" line when `notFound`, then the provider tag (model, seconds; its tooltip lists the tag of every passage sent:
+"Passages sent (N)") and Run again. While it runs: the question, a progress line and Stop (`cancel`; a cancelled run leaves nothing behind).
+⌘K: when the query matches NO command and the script is a project member, `PaletteEngine` adds the row "Ask the universe: <query>"
+(`PaletteAction.ask`); choosing it calls `askUniverse`: script view, inspector open on Context, then `start`. Typing, opening the palette and
+selecting never send.
+
+**Kept / not kept.** Answers live in `AskController.entries`, the last 10 of the window; × pops the shown one and the one before it shows again;
+Run again replaces the shown one. Nothing is written to disk (a test snapshots the project folder across 12 asks). A question none of whose words
+occurs in any scene sends nothing and shows "not found" (no passage = nothing a citation could rest on).
+
 
 ## FountainEditor (Step 3)
 

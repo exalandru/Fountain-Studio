@@ -98,20 +98,36 @@ private struct AppearsRow: View {
 
 /// `.pj-cite`: script · scene, the quote in the script's face; the arrow says whether a click stays in this script.
 struct CiteBlock: View {
-    let quote: SceneQuote
+    /// The script's name, the scene number and the quoted text.
+    let script: String
+    let sceneNumber: String
+    let text: String
     let sameScript: Bool
     let open: () -> Void
     @State private var hover = false
+
+    init(quote: SceneQuote, sameScript: Bool, open: @escaping () -> Void) {
+        self.init(script: quote.scene.script, sceneNumber: quote.scene.number, text: quote.text, sameScript: sameScript, open: open)
+    }
+
+    /// The citation of an answer (plan step 7): the same block as a peek's line.
+    init(script: String, sceneNumber: String, text: String, sameScript: Bool, open: @escaping () -> Void) {
+        self.script = script
+        self.sceneNumber = sceneNumber
+        self.text = text
+        self.sameScript = sameScript
+        self.open = open
+    }
 
     var body: some View {
         Button(action: open) {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 0) {
-                    Text(quote.scene.script).fontWeight(.medium).foregroundStyle(Theme.muted)
-                    Text(" · " + Loc.format("peek.scene", quote.scene.number)).foregroundStyle(Theme.faint)
+                    Text(script).fontWeight(.medium).foregroundStyle(Theme.muted)
+                    Text(" · " + Loc.format("peek.scene", sceneNumber)).foregroundStyle(Theme.faint)
                 }
                 .font(.system(size: 11.5)).lineLimit(1).truncationMode(.tail)
-                Text("“" + quote.text + "”").font(.courierPrime(size: 12.5, bold: false)).foregroundStyle(Theme.text)
+                Text("“" + text + "”").font(.courierPrime(size: 12.5, bold: false)).foregroundStyle(Theme.text)
                     .lineSpacing(3).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -126,7 +142,7 @@ struct CiteBlock: View {
         }
         .buttonStyle(.hand)
         .onHover { hover = $0 }
-        .help(sameScript ? Loc.string("peek.goToScene") : Loc.format("peek.opens", quote.scene.script))
+        .help(sameScript ? Loc.string("peek.goToScene") : Loc.format("peek.opens", script))
     }
 }
 

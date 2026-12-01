@@ -9,6 +9,8 @@ public enum PaletteKind: String, Sendable, CaseIterable {
 public enum PaletteAction: Sendable, Equatable {
     case goTo(offset: Int)
     case run(AppCommand)
+    /// The fallback row: ask the universe this question (plan step 7). Runs only when the author chooses the row.
+    case ask(String)
     case none
 }
 
@@ -103,11 +105,12 @@ public enum PaletteEngine {
         return out
     }
 
-    /// The palette content for `query`: groups in the mockup's order, empty groups dropped.
+    /// The palette content for `query`: groups in the mockup's order, empty groups dropped. `canAsk`: the script belongs to a
+    /// project (the "Ask the universe" row).
     /// An empty query lists the first commands and the scenes.
     public static func sections(
         query: String, scenes: [OutlineScene], characters: [OutlineCharacter],
-        commands: [AppCommand] = AppCommand.palette, enabled: (AppCommand) -> Bool = { _ in true }
+        commands: [AppCommand] = AppCommand.palette, enabled: (AppCommand) -> Bool = { _ in true }, canAsk: Bool = false
     ) -> [PaletteSection] {
         let trimmed = query.trimmingCharacters(in: .whitespaces)
         var sceneItems: [(Int, PaletteItem)] = []
@@ -148,11 +151,12 @@ public enum PaletteEngine {
         if !s.isEmpty { out.append(PaletteSection(kind: .scene, items: s)) }
         if !c.isEmpty { out.append(PaletteSection(kind: .character, items: c)) }
         if !k.isEmpty { out.append(PaletteSection(kind: .command, items: k)) }
-        if !trimmed.isEmpty {
-            // The Assistant arrives later: the fallback row is drawn, not runnable.
+        // When no command matches, the palette offers to ask the universe (plan step 7): a project member only (a loose
+        // script has no universe). The row only names the question; nothing is sent until the author chooses it.
+        if !trimmed.isEmpty, canAsk, commandItems.isEmpty {
             out.append(PaletteSection(kind: .assistant, items: [PaletteItem(
                 id: "assistant-ask", kind: .assistant, title: Loc.format("palette.assistant.ask", trimmed),
-                detail: Loc.string("assistant.arrives"), shortcut: nil, colour: nil, action: .none, enabled: false)]))
+                detail: "", shortcut: nil, colour: nil, action: .ask(trimmed), enabled: true)]))
         }
         return out
     }

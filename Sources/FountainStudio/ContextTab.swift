@@ -6,7 +6,7 @@ import SwiftUI
 /// The Context tab (plan step 5, P7, mockup state `context`): what the project knows about the scene of the caret, without
 /// asking anyone. Follows the caret (`ContextFollower`: rebuilt on a scene change, a new analysis or a project change,
 /// never per keystroke). A section with nothing in it is not drawn. A loose script shows the Bible's empty state (Q2).
-/// The "Ask the universe" field sits at the bottom, disabled until plan step 7.
+/// The "Ask the universe" field sits at the bottom (`AskBar`), its answer card under the header (plan step 7).
 struct ContextTab: View {
     let session: SessionModel
     let actions: DocumentWindowController
@@ -25,7 +25,7 @@ struct ContextTab: View {
                         .padding(Theme.s3)
                 }
                 .scrollIndicators(.never)
-                AskBar()
+                AskBar(ask: actions.ask, assistant: actions.assistant)
             }
             .frame(maxHeight: .infinity)
             .onChange(of: ContextFollower.key(of: session), initial: true) { actions.context.update(from: session) }
@@ -35,11 +35,13 @@ struct ContextTab: View {
     @ViewBuilder private var content: some View {
         if let model = actions.context.model {
             header(model.scene)
+            AnswerCard(ask: actions.ask, actions: actions, currentPath: session.projectScriptPath)
             if !model.people.isEmpty { people(model) }
             if let place = model.place { location(place) }
             if !model.canon.isEmpty { canon(model.canon) }
             if !model.ideas.isEmpty { ideas(model.ideas) }
         } else {
+            AnswerCard(ask: actions.ask, actions: actions, currentPath: session.projectScriptPath)
             Text(Loc.string("inspector.noScene")).font(Theme.fontSM()).foregroundStyle(Theme.faint)
         }
     }
@@ -246,28 +248,5 @@ private struct PersonCard: View {
                 .help(line.scene.path == currentPath ? Loc.string("peek.goToScene") : Loc.format("peek.opens", line.scene.script))
             }
         }
-    }
-}
-
-/// `.cx-askbar`: the "Ask the universe" field, drawn disabled until plan step 7 (nothing reaches a model, I-P8).
-private struct AskBar: View {
-    var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "sparkles").font(.system(size: Theme.iconS - 1)).foregroundStyle(Theme.accent)
-            Text(Loc.string("context.ask.placeholder")).font(Theme.fontSM()).foregroundStyle(Theme.faint).lineLimit(1)
-            Spacer(minLength: 0)
-            Text("↩").font(Theme.mono(11)).foregroundStyle(Theme.faint)
-        }
-        .padding(.horizontal, 10)
-        .frame(height: Theme.hL)
-        .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
-        .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line, lineWidth: 1))
-        .opacity(0.5)
-        .help(Loc.string("context.ask.later"))
-        .accessibilityLabel(Loc.string("context.ask.placeholder"))
-        .padding(.horizontal, Theme.s3).padding(.top, 12).padding(.bottom, 14)
-        .frame(maxWidth: .infinity)
-        .background(Theme.panel)
-        .overlay(alignment: .top) { Rectangle().fill(Theme.line).frame(height: 1) }
     }
 }

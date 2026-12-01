@@ -91,6 +91,18 @@ enum StubScenario {
             return "{\"fields\":{\"role\":\"Projectionniste du Royal, elle apprend que le cinéma ferme.\",\"wants\":\"Empêcher la fermeture.\",\"fears\":\"\",\"arc\":\"\",\"voice\":\"Directe, ironique.\",\"background\":\"\"}}"
         }
         func starts(_ prompt: String) -> Bool { system.hasPrefix(String(prompt.prefix(40))) }
+        // Ask the universe (plan step 7): a RECORDED reply for the capture fixture (the step-5 project "The Last Signal"). One
+        // citation per script, one from the other script, and one claim whose quote is nowhere in the scripts (it is dropped).
+        if starts(universeSystemPrompt) {
+            return """
+                {"claims":[
+                {"text":"Mara hears it first: three long, two short.","citations":[{"script":"The Last Signal.fountain","scene":"INT. RADIO REPAIR SHOP - NIGHT","quote":"Three long, two short. Again. Again."}]},
+                {"text":"Ada hears the reverse, and only at sunset.","citations":[{"script":"The Last Signal.fountain","scene":"EXT. ROOFTOP - SUNSET","quote":"Two long, three short. Only at sunset."}]},
+                {"text":"Jonas’s radio hums it before anyone records it.","citations":[{"script":"Spin-off/Static — Ep. 1.fountain","scene":"INT. RADIO REPAIR SHOP - DAY","quote":"It hums before he plugs it in."}]},
+                {"text":"The pattern is sent from the old lighthouse.","citations":[{"script":"The Last Signal.fountain","scene":"EXT. ROOFTOP - SUNSET","quote":"The lighthouse sends it every night."}]}
+                ],"notFound":true}
+                """
+        }
         if PromptLocale.allCases.contains(where: { starts(structuralRepetitionSystemPrompt($0)) }) {
             return "{\"items\":[{\"type\":\"repetition\",\"severity\":\"minor\",\"description\":\"Two scenes end on someone leaving the cinema without anything changing.\",\"references\":[{\"sceneNumber\":\"1\",\"heading\":\"INT. CINÉMA LE ROYAL - HALL - JOUR\",\"quote\":\"Le hall sent la moquette humide.\"},{\"sceneNumber\":\"3\",\"heading\":\"EXT. RUE DU ROYAL - AUBE\",\"quote\":\"Le rideau de fer est baissé.\"}],\"suggestion\":\"Let the second one end on a decision.\"}]}"
         }

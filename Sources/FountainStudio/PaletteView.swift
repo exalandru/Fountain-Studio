@@ -91,6 +91,7 @@ struct PaletteView: View {
         switch item.action {
         case .goTo(let offset): actions.goTo(offset: offset)
         case .run(let cmd): actions.perform(cmd)
+        case .ask(let question): actions.askUniverse(question)
         case .none: break
         }
     }

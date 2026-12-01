@@ -321,7 +321,7 @@ public final class SessionModel {
     // MARK: Palette
 
     public func paletteSections(query: String, enabled: (AppCommand) -> Bool = { _ in true }) -> [PaletteSection] {
-        PaletteEngine.sections(query: query, scenes: analysis.scenes, characters: analysis.characters, enabled: enabled)
+        PaletteEngine.sections(query: query, scenes: analysis.scenes, characters: analysis.characters, enabled: enabled, canAsk: isProjectMember)
     }
 
     // MARK: Toolbar subtitle

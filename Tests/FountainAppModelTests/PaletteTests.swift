@@ -30,12 +30,28 @@ import Testing
 
     @Test func queryFindsSceneCharacterAndCommandInMockupOrder() {
         let s = sections("tra")
-        #expect(s.map(\.kind) == [.scene, .character, .command, .assistant])
+        #expect(s.map(\.kind) == [.scene, .character, .command], "a command matches: no Ask row")
         #expect(s[0].items.first?.title == "1 · Train Platform")
         #expect(s[0].items.count == 1, "scattered letters of a heading are not a match")
         #expect(s[1].items.first?.title == "THE TRAVELLER")
         #expect(s[2].items.contains { $0.action == .run(.setElement(.transition)) })
-        #expect(s.last?.items.first?.enabled == false)  // the Assistant fallback arrives later
+    }
+
+    /// Plan step 7: when no command matches, a project member's palette offers to ask the universe. The row names the question and
+    /// carries it as an action; choosing it is the author's act (the view runs it), nothing here sends.
+    @Test func whenNoCommandMatchesAProjectMemberIsOfferedTheAskRow() {
+        let a = Self.analysis
+        let q = "who has heard the pattern?"
+        let member = PaletteEngine.sections(query: q, scenes: a.scenes, characters: a.characters, canAsk: true)
+        let row = member.first { $0.kind == .assistant }?.items.first
+        #expect(row?.action == .ask(q) && row?.enabled == true)
+        #expect(row?.title == Loc.format("palette.assistant.ask", q))
+        #expect(row?.title.contains("Ask the universe") == true)
+        // A loose script has no universe: no row. A matching command: no row.
+        #expect(!PaletteEngine.sections(query: q, scenes: a.scenes, characters: a.characters, canAsk: false).contains { $0.kind == .assistant })
+        #expect(!PaletteEngine.sections(query: "timeline", scenes: a.scenes, characters: a.characters, canAsk: true).contains { $0.kind == .assistant })
+        // An empty query has no row either.
+        #expect(!PaletteEngine.sections(query: "  ", scenes: a.scenes, characters: a.characters, canAsk: true).contains { $0.kind == .assistant })
     }
 
     @Test func matchedRangesAreUTF16RangesOfTheTitle() {

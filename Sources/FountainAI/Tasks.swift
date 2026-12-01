@@ -37,6 +37,7 @@ public enum AiCommand {
     public static let synonyms = "assistant.synonyms"
     public static let rewrite = "assistant.rewrite"
     public static let ask = "assistant.ask"
+    public static let universe = "assistant.universe"
     public static let names = "assistant.names"
     public static let coherence = "assistant.coherence"
     public static let voice = "assistant.voice"
@@ -148,6 +149,20 @@ public enum AssistantTasks {
                 temperature: 0.5),
             command: AiCommand.ask, onEvent: onEvent)
         return text.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// The question put to the model: the project context, then the retrieved passages (each block starts with its
+    /// `[path · name · heading]` tag) and the question; one answer, at most one repair. A reply that is not the JSON shape
+    /// after the repair throws `AssistantFailure.invalidResponse`: it is never shown as a cited answer.
+    public static func universe(
+        question: String, passages: [String], projectContext: String = "", completer: any AiCompleter,
+        onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
+    ) async throws -> UniverseAnswer {
+        try await generateWithRepair(
+            completer: completer, command: AiCommand.universe, system: universeSystemPrompt,
+            userContent: ProjectContextBuilder.wrap(projectContext, around: buildUniversePrompt(question: question, passages: passages)),
+            repair: universeRepairInstruction, mode: .factual, temperature: 0.2, onEvent: onEvent
+        ) { parseUniverseAnswer($0) }
     }
 
     private static func report(

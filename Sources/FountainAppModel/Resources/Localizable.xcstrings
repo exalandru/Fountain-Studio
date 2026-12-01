@@ -514,22 +514,6 @@
         }
       }
     },
-    "assistant.arrives": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrives with the assistant"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrive avec l’assistant"
-          }
-        }
-      }
-    },
     "stats.pages": {
       "localizations": {
         "en": {
@@ -1111,13 +1095,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ask about “%@”"
+            "value": "Ask the universe: “%@”"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demander à propos de « %@ »"
+            "value": "Demander à l’univers : « %@ »"
           }
         }
       }
@@ -13010,6 +12994,166 @@
         }
       }
     },
+    "context.ask.runsOn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs only on ↩"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne s’exécute que sur ↩"
+          }
+        }
+      }
+    },
+    "context.ask.send": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask (↩)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demander (↩)"
+          }
+        }
+      }
+    },
+    "context.ask.running": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching the universe…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche dans l’univers…"
+          }
+        }
+      }
+    },
+    "context.ask.dismiss": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
+        }
+      }
+    },
+    "context.ask.dropped": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d claims dropped: their quotes are not in the scripts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d affirmations écartées : leurs citations ne sont pas dans les scénarios"
+          }
+        }
+      }
+    },
+    "context.ask.dropped.one": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d claim dropped: its quote is not in the scripts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d affirmation écartée : sa citation n’est pas dans les scénarios"
+          }
+        }
+      }
+    },
+    "context.ask.notFound.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not found in the canon."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introuvable dans le canon."
+          }
+        }
+      }
+    },
+    "context.ask.notFound.text": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The scripts do not say."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les scénarios ne le disent pas."
+          }
+        }
+      }
+    },
+    "context.ask.tag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ s"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ s"
+          }
+        }
+      }
+    },
+    "context.ask.sent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passages sent (%d)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passages envoyés (%d)"
+          }
+        }
+      }
+    },
     "context.ask.placeholder": {
       "localizations": {
         "en": {
@@ -13022,22 +13166,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Demander à l’univers…"
-          }
-        }
-      }
-    },
-    "context.ask.later": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Asking the universe arrives in a later version"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demander à l’univers arrive dans une version ultérieure"
           }
         }
       }

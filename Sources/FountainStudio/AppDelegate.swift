@@ -332,6 +332,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         await project.reindexNow()
                         try? await Task.sleep(for: .milliseconds(300))
                     }
+                    // Ask the universe (plan step 7, needs `--ai-stub`: the answer is a RECORDED reply of the stub, never a provider's):
+                    // `ask=QUESTION_WITH_UNDERSCORES` runs the ask the way the Ask field's ↩ does and waits for the card;
+                    // `askpalette=QUERY_WITH_UNDERSCORES` opens ⌘K with that query (the fallback row), nothing is chosen.
+                    if let q = state["ask"], AiRuntime.isStub, let project = doc.projectSession {
+                        await project.reindexNow()
+                        doc.session.showInspector = true
+                        doc.session.inspectorTab = .context
+                        wc.ask.start(q.replacingOccurrences(of: "_", with: " "))
+                        await Self.settle { !wc.ask.running && wc.ask.current != nil }
+                        try? await Task.sleep(for: .milliseconds(400))
+                    }
+                    if let q = state["askpalette"], AiRuntime.isStub {
+                        doc.session.paletteOpen = true
+                        doc.session.paletteQuery = q.replacingOccurrences(of: "_", with: " ")
+                        try? await Task.sleep(for: .milliseconds(400))
+                    }
                     // Peek (plan step 5): `peek=NAME` peeks the first cue of NAME at or after the caret, through the resolver and the
                     // card a ⌘-click there uses, 20 times (the last one stays shown); what each cost, from the resolution to the card's
                     // model, goes to `<ready-file>.peek`.
