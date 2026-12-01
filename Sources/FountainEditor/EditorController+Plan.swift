@@ -50,8 +50,10 @@ extension FountainEditorController {
     /// True when the displayed plan was computed from the current text and options.
     public var isPlanCurrent: Bool { appliedPlanGeneration == planGeneration }
 
-    /// Waits until the background plan has been applied.
-    public func waitForPlan(timeout: Duration = .seconds(30)) async {
+    /// Waits until the background plan has been applied. The signal is `isPlanCurrent`; the bound is only a
+    /// safety net against a plan that never arrives (a main actor shared with other work, e.g. parallel
+    /// tests on a loaded machine, can delay it by far more than 30 s without anything being wrong).
+    public func waitForPlan(timeout: Duration = .seconds(600)) async {
         let deadline = ContinuousClock.now + timeout
         while !isPlanCurrent && ContinuousClock.now < deadline {
             try? await Task.sleep(for: .milliseconds(10))

@@ -391,13 +391,18 @@ final class PlanGate: @unchecked Sendable {
 
         c.setSelection(NSRange(location: 3, length: 0))
         c.type("a")  // schedules plan #1: its computation blocks in the gate
-        for _ in 0..<200 where gate.callCount < 1 { try await Task.sleep(for: .milliseconds(5)) }
+        let enterDeadline = ContinuousClock.now + .seconds(600)
+        while gate.callCount < 1 && ContinuousClock.now < enterDeadline { try await Task.sleep(for: .milliseconds(5)) }
         #expect(gate.callCount == 1)
 
         c.type("b")  // supersedes #1 while it is in flight
         gate.release()
         await c.waitForPlan()
-        for _ in 0..<200 where c.counters.stalePlansDiscarded < 1 { try await Task.sleep(for: .milliseconds(5)) }
+        // The superseded task counts itself once the gate lets it finish: wait for that event (safety bound only).
+        let discardDeadline = ContinuousClock.now + .seconds(600)
+        while c.counters.stalePlansDiscarded < 1 && ContinuousClock.now < discardDeadline {
+            try await Task.sleep(for: .milliseconds(5))
+        }
 
         #expect(c.counters.stalePlansDiscarded == 1, "the superseded result must be discarded")
         #expect(c.plan.pageCount != 99, "the stale marker plan must never be displayed")
@@ -915,9 +920,11 @@ enum TypesetterScript {
         c.setSelection(NSRange(location: 0, length: 0))
         c.type("An inserted line of action that is long enough to need a second row on the page, yes.\n\n")
         await c.waitForPlan()
+        // The property is "eventually reaches the end": the loop waits for it, the bound is a safety net only
+        // (this suite's tests share one main actor; the speed of the catch-up is measured by BENCH_D21).
         let clock = ContinuousClock()
         let began = clock.now
-        while c.layoutValidOffset < c.textStorage.length && clock.now - began < .seconds(20) {
+        while c.layoutValidOffset < c.textStorage.length && clock.now - began < .seconds(600) {
             try? await Task.sleep(for: .milliseconds(10))
         }
         #expect(c.layoutValidOffset == c.textStorage.length, "the catch-up did not reach the end")
