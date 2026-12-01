@@ -10,22 +10,16 @@ struct BibleImageChange {
     var data: Data?
 }
 
-/// The Bible's edits. Every one goes through `updateCompanions` (the one door) and registers one undo step in
-/// the document's undo manager; the undo restores the sheets AND the portrait files the edit touched.
+/// The Bible's edits. The bible belongs to the PROJECT (plan Q2): a member's edit goes through the project session (its
+/// undo manager, its write), and a loose script has no bible to edit: every edit is refused (no door is open).
 extension FountainDocument {
-    /// The sheets this script works on: the project's for a member, else the companion's.
-    private var currentBible: BibleFile { projectSession?.bible ?? companions.bible }
-    var isBibleEditable: Bool { projectSession.map { !$0.isReadOnly } ?? !companions.isReadOnly }
+    /// The sheets this script works on: the project's for a member, nothing for a loose script.
+    private var currentBible: BibleFile { projectSession?.bible ?? BibleFile() }
+    var isBibleEditable: Bool { projectSession.map { !$0.isReadOnly } ?? false }
 
-    /// The bytes of a portrait: a write still waiting for the next save, else the file in `bible/`.
-    func bibleImageData(_ name: String) -> Data? {
-        if let projectSession { return projectSession.imageData(name) }
-        let path = "bible/" + name
-        if let pending = companionChanges.writes.last(where: { $0.path == path }) { return pending.data }
-        if companionChanges.removals.contains(path) { return nil }
-        guard let url = fileURL else { return nil }
-        return try? Data(contentsOf: CompanionLayout(script: url).bibleFolder.appendingPathComponent(name))
-    }
+    /// The bytes of a portrait of the project's bible: a write still waiting for the next flush, else the file in
+    /// `bible/`. A loose script has none.
+    func bibleImageData(_ name: String) -> Data? { projectSession?.imageData(name) }
 
     private static let thumbnails: NSCache<NSString, NSImage> = {
         let cache = NSCache<NSString, NSImage>()
@@ -54,32 +48,11 @@ extension FountainDocument {
     /// Applies `change` to the bible; false (and no undo step) when it changes nothing or cannot be done.
     @discardableResult
     func editBible(_ actionKey: String, images: [BibleImageChange] = [], _ change: (inout BibleFile) -> Bool) -> Bool {
-        // The one door: a member's edit goes to the project (its undo manager, its write), a loose script's to the companion.
-        if let projectSession { return projectSession.editBible(actionKey, images: images, change) }
-        var next = companions.bible
-        guard change(&next) else { return false }
-        return applyBible(next, images: images, actionKey: actionKey)
-    }
-
-    private func applyBible(_ next: BibleFile, images: [BibleImageChange], actionKey: String) -> Bool {
-        let old = companions.bible
-        let oldImages = images.map { BibleImageChange(name: $0.name, data: bibleImageData($0.name)) }
-        var files = CompanionFileChanges()
-        for image in images {
-            if let data = image.data { files.writes.append((path: "bible/" + image.name, data: data)) } else { files.removals.append("bible/" + image.name) }
-        }
-        do {
-            try updateCompanions({ $0.bible = next; return .bible }, files: files)
-        } catch {
-            session.statusMessage = (error as? LocalizedError)?.errorDescription ?? "\(error)"
+        guard let projectSession else {
+            session.statusMessage = Loc.string("bible.loose.refused")
             return false
         }
-        if !images.isEmpty { session.bibleImageRevision += 1 }
-        undoManager?.registerUndo(withTarget: self) { document in
-            MainActor.assumeIsolated { _ = document.applyBible(old, images: oldImages, actionKey: actionKey) }
-        }
-        undoManager?.setActionName(Loc.string(actionKey))
-        return true
+        return projectSession.editBible(actionKey, images: images, change)
     }
 
     /// Creates a sheet (or finds the one that already has the name) and selects it.
@@ -133,7 +106,7 @@ extension FountainDocument {
     /// A failure says so in the status bar; nothing is written.
     func setBiblePortrait(_ id: String, from source: Data) {
         guard isBibleEditable else {
-            session.statusMessage = projectSession?.readOnlyMessage ?? Loc.format("document.error.companionsReadOnly", companions.newerFormat ?? 0)
+            session.statusMessage = projectSession?.readOnlyMessage ?? Loc.string("bible.loose.refused")
             return
         }
         Task { @MainActor [weak self] in

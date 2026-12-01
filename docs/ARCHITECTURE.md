@@ -249,8 +249,8 @@ injection (fail / kill / disk full at every step of a full write, of a first wri
 
 `FountainStudio/ProjectSession.swift`, `FountainAppModel/ProjectIndex.swift`; decisions D22, D23, D24. A script inside a
 project (`ProjectLocator.find`) uses the PROJECT's bible, shared live by every window of that project. A loose script
-keeps today's behaviour exactly (companion bible, the document's undo manager, a bible edit marks it edited). Not in 3a:
-creating a project from the UI, migrating companion bibles, the migration sheet (3b); navigator, collections, Welcome
+had, in 3a, today's behaviour (companion bible); since 3b it has no bible (see "Project creation and bible migration"). Not in 3a:
+creating a project from the UI, migrating companion bibles, the migration sheet (3b, below); navigator, collections, Welcome
 (4); peek / Context (5); Brief / World / relations (6); Canon, Ideas, AI (7–9).
 
 **Ownership.** `ProjectSession` (`@MainActor`, a plain class, NOT `@Observable`: it pushes its state into the
@@ -311,6 +311,91 @@ member's scene opens that script through `NSDocumentController` (a tab of the sa
 **What is not proven.** The Edit-menu title is checked through `window.validateMenuItem`, not by clicking the live menu;
 the root presenter is exercised through its handler (`rootChanged`), not by an outside process writing a file; a symlinked
 project folder is keyed by its resolved path only through the locator tests of step 2.
+
+## Project creation and bible migration (plan step 3b)
+
+`FountainAppModel/BibleMerge.swift` (pure), `FountainStudio/ProjectMigration.swift` (executor + sheet state),
+`FountainStudio/MigrationSheet.swift` (the sheet and the entry points), `CompanionStore.removeBible`,
+`ProjectSession.applyMigration`. Mockup contract: `.hermes/mockups/fs-project.html`, state `migrate`.
+
+**BibleMerge rules** (Q3). Input: the project's bible (the base, may be empty) and the incoming bibles in order
+`(scriptPath, scriptName, BibleFile, portrait fingerprints)`; output a `BibleMergePlan` with `apply(decisions)`.
+- *Matching.* Same kind and the same folded name (`foldedEquals`, the one folding of the bible: accents and case) first; else a
+  name or alias both sheets cover = an **alias match** (listed, with a per-match "Keep separate" switch: separate = the
+  incoming sheet is added as its own sheet). A sheet added by the same incoming bible never matches that bible's other sheets.
+- *Per field* (every prose field of the kind, the picture): equal after whitespace normalisation (spaces and tabs collapsed
+  inside a line, ends trimmed: the sanitiser's collapsing, kept per line so paragraphs survive) = merged silently (equality is
+  that normalised equality and nothing else: a different text is a conflict even if it is a part of the other); one side empty = filled silently (counted when the result gained text); both different
+  = a `BibleConflict` with `left` (the base's, else the earlier bible's value), `right`, the right script's name. Aliases:
+  union, folded duplicates dropped, at most 50. Relations: union by target after the id remap, at most 50.
+- *Decisions* keep left / keep right / keep both. Keep both = `left + "\n\n" + "From <rightScript>: " + right`, cut at
+  4 000 UTF-16 units (cut, never refused). A picture is a conflict when two different byte contents meet (SHA-256 of the
+  files): keep left / keep right only, `apply` refuses keep both.
+- *Three or more bibles.* The first holder's value is `left` of the first conflict; a later bible equal to an earlier value
+  adds no conflict; a later different one is a new conflict whose left is the value the earlier decisions resolve to
+  (`effectiveLeft`). So every case is expressible as left / right / both: no rule beyond Q3 was needed (the plan's STOP did not fire).
+- *Ids.* An incoming sheet whose id collides with a different sheet of the result gets a deterministic fresh valid id
+  (`<id>-2`, `-3`, ...); only the relations of the incoming bible follow it (no other file names sheet ids yet). A portrait
+  is copied under `bib-<id>.<ext>` of the sheet it ends up on; the plan lists every copy `(fromScript, fromName, toName)`
+  and, when a picture of the base is replaced, the base file to remove.
+- *Identical content.* Merging a bible whose content the project already holds (same texts after normalisation) gives no
+  conflict, no new sheet and no copy. Convergence after a kill does NOT rest on this: it rests on the migration record below.
+- Counts for the sheet: identical sheets, identical fields, empty fields filled, alias matches, conflicts, new sheets, result sheets.
+
+**Executor** (`BibleMigration.run`), the order and why it is crash-safe.
+1. (a) The project. *Create:* `ProjectStore.create` (staged under a hidden folder, renamed into place: no half project),
+   then `ProjectStore.write` of `bible.json` with the portrait writes: portraits first, `bible.json` second, so no project
+   bible names a missing portrait at any instant (I-P5). If the write fails the just-created project folder is removed.
+   *Merge:* `ProjectSession.applyMigration` (the session flushes what it holds, then writes the merged bible and the portraits
+   the same way; no undo step is recorded and the stack is cleared: a file operation). The `bible.json` written here holds
+   the merged sheets AND, in `migrated`, one record per migrated companion: its path below the project root and the SHA-256
+   of that companion `bible.json`'s exact bytes as read for the plan (`CryptoKit`, a system framework). One atomic file: the
+   sheets and the records exist together or not at all.
+2. (b) Only after (a) returned: per migrated script, `CompanionStore.removeBible` (the Store's write path: the portraits the
+   companion bible named, then `bible.json`, then an empty `bible/` folder). A script open in a window goes through that
+   document (`FountainDocument.removeCompanionBible`: its companion state and baseline follow, nothing is marked edited,
+   never behind its back); a closed one through the Store directly. `script.json`, `versions/`, `backups/` are untouched.
+3. *A kill at any step.* Before the project's `bible.json` is renamed into place: every companion bible is intact and no
+   record exists (the project folder, if it exists, has no `bible.json`; the staging folder is swept by the next create); a
+   re-run merges from scratch (create mode, or merge mode through the banner) and decides again. After it: the project holds
+   the whole merge and the records; each companion has its bible, a bible whose portraits are gone, an empty `bible/`, or
+   nothing. A member script whose companion `bible.json` hash is RECORDED for its path is *already migrated*: no banner, the
+   companion bible is ignored (`MigrationSource` is not offered, the merge sheet finds nothing), and the leftovers are removed
+   at the next companion write of that document (`FountainDocument.addLeftoverBibleCleanup`, added to the dirty set
+   `.bibleRemoved` + the portrait removals; removals go last in `CompanionStore.write`; opening never writes, and nothing is
+   written for the cleanup alone: the same lazy rule as `project.json` -> `script.json`). The same cleanup takes an empty
+   `bible/` folder a kill left between removing `bible.json` and the folder. So a re-run never re-merges, and the decisions of
+   the author (keep left / right / both) survive a kill exactly: the project is not merged into a second time. A companion
+   `bible.json` whose hash differs from the record (it changed since) is not migrated: banner as for any leftover bible, and
+   not removed. Witness: `ProjectMigrationTests` kills / fails / fills the disk at every primitive of the executor, checks
+   after each fault (old bibles intact and no record) or (sheets and records in the project), then reopens: no banner when
+   recorded, leftovers gone one companion write later; a keep-left and a keep-right migration both survive the kill and the
+   reopen unchanged; a changed companion bible shows the banner again; opening a recorded member writes nothing.
+4. A removal that fails is reported (status bar: "An old bible could not be removed… it is already merged and goes at the next companion save"); the
+   project is complete and recorded by then, so the leftovers go at the next companion write of that script. The migration has no undo: it is a file operation, the sheet says so.
+
+**Entry points.** `File > New Project…` (`AppDelegate.newProject`, works without a window): an open panel that can create
+folders; a folder that is, or lies under, a project gets an alert with Open (reveals the project's folder), otherwise the sheet
+on the front window, or in a window of its own (app-modal, same view) when there is none. "Create Project Here…" (File menu,
+enabled for a saved loose script only) and the Bible empty state's primary button: the folder is the script's. The banner of a
+member script whose companion still holds a bible: "This script still has its own bible (N sheets). Merge it into the
+project…" opens the same sheet in merge mode (title "Merge bible · <script>", primary "Merge"). ONE view (`MigrationSheetView`)
+with two modes. Create = `ProjectStore.create` under the typed name (default: the folder's name; invalid name = primary
+disabled with the reason in the hint slot), the merge write, the removals, then every open document under the folder runs
+`syncProjectMembership()` and joins the new session; the status bar says "Project created · N sheets · M scripts".
+
+**Loose scripts (Q2).** `SessionModel.isProjectMember` false: `BibleView` shows `LooseBibleState` (title, one line, "N sheets
+in its own bible: they move into the project", "Create project here…") with no gallery and no inspector; every
+`FountainDocument` bible edit is refused (`bible.loose.refused`); `session.bible` is empty. A companion `bible.json` of a
+loose script stays untouched on disk. Readers of the bible: `BibleView`/`BibleInspector`/`BibleModel` (the session's bible),
+`AssistantController.draftBible` and `.newNameIdeas` (the session's bible: the project's for a member, nothing for a loose
+script), `openBible(character:)`, `FountainDocument.bibleImageData/Thumbnail` (the project's portraits); nothing reads
+`companions.bible` except the migration and the leftover-bible count. The scene-based AI context builders (`buildBibleContext`,
+`buildCharacterVoiceContext`) read the script's scenes, not the bible.
+
+**Not proven here.** The sheet is compared with the mockup by capture, not pixel-diffed; `New Project…`'s open panel and the
+alert are not clicked by a test (their decision, `MigrationModel.existing`, is tested); the standalone (no window) sheet is
+built but only the shared view is captured.
 
 ## FountainEditor (Step 3)
 

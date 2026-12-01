@@ -135,7 +135,7 @@ final class FountainDocument: NSDocument {
     // MARK: Project (plan step 3a)
 
     /// The project this script belongs to (`ProjectLocator.find`), shared with the other windows of it; nil for a
-    /// loose script, which keeps its companion bible exactly as before.
+    /// loose script, which has no bible (plan Q2): its companion bible waits, untouched, for a migration.
     private(set) var projectSession: ProjectSession?
     /// This script's path below the project root while it is a member.
     private(set) var projectPath: String?
@@ -155,9 +155,43 @@ final class FountainDocument: NSDocument {
         projectSession = joined
         projectPath = joined.relativePath(of: url)
         joined.documentMoved(self)
-        // The companion keeps its own bible until the migration (step 3b): it is ignored, not touched.
-        if FileManager.default.fileExists(atPath: CompanionLayout(script: url).bibleFile.path) {
-            session.statusMessage = Loc.string("project.companionBible.ignored")
+        // The companion keeps its own bible until a migration: the Bible view offers it (banner), nothing reads it.
+        mirrorCompanionBible()
+    }
+
+    /// What the Bible view says about this script's own companion bible: its sheet count (empty / unreadable = 0). A
+    /// companion bible the project already recorded as migrated (same script path, same SHA-256 of its bytes) counts as
+    /// none: no banner, nothing reads it; its files are removed by the next companion write (`addLeftoverBibleCleanup`).
+    func mirrorCompanionBible(in project: ProjectSession? = nil) {
+        session.companionBibleSheets = companionBibleIsMigrated(in: project ?? projectSession) ? 0 : companionStorage.bible.entries.count
+    }
+
+    /// Whether `project` holds an exact record of this script's companion `bible.json` as read from disk.
+    func companionBibleIsMigrated(in project: ProjectSession?) -> Bool {
+        guard let project, let url = fileURL, let path = project.relativePath(of: url), let bytes = companionBaseline.bible,
+            !project.bible.migrated.isEmpty
+        else { return false }
+        return project.bible.migrated.contains(BibleMigrationRecord(script: path, sha256: BibleMigration.fingerprint(bytes)))
+    }
+
+    /// The lazy cleanup, same rule as `project.json` -> `script.json`: opening never writes; the companion write that
+    /// happens anyway also removes a migrated companion bible (its portraits, `bible.json`, an empty `bible/`), and an empty
+    /// `bible/` folder a killed removal left behind. Removals go last in the Store's order. Nothing is written for it alone.
+    private func addLeftoverBibleCleanup() {
+        guard let project = projectSession, let url = fileURL, !companionsDirty.isEmpty || !companionChanges.isEmpty,
+            companionStorage.newerFormat == nil
+        else { return }
+        let layout = CompanionLayout(script: url)
+        if companionBibleIsMigrated(in: project), companionStorage.health(.bible) == .ok {
+            companionsDirty.insert(.bibleRemoved)
+            for path in CompanionStore.portraitPaths(of: companionStorage.bible) {
+                companionChanges.writes.removeAll { $0.path == path }
+                if !companionChanges.removals.contains(path) { companionChanges.removals.append(path) }
+            }
+        } else if !FileManager.default.fileExists(atPath: layout.bibleFile.path),
+            let left = try? FileManager.default.contentsOfDirectory(atPath: layout.bibleFolder.path), left.isEmpty
+        {
+            companionsDirty.insert(.bibleRemoved)
         }
     }
 
@@ -166,10 +200,11 @@ final class FountainDocument: NSDocument {
         projectSession = nil
         projectPath = nil
         current.detach(self)
-        // Back to the companion's own bible.
-        session.bible = companionStorage.bible
-        session.bibleReadOnly = companionStorage.isReadOnly
+        // A loose script has no bible: the view offers to create a project.
+        session.bible = BibleFile()
+        session.bibleReadOnly = true
         session.bibleSelection = nil
+        mirrorCompanionBible()
     }
 
     override class var autosavesInPlace: Bool { true }
@@ -212,6 +247,7 @@ final class FountainDocument: NSDocument {
             if viewStateHeld, FileManager.default.fileExists(atPath: CompanionLayout(script: url).folder.path) {
                 companionsDirty.insert(.project)
             }
+            addLeftoverBibleCleanup()
             let copying = operation == .saveAsOperation || operation == .saveToOperation
             let source = copying ? fileURL.flatMap { Self.sameFile($0, url) ? nil : $0 } : nil
             let request = DocumentSaveRequest(
@@ -227,6 +263,7 @@ final class FountainDocument: NSDocument {
                 companionBaseline = CompanionStore.fingerprint(CompanionLayout(script: url))
                 askedAboutCompanions = nil
                 companionsSource = url
+                mirrorCompanionBible()
             }
             if let failure = result.backupError { session.statusMessage = Loc.format("document.backup.failed", failure) }
             registerCompanionPresenter(for: url)
@@ -285,6 +322,21 @@ final class FountainDocument: NSDocument {
         companionsDidChange(reloaded: false)
     }
 
+    /// A migration moved this script's bible into a project: removes the companion's own bible (portraits it named,
+    /// `bible.json`, an empty `bible/`) through the Store's write path, NOW, through this document's own companion state
+    /// (never behind an open document's back; the text and the other companion files are untouched and nothing is marked
+    /// edited). Throws when the companion is read-only or a step fails (then nothing further is removed).
+    func removeCompanionBible(io: StoreIO) throws {
+        syncCompanionsWithFileURL()
+        guard let url = fileURL else { return }
+        let layout = CompanionLayout(script: url)
+        companionStorage = try CompanionStore.removeBible(companionStorage, from: layout, io: io)
+        companionBaseline = CompanionStore.fingerprint(layout)
+        askedAboutCompanions = nil
+        session.bibleImageRevision += 1
+        mirrorCompanionBible()
+    }
+
     /// The explicit repair rewrote `versions/index.json` on disk: the document takes the repaired index and its bytes as
     /// the baseline (not an external edit).
     func versionsIndexRepaired() {
@@ -309,15 +361,15 @@ final class FountainDocument: NSDocument {
         defer { syncRevision() }
         session.assistant = companionStorage.project.assistant
         if let project = projectSession {
-            // A member's sheets are the project's; its companion bible is ignored (the migration is step 3b).
+            // A member's sheets are the project's; its companion bible waits for the merge (banner in the Bible view).
             project.mirror(into: self)
         } else {
-            session.bible = companionStorage.bible
-            session.bibleReadOnly = companionStorage.isReadOnly
-            if let selected = session.bibleSelection, !session.bible.entries.contains(where: { $0.id == selected }) {
-                session.bibleSelection = nil
-            }
+            // A loose script has no bible (Q2): nothing is mirrored, the companion's is only counted for the empty state.
+            session.bible = BibleFile()
+            session.bibleReadOnly = true
+            session.bibleSelection = nil
         }
+        mirrorCompanionBible()
         if reloaded {
             session.bibleImageRevision += 1
             let v = companionStorage.project.view

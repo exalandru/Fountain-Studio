@@ -181,6 +181,7 @@ final class ProjectSession {
         s.projectName = name
         s.projectScriptPath = document.projectPath
         s.projectIndex = index
+        document.mirrorCompanionBible(in: self)
         if let selected = s.bibleSelection, !files.bible.entries.contains(where: { $0.id == selected }) { s.bibleSelection = nil }
         if imagesChanged { s.bibleImageRevision += 1 }
     }
@@ -231,6 +232,31 @@ final class ProjectSession {
         undoManager.setActionName(Loc.string(actionKey))
         scheduleWrite()
         return true
+    }
+
+    // MARK: Migration
+
+    /// A bible migration's write (plan step 3b): the merged bible and the portraits it names go to disk NOW, in the
+    /// Store's order (portraits, then `bible.json`); the caller removes the companions' bibles only after this returned.
+    /// Not an author's edit: no undo step is recorded and the stack is cleared (an undo would step back over the merge
+    /// while the old bibles are gone). A failure restores the state held before and throws; nothing is half applied in memory.
+    func applyMigration(_ merged: BibleFile, writes: [(path: String, data: Data)], removals: [String]) throws {
+        if files.isReadOnly { throw ProjectStoreError.readOnly(format: files.newerFormat ?? 0) }
+        try flush()
+        let saved = files
+        files.bible = merged
+        dirty = [.bible]
+        changes = ProjectFileChanges()
+        changes.writes = writes
+        changes.removals = removals
+        do { try flush() } catch {
+            files = saved
+            dirty = []
+            changes = ProjectFileChanges()
+            throw error
+        }
+        undoManager.removeAllActions()
+        broadcast(imagesChanged: true)
     }
 
     // MARK: Writing

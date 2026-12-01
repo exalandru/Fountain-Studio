@@ -19,6 +19,7 @@ extension DocumentWindowController: NSMenuItemValidation {
         case .saveAs: document_?.saveAs(nil)
         case .revert: document_?.revertToSaved(nil)
         case .exportPDF: openExport()
+        case .createProjectHere: createProjectHere()
         case .showVersions: session.versionsOpen ? closeVersions() : openVersions()
         case .lockProduction: document_?.lockForProduction()
         case .issueRevision: document_?.issueRevision()
@@ -143,6 +144,7 @@ extension DocumentWindowController: NSMenuItemValidation {
         case .zoomOut: return session.view == .script && controller.options.zoom > ZoomSteps.minimum + 0.0001
         case .actualSize: return session.view == .script && abs(controller.options.zoom - 1) > 0.0001
         case .save, .saveAs: return true
+        case .createProjectHere: return document_.map { $0.fileURL != nil && $0.projectSession == nil } ?? false
         case .lockProduction: return session.revision == nil
         case .issueRevision, .unlockProduction: return session.revision != nil
         case .revert: return document_.map { $0.fileURL != nil && $0.isDocumentEdited } ?? false

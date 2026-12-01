@@ -50,9 +50,9 @@ import Testing
         }
     }
 
-    static func rig(_ answers: [String], withKey: Bool = true, delayMs: Int = 0) async throws -> Rig {
+    static func rig(_ answers: [String], withKey: Bool = true, delayMs: Int = 0, member: Bool = false, seed: Bool = false) async throws -> Rig {
         let dir = try DocumentTests.scratch()
-        let (doc, url) = try await DocumentBibleTests.make(dir)
+        let (doc, url) = try await DocumentBibleTests.make(dir, seed: seed, member: member)
         doc.makeWindowControllers()
         let wc = try #require(doc.shellWindowController)
         let script = Script(answers)
@@ -333,7 +333,7 @@ import Testing
     }
 
     @Test func aBibleDraftFillsOnlyTheEmptyFieldsInOneUndoStep() async throws {
-        let r = try await Self.rig(["{\"fields\":{\"role\":\"A regular.\",\"wants\":\"Quiet.\",\"voice\":\"Terse.\"}}"])
+        let r = try await Self.rig(["{\"fields\":{\"role\":\"A regular.\",\"wants\":\"Quiet.\",\"voice\":\"Terse.\"}}"], member: true)
         defer { r.finish() }
         await r.doc.session.analyzeNow(r.doc.controller.lex)
         let id = try #require(r.doc.createBibleEntry(kind: .character, name: "Julie"))
@@ -348,13 +348,13 @@ import Testing
         #expect(entry.fields["voice"] == "Terse.")
         #expect(entry.draftedAt != nil)
         #expect(r.stub.requests.count == 1 && r.stub.requests[0].command == AiCommand.bible)
-        DocumentBibleTests.undo(r.doc)
+        DocumentBibleTests.undoBible(r.doc)
         let undone = try #require(r.doc.session.bible.entries.first { $0.id == id })
         #expect(undone.fields["role"] == nil && undone.fields["wants"] == "Her own words.")
     }
 
     @Test func aBibleDraftForANameTheScriptNeverMentionsAsksNothing() async throws {
-        let r = try await Self.rig([])
+        let r = try await Self.rig([], member: true)
         defer { r.finish() }
         await r.doc.session.analyzeNow(r.doc.controller.lex)
         let id = try #require(r.doc.createBibleEntry(kind: .character, name: "Nobody"))
@@ -362,6 +362,32 @@ import Testing
         await Self.until { r.wc.assistant.bibleDrafts[id]?.running != true }
         #expect(r.stub.requests.isEmpty)
         #expect(r.wc.assistant.bibleDrafts[id]?.error == Loc.format("bible.draftNoContext", "Nobody"))
+    }
+
+    // MARK: The bible in the assistant's context (plan Q2)
+
+    /// `newNameIdeas` is the assistant request that reads the bible's sheet names (so it does not propose a name that exists).
+    /// It reads the PROJECT's bible for a member and nothing for a loose script, whatever its own companion holds.
+    @Test func aMembersAssistantContextHoldsAProjectSheetAndALooseScriptsHoldsNone() async throws {
+        let member = try await Self.rig(["{\"suggestions\":[\"Odile\"]}"], member: true)
+        defer { member.finish() }
+        await member.doc.session.analyzeNow(member.doc.controller.lex)
+        _ = try #require(member.doc.createBibleEntry(kind: .character, name: "ZOELIE"))
+        _ = try await member.wc.assistant.newNameIdeas(style: .common)
+        let body = member.stub.requests.last?.plan.body ?? ""
+        #expect(body.contains("ZOELIE"), "a project sheet is in the request")
+
+        // A loose script whose companion holds the sheet "ALICE": nothing of it reaches the request.
+        let loose = try await Self.rig(["{\"suggestions\":[\"Odile\"]}"], seed: true)
+        defer { loose.finish() }
+        await loose.doc.session.analyzeNow(loose.doc.controller.lex)
+        #expect(loose.doc.companions.bible.entries.map(\.name) == ["ALICE"] && loose.doc.session.bible.entries.isEmpty)
+        _ = try await loose.wc.assistant.newNameIdeas(style: .common)
+        let looseBody = loose.stub.requests.last?.plan.body ?? ""
+        #expect(!looseBody.isEmpty && !looseBody.contains("ALICE") && !looseBody.contains("ZOELIE"))
+        // The draft of a sheet cannot start for a loose script: there is no sheet.
+        loose.wc.assistant.draftBible("bib-1")
+        #expect(loose.wc.assistant.bibleDrafts["bib-1"] == nil && loose.stub.requests.count == 1)
     }
 
     // MARK: Settings pane

@@ -7,6 +7,68 @@ import FountainCore
 // Projects, plan Step 1: bible relations, the bible's own format constant, project membership and
 // the project locator.
 
+// MARK: Bible `migrated` records (step 3b fix-up)
+
+@Suite struct BibleMigratedRecordsTests {
+    private let sha = String(repeating: "ab", count: 32)
+    private func decode(_ text: String) throws -> BibleFile { try BibleFile(decoding: text) }
+    private func file(_ migrated: String) -> String { "{\"format\":1,\"entries\":[],\"migrated\":\(migrated)}" }
+    private func record(_ script: String, _ hash: String) -> String { "{\"script\":\(q(script)),\"sha256\":\(q(hash))}" }
+
+    @Test func migratedIsAbsentFromTheBytesWhenEmptyAndRoundTrips() throws {
+        #expect(!BibleFile().encoded().contains("migrated"))
+        #expect(try decode(file("[]")).encoded() == BibleFile().encoded())
+        let bible = BibleFile(migrated: [
+            BibleMigrationRecord(script: "Main/a.fountain", sha256: sha),
+            BibleMigrationRecord(script: "b.fountain", sha256: String(repeating: "0f", count: 32)),
+        ])
+        let text = bible.encoded()
+        #expect(text.contains("\"migrated\""))
+        let again = try decode(text)
+        #expect(again == bible && again.encoded() == text)
+        #expect(try JSONDecoder().decode(BibleFile.self, from: JSONEncoder().encode(bible)) == bible)
+        #expect(again.extra.keys.isEmpty, "migrated is a known field, not an unknown one")
+    }
+
+    @Test func invalidRecordsAreDroppedAndTheRestKept() throws {
+        let upper = String(repeating: "AB", count: 32)
+        let list = [
+            record("ok.fountain", sha),
+            record("ok.fountain", sha),                                    // duplicate
+            record("../out.fountain", sha), record("/abs.fountain", sha),  // path rule of SourceRef.script
+            record("noext", sha), record("", sha),
+            record("x.fountain", String(repeating: "a", count: 63)),       // too short
+            record("x.fountain", String(repeating: "a", count: 65)),       // too long
+            record("x.fountain", upper),                                   // not lowercase
+            record("x.fountain", String(repeating: "g", count: 64)),       // not hex
+            "{\"script\":\"y.fountain\"}", "{\"sha256\":\(q(sha))}", "7", "null", "[]",
+            record("other.fountain", sha),                                 // same hash, other script: kept
+            record("ok.fountain", String(repeating: "cd", count: 32)),     // same script, other hash: kept
+        ].joined(separator: ",")
+        let bible = try decode(file("[\(list)]"))
+        #expect(bible.migrated.map(\.script) == ["ok.fountain", "other.fountain", "ok.fountain"], "\(bible.migrated)")
+        for wrong in ["{}", "\"x\"", "7", "null", "true"] { #expect(try decode(file(wrong)).migrated.isEmpty, "\(wrong)") }
+    }
+
+    @Test func migratedIsLimitedToAThousand() throws {
+        func count(_ n: Int) throws -> Int {
+            let list = (0..<n).map { record("s\($0).fountain", sha) }.joined(separator: ",")
+            return try decode(file("[\(list)]")).migrated.count
+        }
+        #expect(try count(1000) == 1000 && count(1001) == 1000)
+        let kept = try decode(file("[\((0..<1001).map { record("s\($0).fountain", sha) }.joined(separator: ","))]"))
+        #expect(kept.migrated.last?.script == "s999.fountain", "the first 1 000 candidates are read")
+        let over = BibleFile(migrated: (0..<1200).map { BibleMigrationRecord(script: "s\($0).fountain", sha256: sha) })
+        #expect(try decode(over.encoded()).migrated.count == 1000, "never written past the limit")
+    }
+
+    @Test func aRootThatCarriesUnknownFieldsKeepsThemBesideMigrated() throws {
+        let bible = try decode("{\"format\":1,\"entries\":[],\"note\":\"kept\",\"migrated\":[\(record("a.fountain", sha))]}")
+        #expect(bible.migrated.count == 1 && bible.extra.keys == ["note"])
+        #expect(try decode(bible.encoded()) == bible)
+    }
+}
+
 // MARK: Bible relations and the bible's own format version
 
 @Suite struct BibleRelationsTests {

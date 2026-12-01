@@ -4,7 +4,7 @@ Status: companion format 2 (`script.json`; format 1, `project.json`, still reads
 `VersionsIndex.swift`, `JSON.swift`, `CompanionSupport.swift`); read and written on disk by
 `FountainStore` (Step 4b: `CompanionStore`, `BackupChain`, `DocumentSaver`, `ElectronMigration`; Step 8b: `VersionStore`). Decision: D12 (`ARCHITECTURE.md`, Decisions).
 
-The project folder (`<Name>.fountainproject/`, several scripts around one bible) is a second, newer format: see "Project folder (format 1)" below. Its models exist in `FountainCore` (Step 1 of the projects plan: `ProjectSupport.swift`, `ManifestFile.swift`, `WorldFile.swift`, `CanonFile.swift`, `IdeasFile.swift`, `ProjectMembership.swift`); it is discovered, read, written and created on disk by `FountainStore` (Step 2: `ProjectStore.swift`, `ProjectDiscovery.swift`). Status: on disk: Step 2; session and Bible on the project: Step 3a (a script inside a project uses the project's bible; the companion `bible.json` of such a script is ignored until Step 3b migrates it).
+The project folder (`<Name>.fountainproject/`, several scripts around one bible) is a second, newer format: see "Project folder (format 1)" below. Its models exist in `FountainCore` (Step 1 of the projects plan: `ProjectSupport.swift`, `ManifestFile.swift`, `WorldFile.swift`, `CanonFile.swift`, `IdeasFile.swift`, `ProjectMembership.swift`); it is discovered, read, written and created on disk by `FountainStore` (Step 2: `ProjectStore.swift`, `ProjectDiscovery.swift`). Status: on disk: Step 2; session and Bible on the project: Step 3a (a script inside a project uses the project's bible); creating a project and migrating the companion bibles into it: Step 3b (the companion `bible.json` is legacy input only: see "The companion `bible.json` is legacy input" under `bible.json`).
 
 Everything the app adds to a screenplay lives in one folder beside it:
 
@@ -230,6 +230,33 @@ Electron build stored 512 px squares). The Electron WebP files are kept as they 
 portrait with another extension removes the old file; deleting a sheet removes its portrait; both are part of
 the same companion write and of the same undo step (an undo puts the previous bytes back).
 
+### The companion `bible.json` is legacy input (Step 3b)
+
+The bible lives in the PROJECT (`<Name>.fountainproject/bible.json`, `bible/`); a script companion of format 2 is complete
+without one. A `bible.json` (and the portraits in `bible/` it names) that a companion still holds is **legacy input**: it is
+read for the migration into a project and removed after it, nothing else reads it.
+
+- **Loose script (Q2).** Not in a project: no bible, no sheet list, no inspector, no AI context from a bible, bible edits
+  refused. A companion `bible.json` it holds is left untouched on disk until a migration ("Create project here…", or
+  File > New Project… on its folder).
+- **Migration** (`ARCHITECTURE.md`, "Project creation and bible migration"): the bibles of the scripts under the chosen
+  folder are merged (same kind and same folded name or alias = the same sheet; a field both sides filled and that differs is
+  decided by the author) into the project's `bible.json` together with one `migrated` record per companion bible (see
+  "`bible.json` of a project: `migrated`"), the portraits are copied into the project's `bible/`, and only then each
+  companion's `bible.json` and the portraits it named are removed. `script.json`, `versions/` and `backups/` are never
+  touched; an empty `bible/` folder is removed.
+- **Already migrated (lazy cleanup).** A member script whose companion `bible.json` is recorded in the project's
+  `migrated` (same path, same SHA-256 of the file's bytes) is already migrated: no banner, its companion bible is ignored,
+  and the leftovers (that `bible.json`, the portraits it names, an empty `bible/`) are removed by the NEXT companion write
+  of that script's document, removals last (the same lazy rule as `project.json` -> `script.json`: opening never writes;
+  nothing is written for the cleanup alone). An empty `bible/` folder with no `bible.json` (a kill between removing the
+  file and the folder) goes the same way. A companion `bible.json` whose hash differs (it changed since) is not migrated:
+  it shows the banner again and is not removed.
+- **Member with a leftover bible.** A script already inside a project whose companion holds a bible that is NOT recorded
+  (a script added to a project, a migration killed before the project was written) shows a banner in the Bible view;
+  "Merge" runs the same sheet for that one script.
+- A damaged or newer-format companion `bible.json` is not migrated (it stays on disk, and the Bible does not offer it).
+
 ## `versions/index.json` and the version files
 
 ```json
@@ -304,9 +331,10 @@ Status: **models: Step 1; on disk: Step 2; session and Bible: Step 3a; creating 
 below and decides membership and location from a listing; `FountainStore` lists, reads, writes and creates them
 (see "On disk (Step 2)" at the end of this section). A script inside a project (Step 3a) uses the PROJECT's
 `bible.json` and `bible/`, shared by every window of the project (`ARCHITECTURE.md`, "Project session and index").
-**The companion `bible.json` of a member script is ignored** (neither read nor changed) until Step 3b migrates it
-into the project; a loose script keeps reading and writing its companion bible. The script companion is
-format 2 (`script.json`).
+**The companion `bible.json` of a member script is not read by the Bible** (it is offered for a merge, Step 3b) and
+**a loose script has no bible at all** (plan Q2): its Bible view is an empty state that offers "Create project here…", and
+its bible edits are refused. The script companion is format 2 (`script.json`) and, once its bible has moved, holds no
+`bible.json` and no `bible/`.
 Plan: `.hermes/plans/2026-12-01_projects-and-second-brain.md`.
 
 A **project** is a universe: a Finder folder holding several scripts, one bible fed by all of them, a Brief, a
@@ -422,6 +450,21 @@ does not read it). Each entry may carry `relations`, written only when not empty
 | `relations[].text` | string, at most 300 units, default `""` |
 
 Unknown fields of a relation are preserved.
+
+### `bible.json` of a project: `migrated`
+
+A minor addition to the bible's format 1 (no `format` bump; written only when not empty, so every existing bible keeps
+identical bytes; an older reader keeps it as an unknown root field). The exact record of the companion bibles a migration
+merged into this bible:
+
+| Field | Rule |
+|---|---|
+| `migrated` | at most 1 000 `{ script, sha256 }`; non-objects and invalid entries dropped; a repeated `script` + `sha256` pair dropped (the first is kept) |
+| `migrated[].script` | a relative script path below the project root, the rule of `SourceRef.script` (`isProjectScriptPath`) |
+| `migrated[].sha256` | 64 lowercase hexadecimal digits: the SHA-256 of that companion `bible.json`'s exact bytes as read for the merge plan |
+
+The records are in the same file, so the same atomic write, as the merged sheets: either both exist or neither does. When
+the list would pass 1 000 the oldest records are dropped.
 
 ### Membership and location (plan I-P1, I-P2)
 

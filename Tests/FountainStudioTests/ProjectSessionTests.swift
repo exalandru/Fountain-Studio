@@ -60,10 +60,11 @@ import Testing
         #expect(b.projectSession === project, "one session for one project")
         #expect(a.projectPath == "Main story/main.fountain" && b.projectPath == "Spin-off/spin.fountain")
         #expect(a.session.projectName == "The Last Signal")
-        // The companion's bible is ignored (and said so once), the project's is used.
+        // The companion's bible is ignored (3b: the Bible view offers the merge, a banner, instead of a status message), the
+        // project's is used.
         #expect(a.session.bible.entries.isEmpty)
-        #expect(a.session.statusMessage == Loc.string("project.companionBible.ignored"))
-        #expect(b.session.statusMessage != Loc.string("project.companionBible.ignored"))
+        #expect(a.session.companionBibleSheets == 1)
+        #expect(b.session.companionBibleSheets == 0)
 
         let id = try #require(a.createBibleEntry(kind: .character, name: "julie"))
         #expect(b.session.bible.entries.map(\.name) == ["JULIE"], "visible in the other window at once")
@@ -88,8 +89,9 @@ import Testing
         let doc = try await Self.open(url)
         defer { doc.close() }
         #expect(doc.projectSession == nil && doc.session.projectName == nil && doc.session.projectIndex == nil)
-        #expect(doc.createBibleEntry(kind: .character, name: "JULIE") != nil)
-        #expect(doc.isDocumentEdited, "a loose script's bible edit is still an edit of the document")
+        // 3b (Q2): a loose script has no bible: the edit that used to be an edit of the document is refused.
+        #expect(doc.createBibleEntry(kind: .character, name: "JULIE") == nil)
+        #expect(!doc.isDocumentEdited && doc.session.bible.entries.isEmpty)
     }
 
     @Test func portraitsGoToTheProjectsBibleFolderAndUndoBringsThemBack() async throws {

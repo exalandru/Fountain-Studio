@@ -13,6 +13,11 @@ struct BibleView: View {
     @FocusState private var searchFocused: Bool
 
     var body: some View {
+        // The bible lives in a project (Q2): a loose script shows what to do about it, not a bible.
+        if !session.isProjectMember { LooseBibleState(session: session, actions: actions) } else { projectBible }
+    }
+
+    @ViewBuilder private var projectBible: some View {
         @Bindable var s = session
         // The facts come from every script of the project (this window's own text live), or from this script alone.
         let index = session.bibleIndex
@@ -25,6 +30,9 @@ struct BibleView: View {
                     selection: $s.bibleTab)
                 FilterField(placeholder: Loc.string("bible.search"), text: $s.bibleSearch, focus: $searchFocused)
                     .frame(width: 220)
+            }
+            if session.companionBibleSheets > 0 && !session.bibleReadOnly {
+                LeftoverBibleBanner(sheets: session.companionBibleSheets) { actions.mergeCompanionBible() }
             }
             if cards.isEmpty && !session.bibleSearch.isEmpty {
                 QuietMessage(text: Loc.string("bible.noMatch"))
@@ -94,6 +102,61 @@ struct BibleView: View {
         let id = card.entryID ?? actions.document_?.createBibleEntry(kind: card.kind, name: card.name)
         guard let id else { return false }
         return actions.dropPortrait(providers, entry: id)
+    }
+}
+
+/// A member script whose companion still holds its own bible: one click opens the merge sheet.
+private struct LeftoverBibleBanner: View {
+    let sheets: Int
+    let open: () -> Void
+    @State private var hover = false
+
+    var body: some View {
+        Button(action: open) {
+            HStack(spacing: 10) {
+                Image(systemName: "arrow.triangle.merge").font(.system(size: Theme.iconS)).foregroundStyle(Theme.warn)
+                Text(Loc.count("bible.banner", sheets)).font(Theme.fontSM()).foregroundStyle(Theme.text)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.system(size: Theme.iconS - 2)).foregroundStyle(Theme.faint)
+            }
+            .padding(.horizontal, 14).frame(minHeight: 48)
+            .background(RoundedRectangle(cornerRadius: Theme.radiusLg).fill(hover ? Theme.raised : Theme.panel))
+            .overlay(RoundedRectangle(cornerRadius: Theme.radiusLg).strokeBorder(Theme.lineSoft, lineWidth: 1))
+            .overlay(alignment: .leading) {
+                UnevenRoundedRectangle(topLeadingRadius: Theme.radiusLg, bottomLeadingRadius: Theme.radiusLg).fill(Theme.warn).frame(width: 2)
+            }
+            .contentShape(RoundedRectangle(cornerRadius: Theme.radiusLg))
+        }
+        .buttonStyle(.hand)
+        .onHover { hover = $0 }
+        .padding(.horizontal, Theme.s5).padding(.bottom, Theme.s2)
+    }
+}
+
+/// The Bible view of a loose script (plan Q2): no sheets, no inspector. It says where the bible lives and offers to make
+/// the project; a bible the script's companion still holds moves into it.
+private struct LooseBibleState: View {
+    let session: SessionModel
+    let actions: DocumentWindowController
+
+    var body: some View {
+        let hasFile = actions.document_?.fileURL != nil
+        VStack(spacing: Theme.s2) {
+            Image(systemName: "book.closed").font(.system(size: 28, weight: .light)).foregroundStyle(Theme.faint)
+            Text(Loc.string("bible.loose.title")).font(Theme.fontMD(.semibold)).foregroundStyle(Theme.text)
+            Text(Loc.string("bible.loose.body")).font(Theme.fontSM()).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
+            if session.companionBibleSheets > 0 {
+                Text(Loc.count("bible.loose.sheets", session.companionBibleSheets)).font(Theme.fontSM()).foregroundStyle(Theme.muted)
+                    .multilineTextAlignment(.center)
+            }
+            SheetButton(title: Loc.string("bible.loose.create"), symbol: "folder.badge.plus", kind: .primary, disabled: !hasFile) {
+                actions.createProjectHere()
+            }
+            .padding(.top, Theme.s1)
+            if !hasFile { Text(Loc.string("bible.loose.unsaved")).font(Theme.fontXS()).foregroundStyle(Theme.faint) }
+        }
+        .frame(maxWidth: 420)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

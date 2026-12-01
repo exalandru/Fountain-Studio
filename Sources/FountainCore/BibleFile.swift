@@ -229,18 +229,65 @@ func parseBibleEntries(
     return entries
 }
 
+public let maxBibleMigrated = 1_000
+
+/// One companion bible a migration already merged into this (project) bible: the script's path below the project
+/// root and the SHA-256 (64 lowercase hex) of that companion `bible.json`'s exact bytes. A companion bible whose
+/// hash is recorded is never merged again; its leftover files are removed lazily.
+public struct BibleMigrationRecord: Equatable, Sendable, Hashable {
+    public var script: String
+    public var sha256: String
+
+    public init(script: String, sha256: String) {
+        self.script = script
+        self.sha256 = sha256
+    }
+
+    /// 64 lowercase hexadecimal digits.
+    public static func isSHA256(_ value: String) -> Bool {
+        let u = Array(value.utf8)
+        return u.count == 64 && u.allSatisfy { ($0 >= 0x30 && $0 <= 0x39) || ($0 >= 0x61 && $0 <= 0x66) }
+    }
+
+    func toJSON() -> JSONValue {
+        .object(map([("script", .string(script)), ("sha256", .string(sha256))]))
+    }
+
+    /// At most the first 1 000 candidates; non-objects, invalid paths or hashes and repeats are dropped.
+    static func parseList(_ value: JSONValue?) -> [BibleMigrationRecord] {
+        guard let raw = value?.arrayValue else { return [] }
+        var seen = Set<BibleMigrationRecord>()
+        var out: [BibleMigrationRecord] = []
+        for candidate in raw.prefix(maxBibleMigrated) {
+            guard isObjectLike(candidate) else { continue }
+            let rec = Rec(candidate)
+            guard let script = rec.string("script"), isProjectScriptPath(script),
+                let sha = rec.string("sha256"), isSHA256(sha)
+            else { continue }
+            let record = BibleMigrationRecord(script: script, sha256: sha)
+            if seen.insert(record).inserted { out.append(record) }
+        }
+        return out
+    }
+}
+
 /// `bible.json`.
 public struct BibleFile: Equatable, Sendable, Codable {
     public var entries: [BibleEntry]
+    /// The companion bibles already merged in (project bible only), at most 1 000. Absent from the bytes when empty.
+    public var migrated: [BibleMigrationRecord]
     /// Fields of the root this version does not know, kept verbatim.
     public var extra: OrderedMap<JSONValue>
 
-    public init(entries: [BibleEntry] = [], extra: OrderedMap<JSONValue> = OrderedMap()) {
+    public init(
+        entries: [BibleEntry] = [], migrated: [BibleMigrationRecord] = [], extra: OrderedMap<JSONValue> = OrderedMap()
+    ) {
         self.entries = entries
+        self.migrated = migrated
         self.extra = extra
     }
 
-    static let known = ["format", "entries"]
+    static let known = ["format", "entries", "migrated"]
 
     /// Reads and sanitises a file. Malformed entries are dropped and the sound ones kept; a
     /// missing or invalid `entries` reads as an empty bible. A newer `format` throws
@@ -251,13 +298,16 @@ public struct BibleFile: Equatable, Sendable, Codable {
         entries = parseBibleEntries(
             root["entries"], keepsUnknownFields: true, readsRelations: true,
             isImageValid: { isBibleImageName($0, id: $1) }, notes: &notes)
+        migrated = BibleMigrationRecord.parseList(root["migrated"])
         extra = root.extra(known: Self.known)
     }
 
     public func toJSON() -> JSONValue {
-        jsonObject(
-            [("format", jsonNumber(bibleFormatVersion)), ("entries", .array(entries.map { $0.toJSON() }))],
-            extra: extra)
+        var pairs: [(String, JSONValue)] = [
+            ("format", jsonNumber(bibleFormatVersion)), ("entries", .array(entries.map { $0.toJSON() })),
+        ]
+        if !migrated.isEmpty { pairs.append(("migrated", .array(migrated.prefix(maxBibleMigrated).map { $0.toJSON() }))) }
+        return jsonObject(pairs, extra: extra)
     }
 
     public func encoded() -> String { toJSON().encoded() }

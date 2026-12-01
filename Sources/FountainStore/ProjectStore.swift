@@ -221,6 +221,13 @@ public enum ProjectStore {
 
     // MARK: Create
 
+    /// The rule `create` applies to a name (trimmed: not empty, a valid folder name with and without the extension).
+    /// The creation sheet shows it before the author presses Create.
+    public static func isValidName(_ name: String) -> Bool {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !trimmed.isEmpty && isCollectionFolderName(trimmed) && isCollectionFolderName(trimmed + ".fountainproject")
+    }
+
     /// Creates `<name>.fountainproject/` in `folder`, holding a `manifest.json` with that name. The folder is
     /// built under a hidden temporary sibling (`.<id>.creating`) and renamed into place: a failed or killed
     /// create leaves no half project (at worst a hidden staging folder, swept by the next create). Refuses a
@@ -230,9 +237,7 @@ public enum ProjectStore {
     public static func create(in folder: URL, name: String, io: StoreIO, now: Date = Date()) throws -> ProjectLayout {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let folderName = trimmed + ".fountainproject"
-        guard !trimmed.isEmpty, isCollectionFolderName(trimmed), isCollectionFolderName(folderName) else {
-            throw ProjectStoreError.invalidName(name)
-        }
+        guard isValidName(name) else { throw ProjectStoreError.invalidName(name) }
         let fm = FileManager.default
         let children = (try? fm.contentsOfDirectory(atPath: folder.path)) ?? []
         if let existing = children.first(where: { $0.lowercased().hasSuffix(".fountainproject") }) {

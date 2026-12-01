@@ -22,7 +22,8 @@ struct ShellRoot: View {
                             .transition(.identity)
                     }
                     MainArea(session: session, actions: actions)
-                    if session.showInspector && !session.focusMode {
+                    // A loose script's Bible view is an empty state: no inspector beside it.
+                    if session.showInspector && !session.focusMode && !(session.view == .bible && !session.isProjectMember) {
                         InspectorView(session: session, actions: actions)
                             .frame(width: layout.inspector)
                             .overlay(alignment: .leading) { SidebarResizeHandle(side: .inspector, actions: actions) }
@@ -55,6 +56,9 @@ struct ShellRoot: View {
             }
             if session.versionsOpen, let model = actions.versionsModel {
                 VersionsSheetView(model: model, actions: actions)
+            }
+            if session.migrationOpen, let model = actions.migrationModel {
+                MigrationSheetView(model: model)
             }
         }
         .padding(.top, session.topInset)

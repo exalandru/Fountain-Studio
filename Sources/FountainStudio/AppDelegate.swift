@@ -51,6 +51,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         })
     }
 
+    /// File > New Project… : works with or without a document window.
+    @objc func newProject(_ sender: Any?) { ProjectCreation.newProject() }
+
     /// ⌘, : the Settings window.
     @objc func showSettings(_ sender: Any?) { SettingsWindowController.shared.show() }
 
@@ -313,6 +316,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                 + "documents=\(NSDocumentController.shared.documents.count)\n"
                             if let file = Self.value(after: "--ready-file") { try? Data(line.utf8).write(to: URL(fileURLWithPath: file + ".openscene")) }
                         }
+                    }
+                    // Project creation / bible merge sheet: `migrate=create` (the script's folder), `migrate=/abs/folder` (that folder),
+                    // `migrate=merge` (this member's companion bible into its project); `migratename=NAME`; `decide=1:l+2:b+3:r`
+                    // decides the n-th conflict (l = keep left, r = keep right, b = keep both); `separate=1` keeps the first alias
+                    // match separate.
+                    if let what = state["migrate"] {
+                        if what == "merge" { wc.mergeCompanionBible() } else if what == "create" { wc.createProjectHere() } else {
+                            wc.openMigration(MigrationModel(createIn: URL(fileURLWithPath: what)))
+                        }
+                        if let model = wc.migrationModel {
+                            model.loadNow()
+                            if let n = state["migratename"] { model.name = n.replacingOccurrences(of: "_", with: " ") }
+                            if state["separate"] != nil, let first = model.plan.aliasMatches.first { model.setSeparate(first.id, true) }
+                            for pair in (state["decide"] ?? "").split(separator: "+") {
+                                let parts = pair.split(separator: ":").map(String.init)
+                                guard parts.count == 2, let n = Int(parts[0]), model.plan.conflicts.indices.contains(n - 1) else { continue }
+                                let choice: BibleMergeDecision = parts[1] == "r" ? .keepRight : (parts[1] == "b" ? .keepBoth : .keepLeft)
+                                model.decide(model.plan.conflicts[n - 1].id, choice)
+                            }
+                        }
+                        try? await Task.sleep(for: .milliseconds(500))
                     }
                     if state["focus"] != nil { wc.setFocus(true) }
                     if state["bench"] != nil {

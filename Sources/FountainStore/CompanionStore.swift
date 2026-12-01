@@ -85,6 +85,9 @@ public struct CompanionDirty: OptionSet, Sendable {
     public static let project = CompanionDirty(rawValue: 1)
     public static let bible = CompanionDirty(rawValue: 2)
     public static let versions = CompanionDirty(rawValue: 4)
+    /// `bible.json` is REMOVED (not rewritten): what the migration into a project does once the project holds the
+    /// bible (companion format 2: no bible beside a script). Not part of `all`.
+    public static let bibleRemoved = CompanionDirty(rawValue: 8)
     public static let all: CompanionDirty = [.project, .bible, .versions]
 }
 
@@ -236,7 +239,32 @@ public enum CompanionStore {
         }
         for path in changes.removals { try io.remove(layout.folder.appendingPathComponent(path)) }
         if removeLegacy, io.exists(layout.legacyProjectFile) { try io.remove(layout.legacyProjectFile) }
+        if dirty.contains(.bibleRemoved) {
+            // The portraits went first (above): a kill between the two leaves a bible naming a missing picture, which
+            // a re-run of the migration reads as "no picture", never a picture without its sheet in the project.
+            try io.remove(layout.bibleFile)
+            set.bible = BibleFile()
+            set.health[.bible] = nil
+            let left = (try? FileManager.default.contentsOfDirectory(atPath: layout.bibleFolder.path)) ?? []
+            if left.isEmpty, io.exists(layout.bibleFolder) { try io.remove(layout.bibleFolder) }
+        }
         return set
+    }
+
+    /// The portraits a bible names (the files its migration removes with it).
+    public static func portraitPaths(of bible: BibleFile) -> [String] {
+        var seen = Set<String>()
+        return bible.entries.compactMap { $0.image }.filter { isContainedFileName($0) && seen.insert($0).inserted }.map { "bible/" + $0 }
+    }
+
+    /// Removes the companion's own bible (migration into a project, plan step 3b): the portraits the bible names,
+    /// then `bible.json`, then an empty `bible/` folder; `script.json`, `versions/` and `backups/` are untouched.
+    /// A companion of a newer format refuses (read-only). Returns the set as it is afterwards.
+    @discardableResult
+    public static func removeBible(_ set: CompanionSet, from layout: CompanionLayout, io: StoreIO) throws -> CompanionSet {
+        var changes = CompanionFileChanges()
+        changes.removals = portraitPaths(of: set.bible)
+        return try write(set, dirty: .bibleRemoved, changes: changes, to: layout, io: io)
     }
 
     /// A relative path inside `bible/` or `versions/`: no `..`, no leading dot, no absolute path.

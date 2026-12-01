@@ -56,6 +56,7 @@ public enum LineElementCommand: Int, Sendable, CaseIterable {
 public enum AppCommand: Hashable, Sendable {
     case newDocument, openDocument, save, saveAs, revert
     case exportPDF
+    case createProjectHere
     case showVersions, lockProduction, issueRevision, unlockProduction
     case find, replace
     case showView(ShellView)
@@ -79,6 +80,7 @@ public enum AppCommand: Hashable, Sendable {
         case .saveAs: return "menu.file.saveAs"
         case .revert: return "menu.file.revert"
         case .exportPDF: return "menu.file.exportPdf"
+        case .createProjectHere: return "menu.file.createProjectHere"
         case .showVersions: return "menu.file.versions"
         case .lockProduction: return "menu.edit.lockProduction"
         case .issueRevision: return "menu.edit.issueRevision"
@@ -126,7 +128,7 @@ public enum AppCommand: Hashable, Sendable {
         case .revert: return nil
         // The shortcut of the File menu item since Step 5 (the Electron menu has none).
         case .exportPDF: return ("e", true, true, false, false)
-        case .showVersions, .lockProduction, .issueRevision, .unlockProduction: return nil
+        case .showVersions, .lockProduction, .issueRevision, .unlockProduction, .createProjectHere: return nil
         case .find: return ("f", true, false, false, false)
         case .replace: return ("f", true, false, true, false)
         case .showView(let v):
@@ -159,6 +161,7 @@ public enum AppCommand: Hashable, Sendable {
         case .openDocument: return "folder"
         case .save, .saveAs, .revert: return "square.and.arrow.down"
         case .exportPDF: return "square.and.arrow.up"
+        case .createProjectHere: return "folder.badge.plus"
         case .showVersions: return "clock.arrow.circlepath"
         case .lockProduction: return "lock"
         case .issueRevision: return "lock.rotation"

@@ -112,6 +112,11 @@ public final class SessionModel {
     /// One analysis per member script (open or closed), nil for a loose script.
     public var projectIndex: ProjectIndex?
     public var isProjectMember: Bool { projectName != nil }
+    /// Sheets in this script's OWN companion bible (a loose script's, until a migration; a member's leftover). The Bible
+    /// view offers to move them into the project; nothing else reads them.
+    public var companionBibleSheets = 0
+    /// The project creation / bible merge sheet (state in the window controller's `MigrationModel`).
+    public var migrationOpen = false
     /// What the Bible derives its facts from: the project's index with THIS script's live analysis in place of the
     /// indexed one (the text on screen wins, I-P6), or, for a loose script, this script alone.
     public var bibleIndex: ProjectIndex {
