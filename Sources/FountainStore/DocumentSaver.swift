@@ -43,7 +43,7 @@ public struct DocumentSaveResult: Sendable {
 ///
 ///     1  finish / drop what a killed save left (`.backup-pending`, stale temporaries)
 ///     2  copy the previous text to `.backup-pending`            (only if the text changes, count > 0)
-///     3  companions: plain files, versions index, bible, project (and the folder copy of a Save As)
+///     3  companions: plain files, versions index, bible, script.json (and the folder copy of a Save As)
 ///     4  publish the text                                        <- failure: pending dropped, throw
 ///     5  shift the backup chain, pending -> slot 1               <- failure: reported, retried later
 ///

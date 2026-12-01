@@ -120,22 +120,22 @@ import Testing
         try Self.bytes("A\n").write(to: url)
         let layout = CompanionLayout(script: url)
         try FileManager.default.createDirectory(at: layout.folder, withIntermediateDirectories: true)
-        try Self.bytes(#"{"format":2,"unknown":true}"#).write(to: layout.projectFile)
-        let before = try Data(contentsOf: layout.projectFile)
+        try Self.bytes(#"{"format":3,"unknown":true}"#).write(to: layout.scriptFile)
+        let before = try Data(contentsOf: layout.scriptFile)
         let doc = try Self.open(url)
-        #expect(doc.companions.newerFormat == 2)
-        #expect(doc.session.statusMessage == Loc.format("document.companions.newer", 2))
+        #expect(doc.companions.newerFormat == 3)
+        #expect(doc.session.statusMessage == Loc.format("document.companions.newer", 3))
         var thrown: (any Error)?
         do { try doc.updateCompanions { $0.project.view.sidebar.width = 300; return .project } } catch { thrown = error }
         let error = try #require(thrown as? DocumentError)
-        #expect(error.errorDescription == Loc.format("document.error.companionsReadOnly", 2))
-        #expect(error.errorDescription?.contains("2") == true && error.recoverySuggestion == Loc.string("document.error.companionsReadOnly.hint"))
+        #expect(error.errorDescription == Loc.format("document.error.companionsReadOnly", 3))
+        #expect(error.errorDescription?.contains("3") == true && error.recoverySuggestion == Loc.string("document.error.companionsReadOnly.hint"))
         // The script can still be edited and saved; the project files are never touched (nor backups written into them).
         Self.edit(doc)
         try doc.writeSafely(to: url, ofType: Self.type, for: .saveOperation)
         #expect(String(decoding: try Data(contentsOf: url), as: UTF8.self).hasPrefix("X"))
-        #expect(try Data(contentsOf: layout.projectFile) == before)
-        #expect(try FileManager.default.contentsOfDirectory(atPath: layout.folder.path) == ["project.json"])
+        #expect(try Data(contentsOf: layout.scriptFile) == before)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: layout.folder.path) == ["script.json"])
     }
 
     // MARK: Save As
@@ -171,7 +171,7 @@ import Testing
         let doc = try Self.open(url)
         try doc.updateCompanions { $0.project.view.sidebar.width = 390; return .project }
         Self.edit(doc)
-        doc.storeIO = StoreIO { step, u in step == .rename && u.lastPathComponent == "project.json" ? .fail(StoreFault("disk full")) : .proceed }
+        doc.storeIO = StoreIO { step, u in step == .rename && u.lastPathComponent == "script.json" ? .fail(StoreFault("disk full")) : .proceed }
         #expect(throws: StoreFault.self) { try doc.writeSafely(to: url, ofType: Self.type, for: .saveOperation) }
         #expect(try Data(contentsOf: url) == v0, "text unchanged when a companion write fails")
         #expect(doc.companionsDirty == .project, "still dirty: the next save retries")
@@ -239,7 +239,7 @@ import Testing
         let data = Data(other.project.encoded().utf8)
         // A coordinated write by "another application".
         // (From a background queue: the presenter's own queue is the main one.)
-        let target = layout.projectFile
+        let target = layout.scriptFile
         let coordinationError: NSError? = await withCheckedContinuation { continuation in
             DispatchQueue.global().async {
                 var error: NSError?
@@ -251,7 +251,7 @@ import Testing
         }
         #expect(coordinationError == nil)
         for _ in 0..<150 where doc.companions.project.view.sidebar.width != 391 { try await Task.sleep(for: .milliseconds(20)) }
-        #expect(doc.companionsReloaded >= 1 && doc.companions.project.view.sidebar.width == 391, "the presenter did not deliver: width \(doc.companions.project.view.sidebar.width), reloads \(doc.companionsReloaded), health \(doc.companions.health), disk \(String(decoding: (try? Data(contentsOf: layout.projectFile)) ?? Data(), as: UTF8.self).prefix(120))")
+        #expect(doc.companionsReloaded >= 1 && doc.companions.project.view.sidebar.width == 391, "the presenter did not deliver: width \(doc.companions.project.view.sidebar.width), reloads \(doc.companionsReloaded), health \(doc.companions.health), disk \(String(decoding: (try? Data(contentsOf: layout.scriptFile)) ?? Data(), as: UTF8.self).prefix(120))")
     }
 
     // MARK: Electron import on open

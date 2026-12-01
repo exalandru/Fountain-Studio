@@ -210,7 +210,7 @@ import Testing
         doc.session.boardGrouping = .location
         try Self.save(doc, url)
         #expect(try Data(contentsOf: layout.bibleFile) == Data(#"{"format":2}"#.utf8))
-        #expect(!FileManager.default.fileExists(atPath: layout.projectFile.path))
+        #expect(!FileManager.default.fileExists(atPath: layout.scriptFile.path))
     }
 
     // MARK: Board / Timeline choices
@@ -238,7 +238,7 @@ import Testing
         doc.session.colourMode = .timeOfDay
         #expect(doc.createBibleEntry(kind: .character, name: "MARC") != nil)
         try Self.save(doc, url)
-        let project = try ProjectFile(decoding: String(decoding: try Data(contentsOf: layout.projectFile), as: UTF8.self))
+        let project = try ScriptFile(decoding: String(decoding: try Data(contentsOf: layout.scriptFile), as: UTF8.self))
         #expect(project.view.corkboard.grouping == .character)
         #expect(project.view.corkboard.colorMode == .timeOfDay)
         #expect(project.view.timeline.colorMode == .timeOfDay)

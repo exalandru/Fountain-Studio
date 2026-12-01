@@ -67,7 +67,7 @@ public final class SessionModel {
     public var inspectorTab: InspectorTab = .scene
     public var focusMode = false
     /// Board and Timeline view state.
-    /// Persisted per script in `project.json` (`onViewChoicesChanged`); `restoreViewChoices` loads them.
+    /// Persisted per script in `script.json` (`onViewChoicesChanged`); `restoreViewChoices` loads them.
     public var boardGrouping: BoardGrouping = .act {
         didSet { if boardGrouping != oldValue { viewChoicesChanged() } }
     }
@@ -82,7 +82,7 @@ public final class SessionModel {
     private var restoringViewChoices = false
     private func viewChoicesChanged() { if !restoringViewChoices { onViewChoicesChanged?() } }
 
-    /// Puts back what `project.json` holds for this script, without reporting it as a change.
+    /// Puts back what `script.json` holds for this script, without reporting it as a change.
     public func restoreViewChoices(grouping: BoardGrouping, filter: String, lanes: TimelineLanes, colour: SceneColourMode) {
         restoringViewChoices = true
         defer { restoringViewChoices = false }
@@ -102,7 +102,7 @@ public final class SessionModel {
     public var bibleSearch = ""
     public var bibleSelection: String?
     public var displayOptionsOpen = false
-    /// What the assistant remembers about this script (mirror of `project.json`'s `assistant`: findings, voice
+    /// What the assistant remembers about this script (mirror of `script.json`'s `assistant`: findings, voice
     /// analyses, structural repetitions, the last rewrite tone), kept by the document.
     public var assistant = AssistantState()
     /// The Export PDF sheet (state in the window controller's `ExportModel`).
@@ -110,7 +110,7 @@ public final class SessionModel {
     /// The Versions sheet (state in the window controller's `VersionsModel`).
     public var versionsOpen = false
 
-    /// The script is locked for production (mirror of `project.json`'s `revision` and the locked draft's name).
+    /// The script is locked for production (mirror of `script.json`'s `revision` and the locked draft's name).
     public struct RevisionStatus: Equatable, Sendable {
         public var colour: RevisionColour
         public var lockedAt: Double

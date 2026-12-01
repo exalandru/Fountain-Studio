@@ -14,7 +14,7 @@ The D numbers cited in this document and in source comments. Gaps (D2, D8–D11)
 | D5 | Editor: TextKit 2, one text container, pages drawn by the view. Page breaks are paragraph spacing at break lines; page backgrounds, numbers and revision marks are drawn outside the text storage; notes and boneyard are hidden with attributes, never by editing the text. |
 | D6 | Localization: a String Catalog (EN, FR) compiled by `swift build`; a test diffs the key sets. |
 | D7 | Settings: app-wide in `UserDefaults`, per script in the companion folder; assistant profiles in `UserDefaults`, keys in the Keychain. |
-| D12 | Companion folder `<script>.fountainstudio/` beside the script (`project.json`, `bible.json`, `bible/`, `versions/`, `backups/`), versioned by a `format` field, not a package. Electron companions are imported once, one way. Details: `docs/FORMAT.md`. |
+| D12 | Companion folder `<script>.fountainstudio/` beside the script (`script.json` (`project.json` in format 1), `bible.json`, `bible/`, `versions/`, `backups/`), versioned by a `format` field, not a package. Electron companions are imported once, one way. Details: `docs/FORMAT.md`. |
 | D13 | Notes in the right margin (marker on the page, card beside it); never laid out in the page, so the screen pagination is the printed one. |
 | D14 | ⇥ / ↩ follow Final Draft conventions. |
 | D15 | Lyrics get their leading blank line (fixes a TypeScript bug; intentional golden divergence, listed by name). |
@@ -30,7 +30,7 @@ The D numbers cited in this document and in source comments. Gaps (D2, D8–D11)
 | D25 | (planned; plan D-D) Retrieval for Ask is lexical + entities, zero dependency: scenes of every member script scored by entity hits plus BM25 over folded words, packed under a character budget with `[script · Sc. n · heading]` tags. Embeddings rejected for now. |
 | D26 | (planned; plan D-E) Ask, canon extraction and sparring ask the model for JSON (`script`, `scene`, `quote` per claim), parsed with one bounded repair; every quote is verified by the locator before it is shown as cited. A plain-text answer is never shown as a cited answer. |
 | D27 | (models implemented in Step 1, resolution planned; plan D-F) References are `(script relative path, scene heading, quote)`, never offsets (`SourceRef`); resolved against the current text at display time; a moved script is found again by file name when exactly one candidate exists. |
-| D28 | (manifest implemented in Step 1, the `script.json` rename planned; plan D-G) Vocabulary: "project" names the universe. The project folder's state file is `manifest.json`; the script companion's `project.json` becomes `script.json` in companion format 2. |
+| D28 | (manifest: Step 1; `script.json` rename: implemented in Step 2; plan D-G) Vocabulary: "project" names the universe. The project folder's state file is `manifest.json`; the script companion's `project.json` became `script.json` in companion format 2, upgraded lazily (the next write of the script state writes `script.json` and removes `project.json` last; both present = `script.json` wins; opening never writes). |
 
 ## Targets
 
@@ -87,7 +87,7 @@ One folder beside the script, `<script name>.fountainstudio`, replaces the Elect
 
     The Last Signal.fountain            plain Fountain, the only authority for script content
     The Last Signal.fountainstudio/
-      project.json    format version, revision state, view state, assistant memory
+      script.json     format version, revision state, view state, assistant memory (project.json in format 1, read lazily)
       bible.json      entries; images referenced by file name
       bible/          portraits (PNG, HEIC, or WebP imported from Electron; size-capped)
       versions/       one plain .fountain per version + index.json
@@ -177,8 +177,8 @@ Pure code, no file access (FountainStore, Step 4, reads and writes the files).
 | File | TS origin | Public API |
 |---|---|---|
 | `JSON.swift` | n/a | `JSONValue` (a `JSON.parse` value: ordered keys, last duplicate wins, strict grammar, depth <= 128), `encoded()` (sorted keys, 2 spaces, trailing newline); `Codable` |
-| `CompanionSupport.swift` | n/a | `CompanionError` (`unreadable`, `invalidFormat`, `newerFormat(Int)`, `invalidSchema`), `companionFormatVersion`, `isCompanionId`; internal `Rec`, `jsEntries` (JS property order) |
-| `ProjectFile.swift` | `appdata/index.ts` | `ProjectFile(decoding:)`, `encoded()`: `view`, `revision`, `assistant`; `Finding`, `FindingsState` |
+| `CompanionSupport.swift` | n/a | `CompanionError` (`unreadable`, `invalidFormat`, `newerFormat(Int)`, `invalidSchema`), `companionFormatVersion` (2), `isCompanionId`; internal `Rec`, `jsEntries` (JS property order) |
+| `ScriptFile.swift` | `appdata/index.ts` | `ScriptFile(decoding:)`, `encoded()`: `view`, `revision`, `assistant`; `Finding`, `FindingsState` (was `ProjectFile`; D28) |
 | `BibleFile.swift` | `bible/index.ts` | `BibleFile(decoding:)`, `canonicallyOrdered()`, `BibleEntry`, `sanitizeBibleName/Field`, `isBibleImageName` |
 | `VersionsIndex.swift` | `snapshots/index.ts` | `VersionsIndex(decoding:)`, `VersionEntry`, `VersionNaming` (slug, stamp, file name, `parse(fileName:)`, time zone explicit) |
 | `ElectronImport.swift` | `main/files/*` | `ElectronAppData.parse`, `ElectronBible.parse`, `ElectronSnapshotIndex.interpret` (the old sanitizers), `ElectronImport.run(_:)` -> `ElectronImportResult` (new models, `ImportFileCopy` plan, `ImportReport`) |
@@ -198,11 +198,11 @@ pure naming pieces are here), bible facts / reconciliation (Step 7: in `Fountain
 
 Pure models of the project folder (`<Name>.fountainproject/`, `docs/FORMAT.md` "Project folder (format 1)"), in
 `FountainCore`, Foundation only, no file access (the disk is Step 2, the session and UI Step 3). Plan:
-`.hermes/plans/2026-12-01_projects-and-second-brain.md`. The script companion is unchanged.
+`.hermes/plans/2026-12-01_projects-and-second-brain.md`. (The disk side is the next section; the script companion became format 2 there.)
 
 | File | Public API |
 |---|---|
-| `ProjectSupport.swift` | `projectFormatVersion` (1, independent of `companionFormatVersion`), `SourceRef` (`script`, `scene`, `quote`), `isProjectScriptPath`, `isCollectionFolderName`; internal helpers shared by the files (`projectRoot`, id claims, id and source list readers) |
+| `ProjectSupport.swift` | `projectFormatVersion` (1, independent of `companionFormatVersion`, now 2), `SourceRef` (`script`, `scene`, `quote`), `isProjectScriptPath`, `isCollectionFolderName`; internal helpers shared by the files (`projectRoot`, id claims, id and source list readers) |
 | `ManifestFile.swift` | `ManifestFile(decoding:)`, `encoded()`: `name`, `ProjectBrief` (`BriefTheme`, `BriefReference`), `collections` (`CollectionNote`), `ContextSwitches`, `assistant` (verbatim); `moodImageName(id:ext:)`, `isMoodImageName` |
 | `WorldFile.swift` | `WorldFile(decoding:)`: `WorldRule`, `WorldEvent` |
 | `CanonFile.swift` | `CanonFile(decoding:)`: `CanonFact`, `CanonProposals` / `CanonProposal` (a cache, not preserved), `canonFieldKeys`, `isCanonField` |
@@ -216,6 +216,34 @@ rule / event / fact / card / relation, Brief, collection values) and encodes det
 a `current:` parameter so each file kind is gated by its own constant. A reference never holds an offset (D27).
 Membership and location are decisions over a listing the caller made, so the symlink and walk-bound policy stays
 testable without a disk.
+
+## Projects on disk (plan step 2)
+
+`FountainStore` (Foundation + Core), `docs/FORMAT.md` "Project folder (format 1) > On disk (Step 2)" and "Companion
+format 2". No session and no UI (Step 3): the app behaves as before, the Bible still reads the script companion.
+
+**Rename (D28).** Core `ProjectFile` is `ScriptFile`; `companionFormatVersion` is 2 (`script.json`,
+`versions/index.json`; format 1 reads, everything is written as 2); `bibleFormatVersion` stays 1. `CompanionFile.project`
+is `.script` (raw value `script.json`), `CompanionLayout.projectFile` is `scriptFile`, plus `legacyProjectFile` for the
+read and the removal. `CompanionSet.project` and `CompanionDirty.project` keep their names (the property holds the
+script's state; renaming them would touch every document and test for no behaviour). `CompanionFingerprint` holds
+`script` and `legacyScript`: an external edit of either name is detected. `CompanionStore.load` reads `script.json`, else
+`project.json`; it never writes. `CompanionStore.write` of the script state writes `script.json`, then (after the other
+removals) removes `project.json`; a legacy file of a newer major keeps the folder read-only.
+
+| Type | Role |
+|---|---|
+| `ProjectLayout(root:, folderName:)` | URLs of `<root>/<folderName>/` and its `manifest.json`, `bible.json`, `bible/`, `world.json`, `canon.json`, `ideas.json`, `moods/`; `url(of: ProjectFileKind)` |
+| `ProjectStore` | `load(layout) -> (ProjectSet, ProjectFingerprint)` (never throws, never writes); `write(set, dirty:, changes:, to:, io:)` (order: plain files -> bible -> world -> canon -> ideas -> manifest -> removals; dirty-only, default-absent files not created, `.damaged` once, a newer file = whole project read-only `ProjectStoreError.readOnly`, temporaries older than 60 s swept); `create(in:name:io:)` (staging `.<id>.creating`, one rename; refuses a second project in the folder and an invalid name) |
+| `ProjectSet`, `ProjectDirty`, `ProjectFileChanges`, `ProjectFingerprint`, `ProjectFileKind` | The five files with per-file health (`CompanionHealth`: absent / ok / damaged / newer), the dirty flags, the plain-file writes and removals (`bible/<name>`, `moods/<mood image name>`), the bytes compared for external edits |
+| `ProjectLocator.find(forScript:home:)` | Extension of Core's `ProjectLocator` (one type name in both modules): the chain of ancestors of the resolved script, child directories (never symlinks) ending in `.fountainproject`, bounded after home or at the volume root; Core's `locate` decides; returns `ProjectDiscovery` (`project(root:folderName:)`, `ambiguous(folder:names:)`, `loose`) |
+| `ProjectScanner.scan(root:prune:)` | `FileManager.enumerator(atPath:)` without following links -> `ProjectEntry` -> Core's `ProjectMembership.resolve`; pruning only saves descent, members and report are the same without it |
+
+Tests (real temporary directories): locator (nearest, ambiguous, loose, symlinked project folder, symlinked ancestor,
+home bound, home through a link), scanner (fixture with versions, backups, hidden, `.rtfd`, loop, nested project,
+two collections; pruned = unpruned), store (round trip and order, lazy, damaged, newer, paths and sizes, sweep), fault
+injection (fail / kill / disk full at every step of a full write, of a first write, of `create`, and of the
+`project.json` -> `script.json` upgrade).
 
 ## FountainEditor (Step 3)
 
@@ -443,7 +471,7 @@ imported UTI `com.exalandru.fountainstudio.fountain-screenplay` of `Info.plist` 
 |---|---|
 | `StoreIO` | The only door to the disk (create dir, write, fsync, rename, fsync dir, remove, copy). An optional hook can fail, truncate (disk full) or "kill" any step: the fault-injection tests enumerate every step of a sequence. |
 | `AtomicFile` | Temp + fsync + rename + dir fsync (the Electron `atomic.ts`). |
-| `CompanionStore` | Reads / writes `project.json`, `bible.json`, `versions/index.json` through the Core models (unknown fields kept, `.damaged` copy, read-only on a newer `format`, lazy creation) and plain files under `bible/`, `versions/`. |
+| `CompanionStore` | Reads / writes `script.json` (reads `project.json` of format 1 when `script.json` is absent; the write of the script state removes it last), `bible.json`, `versions/index.json` through the Core models (unknown fields kept, `.damaged` copy, read-only on a newer `format`, lazy creation) and plain files under `bible/`, `versions/`. |
 | `BackupChain` | `backups/backup-N.fountain` rotation with a pending copy (rotation after the publish, recovery after a kill). |
 | `BiblePortrait` | Portrait normaliser (ImageIO): longest edge 2048 px, HEIC 0.85 (PNG fallback), at most 2 MB (Step 7). |
 | `DocumentSaver` | The order of one save around the caller's text publish; Save As folder copy (`CompanionFolder`). |
@@ -507,7 +535,7 @@ reference resolves, a plain retry converges), `BackupChainTests` (the whole save
 at every step: text is the old or the complete new one, the previous text is still held by the text, the pending copy or
 slot 1, recover + retry converge with slot 1 = the old text), `SaveAsTests` (a Save As killed at every step leaves no
 half folder; the source is intact), `ElectronMigrationTests` (the import killed at every step leaves no half folder and
-the old files intact). `DocumentCompanionTests` covers the NSDocument seams. `OwnerWitnessTests` is the read-only
+the old files intact). `ScriptCompanionTests` (the `project.json` -> `script.json` upgrade write killed, failed or truncated at every step: the old pair, both files or the new single file, never neither; a retry converges), `ProjectStoreTests` (a full project write and a first write of a project at every step; `create` at every step: no half folder). `DocumentCompanionTests` covers the NSDocument seams. `OwnerWitnessTests` is the read-only
 witness on copies (runs only with `FS_OWNER_WITNESS=<dir>`).
 
 ## Window shell (Step 5)
@@ -659,7 +687,7 @@ double click opens, dragging a scene reorders with the same slot logic (the hori
 these views reach the editor's undo manager through `windowWillReturnUndoManager`.
 
 **Differences from the mockup, on purpose.** "Story time" (Fountain has no story time) and the dashed "New scene" tile are
-drawn dimmed and disabled; the Colour / grouping / lanes / filter choices are stored per script in `project.json` (Step 7, below). An empty act (a section with no scene) shows its header and the dimmed tile but has no card to drop on, so a scene cannot be
+drawn dimmed and disabled; the Colour / grouping / lanes / filter choices are stored per script in `script.json` (Step 7, below). An empty act (a section with no scene) shows its header and the dimmed tile but has no card to drop on, so a scene cannot be
 dropped into it. No autoscroll while dragging past the edge of the viewport (wheel / trackpad scrolling works during a drag).
 
 **Timeline blocks** are filled with `color-mix(scene colour 22 %, panel)` (32 % on hover); the selected block adds the accent
@@ -698,7 +726,7 @@ PNG dragged from another process's window onto a card became a 1.2 MB 2048 x 136
 **Keyboard focus.** `SessionModel.onViewChanged`: leaving the script view moves the first responder off the editor (it stays in the hierarchy under
 the other views; ⌘V used to go to it), returning puts it back.
 
-**View choices per script.** Grouping, filter, lanes and colour mode go through `FountainDocument.viewChoicesChanged` into `project.json`
+**View choices per script.** Grouping, filter, lanes and colour mode go through `FountainDocument.viewChoicesChanged` into `script.json`
 (FORMAT.md: `view.corkboard.{grouping, filter, colorMode}`, `view.timeline.{lanes, colorMode}`; minor additions to format 1). With no companion
 folder on disk (and no other companion change pending) the choice stays in memory (`viewStateHeld`) and does not mark the document edited: the
 folder is created only by a real companion change, which carries the held choice along (a save into an existing folder does too). They are read
@@ -762,9 +790,9 @@ edits), `Revision.swift` (`lockedPageStarts`, `revisionInkHex`, next to the numb
 (read-only `inspect`, explicit `repair`). The document: `FountainStudio/FountainDocument+Versions.swift`. The sheet: `VersionsSheet.swift`,
 `VersionsModel.swift`.
 
-**One door.** Take, rename, delete, lock, issue and unlock are `updateCompanions` calls: they mark `.versions` / `.project`, carry the version
+**One door.** Take, rename, delete, lock, issue and unlock are `updateCompanions` calls: they mark `.versions` / `.project` (the script state), carry the version
 texts as `versions/<file>` writes and removals, and reach the disk with the next save in the Store's order (version texts, `versions/index.json`,
-`project.json`, removals). A rename writes the new file and removes the old one in the same change (the slug is part of the name). The only write
+`script.json`, removals). A rename writes the new file and removes the old one in the same change (the slug is part of the name). The only write
 outside the door is the explicit repair of a damaged index, because a damaged index is not loadable; a pending version change makes the repair
 refuse ("save first"). While `versions/index.json` is damaged the document refuses every version change (`VersionError.indexDamaged`); the Store
 refuses too (`CompanionStoreError.damagedVersionsIndex`).
@@ -783,7 +811,7 @@ no `.damaged`); a second repair never overwrites the first `.damaged`; version c
 equivalent of the Electron "Save As refused while damaged": Save As here copies the folder as it is). Added: a newer-format index is refused, not
 repaired; a failed write of the repaired index puts the damaged bytes back.
 
-**Production revisions.** Lock: scenes numbered `1...n` (one undo step), a version of the NUMBERED text, `project.json` `revision = {versionId,
+**Production revisions.** Lock: scenes numbered `1...n` (one undo step), a version of the NUMBERED text, `script.json` `revision = {versionId,
 lockedAt, colour: blue}`. Issue: new scenes lettered (`12A`, one undo step), a version named `<Colour> revision`, the colour moves on (blue, pink,
 yellow, green, goldenrod, buff, salmon, cherry, blue: `RevisionColour.next`), the new version becomes the locked draft. Unlock: `versionId` and
 `lockedAt` cleared, numbers and versions stay. The locked draft cannot be deleted while locked. Commands: File > Versions, Lock / Issue / Unlock
@@ -843,7 +871,7 @@ goes through `AiClient`, which asks a transport to send it and names the command
 
 **Stored where.** Profiles: UserDefaults (D7). Keys: Keychain only (service `io.fountainstudio.assistant`, account = profile id), or
 memory for the session when the Keychain refuses (the settings sheet says so). Findings, voice analyses, structural repetitions and
-the last rewrite tone: `project.json` > `assistant` through `updateCompanions` (`FountainDocument+Assistant.swift`), no undo step
+the last rewrite tone: `script.json` > `assistant` through `updateCompanions` (`FountainDocument+Assistant.swift`), no undo step
 (they are a cache). The Electron `ai-settings.json` is NOT imported: the plan does not ask for it (its profile shape is accepted by
 `AiConfig.sanitize`, the secrets file is never read).
 
@@ -867,7 +895,7 @@ recorded-shaped streams read whole, in 2 / 3 / 7 pieces and byte by byte), clien
 classes, cancellation, deadline, idle, size limits, redirect refusal), a URLProtocol guard that fails any request not marked with a
 command (I7), Keychain round trip on a unique service, key never in UserDefaults / plans / errors, task flows with a fake
 completer. `FountainStudioTests/DocumentAssistantTests`: the tools through a real `NSDocument` (one undo step, stale refusal,
-findings in `project.json` and back, quote selected, nothing sent by opening / typing / selecting, nothing sent without a key).
+findings in `script.json` and back, quote selected, nothing sent by opening / typing / selecting, nothing sent without a key).
 
 ## Autocomplete (Step 3c)
 

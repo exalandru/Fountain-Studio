@@ -269,7 +269,7 @@ func json(_ index: ElectronSnapshotIndex) -> JValue {
 
     @Test func importedProjectSurvivesTheNewFormat() throws {
         let project = try #require(ElectronImport.run(ElectronCompanions(appdata: appdataText)).project)
-        #expect(try ProjectFile(decoding: project.encoded()) == project)
+        #expect(try ScriptFile(decoding: project.encoded()) == project)
     }
 
     @Test func bibleSheetsKeepEveryFieldAndPicturesKeepTheirName() throws {

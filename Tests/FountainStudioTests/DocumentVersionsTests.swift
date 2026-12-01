@@ -8,7 +8,7 @@ import Testing
 @testable import FountainStudio
 
 /// Versions and production revisions through the real NSDocument: every change goes through `updateCompanions`, a restore is
-/// one text edit and one undo step, a lock is numbering + a version + the revision in `project.json`.
+/// one text edit and one undo step, a lock is numbering + a version + the revision in `script.json`.
 @MainActor
 @Suite(.serialized) struct DocumentVersionsTests {
     static let type = FountainDocument.fountainType
@@ -88,7 +88,7 @@ import Testing
         try Data(Self.text.utf8).write(to: url)
         let layout = CompanionLayout(script: url)
         try FileManager.default.createDirectory(at: layout.folder, withIntermediateDirectories: true)
-        try Data("{\"format\":9}".utf8).write(to: layout.projectFile)
+        try Data("{\"format\":9}".utf8).write(to: layout.scriptFile)
         let doc = try Self.open(url)
         #expect(doc.takeVersion(named: "x") == nil)
         #expect(doc.companions.versions.versions.isEmpty)

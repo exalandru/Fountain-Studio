@@ -73,7 +73,7 @@ import Testing
         let outcome = try #require(ElectronMigration.importIfNeeded(script: script, io: StoreIO(), timeZone: Self.utc))
         #expect(outcome.report.items.contains { $0.source == .appdata && $0.kind == .unreadableFile })
         let layout = CompanionLayout(script: script)
-        #expect(!FileManager.default.fileExists(atPath: layout.projectFile.path))
+        #expect(!FileManager.default.fileExists(atPath: layout.scriptFile.path))
         #expect(FileManager.default.fileExists(atPath: layout.bibleFile.path))
         #expect(outcome.versions == 3)
     }

@@ -259,7 +259,7 @@ final class FountainDocument: NSDocument {
     private(set) var viewStateHeld = false
 
     /// Mirrors the companions into the window state. `reloaded`: the folder was (re)read, so the view choices
-    /// stored in `project.json` are put back too.
+    /// stored in `script.json` are put back too.
     private func companionsDidChange(reloaded: Bool) {
         if reloaded { revisionKey = "" }
         defer { syncRevision() }
@@ -279,7 +279,7 @@ final class FountainDocument: NSDocument {
         }
     }
 
-    /// The window's Board / Timeline choices -> `project.json` (`view.corkboard`, `view.timeline`), per script.
+    /// The window's Board / Timeline choices -> `script.json` (`view.corkboard`, `view.timeline`), per script.
     /// No folder is created for them: with none on disk and no other companion change pending they stay in memory
     /// (`viewStateHeld`) until a companion write or a save into an existing folder takes them along.
     func viewChoicesChanged() {

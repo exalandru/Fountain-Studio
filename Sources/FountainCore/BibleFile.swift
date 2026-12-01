@@ -47,9 +47,8 @@ public func isBibleImageName(_ image: String, id: String) -> Bool {
     bibleImageExtensions.contains { exactlyEqual(image, bibleImageName(id: id, ext: $0)) }
 }
 
-/// The current major version of `bible.json`. It equals `companionFormatVersion` today, but it is its
-/// own constant: the script companion's format is bumped on its own and the project's `bible.json`
-/// must not follow it.
+/// The current major version of `bible.json`. It was equal to `companionFormatVersion` until the script
+/// companion went to format 2 (`script.json`); it is its own constant and does not follow it.
 public let bibleFormatVersion = 1
 
 public let maxBibleRelations = 50

@@ -220,9 +220,9 @@ import Testing
     @Test func aNewerFormatIndexIsRefusedNotRepaired() throws {
         let f = try Fixture(); defer { f.cleanup() }
         try f.take("x", at: 1_770_000_000_000)
-        try Data("{\"format\":2,\"versions\":[]}".utf8).write(to: f.index)
+        try Data("{\"format\":3,\"versions\":[]}".utf8).write(to: f.index)
         #expect(throws: VersionError.repairFailed) { try f.repair() }
-        #expect(f.read(f.index) == "{\"format\":2,\"versions\":[]}")
+        #expect(f.read(f.index) == "{\"format\":3,\"versions\":[]}")
     }
 
     @Test func aFailedWriteOfTheRepairedIndexPutsTheDamagedBytesBack() throws {

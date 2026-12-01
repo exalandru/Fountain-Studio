@@ -1,11 +1,12 @@
 import Foundation
 
-// `project.json` of the companion folder (docs/FORMAT.md): per-script state that used to live in
+// `script.json` of the companion folder (docs/FORMAT.md; `project.json` before companion format 2, same schema):
+// per-script state that used to live in
 // `<script>.fountain.appdata.json`. The validation rules are the ones of
 // `src/shared/appdata/index.ts` (`parseAppData`); what changes is the container: `format`
 // instead of `version`, grouped sections, and unknown fields are kept instead of dropped.
 
-/// A filter text as `project.json` keeps it: at most 200 UTF-16 units.
+/// A filter text as `script.json` keeps it: at most 200 UTF-16 units.
 public func sanitizeViewFilter(_ text: String) -> String { jsPrefix(text, 200) }
 
 public enum SidebarTab: String, Sendable, CaseIterable { case structure, locations, characters }
@@ -446,8 +447,8 @@ public struct ViewState: Equatable, Sendable {
     }
 }
 
-/// `project.json`.
-public struct ProjectFile: Equatable, Sendable, Codable {
+/// `script.json` (companion format 2; read from `project.json` of format 1, the schema is the same).
+public struct ScriptFile: Equatable, Sendable, Codable {
     public var view = ViewState()
     public var revision = RevisionState()
     public var assistant = AssistantState()

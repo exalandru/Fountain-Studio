@@ -4,9 +4,9 @@ import FountainCore
 import FountainEditor
 import FountainStore
 
-/// Versions and production revisions. Every change to the versions index, the version files or `project.json`'s
+/// Versions and production revisions. Every change to the versions index, the version files or `script.json`'s
 /// revision goes through `updateCompanions` (the one door): it is written with the next save, in the Store's order
-/// (version texts -> `versions/index.json` -> `project.json`). A restore is NOT a companion change: it is one text edit
+/// (version texts -> `versions/index.json` -> `script.json`). A restore is NOT a companion change: it is one text edit
 /// on the editor, one undo step (I4).
 extension FountainDocument {
     // MARK: Reading

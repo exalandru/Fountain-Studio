@@ -44,11 +44,11 @@ func sampleBible(image: String? = nil) -> BibleFile {
         let io = StoreIO()
         try CompanionStore.write(set, dirty: .all, changes: changes, to: layout, io: io)
         let writes = io.trace.filter { $0.hasPrefix("rename") }.map { String($0.dropFirst(7)) }
-        #expect(writes == ["20260202-0340-v-snap-1.fountain", "bib-1.png", "index.json", "bible.json", "project.json"])
+        #expect(writes == ["20260202-0340-v-snap-1.fountain", "bib-1.png", "index.json", "bible.json", "script.json"])
         let (loaded, fp) = CompanionStore.load(layout)
         #expect(loaded.project == set.project && loaded.bible == set.bible && loaded.versions == set.versions)
         #expect(loaded.health.values.allSatisfy { $0 == .ok } && loaded.health.count == 3)
-        #expect(fp.project != nil && fp.bible != nil && fp.versionsIndex != nil)
+        #expect(fp.script != nil && fp.bible != nil && fp.versionsIndex != nil)
         // Deterministic bytes: a second write of the same model changes nothing.
         let before = Scratch.snapshot(layout.folder)
         try CompanionStore.write(loaded, dirty: .all, to: layout, io: StoreIO())
@@ -63,7 +63,7 @@ func sampleBible(image: String? = nil) -> BibleFile {
         set.bible = sampleBible()
         let io = StoreIO()
         try CompanionStore.write(set, dirty: .project, to: layout, io: io)
-        #expect(FileManager.default.fileExists(atPath: layout.projectFile.path))
+        #expect(FileManager.default.fileExists(atPath: layout.scriptFile.path))
         #expect(!FileManager.default.fileExists(atPath: layout.bibleFile.path))
         #expect(!FileManager.default.fileExists(atPath: layout.versionsFolder.path))
     }
@@ -72,13 +72,13 @@ func sampleBible(image: String? = nil) -> BibleFile {
         let dir = try Scratch.directory(); defer { try? FileManager.default.removeItem(at: dir) }
         let layout = CompanionLayout(script: dir.appendingPathComponent("s.fountain"))
         try FileManager.default.createDirectory(at: layout.versionsFolder, withIntermediateDirectories: true)
-        try bytes(#"{"format":1,"futureRoot":{"a":[1,2]},"view":{"sidebar":{"width":250,"futureSide":true},"futureView":"x"}}"#).write(to: layout.projectFile)
+        try bytes(#"{"format":1,"futureRoot":{"a":[1,2]},"view":{"sidebar":{"width":250,"futureSide":true},"futureView":"x"}}"#).write(to: layout.scriptFile)
         try bytes(#"{"format":1,"entries":[{"id":"bib-1","kind":"character","name":"A","futureEntry":{"k":1}}],"futureBible":3}"#).write(to: layout.bibleFile)
         try bytes(#"{"format":1,"versions":[{"id":"s1","name":"n","date":5,"file":"a.fountain","futureVersion":"v"}],"futureIndex":null}"#).write(to: layout.versionsIndexFile)
         var (set, _) = CompanionStore.load(layout)
         set.project.view.sidebar.width = 260
         try CompanionStore.write(set, dirty: .all, to: layout, io: StoreIO())
-        let project = try String(contentsOf: layout.projectFile, encoding: .utf8)
+        let project = try String(contentsOf: layout.scriptFile, encoding: .utf8)
         let bible = try String(contentsOf: layout.bibleFile, encoding: .utf8)
         let index = try String(contentsOf: layout.versionsIndexFile, encoding: .utf8)
         for (text, needles) in [(project, ["futureRoot", "futureSide", "futureView", "260"]), (bible, ["futureEntry", "futureBible"]), (index, ["futureVersion", "futureIndex"])] {
@@ -90,15 +90,15 @@ func sampleBible(image: String? = nil) -> BibleFile {
         let dir = try Scratch.directory(); defer { try? FileManager.default.removeItem(at: dir) }
         let layout = CompanionLayout(script: dir.appendingPathComponent("s.fountain"))
         try FileManager.default.createDirectory(at: layout.folder, withIntermediateDirectories: true)
-        let theirs = bytes(#"{"format":2,"view":{"sidebar":{"width":999}},"newThing":[1]}"#)
-        try theirs.write(to: layout.projectFile)
+        let theirs = bytes(#"{"format":3,"view":{"sidebar":{"width":999}},"newThing":[1]}"#)
+        try theirs.write(to: layout.scriptFile)
         try bytes(#"{"format":1,"entries":[]}"#).write(to: layout.bibleFile)
         let before = Scratch.snapshot(layout.folder)
         var (set, _) = CompanionStore.load(layout)
-        #expect(set.newerFormat == 2 && set.isReadOnly)
-        #expect(set.health(.project) == .newer(2))
+        #expect(set.newerFormat == 3 && set.isReadOnly)
+        #expect(set.health(.script) == .newer(3))
         set.bible = sampleBible()
-        #expect(throws: CompanionStoreError.readOnly(format: 2)) { try CompanionStore.write(set, dirty: .all, to: layout, io: StoreIO()) }
+        #expect(throws: CompanionStoreError.readOnly(format: 3)) { try CompanionStore.write(set, dirty: .all, to: layout, io: StoreIO()) }
         #expect(Scratch.snapshot(layout.folder) == before)
         // The save sequence writes neither companions nor backups, but still publishes the text.
         let script = layout.script
@@ -116,20 +116,20 @@ func sampleBible(image: String? = nil) -> BibleFile {
         let dir = try Scratch.directory(); defer { try? FileManager.default.removeItem(at: dir) }
         let layout = CompanionLayout(script: dir.appendingPathComponent("s.fountain"))
         try FileManager.default.createDirectory(at: layout.folder, withIntermediateDirectories: true)
-        try bytes("{ not json").write(to: layout.projectFile)
+        try bytes("{ not json").write(to: layout.scriptFile)
         var (set, _) = CompanionStore.load(layout)
-        #expect(set.health(.project) == .damaged(.unreadable))
-        #expect(set.project == ProjectFile())
+        #expect(set.health(.script) == .damaged(.unreadable))
+        #expect(set.project == ScriptFile())
         set.project.view.sidebar.width = 301
         set = try CompanionStore.write(set, dirty: .project, to: layout, io: StoreIO())
-        #expect(try Data(contentsOf: layout.folder.appendingPathComponent("project.json.damaged")) == bytes("{ not json"))
-        #expect(set.health(.project) == .ok)
+        #expect(try Data(contentsOf: layout.folder.appendingPathComponent("script.json.damaged")) == bytes("{ not json"))
+        #expect(set.health(.script) == .ok)
         // A later failure never overwrites the forensic copy.
-        try bytes("{ other garbage").write(to: layout.projectFile)
+        try bytes("{ other garbage").write(to: layout.scriptFile)
         var again = CompanionStore.load(layout).set
         again.project.view.sidebar.width = 302
         try CompanionStore.write(again, dirty: .project, to: layout, io: StoreIO())
-        #expect(try Data(contentsOf: layout.folder.appendingPathComponent("project.json.damaged")) == bytes("{ not json"))
+        #expect(try Data(contentsOf: layout.folder.appendingPathComponent("script.json.damaged")) == bytes("{ not json"))
     }
 
     @Test func aDamagedVersionsIndexIsNotOverwrittenHere() throws {

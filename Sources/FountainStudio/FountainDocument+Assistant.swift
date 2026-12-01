@@ -3,7 +3,7 @@ import FountainCore
 import Foundation
 
 /// The assistant's memory of this script (findings, voice analyses, structural repetitions, the last rewrite tone)
-/// goes through `updateCompanions` like every other companion change (FORMAT.md: `project.json` > `assistant`).
+/// goes through `updateCompanions` like every other companion change (FORMAT.md: `script.json` > `assistant`).
 /// Findings are a cache the assistant recomputes: no undo step is registered for them.
 extension FountainDocument {
     /// False when the project is read-only (a newer format): the results are shown, not kept.

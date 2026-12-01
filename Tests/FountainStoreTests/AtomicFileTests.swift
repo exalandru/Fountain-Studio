@@ -52,7 +52,7 @@ import Testing
     @Test func aKilledSaveLeavesATemporaryTheNextSweepRemovesOnceItIsOld() throws {
         let dir = try Scratch.directory(); defer { try? FileManager.default.removeItem(at: dir) }
         let layout = CompanionLayout(script: dir.appendingPathComponent("s.fountain"))
-        try? AtomicFile.write(bytes("x"), to: layout.projectFile, io: Faults(.kill(3)).io())
+        try? AtomicFile.write(bytes("x"), to: layout.scriptFile, io: Faults(.kill(3)).io())
         let left = try FileManager.default.contentsOfDirectory(atPath: layout.folder.path)
         #expect(left.count == 1 && AtomicFile.isTemporary(left[0]))
         CompanionStore.sweepTemporaries(layout, io: StoreIO())

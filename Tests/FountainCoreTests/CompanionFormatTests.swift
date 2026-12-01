@@ -6,7 +6,7 @@ import FountainCore
 // Step 2b, part A: the companion-folder models (docs/FORMAT.md). Round trip, version refusal,
 // unknown-field preservation (I6) and the sanitiser cases ported from the TypeScript tests
 // (test/unit/appdata.test.ts, bible.test.ts, snapshots.test.ts, snapshot-repair.test.ts), with
-// only the container adapted: `format` instead of `version`, the grouped `project.json`,
+// only the container adapted: `format` instead of `version`, the grouped `script.json` (`project.json` before format 2),
 // `versions` instead of `snapshots`, `file` and `stats` in the entries.
 
 private func parse(_ text: String) throws -> JSONValue { try JSONValue.parse(text) }
@@ -90,14 +90,14 @@ private func utc(_ y: Int, _ mo: Int, _ d: Int, _ h: Int, _ mi: Int) -> Double {
     }
 }
 
-// MARK: project.json
+// MARK: script.json
 
-@Suite struct ProjectFileTests {
-    private func decode(_ text: String) throws -> ProjectFile { try ProjectFile(decoding: text) }
+@Suite struct ScriptFileTests {
+    private func decode(_ text: String) throws -> ScriptFile { try ScriptFile(decoding: text) }
 
     @Test func defaultsRoundTripAndLiveInsideTheirBounds() throws {
         // A default outside its clamp range would be rewritten on the next open (appdata.test.ts).
-        let defaults = ProjectFile()
+        let defaults = ScriptFile()
         #expect(try decode(defaults.encoded()) == defaults)
         #expect(try decode("{\"format\":1}") == defaults)
         #expect(defaults.view.sidebar.width == 280 && defaults.view.preview.width == 320)
@@ -106,7 +106,7 @@ private func utc(_ y: Int, _ mo: Int, _ d: Int, _ h: Int, _ mi: Int) -> Double {
     }
 
     @Test func roundTripsTheCurrentFormat() throws {
-        var data = ProjectFile()
+        var data = ScriptFile()
         data.view.preview.syncScroll = true
         data.view.sidebar.activeTab = .characters
         data.view.timeline.colorMode = .timeOfDay
@@ -139,7 +139,7 @@ private func utc(_ y: Int, _ mo: Int, _ d: Int, _ h: Int, _ mi: Int) -> Double {
     }
 
     @Test func refusesANewerMajorWithItsVersion() {
-        #expect(throws: CompanionError.newerFormat(2)) { try decode("{\"format\":2,\"view\":{\"sidebar\":{\"width\":300}}}") }
+        #expect(throws: CompanionError.newerFormat(3)) { try decode("{\"format\":3,\"view\":{\"sidebar\":{\"width\":300}}}") }
         #expect(throws: CompanionError.newerFormat(99)) { try decode("{\"format\":99}") }
         #expect(throws: CompanionError.newerFormat(Int.max)) { try decode("{\"format\":1e300}") }
     }
@@ -276,11 +276,11 @@ private func utc(_ y: Int, _ mo: Int, _ d: Int, _ h: Int, _ mi: Int) -> Double {
     @Test func worksThroughCodable() throws {
         let original = try decode(withUnknowns)
         let data = try JSONEncoder().encode(original)
-        #expect(try JSONDecoder().decode(ProjectFile.self, from: data) == original)
+        #expect(try JSONDecoder().decode(ScriptFile.self, from: data) == original)
     }
 
     @Test func nonBMPAndCombiningTextSurvives() throws {
-        var data = ProjectFile()
+        var data = ScriptFile()
         data.view.sidebar.filter = "garage 😀 e\u{301} \u{E9}"
         let back = try decode(data.encoded())
         #expect(back.view.sidebar.filter.utf16.elementsEqual(data.view.sidebar.filter.utf16))
@@ -509,7 +509,7 @@ private func utc(_ y: Int, _ mo: Int, _ d: Int, _ h: Int, _ mi: Int) -> Double {
     @Test func refusesAnythingUnusableAtTheContainer() {
         for raw in ["", "not json", "null", "[]"] { #expect(throws: CompanionError.unreadable, "\(raw)") { try decode(raw) } }
         #expect(throws: CompanionError.invalidFormat) { try decode("{}") }
-        #expect(throws: CompanionError.newerFormat(2)) { try decode("{\"format\":2,\"versions\":[]}") }
+        #expect(throws: CompanionError.newerFormat(3)) { try decode("{\"format\":3,\"versions\":[]}") }
         #expect(throws: CompanionError.invalidSchema) { try decode("{\"format\":1}") }
         #expect(throws: CompanionError.invalidSchema) { try decode("{\"format\":1,\"versions\":{}}") }
     }

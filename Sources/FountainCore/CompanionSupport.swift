@@ -4,8 +4,10 @@ import Foundation
 // view of a JSON object, and the sanitising primitives of the TypeScript sanitizers
 // (src/shared/{appdata,bible,snapshots}/index.ts).
 
-/// The current major version of every JSON file of the companion folder.
-public let companionFormatVersion = 1
+/// The current major version of the script companion's JSON files (`script.json`, `versions/index.json`).
+/// Format 2 renamed `project.json` to `script.json` (D-G); format 1 files still read and are written as 2
+/// at the next change of that file. `bible.json` has its own `bibleFormatVersion`.
+public let companionFormatVersion = 2
 
 /// Why a companion file could not be read.
 public enum CompanionError: Error, Equatable, Sendable {

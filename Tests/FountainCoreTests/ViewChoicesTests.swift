@@ -3,25 +3,25 @@ import Testing
 
 import FountainCore
 
-// Step 7: the Board / Timeline choices (grouping, filter, lanes) in `project.json` — a minor addition to
+// Step 7: the Board / Timeline choices (grouping, filter, lanes) in `script.json` — a minor addition to
 // format 1 — and I6 on every bible fixture.
 
 @Suite struct ViewChoicesTests {
     @Test func defaultsAreActCharactersAndNoFilter() throws {
-        let project = try ProjectFile(decoding: "{\"format\":1}")
+        let project = try ScriptFile(decoding: "{\"format\":1}")
         #expect(project.view.corkboard.grouping == .act)
         #expect(project.view.corkboard.filter == "")
         #expect(project.view.timeline.lanes == .characters)
     }
 
     @Test func choicesRoundTripThroughTheEncodedFile() throws {
-        var project = ProjectFile()
+        var project = ScriptFile()
         project.view.corkboard.grouping = .location
         project.view.corkboard.filter = "rooftop é"
         project.view.corkboard.colorMode = .timeOfDay
         project.view.timeline.lanes = .colour
         let text = project.encoded()
-        let back = try ProjectFile(decoding: text)
+        let back = try ScriptFile(decoding: text)
         #expect(back == project)
         #expect(back.encoded() == text, "a second pass changes nothing")
         #expect(text.contains("\"grouping\": \"location\""))
@@ -30,28 +30,28 @@ import FountainCore
 
     @Test func invalidChoicesReadAsTheDefaultAndTheFilterIsCut() throws {
         let long = String(repeating: "x", count: 260)
-        let project = try ProjectFile(
+        let project = try ScriptFile(
             decoding: "{\"format\":1,\"view\":{\"corkboard\":{\"grouping\":\"zebra\",\"filter\":\"\(long)\"},\"timeline\":{\"lanes\":7}}}")
         #expect(project.view.corkboard.grouping == .act)
         #expect(project.view.corkboard.filter.utf16.count == 200)
         #expect(project.view.timeline.lanes == .characters)
-        let notAString = try ProjectFile(decoding: "{\"format\":1,\"view\":{\"corkboard\":{\"filter\":3}}}")
+        let notAString = try ScriptFile(decoding: "{\"format\":1,\"view\":{\"corkboard\":{\"filter\":3}}}")
         #expect(notAString.view.corkboard.filter == "")
     }
 
     @Test func unknownFieldsNextToTheChoicesAreKept() throws {
         let text = "{\"format\":1,\"view\":{\"corkboard\":{\"grouping\":\"character\",\"later\":{\"a\":[1]}},\"timeline\":{\"lanes\":\"locations\",\"zoomMode\":\"fit\"}}}"
-        let first = try ProjectFile(decoding: text)
+        let first = try ScriptFile(decoding: text)
         #expect(first.view.corkboard.grouping == .character)
         let encoded = first.encoded()
         #expect(encoded.contains("\"later\""))
         #expect(encoded.contains("\"zoomMode\": \"fit\""))
-        #expect(try ProjectFile(decoding: encoded).encoded() == encoded)
+        #expect(try ScriptFile(decoding: encoded).encoded() == encoded)
     }
 
     @Test func aFileWrittenBeforeTheChoicesExistedKeepsItsOtherValues() throws {
         let old = "{\"format\":1,\"view\":{\"corkboard\":{\"colorMode\":\"none\",\"cardWidth\":300},\"timeline\":{\"zoom\":1.5}}}"
-        let project = try ProjectFile(decoding: old)
+        let project = try ScriptFile(decoding: old)
         #expect(project.view.corkboard.colorMode == .none)
         #expect(project.view.corkboard.cardWidth == 300)
         #expect(project.view.timeline.zoom == 1.5)

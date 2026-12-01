@@ -1,16 +1,16 @@
 # Companion folder format
 
-Status: format 1. Implemented in `FountainCore` (`ProjectFile.swift`, `BibleFile.swift`,
+Status: companion format 2 (`script.json`; format 1, `project.json`, still reads), bible format 1. Implemented in `FountainCore` (`ScriptFile.swift`, `BibleFile.swift`,
 `VersionsIndex.swift`, `JSON.swift`, `CompanionSupport.swift`); read and written on disk by
 `FountainStore` (Step 4b: `CompanionStore`, `BackupChain`, `DocumentSaver`, `ElectronMigration`; Step 8b: `VersionStore`). Decision: D12 (`ARCHITECTURE.md`, Decisions).
 
-The project folder (`<Name>.fountainproject/`, several scripts around one bible) is a second, newer format: see "Project folder (format 1)" below. Its models exist in `FountainCore` (Step 1 of the projects plan: `ProjectSupport.swift`, `ManifestFile.swift`, `WorldFile.swift`, `CanonFile.swift`, `IdeasFile.swift`, `ProjectMembership.swift`); nothing reads or writes it on disk yet.
+The project folder (`<Name>.fountainproject/`, several scripts around one bible) is a second, newer format: see "Project folder (format 1)" below. Its models exist in `FountainCore` (Step 1 of the projects plan: `ProjectSupport.swift`, `ManifestFile.swift`, `WorldFile.swift`, `CanonFile.swift`, `IdeasFile.swift`, `ProjectMembership.swift`); it is discovered, read, written and created on disk by `FountainStore` (Step 2: `ProjectStore.swift`, `ProjectDiscovery.swift`). Status: on disk: Step 2; session/UI: Step 3 (the app does not open a project yet and the Bible still reads the script companion's `bible.json`).
 
 Everything the app adds to a screenplay lives in one folder beside it:
 
     The Last Signal.fountain               plain Fountain, the only authority for script content
     The Last Signal.fountainstudio/
-      project.json      per-script state: view, revision, assistant memory
+      script.json       per-script state: view, revision, assistant memory (companion format 2; `project.json` in format 1)
       bible.json        the script bible: sheets, aliases, prose fields
       bible/            portraits, one file per sheet, named after the sheet id
       versions/         one plain .fountain per saved version + index.json
@@ -29,9 +29,29 @@ next save removes temporaries older than 60 s. A file is written only when its m
 does not exist yet, only if the model differs from the default (a default project is never written).
 
 **Order inside one companion write** (every reference valid at every instant, so a kill between two files leaves a
-consistent folder): plain files (portraits, version texts) -> `versions/index.json` -> `bible.json` -> `project.json`
--> removals. When a version is dropped, the index is first written with old + new entries and rewritten without the
-dropped ones after `project.json` (an old project may still lock on it).
+consistent folder): plain files (portraits, version texts) -> `versions/index.json` -> `bible.json` -> `script.json`
+-> removals (the removal of a format 1 `project.json` is the last of them, see below). When a version is dropped, the index is first written with old + new entries and rewritten without the
+dropped ones after `script.json` (an old project may still lock on it).
+
+**Companion format 2: `project.json` -> `script.json` (plan D-G, lazy).** "Project" now names the universe (the
+`.fountainproject` folder), so the per-script state file is `script.json`; the schema is unchanged (see
+"`script.json`" below). `companionFormatVersion` is 2: `script.json` and `versions/index.json` are written with
+`"format": 2`, files with `"format": 1` still read (a newer major than 2 is refused as usual). `bible.json` keeps its own
+major (`bibleFormatVersion`, 1) and its bytes. The upgrade is LAZY and never happens on open:
+
+- Reading: `script.json` when it exists; otherwise `project.json` (format 1) is read as the script state. Opening,
+  and a save that changes no companion, write nothing.
+- Writing: the next companion write that writes the script state writes `script.json` AND removes `project.json` in
+  the same write, the removal last of all (plain files -> versions index -> bible -> `script.json` -> removals ->
+  `project.json`). A write that does not touch the script state (a sheet, a version) leaves `project.json` alone.
+- A kill between the write and the removal leaves both files: **`script.json` wins**, and the next write of the
+  script state removes `project.json`. Whatever step fails, the folder holds `project.json` alone, both, or
+  `script.json` alone, never neither; a plain retry converges on `script.json` alone.
+- A `project.json` of a major newer than 2 keeps the whole folder read-only, even beside a `script.json`: it is never
+  removed unseen. A damaged `project.json` read as the script state is kept once as `project.json.damaged`.
+- External edits: either name is compared by bytes (the fingerprint holds both), so an edit of `project.json` or of
+  `script.json` by another program is detected.
+- The Electron importer writes `script.json` directly.
 
 **Order of one save** (decision point, see ARCHITECTURE.md, Documents): previous text copied to
 `backups/.backup-pending` -> companions -> text published (NSDocument) -> backup chain rotated.
@@ -42,7 +62,7 @@ into it, not the JSON, not the backups), a localized message says so, and edits 
 leaves it editable (the script is the author's, invariant I2; nothing of the folder is touched). Owner to confirm.
 
 **Damaged file** (not JSON, no `format`, a `versions/index.json` without `versions`): read as the default; the first
-write over `project.json` / `bible.json` first keeps the unreadable bytes once in `<file>.damaged` (never
+write over `script.json` (or the `project.json` that was read) / `bible.json` first keeps the unreadable bytes once in `<file>.damaged` (never
 overwritten later). A damaged `versions/index.json` is never overwritten by the Store; the explicit repair (Step 8b, below) is the only way out.
 
 **Backups** (`backups/backup-1.fountain` newest ... `backup-N.fountain`): the Electron policy, `.bak ... .bakN`
@@ -61,14 +81,14 @@ needed). The previous text of a script replaced by Save As is not backed up (the
 consent). Renaming or moving the script through the app renames the folder with it (refused if the target name
 is taken).
 
-**External edits** of `project.json`, `bible.json`, `versions/index.json`: compared by bytes with what was loaded
+**External edits** of `script.json` (or `project.json`), `bible.json`, `versions/index.json`: compared by bytes with what was loaded
 or written; unedited companions reload silently, with pending changes the author is asked once per disk version.
 Delivered by a file presenter on the folder (coordinated writes), when the app becomes active, and before a save.
 
 ## Rules common to the three JSON files
 
 - UTF-8, no BOM. English, camelCase names. Every file is a JSON object.
-- **`format`**: an integer major version, `1` today. Required.
+- **`format`**: an integer major version: `2` for `script.json` and `versions/index.json`, `1` for `bible.json` (format 1 of the first two still reads). Required.
   - Missing, not an integer, or below 1 -> `CompanionError.invalidFormat`.
   - Above the app's own -> `CompanionError.newerFormat(n)`. The app opens that project read-only
     and never rewrites the file (invariant I6).
@@ -92,11 +112,13 @@ Delivered by a file presenter on the folder (coordinated writes), when the app b
   (bible entries: `BibleFile.canonicallyOrdered()`, kind then base-letter name; versions: newest first).
 - Durations and dates are epoch milliseconds (JSON numbers).
 
-## `project.json`
+## `script.json`
+
+Called `project.json` in companion format 1; same schema, only the name and `format` differ.
 
 ```json
 {
-  "format": 1,
+  "format": 2,
   "view": {
     "sidebar":   { "visible": true, "activeTab": "structure", "width": 280, "filter": "", "showSynopses": true },
     "preview":   { "visible": true, "width": 320, "syncScroll": false, "activeTab": "statistics" },
@@ -148,7 +170,7 @@ the Timeline (mockup `board`). It is stored in `view.corkboard.colorMode` (the t
 `none`, mirrored into `view.timeline.colorMode`; on open `view.corkboard.colorMode` is the one read. Grouping,
 filter and lanes are stored per script, next to it. They are written when the author changes them, with the same
 laziness as everything else: with no companion folder on disk, a choice is kept in memory only; it goes to
-`project.json` with the next companion change (a sheet, a portrait, ...) or with a save into an existing folder.
+`script.json` with the next companion change (a sheet, a portrait, ...) or with a save into an existing folder.
 Switching a view mode never creates the folder and never marks an untouched script as edited; with the folder
 present it is a companion change like any other (the document becomes "edited" and autosaves it).
 
@@ -265,12 +287,12 @@ A take puts a new entry FIRST (`date` = now in ms, `file` from the naming above,
 one (0 for an empty text), scenes) and writes the version file in the same companion write as the index. At 50 versions it refuses (`limitReached`:
 the author chooses what to delete, nothing is dropped silently). A rename keeps `id` and `date` and recomputes `name` and `file` (a new file with the
 new slug; the old one is removed in the same write); an empty name keeps the old one. A delete removes the entry and the file. The version locked by
-`project.json` `revision.versionId` cannot be deleted until the script is unlocked. While the index is damaged none of these runs. An index written
+`script.json` `revision.versionId` cannot be deleted until the script is unlocked. While the index is damaged none of these runs. An index written
 by a newer format is refused, never repaired.
 
 ### The production revision (Step 8b)
 
-`project.json` `revision` is `{ versionId, lockedAt, colour }` as above. Lock sets `versionId` to a new version of the NUMBERED text, `lockedAt` to its
+`script.json` `revision` is `{ versionId, lockedAt, colour }` as above. Lock sets `versionId` to a new version of the NUMBERED text, `lockedAt` to its
 date and `colour` to `blue`. Issue takes a new version (`<Colour> revision`), makes it the locked draft and moves `colour` to the next one (blue, pink,
 yellow, green, goldenrod, buff, salmon, cherry, blue). Unlock clears `versionId` and `lockedAt` and keeps `colour`. The marks and the locked page
 starts are never stored: they are computed from the locked draft and the text. When `versionId` does not resolve (damaged index, missing file) the
@@ -278,9 +300,11 @@ script reads as unlocked and nothing is overwritten.
 
 ## Project folder (format 1)
 
-Status: **models implemented (Step 1 of the projects plan), disk access not yet (Step 2)**. `FountainCore`
-reads, sanitises and encodes the files below and decides membership and location from a listing; nothing reads
-or writes a `.fountainproject` folder yet, and the script companion is unchanged (format 1, `project.json`).
+Status: **models: Step 1; on disk: Step 2; session/UI: Step 3**. `FountainCore` reads, sanitises and encodes the files
+below and decides membership and location from a listing; `FountainStore` lists, reads, writes and creates them
+(see "On disk (Step 2)" at the end of this section). No window opens a project yet and the Bible still reads the
+script companion's `bible.json`: migrating a companion bible into a project is Step 3. The script companion is
+format 2 (`script.json`).
 Plan: `.hermes/plans/2026-12-01_projects-and-second-brain.md`.
 
 A **project** is a universe: a Finder folder holding several scripts, one bible fed by all of them, a Brief, a
@@ -419,6 +443,55 @@ Pure rules (`ProjectMembership.resolve`, `ProjectLocator.locate`) over a listing
 - Suffixes (`.fountainstudio`, `.fountainproject`) are matched ignoring case; a script is a name ending in `.fountain`
   exactly, as everywhere else.
 
+### On disk (Step 2)
+
+`FountainStore`: `ProjectLayout`, `ProjectStore`, `ProjectLocator.find(forScript:)`, `ProjectScanner`. Everything goes
+through `StoreIO` / `AtomicFile` like the companion (invariant I3); nothing here has a session or a window.
+
+**Layout.** `ProjectLayout(root:, folderName:)`: `root` is the folder that CONTAINS `<Name>.fountainproject`;
+the folder holds `manifest.json`, `bible.json`, `bible/`, `world.json`, `canon.json`, `ideas.json`, `moods/`.
+
+**Write order** (`ProjectStore.write`): plain files (`bible/` portraits, `moods/` images) -> `bible.json` ->
+`world.json` -> `canon.json` -> `ideas.json` -> `manifest.json` -> removals. Every JSON file is old or new at every
+instant; a portrait or a mood image is on disk before the JSON that names it, and removed only after the JSON that
+stopped naming it. The sheets are written before the files that name sheet ids, so a NEW sheet is always on disk
+before a fact, an event or a card that names it. A DELETED sheet can still be named by them after a kill between two
+files: sheet ids are not checked against the bible on disk, the UI reports a dangling one. A retry converges.
+
+**Rules copied from the companion.** A file is written only when dirty (`ProjectDirty`), and when it does not exist
+only if its model differs from the default (a default project is never written; the folder itself is created by the
+first write, or by `create`). Unknown fields of the current major survive. A damaged file (not JSON, no `format`)
+reads as the default, and the first write over it keeps the unreadable bytes once in `<file>.damaged` (never
+overwritten later). A file of a **newer major** makes the WHOLE project read-only: `write` throws
+`ProjectStoreError.readOnly(format:)` before touching anything. Paths of plain files are `bible/<name>` (a plain file
+name: `isContainedFileName`) or `moods/<name>` (`isMoodImageName`), at most 2 MB each; anything else is refused.
+Temporaries (`.<name>.<id>.tmp`) older than 60 s are swept by the next write, recent ones stay (a write in
+progress). `ProjectFingerprint` holds the bytes of the five files (what a session compares to see an external edit;
+the session itself is Step 3).
+
+**Create** (`ProjectStore.create(in:name:)`). `<name>.fountainproject/` holding a `manifest.json` with that name is
+built under a hidden sibling `.<id>.creating` and renamed into place, so a failed or killed create never leaves a
+half project (at worst the hidden staging folder, swept by a later create once it is 60 s old). It refuses a folder
+that already holds any `*.fountainproject` (one project per folder, I-P1; `projectExists`) and a name that is empty
+after trimming or not a valid collection folder name (`invalidName`: no `/`, no NUL, no leading dot, the folder name
+at most 255 units). The name is trimmed; the folder carries it as typed, the manifest as the sanitiser reads it
+(collapsed spaces, at most 120 units).
+
+**Discovery** (`ProjectLocator.find(forScript:)`). Starting from the folder of the script (resolved with
+`resolvingSymlinksInPath` once, at the start; the walk itself never follows a link), each ancestor is listed for its
+child DIRECTORIES (a symlink never counts, a plain file named `*.fountainproject` neither) whose name ends in
+`.fountainproject` (case-insensitive); Core's `ProjectLocator.locate` decides: nearest wins, two in one folder is
+`ambiguous` (folder and names, the walk stops there), none is `loose`. The chain stops after the user's home
+directory (home included, nothing above it: a project above home is never found) or at the root of the script's volume,
+whichever comes first. `home` is a parameter (default: the real one) for tests.
+
+**Scanner** (`ProjectScanner.scan(root:)`). `FileManager.enumerator` without following symlinks produces
+`ProjectEntry` values (symlink from the file attributes, `isPackage` and `isHidden` from the resource values) and
+Core's `ProjectMembership.resolve` decides, alone. The walk skips the descent into what Core excludes anyway
+(symlinks, hidden entries, packages, `*.fountainstudio`, `*.fountainproject`, a subfolder holding a project of its
+own, whose project folder is still listed so that Core sees the nesting); `prune: false` lists everything, and a test
+holds that both give the same members and the same exclusion report.
+
 ## Electron inventory
 
 Every field of the Electron companions and where it lands (the importer, `ElectronImport.swift`, maps
@@ -426,7 +499,7 @@ them; the report must be empty for every row below).
 
 | Electron item | Field | Destination |
 |---|---|---|
-| `script.fountain.appdata.json` | `version` | `project.json` `format` |
+| `script.fountain.appdata.json` | `version` | `script.json` `format` |
 | | `sidebar.{visible,activeTab,width,filter,showSynopses}` | `view.sidebar.*` |
 | | `preview.{visible,width,syncScroll,activeTab}` | `view.preview.*` |
 | | `timeline.{visible,uniformWidth,colorMode,zoom}` | `view.timeline.*` |
@@ -453,7 +526,7 @@ them; the report must be empty for every row below).
 
 **Result: every field of the Electron companion models has a destination in D12; no STOP.** Two
 placements are choices of this step, within the field-level latitude of D12: the assistant's memory
-(`rewrite`, findings, voice analyses, repetitions) sits in `project.json` under `assistant`, and the WebP
+(`rewrite`, findings, voice analyses, repetitions) sits in `script.json` under `assistant`, and the WebP
 extension is accepted for portraits (D12 amended 2026-11-29: imported Electron portraits are kept as they are).
 
 What the importer cannot carry is listed in `ImportReport` (it is empty when nothing is lost): unreadable

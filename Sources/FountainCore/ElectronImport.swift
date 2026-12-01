@@ -291,7 +291,7 @@ public struct ElectronCompanions: Sendable {
 
 public struct ElectronImportResult: Equatable, Sendable {
     /// nil when there was no (readable) appdata file: nothing to write.
-    public var project: ProjectFile?
+    public var project: ScriptFile?
     public var bible: BibleFile?
     public var versions: VersionsIndex?
     public var copies: [ImportFileCopy]
@@ -301,9 +301,9 @@ public struct ElectronImportResult: Equatable, Sendable {
 // MARK: Mapping
 
 public enum ElectronImport {
-    /// `appdata` -> `project.json`. Every field has a destination (FORMAT.md inventory).
-    public static func project(from old: ElectronAppData) -> ProjectFile {
-        var project = ProjectFile()
+    /// `appdata` -> `script.json`. Every field has a destination (FORMAT.md inventory).
+    public static func project(from old: ElectronAppData) -> ScriptFile {
+        var project = ScriptFile()
         project.view.sidebar = old.sidebar
         project.view.preview = old.preview
         project.view.timeline = old.timeline
@@ -338,7 +338,7 @@ public enum ElectronImport {
     public static func run(_ input: ElectronCompanions) -> ElectronImportResult {
         var report = ImportReport()
         var copies: [ImportFileCopy] = []
-        var project: ProjectFile?
+        var project: ScriptFile?
         var bible: BibleFile?
         var versions: VersionsIndex?
 

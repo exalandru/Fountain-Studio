@@ -9,7 +9,7 @@ import Testing
 @testable import FountainStudio
 
 /// Step 9 through the real NSDocument and the window controller: the selection tools replace text in ONE undo step,
-/// the findings are kept in `project.json`, the quote is selected in the script, nothing starts by itself (I7).
+/// the findings are kept in `script.json`, the quote is selected in the script, nothing starts by itself (I7).
 /// Every answer comes from an in-process stub transport; a request that reaches it is recorded, none goes anywhere else.
 @MainActor
 @Suite(.serialized) struct DocumentAssistantTests {
@@ -249,7 +249,7 @@ import Testing
         #expect(r.doc.isDocumentEdited)
 
         try DocumentBibleTests.save(r.doc, r.url)
-        let project = r.url.deletingLastPathComponent().appendingPathComponent("s.fountainstudio/project.json")
+        let project = r.url.deletingLastPathComponent().appendingPathComponent("s.fountainstudio/script.json")
         let json = try String(contentsOf: project, encoding: .utf8)
         #expect(json.contains("\"inconsistencies\""))
         #expect(json.contains("Marc runs but Julie said nothing."))
