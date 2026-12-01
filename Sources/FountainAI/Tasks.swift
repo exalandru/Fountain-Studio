@@ -97,21 +97,24 @@ func generateWithRepair<T: Sendable>(
 public enum AssistantTasks {
     /// Synonyms of a word or short phrase (at most ten).
     public static func synonyms(
-        word: String, sceneContext: String, completer: any AiCompleter, onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
+        word: String, sceneContext: String, projectContext: String = "", completer: any AiCompleter,
+        onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
     ) async throws -> [String] {
         try await generateWithRepair(
             completer: completer, command: AiCommand.synonyms, system: synonymSystemPrompt,
-            userContent: buildSynonymPrompt(word: word, sceneContext: sceneContext), repair: synonymRepairInstruction, mode: .creative,
+            userContent: ProjectContextBuilder.wrap(projectContext, around: buildSynonymPrompt(word: word, sceneContext: sceneContext)), repair: synonymRepairInstruction, mode: .creative,
             temperature: 0.7, onEvent: onEvent
         ) { let p = parseShortSuggestions($0); return p.isEmpty ? nil : p }
     }
 
     /// Three variants of a selection that passed the selection-scope contract.
     public static func rewrite(
-        input: RewritePromptInput, completer: any AiCompleter, onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
+        input: RewritePromptInput, projectContext: String = "", completer: any AiCompleter,
+        onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
     ) async throws -> [String] {
         try await generateWithRepair(
-            completer: completer, command: AiCommand.rewrite, system: rewriteSystemPrompt, userContent: buildRewritePrompt(input),
+            completer: completer, command: AiCommand.rewrite, system: rewriteSystemPrompt,
+            userContent: ProjectContextBuilder.wrap(projectContext, around: buildRewritePrompt(input)),
             repair: rewriteRepairInstruction, mode: .creative, temperature: 0.8, onEvent: onEvent
         ) { raw -> [String]? in
             if case .accepted(let variants) = acceptRewriteVariants(raw, selection: input.selection) { return variants }
@@ -121,58 +124,63 @@ public enum AssistantTasks {
 
     /// Character name ideas.
     public static func names(
-        currentName: String, existingNames: [String], sceneContext: String, style: CharacterNameStyle, completer: any AiCompleter,
-        onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
+        currentName: String, existingNames: [String], sceneContext: String, style: CharacterNameStyle, projectContext: String = "",
+        completer: any AiCompleter, onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
     ) async throws -> [String] {
         try await generateWithRepair(
             completer: completer, command: AiCommand.names, system: characterNamesSystemPrompt,
-            userContent: buildCharacterNamesPrompt(currentName: currentName, existingNames: existingNames, sceneContext: sceneContext, style: style),
+            userContent: ProjectContextBuilder.wrap(
+                projectContext,
+                around: buildCharacterNamesPrompt(currentName: currentName, existingNames: existingNames, sceneContext: sceneContext, style: style)),
             repair: nameRepairInstruction, mode: .creative, temperature: 0.9, onEvent: onEvent
         ) { let p = parseCharacterNameSuggestions($0); return p.isEmpty ? nil : p }
     }
 
     /// Free question about a selection (new in the native build: the Electron build had no Ask).
     public static func ask(
-        question: String, selection: String, sceneContext: String, completer: any AiCompleter,
+        question: String, selection: String, sceneContext: String, projectContext: String = "", completer: any AiCompleter,
         onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
     ) async throws -> String {
+        let prompt = buildAskPrompt(question: question, selection: selection, sceneContext: sceneContext)
         let text = try await completer.complete(
             ChatRequest(
-                mode: .creative, systemPrompt: askSystemPrompt, messages: [ChatMessage(.user, buildAskPrompt(question: question, selection: selection, sceneContext: sceneContext))],
+                mode: .creative, systemPrompt: askSystemPrompt, messages: [ChatMessage(.user, ProjectContextBuilder.wrap(projectContext, around: prompt))],
                 temperature: 0.5),
             command: AiCommand.ask, onEvent: onEvent)
         return text.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     private static func report(
-        command: String, system: String, prompt: String, completer: any AiCompleter, now: Int,
+        command: String, system: String, prompt: String, projectContext: String, completer: any AiCompleter, now: Int,
         onPhase: @escaping @Sendable (AssistantPhase) -> Void
     ) async throws -> String {
         try await completer.complete(
-            ChatRequest(mode: .factual, systemPrompt: system, messages: [ChatMessage(.user, prompt)], temperature: 0.2),
+            ChatRequest(
+                mode: .factual, systemPrompt: system, messages: [ChatMessage(.user, ProjectContextBuilder.wrap(projectContext, around: prompt))],
+                temperature: 0.2),
             command: command, onEvent: { if case .reasoning = $0 { onPhase(.reasoning) } else if case .chunk = $0 { onPhase(.answering) } })
     }
 
     /// Coherence of the whole script: one pass up to 50 000 tokens, otherwise facts per chunk of scenes then a
     /// cross-check. `scenes` are the scenes' own text.
     public static func coherence(
-        screenplay: String, scenes: [String], locale: PromptLocale, completer: any AiCompleter, now: Int,
+        screenplay: String, scenes: [String], locale: PromptLocale, projectContext: String = "", completer: any AiCompleter, now: Int,
         onPhase: @escaping @Sendable (AssistantPhase) -> Void = { _ in }
     ) async throws -> [Finding] {
         let system = inconsistencySystemPrompt(locale)
         var output = ""
         if approximateTokens(screenplay) <= 50_000 {
             onPhase(.step(.directPass))
-            output = try await report(command: AiCommand.coherence, system: system, prompt: buildInconsistencyPrompt(screenplay: screenplay), completer: completer, now: now, onPhase: onPhase)
+            output = try await report(command: AiCommand.coherence, system: system, prompt: buildInconsistencyPrompt(screenplay: screenplay), projectContext: projectContext, completer: completer, now: now, onPhase: onPhase)
         } else {
             let chunks = chunkScenes(scenes)
             var facts: [String] = []
             for (index, chunk) in chunks.enumerated() {
                 onPhase(.step(.factPass(index + 1, chunks.count)))
-                facts.append(try await report(command: AiCommand.coherence, system: system, prompt: buildFactExtractionPrompt(screenplayChunk: chunk), completer: completer, now: now, onPhase: onPhase))
+                facts.append(try await report(command: AiCommand.coherence, system: system, prompt: buildFactExtractionPrompt(screenplayChunk: chunk), projectContext: projectContext, completer: completer, now: now, onPhase: onPhase))
             }
             onPhase(.step(.crossCheck))
-            output = try await report(command: AiCommand.coherence, system: system, prompt: buildFactCrossCheckPrompt(facts: facts.joined(separator: "\n")), completer: completer, now: now, onPhase: onPhase)
+            output = try await report(command: AiCommand.coherence, system: system, prompt: buildFactCrossCheckPrompt(facts: facts.joined(separator: "\n")), projectContext: projectContext, completer: completer, now: now, onPhase: onPhase)
         }
         let items = parseInconsistencies(output, now: now)
         // An empty list is a valid answer only when the model said so explicitly.
@@ -182,31 +190,33 @@ public enum AssistantTasks {
 
     /// One character's voice (never chunked: judging a voice needs all of it at once).
     public static func voice(
-        character: String, scenes: [SceneView], locale: PromptLocale, completer: any AiCompleter, now: Int,
+        character: String, scenes: [SceneView], locale: PromptLocale, projectContext: String = "", completer: any AiCompleter, now: Int,
         onPhase: @escaping @Sendable (AssistantPhase) -> Void = { _ in }
     ) async throws -> [Finding] {
         let context = buildCharacterVoiceContext(scenes: scenes, characterName: character)
         if approximateTokens(context) > 50_000 { throw AssistantFailure.tooLong }
         let output = try await report(
             command: AiCommand.voice, system: voiceConsistencySystemPrompt(locale),
-            prompt: buildVoiceConsistencyPrompt(characterName: character, context: context), completer: completer, now: now, onPhase: onPhase)
+            prompt: buildVoiceConsistencyPrompt(characterName: character, context: context), projectContext: projectContext,
+            completer: completer, now: now, onPhase: onPhase)
         return parseInconsistencies(output, now: now)
     }
 
     /// Structural repetitions of the script's shape.
     public static func repetitions(
-        scenes: [SceneView], locale: PromptLocale, completer: any AiCompleter, now: Int,
+        scenes: [SceneView], locale: PromptLocale, projectContext: String = "", completer: any AiCompleter, now: Int,
         onPhase: @escaping @Sendable (AssistantPhase) -> Void = { _ in }
     ) async throws -> [Finding] {
         let output = try await report(
             command: AiCommand.repetitions, system: structuralRepetitionSystemPrompt(locale),
-            prompt: buildStructuralRepetitionPrompt(digest: buildSceneDigest(scenes)), completer: completer, now: now, onPhase: onPhase)
+            prompt: buildStructuralRepetitionPrompt(digest: buildSceneDigest(scenes)), projectContext: projectContext,
+            completer: completer, now: now, onPhase: onPhase)
         return parseInconsistencies(output, now: now)
     }
 
     /// The prose fields of one bible sheet, drafted from the screenplay. Nothing to draft from is not asked.
     public static func bibleDraft(
-        entry: BibleDraftSubject, scenes: [SceneView], kindLabel: String, completer: any AiCompleter,
+        entry: BibleDraftSubject, scenes: [SceneView], kindLabel: String, projectContext: String = "", completer: any AiCompleter,
         onPhase: @escaping @Sendable (AssistantPhase) -> Void = { _ in }
     ) async throws -> OrderedMap<String> {
         let context = buildBibleContext(entry: entry, scenes: scenes)
@@ -215,7 +225,9 @@ public enum AssistantTasks {
         let output = try await completer.complete(
             ChatRequest(
                 mode: .factual, systemPrompt: bibleSystemPrompt,
-                messages: [ChatMessage(.user, buildBibleDraftPrompt(kind: kindLabel, name: entry.name, fields: fields, context: context))],
+                messages: [ChatMessage(
+                    .user,
+                    ProjectContextBuilder.wrap(projectContext, around: buildBibleDraftPrompt(kind: kindLabel, name: entry.name, fields: fields, context: context)))],
                 temperature: 0.2, reasoning: .disabled),
             command: AiCommand.bible, onEvent: { if case .reasoning = $0 { onPhase(.reasoning) } else if case .chunk = $0 { onPhase(.answering) } })
         return parseBibleDraft(output, allowed: fields)
@@ -263,9 +275,6 @@ public struct BibleDraftSubject: Sendable {
         self.aliases = aliases
     }
 }
-
-/// Longest context handed to a model for one sheet (about four thousand tokens).
-public let maxBibleContextCharacters = 12_000
 
 /// The passages of the screenplay that concern one sheet, each tagged `[number · heading]`.
 public func buildBibleContext(entry: BibleDraftSubject, scenes: [SceneView], maxCharacters: Int = maxBibleContextCharacters) -> String {

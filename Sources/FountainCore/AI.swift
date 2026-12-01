@@ -28,6 +28,10 @@ public func approximateTokens(_ text: String) -> Int {
     return max(1, Int((Double(text.unicodeScalars.count) / 3.5).rounded(.up)))
 }
 
+/// Longest context handed to a model for one sheet, and for each list-shaped part of the project context
+/// (`ProjectContextBuilder`): about four thousand tokens.
+public let maxBibleContextCharacters = 12_000
+
 // MARK: Rewrite
 
 public let rewriteSystemPrompt = """

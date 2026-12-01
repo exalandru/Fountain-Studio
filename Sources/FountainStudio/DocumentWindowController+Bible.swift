@@ -50,20 +50,83 @@ extension DocumentWindowController {
         return false
     }
 
-    /// ⌘V in the Bible view (nothing editable has the focus): an image, or the file of one, becomes the portrait
-    /// of the selected sheet.
+    /// Whether ⌘V has a target in the Bible view: the Brief takes mood images, the sheets' segments take the portrait of the
+    /// selected sheet.
+    var canPasteImage: Bool {
+        guard session.view == .bible, !session.bibleReadOnly else { return false }
+        return session.bibleTab == .brief || (session.bibleTab.isGallery && session.bibleSelection != nil)
+    }
+
+    /// ⌘V in the Bible view (nothing editable has the focus): an image, or the file of one, becomes a mood image of the
+    /// Brief, or the portrait of the selected sheet.
     @objc func paste(_ sender: Any?) {
-        guard session.view == .bible, let id = session.bibleSelection, !session.bibleReadOnly else {
+        guard canPasteImage else {
+            NSSound.beep()
+            return
+        }
+        let target: (Data) -> Void
+        let fromFile: (URL) -> Void
+        if session.bibleTab == .brief {
+            target = { [weak self] in self?.document_?.addMoodImage(from: $0) }
+            fromFile = { [weak self] in self?.moodImage(fromFile: $0) }
+        } else if let id = session.bibleSelection {
+            target = { [weak self] in self?.document_?.setBiblePortrait(id, from: $0) }
+            fromFile = { [weak self] in self?.portrait(fromFile: $0, entry: id) }
+        } else {
             NSSound.beep()
             return
         }
         let board = NSPasteboard.general
         if let url = (board.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL])?.first {
-            portrait(fromFile: url, entry: id)
+            fromFile(url)
         } else if let data = board.data(forType: .png) ?? board.data(forType: .tiff) {
-            document_?.setBiblePortrait(id, from: data)
+            target(data)
         } else {
             NSSound.beep()
         }
+    }
+
+    // MARK: Mood images of the Brief (same normaliser, same 2 MB rule as portraits; stored in `moods/`)
+
+    func chooseMoodImage() {
+        guard let window else { return }
+        let panel = NSOpenPanel()
+        panel.message = Loc.string("brief.mood.choose")
+        panel.allowedContentTypes = [.image]
+        panel.allowsMultipleSelection = false
+        panel.beginSheetModal(for: window) { [weak self] response in
+            guard response == .OK, let url = panel.url else { return }
+            MainActor.assumeIsolated { self?.moodImage(fromFile: url) }
+        }
+    }
+
+    func moodImage(fromFile url: URL) {
+        let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+        guard size <= Self.maxPortraitSource, let data = try? Data(contentsOf: url) else {
+            session.statusMessage = Loc.string(size > Self.maxPortraitSource ? "bible.image.tooLarge" : "bible.image.unreadable")
+            return
+        }
+        document_?.addMoodImage(from: data)
+    }
+
+    /// A drop on the Brief's mood grid: a file (from Finder) or image data (from a browser).
+    func dropMoodImage(_ providers: [NSItemProvider]) -> Bool {
+        for provider in providers {
+            if provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
+                _ = provider.loadObject(ofClass: URL.self) { [weak self] url, _ in
+                    guard let url else { return }
+                    Task { @MainActor in self?.moodImage(fromFile: url) }
+                }
+                return true
+            }
+            if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
+                provider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { [weak self] data, _ in
+                    guard let data else { return }
+                    Task { @MainActor in self?.document_?.addMoodImage(from: data) }
+                }
+                return true
+            }
+        }
+        return false
     }
 }

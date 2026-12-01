@@ -106,6 +106,21 @@ public final class SessionModel {
     public var ideas = IdeasFile() {
         didSet { projectRevision += 1 }
     }
+    /// The project's manifest (Brief, collection notes, the assistant switches) and its world (rules, chronology): mirrors
+    /// of `manifest.json` and `world.json`, set by the project session; default values for a loose script.
+    public var manifest = ManifestFile() {
+        didSet { projectRevision += 1 }
+    }
+    public var world = WorldFile() {
+        didSet { projectRevision += 1 }
+    }
+    /// Brief segment: the "What the assistant sees" panel is shown in the inspector (the mockup opens it with the Brief).
+    public var assistantSeesOpen = true
+    /// The panel's parts whose exact text is shown, and whether the whole text is (window state, not stored).
+    public var seesExpanded: Set<ContextPartKey> = []
+    public var seesShowFull = false
+    /// World segment: the event shown in the inspector (an id of `world.json`).
+    public var worldSelection: String?
     /// Incremented when the bible, canon, ideas or project index mirrors are set: what the Context tab is built from
     /// besides the analysis (it rebuilds on that, on a new analysis and on a scene change, never per keystroke).
     public private(set) var projectRevision = 0

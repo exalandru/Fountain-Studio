@@ -112,6 +112,8 @@ final class ProjectSession {
     // MARK: Reading
 
     var bible: BibleFile { files.bible }
+    var manifest: ManifestFile { files.manifest }
+    var world: WorldFile { files.world }
     var isReadOnly: Bool { files.isReadOnly }
     /// The project's name: the manifest's, else the project folder's without its extension.
     var name: String {
@@ -129,11 +131,17 @@ final class ProjectSession {
     }
 
     /// A portrait: a write still waiting for the next flush, else the file in `bible/`.
-    func imageData(_ name: String) -> Data? {
-        let path = "bible/" + name
+    func imageData(_ name: String) -> Data? { plainData(name, in: "bible/") }
+
+    /// A mood image of the Brief: a write still waiting, else the file in `moods/`.
+    func moodData(_ name: String) -> Data? { plainData(name, in: "moods/") }
+
+    private func plainData(_ name: String, in folder: String) -> Data? {
+        let path = folder + name
         if let pending = changes.writes.last(where: { $0.path == path }) { return pending.data }
         if changes.removals.contains(path) { return nil }
-        return try? Data(contentsOf: layout.bibleFolder.appendingPathComponent(name))
+        let directory = folder == "moods/" ? layout.moodsFolder : layout.bibleFolder
+        return try? Data(contentsOf: directory.appendingPathComponent(name))
     }
 
     // MARK: Attach / detach
@@ -157,6 +165,8 @@ final class ProjectSession {
         document.session.projectScriptPath = nil
         document.session.canon = CanonFile()
         document.session.ideas = IdeasFile()
+        document.session.manifest = ManifestFile()
+        document.session.world = WorldFile()
         document.shellWindowController?.synchronizeWindowTitleWithDocumentName()
         if attached.isEmpty {
             do { try flush() } catch { Self.presentFailure(Loc.format("project.write.failed", Self.describe(error))) }
@@ -185,6 +195,8 @@ final class ProjectSession {
         s.bible = files.bible
         s.canon = files.canon
         s.ideas = files.ideas
+        s.manifest = files.manifest
+        s.world = files.world
         s.bibleReadOnly = files.isReadOnly
         s.projectName = name
         s.projectScriptPath = document.projectPath
@@ -206,38 +218,69 @@ final class ProjectSession {
 
     // MARK: Editing
 
+    /// One edit of the project's files: the new value of each file it touches (nil = untouched) and the plain files that
+    /// go with it (portraits of `bible/`, mood images of `moods/`).
+    private struct Edit {
+        var bible: BibleFile?
+        var manifest: ManifestFile?
+        var world: WorldFile?
+        var images: [BibleImageChange] = []
+        var folder = "bible/"
+    }
+
     /// Applies `change` to the bible; false (and no undo step) when it changes nothing or cannot be done. The edit
     /// is one step of the PROJECT's undo manager; no document is marked edited.
     @discardableResult
     func editBible(_ actionKey: String, images: [BibleImageChange] = [], _ change: (inout BibleFile) -> Bool) -> Bool {
         var next = files.bible
         guard change(&next) else { return false }
-        return applyBible(next, images: images, actionKey: actionKey)
+        return apply(Edit(bible: next, images: images), actionKey: actionKey)
     }
 
-    private func applyBible(_ next: BibleFile, images: [BibleImageChange], actionKey: String) -> Bool {
+    /// The same for `manifest.json` (Brief, collection notes, the assistant switches); `images` are mood images.
+    @discardableResult
+    func editManifest(_ actionKey: String, images: [BibleImageChange] = [], _ change: (inout ManifestFile) -> Bool) -> Bool {
+        var next = files.manifest
+        guard change(&next) else { return false }
+        return apply(Edit(manifest: next, images: images, folder: "moods/"), actionKey: actionKey)
+    }
+
+    /// The same for `world.json`.
+    @discardableResult
+    func editWorld(_ actionKey: String, _ change: (inout WorldFile) -> Bool) -> Bool {
+        var next = files.world
+        guard change(&next) else { return false }
+        return apply(Edit(world: next), actionKey: actionKey)
+    }
+
+    private func apply(_ edit: Edit, actionKey: String) -> Bool {
         if files.isReadOnly { say(readOnlyMessage); return false }
-        let old = files.bible
-        let oldImages = images.map { BibleImageChange(name: $0.name, data: imageData($0.name)) }
-        var edit = ProjectFileChanges()
-        for image in images {
-            if let data = image.data { edit.writes.append((path: "bible/" + image.name, data: data)) } else { edit.removals.append("bible/" + image.name) }
+        // What the undo step puts back: the files this edit touches as they are now, and the images as they are now.
+        let old = Edit(
+            bible: edit.bible == nil ? nil : files.bible, manifest: edit.manifest == nil ? nil : files.manifest,
+            world: edit.world == nil ? nil : files.world,
+            images: edit.images.map { BibleImageChange(name: $0.name, data: plainData($0.name, in: edit.folder)) }, folder: edit.folder)
+        var pending = ProjectFileChanges()
+        for image in edit.images {
+            let path = edit.folder + image.name
+            if let data = image.data { pending.writes.append((path: path, data: data)) } else { pending.removals.append(path) }
         }
-        files.bible = next
-        dirty.insert(.bible)
+        if let bible = edit.bible { files.bible = bible; dirty.insert(.bible) }
+        if let manifest = edit.manifest { files.manifest = manifest; dirty.insert(.manifest) }
+        if let world = edit.world { files.world = world; dirty.insert(.world) }
         // One pending operation per file (the Store writes first, removes last): the newest wins.
-        for write in edit.writes {
+        for write in pending.writes {
             changes.removals.removeAll { $0 == write.path }
             changes.writes.removeAll { $0.path == write.path }
             changes.writes.append(write)
         }
-        for path in edit.removals {
+        for path in pending.removals {
             changes.writes.removeAll { $0.path == path }
             if !changes.removals.contains(path) { changes.removals.append(path) }
         }
-        broadcast(imagesChanged: !images.isEmpty)
+        broadcast(imagesChanged: !edit.images.isEmpty)
         undoManager.registerUndo(withTarget: self) { session in
-            MainActor.assumeIsolated { _ = session.applyBible(old, images: oldImages, actionKey: actionKey) }
+            MainActor.assumeIsolated { _ = session.apply(old, actionKey: actionKey) }
         }
         undoManager.setActionName(Loc.string(actionKey))
         scheduleWrite()

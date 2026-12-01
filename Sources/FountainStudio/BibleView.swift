@@ -24,20 +24,20 @@ struct BibleView: View {
         let counts = BibleModel.counts(session.bible, index)
         let cards = BibleModel.cards(session.bible, index, tab: session.bibleTab, search: session.bibleSearch)
         VStack(spacing: 0) {
-            ViewHeader(title: session.projectName.map { Loc.format("bible.title.project", $0) } ?? Loc.string("view.bible"), tags: []) {
-                Segmented(
-                    items: BibleTab.allCases.map { .init(value: $0, title: Loc.string($0.titleKey), count: counts[$0] ?? 0) },
-                    selection: $s.bibleTab)
-                FilterField(placeholder: Loc.string("bible.search"), text: $s.bibleSearch, focus: $searchFocused)
-                    .frame(width: 220)
-            }
+            header(counts: counts, search: $s.bibleSearch)
             if session.companionBibleSheets > 0 && !session.bibleReadOnly {
                 LeftoverBibleBanner(sheets: session.companionBibleSheets) { actions.mergeCompanionBible() }
             }
-            if cards.isEmpty && !session.bibleSearch.isEmpty {
-                QuietMessage(text: Loc.string("bible.noMatch"))
-            } else {
-                gallery(cards)
+            switch session.bibleTab {
+            case .brief: BriefPageView(session: session, actions: actions)
+            case .world: WorldPageView(session: session, actions: actions)
+            case .canon: CanonEmptyState()
+            case .characters, .locations, .notes:
+                if cards.isEmpty && !session.bibleSearch.isEmpty {
+                    QuietMessage(text: Loc.string("bible.noMatch"))
+                } else {
+                    gallery(cards)
+                }
             }
         }
         .onAppear { ensureSelection(cards) }
@@ -45,8 +45,61 @@ struct BibleView: View {
         .onChange(of: session.bible.entries.count) { _, _ in ensureSelection(BibleModel.cards(session.bible, session.bibleIndex, tab: session.bibleTab)) }
     }
 
+    /// Two rows (mockup `.vhead`): the title, its "Project-wide" tag and the search; then the segments and what belongs to
+    /// the segment (the Brief's "Sent to the assistant" tag and "What the assistant sees" button, the World's two tags).
+    private func header(counts: [BibleTab: Int], search: Binding<String>) -> some View {
+        @Bindable var s = session
+        return Column(spacing: Theme.s2) {
+            HStack(spacing: Theme.s2) {
+                Text(session.projectName.map { Loc.format("bible.title.project", $0) } ?? Loc.string("view.bible"))
+                    .font(Theme.fontLG(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
+                Tag(text: Loc.string("bible.projectWide"), symbol: "globe")
+                Spacer(minLength: Theme.s2)
+                if session.bibleTab.isGallery {
+                    FilterField(placeholder: Loc.string("bible.search"), text: search, focus: $searchFocused).frame(width: 220)
+                }
+            }
+            .frame(minHeight: Theme.hL)
+            HStack(spacing: Theme.s2) {
+                Segmented(
+                    items: BibleTab.allCases.map {
+                        .init(value: $0, title: Loc.string($0.titleKey), count: count(of: $0, counts))
+                    },
+                    selection: $s.bibleTab)
+                Spacer(minLength: Theme.s2)
+                tools
+            }
+        }
+        .padding(.horizontal, Theme.s5).padding(.top, Theme.s4).padding(.bottom, Theme.s2)
+    }
+
+    /// Brief, World and Canon show no count of sheets; Canon counts the accepted facts.
+    private func count(of tab: BibleTab, _ counts: [BibleTab: Int]) -> Int? {
+        switch tab {
+        case .brief, .world: return nil
+        case .canon: return session.canon.facts.count
+        case .characters, .locations, .notes: return counts[tab] ?? 0
+        }
+    }
+
+    @ViewBuilder private var tools: some View {
+        switch session.bibleTab {
+        case .brief:
+            Tag(text: Loc.string("sees.sent"), style: .acc, symbol: "sparkles")
+            SeesButton(open: session.assistantSeesOpen, tokens: actions.assistant.liveProjectContext()?.tokenEstimate ?? 0) { session.assistantSeesOpen.toggle() }
+        case .world:
+            Tag(text: Loc.string("world.tag.all"))
+            Tag(text: Loc.string("world.tag.home"))
+        case .canon:
+            Tag(text: Loc.string("canon.tag"))
+        case .characters, .locations, .notes:
+            EmptyView()
+        }
+    }
+
     /// The inspector always shows a sheet of the tab when there is one (the mockup opens with the first selected).
     private func ensureSelection(_ cards: [BibleCard]) {
+        guard session.bibleTab.isGallery else { return }
         let entries = cards.compactMap(\.entryID)
         if let current = session.bibleSelection, entries.contains(current) { return }
         session.bibleSelection = entries.first
@@ -102,6 +155,31 @@ struct BibleView: View {
         let id = card.entryID ?? actions.document_?.createBibleEntry(kind: card.kind, name: card.name)
         guard let id else { return false }
         return actions.dropPortrait(providers, entry: id)
+    }
+}
+
+/// The Brief's "What the assistant sees ≈ 4.2k tokens" button: lit while the panel is open.
+private struct SeesButton: View {
+    let open: Bool
+    let tokens: Int
+    let action: () -> Void
+    @State private var hover = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: "eye").font(.system(size: Theme.iconS - 1))
+                Text(Loc.string("sees.title")).font(Theme.fontSM())
+                Tag(text: AssistantSeesModel.shortTokenLabel(tokens), mono: true)
+            }
+            .padding(.horizontal, 12).frame(height: Theme.hL)
+            .foregroundStyle(open ? Theme.accent : (hover ? Theme.text : Theme.muted))
+            .background(RoundedRectangle(cornerRadius: Theme.radius).fill(open ? Theme.accentTint : Theme.sunken))
+            .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(open ? Theme.accentLine : Theme.line))
+            .contentShape(RoundedRectangle(cornerRadius: Theme.radius))
+        }
+        .buttonStyle(.hand)
+        .onHover { hover = $0 }
     }
 }
 

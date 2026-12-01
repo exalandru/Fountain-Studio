@@ -10,8 +10,23 @@ struct BibleInspector: View {
     let actions: DocumentWindowController
 
     var body: some View {
+        // The pages of the project have their own inspector; the sheets' segments show the selected sheet.
+        switch session.bibleTab {
+        case .brief:
+            if session.assistantSeesOpen && session.isProjectMember { AssistantSeesPanel(session: session, actions: actions) } else { quiet }
+        case .world: EventInspector(session: session, actions: actions)
+        case .canon: quiet
+        case .characters, .locations, .notes: sheetInspector
+        }
+    }
+
+    private var quiet: some View {
+        Color.clear.frame(maxHeight: .infinity).background(Theme.panel).overlay(alignment: .leading) { Rectangle().fill(Theme.line).frame(width: 1) }
+    }
+
+    private var sheetInspector: some View {
         let entry = session.bibleSelection.flatMap { id in session.bible.entries.first { $0.id == id } }
-        ScrollView {
+        return ScrollView {
             Column(spacing: Theme.s3) {
                 if let entry {
                     EntryDetail(entry: entry, session: session, actions: actions).id(entry.id)
@@ -109,6 +124,8 @@ private struct EntryDetail: View {
                     }
                 }
             }
+
+            if entry.kind == .character { RelationsSection(entry: entry, session: session, actions: actions) }
 
             // Objects and notions have no counterpart in the parse: nothing to derive, so no list.
             if entry.kind == .character || entry.kind == .location { Column(spacing: 0) {
@@ -236,7 +253,7 @@ private struct AppearanceRow: View {
 
 /// A text value edited in place and committed when the field loses the focus or on Return: one undo step per
 /// edit, not per keystroke. The plain look of the mockup's values; a field background appears on hover and focus.
-private struct CommitField: View {
+struct CommitField: View {
     let value: String
     let placeholder: String
     let font: Font
@@ -279,5 +296,78 @@ private struct CommitField: View {
     private func flush() {
         guard text != value else { return }
         commit(text)
+    }
+}
+
+
+/// Mockup "Relationships": the sheets this one is linked to, each with a short text (stored on the sheet in `bible.json`,
+/// `relations`). Add (pick another sheet), edit the text, remove: one undo step each, on the PROJECT's undo manager.
+private struct RelationsSection: View {
+    let entry: BibleEntry
+    let session: SessionModel
+    let actions: DocumentWindowController
+
+    private var editable: Bool { !session.bibleReadOnly }
+
+    var body: some View {
+        let others = session.bible.canonicallyOrdered().entries.filter { other in
+            other.id != entry.id && !entry.relations.contains { $0.target == other.id }
+        }
+        Column(spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: "link").font(.system(size: 10)).foregroundStyle(Theme.muted)
+                Text(Loc.string("relation.title")).font(Theme.fontXS()).foregroundStyle(Theme.muted)
+                Spacer(minLength: 0)
+                if editable && !others.isEmpty {
+                    Menu {
+                        ForEach(others, id: \.id) { other in
+                            Button(other.name) { actions.document_?.addRelation(entry.id, to: other.id) }
+                        }
+                    } label: {
+                        Image(systemName: "plus").font(.system(size: Theme.iconS - 2)).foregroundStyle(Theme.muted)
+                    }
+                    .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().help(Loc.string("relation.add"))
+                }
+            }
+            if !entry.relations.isEmpty {
+                Column(spacing: 0) {
+                    ForEach(entry.relations, id: \.target) { relation in
+                        RelationRow(entry: entry, relation: relation, session: session, actions: actions, editable: editable)
+                    }
+                }
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(RoundedRectangle(cornerRadius: Theme.radiusLg).fill(Theme.sunken))
+                .overlay(RoundedRectangle(cornerRadius: Theme.radiusLg).strokeBorder(Theme.lineSoft))
+            }
+        }
+    }
+}
+
+/// One relationship: a colour bar, the other sheet's name (a click selects it), the text; remove shows on hover. A target
+/// that no sheet has any more is dimmed and says so; the relation stays until the author removes it.
+private struct RelationRow: View {
+    let entry: BibleEntry
+    let relation: BibleRelation
+    let session: SessionModel
+    let actions: DocumentWindowController
+    let editable: Bool
+    @State private var hover = false
+
+    var body: some View {
+        let other = session.bible.entries.first { $0.id == relation.target }
+        HStack(alignment: .top, spacing: 10) {
+            RoundedRectangle(cornerRadius: 2).fill(Theme.avatarColour(other?.name ?? "?")).frame(width: 3).padding(.vertical, 2)
+            Column(spacing: 1) {
+                Text(other?.name ?? Loc.string("relation.gone")).font(Theme.fontSM(.semibold)).foregroundStyle(other == nil ? Theme.faint : Theme.text).lineLimit(1)
+                    .onTapGesture { if let other { session.bibleSelection = other.id; session.bibleTab = BibleTab(kind: other.kind) } }
+                CommitField(value: relation.text, placeholder: Loc.string("relation.placeholder"), font: Theme.fontXS(), multiline: true, editable: editable, inset: 0) {
+                    actions.document_?.setRelation(entry.id, to: relation.target, text: $0)
+                }
+            }
+            if editable { RowRemoveButton(help: Loc.string("relation.remove")) { actions.document_?.removeRelation(entry.id, to: relation.target) }.opacity(hover ? 1 : 0) }
+        }
+        .padding(.vertical, 6)
+        .opacity(other == nil ? 0.6 : 1)
+        .onHover { hover = $0 }
     }
 }

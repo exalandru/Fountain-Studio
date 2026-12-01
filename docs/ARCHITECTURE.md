@@ -518,6 +518,84 @@ full shell), alternating HEAD build / this step, 2 rounds, medians top/middle/en
 24.38/16.82/8.78 and 24.47/16.65/8.74 after; with a run loop turn per key 28.20/20.88/13.11 and 28.40/20.92/13.03 before, 28.35/20.95/13.06
 and 28.44/20.95/13.14 after. No difference beyond noise (<= 0.15 ms).
 
+## Brief, World and the assistant context (plan step 6)
+
+**The Bible's segments.** `BibleTab`: Brief · Characters · Locations · World · Notes · Canon. Characters / Locations / Notes are galleries
+(`isGallery`: the search field and the sheet inspector belong to them); Brief and World are pages of the project; Canon exists and shows a
+quiet empty state (no extraction before plan step 8; the mockup draws no empty state). A loose script keeps the step-3b empty state. The
+inspector follows the segment: Brief -> the "What the assistant sees" panel, World -> the selected event, galleries -> the selected sheet.
+
+**Editing and undo.** `ProjectSession` has three doors: `editBible`, `editManifest`, `editWorld`, all one private `apply(Edit)`: the new value
+of each file touched, plus the plain files that go with it (portraits of `bible/`, mood images of `moods/`). One edit = ONE step of the
+PROJECT's undo manager (D-C: Brief, World and sheets are undone with the view), nothing is marked edited in any script, the write is the
+session's `flush` (debounced; `manifest.json` / `world.json` / `bible.json` through `ProjectStore.write`, images first, removals last). The
+pure edits (`BriefEdits`, `WorldEdits`, `RelationEdits`, AppModel) return the file through the SAME sanitiser as a read (`encoded()` then
+`init(decoding:)`), so memory holds what the next load would give and an edit that changes nothing is `false` (no undo step, no write).
+`FountainDocument+Brief` is the thin door the views call; a loose script has no project: every edit is refused with the 3b message.
+
+**Brief page (`BriefPage`, `BriefView`).** Logline; one collection block per collection of the MEMBERSHIP (order of the index, colour by
+`CollectionPalette`) with its format and note (`manifest.collections[folder]`); themes (add / edit / remove / drag to reorder); tone
+keywords; references (title, year, note); mood images (file panel, drop, ⌘V; the `BiblePortrait` normaliser and its 2 MB rule; names
+`mood-<uuid>.<heic|png>`, the Core rule `isMoodImageName`). World rules appear ONLY as the link row "World rules · N · One home: edited in
+World" (I-P3): `BriefPage` holds the count and the link, no rule text, and `BriefView` has no door to `WorldEdits` (a test scans the source).
+
+**World page (`WorldView`).** Rules (ordered; Add rule; hover pencil = inline edit; delete; drag to reorder); chronology (events in story
+order: label, title, text, sheet tags, source chips); glossary = the concept sheets (`WorldModel.glossary`, read only, link "Open in
+Bible > Notes"). The event inspector edits label / title / text, the sheet tags (a dangling id is shown dimmed "Sheet not found" and kept)
+and removes sources. Adding a source is not offered by this step (sources come with canon, step 8). A chip resolves with `WorldSources.resolve`
+(FountainStudio, because it reuses the finding locator of FountainAI): script path (a moved script is found again by its file name when exactly
+one member has it), scene heading (folded), then the quote inside that scene (`locate`: exact, folded, leading words); a quote that is not found
+makes the source `notFound`. Never an offset. Not found = dimmed chip "not found", the source stays in `world.json`. Found -> the 3a
+cross-script open (`openScene(inScript:offset:)`). The cited scripts' texts are read off the main thread (the open script's own text is the
+editor's, live).
+
+**Relations (character inspector).** "Relationships": add (a menu of the other sheets), edit the text (on blur / Return), remove; stored on the
+sheet in `bible.json` `relations` (step 1); one undo step each (`relation.undo.*`); a target that no sheet has any more is dimmed and kept.
+
+**`ProjectContextBuilder` (FountainCore, pure) — the ONE assembly of what a model is told about the project.**
+Input `ProjectContextInput`: manifest (Brief, collection notes, `context` switches), world, bible, canon (accepted facts only), ideas, the
+current script's path (its first folder is its collection) and `relevantNames`. Output `ProjectContext`: ordered `parts`
+`[ContextPart { key, title, text, tokenEstimate, enabled }]` for `brief, world, sheets, canon, ideas` (a part with nothing in it is absent: no
+canon / ideas before steps 8 / 9), and `text` = the ENABLED parts' texts joined by a blank line (an off part is listed, with its size, for the
+panel, and is not in the string). Each text starts with its `[Title]` line.
+
+- Brief: logline, tone, themes, references and the note of the CURRENT script's collection (no other collection's); mood images are not text.
+- World: numbered rules then the chronology (label · title - text [sheet names; a dangling id is left out]).
+- Sheets: relevant sheets first (name or alias found in the selection / scene, folded), then the rest in the bible's order; each sheet = name,
+  kind, aliases, its non-empty fields and its relations (dangling targets left out).
+- Canon: `- SHEET · field: text` per accepted fact (a fact about a deleted sheet is left out). Ideas: `- [kind] text` in the author's order.
+- Budget: `maxBibleContextCharacters` (12 000, the constant that already bounded one sheet's context, now in `AI.swift`): every list-shaped part
+  (sheets, world, canon, ideas) stops BEFORE the item that would pass it; the first item always goes in. The Brief is bounded by its format limits.
+- Token estimate: `approximateTokens` (3.5 code points per token): an ESTIMATE, never a provider's count.
+
+`SessionModel.projectContextInput(selection:scene:)` is the only place the inputs are made (nil for a loose script: it sends no bible); the names
+come from `ProjectContextNames.mentioned` (whole words, folded) in the selection and the scene of the caret. Both the commands and the panel call
+it (`projectContext` / `assistantSees`), and the builder is called from there only.
+
+**How it reaches a request.** `ProjectContextBuilder.wrap(context, around: prompt)` puts `<project>\n<context>\n</project>\n\n` before the
+command's own user prompt (the system prompts are untouched, so the TypeScript-parity constants and goldens still hold; an empty context adds
+nothing: a loose script, or every part off, sends exactly what it sent before). Every assistant command takes `projectContext:` and wraps its
+user message with it: synonyms, rewrite, ask, names (the selection tools, the Assistant tab and "Suggest a name"), coherence (the direct pass
+and every chunk pass), voice, repetitions, bible draft. A repair request keeps the context in its first message.
+
+**Callers before / after.** Before: `buildBibleContext` (bible draft) and `buildCharacterVoiceContext` (voice) assembled SCREENPLAY passages
+from the open script only; the other commands sent no project knowledge at all (the sheets, the Brief and the world reached no model). After:
+those two still assemble the screenplay evidence the command is about (they read scenes and know nothing of the project, so they are not a second
+assembly of project knowledge and are kept); the project context of every command comes from the builder. A source scan in the tests asserts the
+builder is called from `ProjectPages.swift` only and `wrap` from `Tasks.swift` only.
+
+**"What the assistant sees" (`AssistantSeesPanel`, `AssistantSeesModel`).** The Brief segment's tag "Sent to the assistant" and its button
+"What the assistant sees ≈ N tokens" show it in the inspector (open by default, as in the mockup). Rows: the five parts with title, a detail line,
+size, a bar and a switch; the switch writes `manifest.context` (one undo step, `sees.undo.switch`); a row opens the exact text of that part;
+"Open full text" shows the string a request carries. The model is built by `SessionModel.assistantSees(selection:scene:)` for the editor's
+CURRENT selection and caret scene: the same inputs and the same builder a command that starts now would use.
+
+**I-P8 witness** (`ProjectContextStudioTests`, through the real document, the window's assistant and a `StubTransport`): for each of the eight
+commands, the context inside the user message that reached the stub (between `<project>` and `</project>`) equals, byte for byte, the panel
+model's text for the same state (and the command's prompt follows it); with the world and sheets switched off, neither appears anywhere in the
+request body, and the panel's text equals the request's again; with every part off the message has no `<project>` block; a loose script
+has no panel and no block. `ProjectContextInRequestsTests` (FountainAI) pins the wrapping per task, including the chunked coherence and the repair.
+
 ## FountainEditor (Step 3)
 
 An AppKit TextKit 2 editor, one `NSTextContainer`, hosted in a bare window (`EditorWindow`). The

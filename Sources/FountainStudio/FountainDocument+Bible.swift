@@ -29,9 +29,18 @@ extension FountainDocument {
 
     /// The portrait scaled to `maxPixel` on its longest edge (cached; the gallery asks on every redraw).
     func bibleThumbnail(_ name: String, maxPixel: Int) -> NSImage? {
-        let key = "\(ObjectIdentifier(self).hashValue)|\(name)|\(maxPixel)|\(session.bibleImageRevision)" as NSString
+        thumbnail(name, folder: "bible", maxPixel: maxPixel) { bibleImageData(name) }
+    }
+
+    /// A mood image of the Brief, scaled the same way.
+    func moodThumbnail(_ name: String, maxPixel: Int) -> NSImage? {
+        thumbnail(name, folder: "moods", maxPixel: maxPixel) { projectSession?.moodData(name) }
+    }
+
+    private func thumbnail(_ name: String, folder: String, maxPixel: Int, data: () -> Data?) -> NSImage? {
+        let key = "\(ObjectIdentifier(self).hashValue)|\(folder)|\(name)|\(maxPixel)|\(session.bibleImageRevision)" as NSString
         if let hit = Self.thumbnails.object(forKey: key) { return hit }
-        guard let data = bibleImageData(name),
+        guard let data = data(),
             let source = CGImageSourceCreateWithData(data as CFData, nil),
             let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [
                 kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true,

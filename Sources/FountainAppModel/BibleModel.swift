@@ -1,17 +1,21 @@
 import FountainCore
 import Foundation
 
-/// The three groups of the Bible's header (mockup: Characters · Locations · Notes).
+/// The segments of the Bible's header (mockup: Brief · Characters · Locations · World · Notes · Canon). Characters,
+/// Locations and Notes are galleries of sheets; Brief, World and Canon are pages of the project.
 public enum BibleTab: String, Sendable, CaseIterable {
-    case characters, locations, notes
+    case brief, characters, locations, world, notes, canon
     public var titleKey: String { "bible.tab.\(rawValue)" }
     public var kinds: [BibleEntryKind] {
         switch self {
         case .characters: return [.character]
         case .locations: return [.location]
         case .notes: return [.object, .concept]
+        case .brief, .world, .canon: return []
         }
     }
+    /// A gallery of sheets (what the search field and the gallery work on); the others are pages.
+    public var isGallery: Bool { !kinds.isEmpty }
     public init(kind: BibleEntryKind) {
         switch kind {
         case .character: self = .characters

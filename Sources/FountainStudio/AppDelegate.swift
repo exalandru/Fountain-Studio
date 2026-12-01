@@ -208,6 +208,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     if let t = state["bibletab"].flatMap(BibleTab.init(rawValue:)) { doc.session.bibleTab = t }
                     if let q = state["search"] { doc.session.bibleSearch = q }
                     if let n = state["entry"], let e = doc.session.bible.entries.first(where: { $0.name == n }) { doc.session.bibleSelection = e.id }
+                    // Brief / World: `bibletab=brief|world|canon`, `sees=0` closes the assistant panel, `seesopen=brief+sheets` shows those
+                    // parts' texts, `seesfull=1` the whole text, `event=TITLE` selects that event of the chronology.
+                    if state["sees"] == "0" { doc.session.assistantSeesOpen = false }
+                    if let parts = state["seesopen"] { doc.session.seesExpanded = Set(parts.split(separator: "+").compactMap { ContextPartKey(rawValue: String($0)) }) }
+                    if state["seesfull"] != nil { doc.session.seesShowFull = true }
+                    if let t = state["event"], let e = doc.session.world.events.first(where: { $0.title == t }) { doc.session.worldSelection = e.id }
                     if state["display"] != nil { doc.session.displayOptionsOpen = true }
                     // `legacyscrollers=1`: every scroll view of the window gets the legacy (always visible) scroller, to check
                     // layouts against a width that flips with the scroller (see ARCHITECTURE, layout pitfalls).

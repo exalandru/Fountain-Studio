@@ -395,6 +395,13 @@ reference are not kept. A `sources` list keeps the first 20 candidates.
 Preserved (kept verbatim, any JSON value): the root, `brief`, each value of `collections`, `context` (unknown
 parts). Not preserved: entries of `themes` and `references`.
 
+**Rules the app follows when it edits these fields** (nothing new on disk; plan step 6). Mood images are named
+`mood-<uuid, lower case>.<ext>` (`ext` = what the portrait normaliser produced: `heic`, or `png` when HEIC is not available; the same
+normaliser, the same 2 MB cap as portraits); the file is written before the `manifest.json` that names it and removed after the manifest
+stops naming it. Every edit of the Brief or of `context` goes through the same sanitiser as a read, so what is written is what a load would
+give. The `context` switches decide which parts the assistant context carries (docs/ARCHITECTURE.md, "Brief, World and the assistant
+context"); an unknown part of `context` is kept.
+
 ### `world.json`
 
 | Field | Rule |

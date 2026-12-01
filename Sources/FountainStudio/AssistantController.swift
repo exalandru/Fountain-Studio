@@ -115,6 +115,7 @@ final class AssistantController {
         let nameTarget = nameCharacter ?? session.analysis.characters.first?.name
         let style = nameStyle
         let existing = session.analysis.characters.map(\.name)
+        let project = requestContext()
         let nameContext = nameTarget.flatMap { name in
             session.analysis.characters.first { $0.name == name }.flatMap { c in sceneContext(around: c.firstOffset, in: snapshot) }
         } ?? ""
@@ -126,22 +127,22 @@ final class AssistantController {
             do {
                 switch section {
                 case .coherence:
-                    let items = try await AssistantTasks.coherence(screenplay: snapshot, scenes: sceneTexts, locale: locale, completer: service, now: now, onPhase: phase)
+                    let items = try await AssistantTasks.coherence(screenplay: snapshot, scenes: sceneTexts, locale: locale, projectContext: project, completer: service, now: now, onPhase: phase)
                     self?.finish(section, document: document, snapshot: snapshot) { $0.inconsistencies = FindingsState(items: items, analyzedAt: Double(now), extra: $0.inconsistencies.extra) }
                 case .repetitions:
                     let scenes = parseScreenplay(snapshot).scenes.map(SceneView.init)
-                    let items = try await AssistantTasks.repetitions(scenes: scenes, locale: locale, completer: service, now: now, onPhase: phase)
+                    let items = try await AssistantTasks.repetitions(scenes: scenes, locale: locale, projectContext: project, completer: service, now: now, onPhase: phase)
                     self?.finish(section, document: document, snapshot: snapshot) { $0.repetitions = FindingsState(items: items, analyzedAt: Double(now), extra: $0.repetitions.extra) }
                 case .voice:
                     guard let character else { throw AssistantFailure.nothingToDraft }
                     let scenes = parseScreenplay(snapshot).scenes.map(SceneView.init)
-                    let items = try await AssistantTasks.voice(character: character, scenes: scenes, locale: locale, completer: service, now: now, onPhase: phase)
+                    let items = try await AssistantTasks.voice(character: character, scenes: scenes, locale: locale, projectContext: project, completer: service, now: now, onPhase: phase)
                     self?.finish(section, document: document, snapshot: snapshot) {
                         $0.voiceConsistency[character] = FindingsState(items: items, analyzedAt: Double(now), extra: $0.voiceConsistency[character]?.extra ?? OrderedMap())
                     }
                 case .names:
                     guard let nameTarget else { throw AssistantFailure.nothingToDraft }
-                    let ideas = try await AssistantTasks.names(currentName: nameTarget, existingNames: existing, sceneContext: nameContext, style: style, completer: service)
+                    let ideas = try await AssistantTasks.names(currentName: nameTarget, existingNames: existing, sceneContext: nameContext, style: style, projectContext: project, completer: service)
                     self?.finishNames(ideas)
                 }
             } catch {
@@ -286,13 +287,14 @@ final class AssistantController {
         }
         let snapshot = editor.text
         let service = self.service
+        let project = requestContext()
         let subject = BibleDraftSubject(kind: entry.kind, name: entry.name, aliases: entry.aliases)
         let label = Loc.string("bible.kind." + entry.kind.rawValue).lowercased()
         bibleDrafts[entryID] = Run(running: true, phase: .waiting, startedAt: Date())
         draftTasks[entryID] = Task { [weak self] in
             do {
                 let scenes = parseScreenplay(snapshot).scenes.map(SceneView.init)
-                let drafted = try await AssistantTasks.bibleDraft(entry: subject, scenes: scenes, kindLabel: label, completer: service)
+                let drafted = try await AssistantTasks.bibleDraft(entry: subject, scenes: scenes, kindLabel: label, projectContext: project, completer: service)
                 self?.mergeDraft(drafted, into: entryID, document: document)
             } catch {
                 self?.draftTasks[entryID] = nil
@@ -333,10 +335,40 @@ final class AssistantController {
         }
         let existing = Set(session.analysis.characters.map(\.name) + session.bible.entries.filter { $0.kind == .character }.map(\.name)).sorted()
         let context = String(editor.text.prefix(1_000))
-        return try await AssistantTasks.names(currentName: "a new character", existingNames: existing, sceneContext: context, style: style, completer: service)
+        return try await AssistantTasks.names(currentName: "a new character", existingNames: existing, sceneContext: context, style: style, projectContext: requestContext(), completer: service)
     }
 
     // MARK: Context
+
+    /// THE project context of a request about `selection` in `scene` (`SessionModel.projectContext`, which calls
+    /// `ProjectContextBuilder`): nil for a loose script, which sends no bible (3b). The commands and the "What the assistant
+    /// sees" panel both ask here (I-P8).
+    func projectContext(selection: String, scene: String) -> ProjectContext? {
+        session.projectContext(selection: selection, scene: scene)
+    }
+
+    /// What the editor has now: its selection and the scene of the caret (the inputs a command that starts now would send).
+    private func liveInputs() -> (selection: String, scene: String) {
+        let text = editor.text as NSString
+        let range = editor.textView.selectedRange()
+        let selection = range.upperBound <= text.length ? text.substring(with: range) : ""
+        return (selection, sceneContext(around: range.location, in: editor.text) ?? "")
+    }
+
+    /// The context for what the editor has now.
+    func liveProjectContext() -> ProjectContext? {
+        let live = liveInputs()
+        return projectContext(selection: live.selection, scene: live.scene)
+    }
+
+    /// The panel's model for the same state (same inputs, same builder).
+    func liveAssistantSees() -> AssistantSeesModel? {
+        let live = liveInputs()
+        return session.assistantSees(selection: live.selection, scene: live.scene)
+    }
+
+    /// The string a command that starts now puts in its request ("" = no project part).
+    func requestContext() -> String { liveProjectContext()?.text ?? "" }
 
     private func sceneContext(around offset: Int, in text: String) -> String? {
         let ns = text as NSString
@@ -516,6 +548,7 @@ final class ToolSession {
         buffer.reset()
         let service = AiRuntime.service
         let kind = kind, text = text, context = sceneContext, question = question
+        let project = owner.projectContext(selection: text, scene: context)?.text ?? ""
         let input = RewritePromptInput(selection: text, elementKind: elementKind, speaker: speaker, tone: tone, customStyle: customStyle)
         let buffer = buffer
         let onEvent: @Sendable (AiEvent) -> Void = { [weak self] event in
@@ -530,13 +563,13 @@ final class ToolSession {
             do {
                 switch kind {
                 case .synonyms:
-                    let words = try await AssistantTasks.synonyms(word: text, sceneContext: context, completer: service, onEvent: onEvent)
+                    let words = try await AssistantTasks.synonyms(word: text, sceneContext: context, projectContext: project, completer: service, onEvent: onEvent)
                     self?.done { $0.results = words }
                 case .rewrite:
-                    let variants = try await AssistantTasks.rewrite(input: input, completer: service, onEvent: onEvent)
+                    let variants = try await AssistantTasks.rewrite(input: input, projectContext: project, completer: service, onEvent: onEvent)
                     self?.done { $0.results = variants; $0.preview = variants.first ?? "" }
                 case .ask:
-                    let answer = try await AssistantTasks.ask(question: question, selection: text, sceneContext: context, completer: service, onEvent: onEvent)
+                    let answer = try await AssistantTasks.ask(question: question, selection: text, sceneContext: context, projectContext: project, completer: service, onEvent: onEvent)
                     self?.done { $0.preview = answer }
                 }
             } catch {
