@@ -643,6 +643,53 @@ Run again replaces the shown one. Nothing is written to disk (a test snapshots t
 occurs in any scene sends nothing and shows "not found" (no passage = nothing a citation could rest on).
 
 
+## Canon extraction and review (plan step 8)
+
+The assistant reads the scripts of a scope and PROPOSES facts; the author accepts them one by one. Nothing is sent unless the author presses
+Run (I7), and nothing reaches `canon.json`'s `facts` unless the author accepts (I-P9).
+
+**One home (I-P3).** An accepted fact lives ONLY in `canon.json` `facts` (`{ id, sheet, field, text, sources, acceptedAt }`). Accept does not
+write into the sheet's free-text fields (a witness compares `bible.json` bytes before and after). The `field` key classifies the fact: the sheet
+inspector shows the sheet's facts in its "Accepted canon" section grouped by the field's label, the Context tab and the assistant context
+(`ProjectContextBuilder`, canon part) read them from `canon.json`.
+
+**Request (`CanonExtractor` in FountainAI, parsers and prompts in Core `CanonExtraction.swift`, command `assistant.canon`, factual, 0.2).**
+Scope = this script / its collection (the folder; offered only when the script has one) / the whole project. The scripts' text is gathered like
+Ask does (`AskController.gatherTexts`: the open document's live text, else the file). Per script the scenes are cut as the analysis cuts them
+(`UniverseVerification.sceneSpans`) and grouped by the EXISTING `chunkScenes` (20 000 tokens); one script never shares a chunk with another, so a
+cited scene belongs to one script. Chunks are asked sequentially (progress "chunk i of n", Stop cancels and keeps nothing). One user message per
+chunk: `<project>` = the SAME `AssistantController.requestContext()` as every command (I-P8, same switches), then `<accepted>` (the accepted
+facts, with ids, of the sheets whose name or alias appears in the chunk, whole words folded, cut to `maxBibleContextCharacters`), then
+`<script path="...">` with the scene headings and the chunk text. Answer `{"facts":[{sheet, field, statement, quote, scene, conflictsWith}]}`
+through `generateWithRepair` (one repair, then `invalidResponse`). A `field` that is no key of any kind and not `fact` drops the item.
+
+**Verification (I-P7).** Each fact's quote is resolved by `UniverseVerification` (no second resolver: `CanonExtractor.resolve` wraps
+`verify`) in the chunk's script and the cited scene. Unresolved = dropped and counted ("N proposals dropped: their quotes are not in the
+scripts"). A source is stored as `SourceRef { script path, scene heading as the script writes it, quote = the script's text at the located range }`.
+
+**Dedupe and Reject (`CanonKey`).** `key = SHA-256 hex(folded(sheet name) | field | normalised statement)`, normalised = folded (case, accents,
+spacing) without sentence punctuation at the end. The sheet name is the SHEET's (name or alias both resolve to it); an unresolved name is used as
+written. `proposals.rejected` holds the keys of rejected proposals; accepted facts are compared by the same key. A proposal equal to a rejected
+key, an accepted fact or an earlier proposal of the run is dropped silently; a run that finishes after an accept or reject in the meantime is
+filtered again (`CanonEdits.fresh`).
+
+**Cache.** `proposals.items` + `analyzedAt` are written through the session (`ProjectSession.setProposals`, dirty `.canon`, the flush rules of 3a)
+with no undo step (a cache). They survive a relaunch.
+
+**Review (`CanonReview`/`CanonEdits` in AppModel, pure; `CanonController`, `CanonViews` in Studio).** A row: statement, sheet name (avatar) ›
+field label, `New` or `Conflicts with an accepted fact`, Accept|Replace, Edit, Reject, the source chips as `CiteBlock`s. A `conflictsWith` naming an
+accepted fact that exists shows "Already in the canon" and "Proposed" side by side with their quotes and Replace (old fact removed, new one
+added); an unknown id is a plain new proposal. A name nobody in the bible has (name, alias, folded) turns Accept into a menu "Create <kind> sheet
+and accept" (kind preselected when the field belongs to exactly one kind: `canonKind(forField:)`). Edit edits the statement inline, then Accept
+(sources stay the verified ones). Selecting a row selects its sheet in the inspector, which stays visible (callouts "Proposed" and "Conflict");
+the segment count is the number of pending proposals; "Extract canon…" in the Bible header switches to the Canon segment.
+
+**Undo.** Every canon edit goes through the ProjectSession (`editCanon`, `editSheetsAndCanon`): Accept, Replace, Reject, remove a fact and
+create-sheet-and-accept are each ONE step of the project undo manager; a test undoes and compares the bytes of `canon.json` (and `bible.json`)
+after flush. Sources are looked up again in the text now (`CanonController.refreshSources`); a source that no longer resolves shows dimmed "Source
+not found" and STAYS in the file (I-P7 display rule); a click on a found one opens the script at the quote (`openScene`, step 3a).
+
+
 ## FountainEditor (Step 3)
 
 An AppKit TextKit 2 editor, one `NSTextContainer`, hosted in a bare window (`EditorWindow`). The

@@ -103,6 +103,21 @@ enum StubScenario {
                 ],"notFound":true}
                 """
         }
+        // Canon extraction (plan step 8): a RECORDED reply for the capture fixture, only for the chunk that is the open script of the
+        // capture (Spin-off/Static — Ep. 1): a new fact, a conflict with the fact the capture hook accepted first (`fact-capture-1`),
+        // a place, a voice, and one whose quote is nowhere in the script (it is dropped).
+        if starts(canonSystemPrompt) {
+            guard user.contains("<script path=\"Spin-off/Static — Ep. 1.fountain\">") else { return "{\"facts\":[]}" }
+            return """
+                {"facts":[
+                {"sheet":"JONAS","field":"role","statement":"Jonas repairs radios in a shop on Marrow Street.","quote":"Jonas bench-tests a dead radio.","scene":"INT. RADIO REPAIR SHOP - DAY","conflictsWith":null},
+                {"sheet":"JONAS","field":"background","statement":"Mara and Jonas have known each other for years.","quote":"Nine years, Mara.","scene":"INT. RADIO REPAIR SHOP - DAY","conflictsWith":"fact-capture-1"},
+                {"sheet":"RADIO REPAIR SHOP","field":"atmosphere","statement":"The radios on the bench hum before they are plugged in.","quote":"It hums before he plugs it in.","scene":"INT. RADIO REPAIR SHOP - DAY","conflictsWith":null},
+                {"sheet":"MARA","field":"voice","statement":"Mara talks to the lens while she films.","quote":"talking to the lens","scene":"EXT. CITY STREET - DAWN","conflictsWith":null},
+                {"sheet":"ADA","field":"role","statement":"Ada keeps the lighthouse.","quote":"The lighthouse sends it every night.","scene":"EXT. ROOFTOP - SUNSET","conflictsWith":null}
+                ]}
+                """
+        }
         if PromptLocale.allCases.contains(where: { starts(structuralRepetitionSystemPrompt($0)) }) {
             return "{\"items\":[{\"type\":\"repetition\",\"severity\":\"minor\",\"description\":\"Two scenes end on someone leaving the cinema without anything changing.\",\"references\":[{\"sceneNumber\":\"1\",\"heading\":\"INT. CINÉMA LE ROYAL - HALL - JOUR\",\"quote\":\"Le hall sent la moquette humide.\"},{\"sceneNumber\":\"3\",\"heading\":\"EXT. RUE DU ROYAL - AUBE\",\"quote\":\"Le rideau de fer est baissé.\"}],\"suggestion\":\"Let the second one end on a decision.\"}]}"
         }

@@ -425,6 +425,16 @@ each event. Not preserved: the fields of a `SourceRef`.
 | `proposals.analyzedAt` | finite number or `null` |
 | `proposals.rejected` | at most 5 000 strings, each cut to 200 units; non-strings and empty ones dropped; the keys of rejected proposals, so that a re-run does not propose them again |
 
+Usage (plan step 8). An accepted fact is written ONLY here: `sheet` is the id of the sheet it is about, `field` classifies it (the sheet's
+inspector groups by it; the sheet's own text fields are never written by an accept), `text` is the statement (the author may have edited the
+proposal's), `sources` hold the SCRIPT's text at the located quote (`script` = path below the root, `scene` = the heading as the script writes it,
+`quote` = what the script says there, at most 500 units), `acceptedAt` the epoch milliseconds of the accept. A source whose quote the scripts no
+longer hold is kept and shown as "source not found". A proposal's `sheetName` may name nobody (accepting it can create the sheet). `rejected`
+entries are the 64 lowercase hex characters of the SHA-256 of `folded(sheetName) | field | normalised statement` (UTF-8; folded = lower case,
+diacritics folded, white space collapsed; normalised = folded without `. ! ? …` at the end; `sheetName` = the sheet's name when a sheet matches
+the name or an alias). Accepted facts are compared by the same key, so neither is proposed again. `proposals.items` and `analyzedAt` are replaced
+by every run.
+
 Preserved: the root and each fact. **`proposals` is a cache** (like the assistant's findings): nothing beyond the
 schema is kept, neither in the `proposals` object nor in its items, and the `sources` references lose unknown fields.
 

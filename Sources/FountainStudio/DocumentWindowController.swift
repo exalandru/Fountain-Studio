@@ -36,6 +36,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     let context = ContextFollower()
     /// "Ask the universe" (plan step 7): the question, the answers of this session. Created on first use.
     private(set) lazy var ask = AskController(window: self)
+    private(set) lazy var canonReview = CanonController(window: self)
     /// What the last peek cost, from the ⌘-click to the card's model (plan step 5: instant, measured).
     var lastPeekModelTime: Duration?
 
@@ -173,6 +174,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     func windowWillClose(_ notification: Notification) {
         assistant.cancelAll()
         ask.cancel()
+        canonReview.cancel()
         if let preferencesObserver { NotificationCenter.default.removeObserver(preferencesObserver) }
         preferencesObserver = nil
         if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }

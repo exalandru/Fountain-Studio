@@ -15,8 +15,7 @@ struct BibleInspector: View {
         case .brief:
             if session.assistantSeesOpen && session.isProjectMember { AssistantSeesPanel(session: session, actions: actions) } else { quiet }
         case .world: EventInspector(session: session, actions: actions)
-        case .canon: quiet
-        case .characters, .locations, .notes: sheetInspector
+        case .canon, .characters, .locations, .notes: sheetInspector
         }
     }
 
@@ -69,7 +68,7 @@ private struct EntryDetail: View {
         Column(spacing: Theme.s3) {
             // `.portrait`: 4:3, radius-lg, the replace button at the top right (the remove button beside it).
             Portrait(name: entry.name, image: image, initialsSize: 48)
-                .aspectRatio(4.0 / 3.0, contentMode: .fit)
+                .aspectRatio(session.bibleTab == .canon ? 21.0 / 8.0 : 4.0 / 3.0, contentMode: .fit)
                 .clipShape(RoundedRectangle(cornerRadius: Theme.radiusLg))
                 .overlay(RoundedRectangle(cornerRadius: Theme.radiusLg).strokeBorder(targeted ? Theme.accent : .clear, lineWidth: 2))
                 .overlay(alignment: .topTrailing) {
@@ -90,6 +89,8 @@ private struct EntryDetail: View {
                 }
 
             Column(spacing: 8) {
+                // Canon segment (mockup `.ins-hd`): the sheet being filled.
+                if session.bibleTab == .canon { Tag(text: Loc.string("canon.inspector.filling")) }
                 CommitField(value: entry.name, placeholder: Loc.string("bible.new.name"), font: Theme.fontLG(.semibold), multiline: false, editable: editable, inset: 0) {
                     actions.document_?.renameBibleEntry(entry.id, to: $0)
                 }
@@ -125,6 +126,8 @@ private struct EntryDetail: View {
                 }
             }
 
+            if session.bibleTab == .canon { CanonCallouts(canon: actions.canonReview) }
+
             if entry.kind == .character { RelationsSection(entry: entry, session: session, actions: actions) }
 
             // Objects and notions have no counterpart in the parse: nothing to derive, so no list.
@@ -150,6 +153,8 @@ private struct EntryDetail: View {
                 .background(RoundedRectangle(cornerRadius: Theme.radiusLg).fill(Theme.sunken))
                 .overlay(RoundedRectangle(cornerRadius: Theme.radiusLg).strokeBorder(Theme.lineSoft))
             } }
+
+            CanonSection(entry: entry, session: session, actions: actions)
 
             if editable { DraftButton(entry: entry, assistant: actions.assistant) }
 

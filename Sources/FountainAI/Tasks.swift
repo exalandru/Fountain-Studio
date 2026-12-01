@@ -165,6 +165,19 @@ public enum AssistantTasks {
         ) { parseUniverseAnswer($0) }
     }
 
+    /// The facts one chunk of a script establishes (plan step 8): the project context, then the chunk's prompt (`buildCanonPrompt`);
+    /// one answer, at most one repair. A reply that is not the JSON shape after the repair throws `AssistantFailure.invalidResponse`.
+    /// The quotes are NOT checked here: `CanonExtractor` verifies them against the scripts (I-P7).
+    static func canonFacts(
+        prompt: String, projectContext: String, completer: any AiCompleter, onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
+    ) async throws -> CanonRawAnswer {
+        try await generateWithRepair(
+            completer: completer, command: AiCommand.canon, system: canonSystemPrompt,
+            userContent: ProjectContextBuilder.wrap(projectContext, around: prompt), repair: canonRepairInstruction,
+            mode: .factual, temperature: 0.2, onEvent: onEvent
+        ) { parseCanonFacts($0) }
+    }
+
     private static func report(
         command: String, system: String, prompt: String, projectContext: String, completer: any AiCompleter, now: Int,
         onPhase: @escaping @Sendable (AssistantPhase) -> Void

@@ -343,6 +343,46 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         await Self.settle { !wc.ask.running && wc.ask.current != nil }
                         try? await Task.sleep(for: .milliseconds(400))
                     }
+                    // Canon (plan step 8, needs `--ai-stub`: the answer is a RECORDED reply of the stub): `canon=1` accepts two recorded facts about
+                    // JONAS first (the second is the one the proposal conflicts with), reads the scope (`canonscope=script|collection|project`),
+                    // and selects the conflicting proposal. The Run is the one the Run button makes. `canonshow=1` only accepts.
+                    if state["canon"] != nil, AiRuntime.isStub, let project = doc.projectSession {
+                        await project.reindexNow()
+                        if let jonas = project.bible.entries.first(where: { $0.name == "JONAS" }) {
+                            let tls = SourceRef(script: "The Last Signal.fountain", scene: "EXT. CITY STREET - NIGHT", quote: "Mara stops under one.")
+                            let ep1 = SourceRef(script: "Spin-off/Static — Ep. 1.fountain", scene: "INT. RADIO REPAIR SHOP - DAY", quote: "Never heard one hum unplugged.")
+                            project.editCanon("canon.undo.accept") { canon in
+                                canon.facts.append(CanonFact(id: "fact-capture-1", sheet: jonas.id, field: "background", text: "They meet for the first time at the crossing.", sources: [tls], acceptedAt: 1))
+                                canon.facts.append(CanonFact(id: "fact-capture-2", sheet: jonas.id, field: "role", text: "Never sells a radio he has repaired.", sources: [ep1], acceptedAt: 2))
+                                return true
+                            }
+                        }
+                        if state["canonshow"] != nil {
+                            doc.session.bibleTab = .characters
+                            if let jonas = doc.session.bible.entries.first(where: { $0.name == "JONAS" }) { doc.session.bibleSelection = jonas.id }
+                        } else {
+                            doc.session.view = .bible
+                            doc.session.bibleTab = .canon
+                            wc.canonReview.scope = ["script": .script, "project": .project][state["canonscope"] ?? ""] ?? .collection
+                            wc.canonReview.start()
+                            await Self.settle { !wc.canonReview.running && wc.canonReview.report != nil }
+                            if let conflict = wc.canonReview.rows.first(where: \.isConflict) { wc.canonReview.select(conflict) }
+                        }
+                        await wc.canonReview.refreshSources()
+                        try? await Task.sleep(for: .milliseconds(400))
+                        // `canonscroll=1`: the inspector's scroll view is scrolled to its end (the Canon section is the last block).
+                        if state["canonscroll"] != nil, let root = wc.window?.contentView {
+                            @MainActor func scroll(_ v: NSView) {
+                                if let sv = v as? NSScrollView, let doc = sv.documentView, sv.convert(sv.bounds, to: nil).minX > (wc.window?.frame.width ?? 0) * 0.7 {
+                                    sv.contentView.scroll(to: NSPoint(x: 0, y: max(0, doc.frame.height - sv.contentView.bounds.height)))
+                                    sv.reflectScrolledClipView(sv.contentView)
+                                }
+                                v.subviews.forEach(scroll)
+                            }
+                            scroll(root)
+                            try? await Task.sleep(for: .milliseconds(300))
+                        }
+                    }
                     if let q = state["askpalette"], AiRuntime.isStub {
                         doc.session.paletteOpen = true
                         doc.session.paletteQuery = q.replacingOccurrences(of: "_", with: " ")

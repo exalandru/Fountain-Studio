@@ -114,6 +114,7 @@ final class ProjectSession {
     var bible: BibleFile { files.bible }
     var manifest: ManifestFile { files.manifest }
     var world: WorldFile { files.world }
+    var canon: CanonFile { files.canon }
     var isReadOnly: Bool { files.isReadOnly }
     /// The project's name: the manifest's, else the project folder's without its extension.
     var name: String {
@@ -224,6 +225,7 @@ final class ProjectSession {
         var bible: BibleFile?
         var manifest: ManifestFile?
         var world: WorldFile?
+        var canon: CanonFile?
         var images: [BibleImageChange] = []
         var folder = "bible/"
     }
@@ -253,12 +255,42 @@ final class ProjectSession {
         return apply(Edit(world: next), actionKey: actionKey)
     }
 
+    /// The same for `canon.json` (plan step 8: Accept, Replace, Reject, remove a fact): ONE undo step of the project's manager.
+    @discardableResult
+    func editCanon(_ actionKey: String, _ change: (inout CanonFile) -> Bool) -> Bool {
+        var next = files.canon
+        guard change(&next) else { return false }
+        return apply(Edit(canon: next), actionKey: actionKey)
+    }
+
+    /// An edit of the sheets AND the canon as one undo step ("Create sheet and accept").
+    @discardableResult
+    func editSheetsAndCanon(_ actionKey: String, _ change: (inout BibleFile, inout CanonFile) -> Bool) -> Bool {
+        var bible = files.bible
+        var canon = files.canon
+        guard change(&bible, &canon) else { return false }
+        return apply(Edit(bible: bible, canon: canon), actionKey: actionKey)
+    }
+
+    /// The result of a canon extraction: the proposals cache and the date of the analysis. A cache, not an author's edit: no
+    /// undo step is recorded (the facts and the rejected keys are not touched).
+    @discardableResult
+    func setProposals(_ items: [CanonProposal], analyzedAt: Double) -> Bool {
+        if files.isReadOnly { say(readOnlyMessage); return false }
+        files.canon.proposals.items = items
+        files.canon.proposals.analyzedAt = analyzedAt
+        dirty.insert(.canon)
+        broadcast()
+        scheduleWrite()
+        return true
+    }
+
     private func apply(_ edit: Edit, actionKey: String) -> Bool {
         if files.isReadOnly { say(readOnlyMessage); return false }
         // What the undo step puts back: the files this edit touches as they are now, and the images as they are now.
         let old = Edit(
             bible: edit.bible == nil ? nil : files.bible, manifest: edit.manifest == nil ? nil : files.manifest,
-            world: edit.world == nil ? nil : files.world,
+            world: edit.world == nil ? nil : files.world, canon: edit.canon == nil ? nil : files.canon,
             images: edit.images.map { BibleImageChange(name: $0.name, data: plainData($0.name, in: edit.folder)) }, folder: edit.folder)
         var pending = ProjectFileChanges()
         for image in edit.images {
@@ -268,6 +300,7 @@ final class ProjectSession {
         if let bible = edit.bible { files.bible = bible; dirty.insert(.bible) }
         if let manifest = edit.manifest { files.manifest = manifest; dirty.insert(.manifest) }
         if let world = edit.world { files.world = world; dirty.insert(.world) }
+        if let canon = edit.canon { files.canon = canon; dirty.insert(.canon) }
         // One pending operation per file (the Store writes first, removes last): the newest wins.
         for write in pending.writes {
             changes.removals.removeAll { $0 == write.path }

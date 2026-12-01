@@ -31,7 +31,7 @@ struct BibleView: View {
             switch session.bibleTab {
             case .brief: BriefPageView(session: session, actions: actions)
             case .world: WorldPageView(session: session, actions: actions)
-            case .canon: CanonEmptyState()
+            case .canon: CanonReviewView(session: session, actions: actions)
             case .characters, .locations, .notes:
                 if cards.isEmpty && !session.bibleSearch.isEmpty {
                     QuietMessage(text: Loc.string("bible.noMatch"))
@@ -40,6 +40,7 @@ struct BibleView: View {
                 }
             }
         }
+        .task(id: "\(session.projectRevision)|\(session.analysisRevision)") { await actions.canonReview.refreshSources() }
         .onAppear { ensureSelection(cards) }
         .onChange(of: session.bibleTab) { _, _ in ensureSelection(BibleModel.cards(session.bible, session.bibleIndex, tab: session.bibleTab)) }
         .onChange(of: session.bible.entries.count) { _, _ in ensureSelection(BibleModel.cards(session.bible, session.bibleIndex, tab: session.bibleTab)) }
@@ -58,6 +59,7 @@ struct BibleView: View {
                 if session.bibleTab.isGallery {
                     FilterField(placeholder: Loc.string("bible.search"), text: search, focus: $searchFocused).frame(width: 220)
                 }
+                SheetButton(title: Loc.string("canon.extract"), symbol: "sparkles", kind: .normal) { session.bibleTab = .canon }
             }
             .frame(minHeight: Theme.hL)
             HStack(spacing: Theme.s2) {
@@ -73,11 +75,11 @@ struct BibleView: View {
         .padding(.horizontal, Theme.s5).padding(.top, Theme.s4).padding(.bottom, Theme.s2)
     }
 
-    /// Brief, World and Canon show no count of sheets; Canon counts the accepted facts.
+    /// Brief and World show no count of sheets; Canon counts the proposals waiting for the author.
     private func count(of tab: BibleTab, _ counts: [BibleTab: Int]) -> Int? {
         switch tab {
         case .brief, .world: return nil
-        case .canon: return session.canon.facts.count
+        case .canon: return session.canon.proposals.items.count
         case .characters, .locations, .notes: return counts[tab] ?? 0
         }
     }
