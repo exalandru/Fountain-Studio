@@ -98,7 +98,7 @@ final class ProjectSession {
     /// Counts applied index builds (tests wait on it).
     private(set) var indexBuilds = 0
 
-    private var presenters: [ProjectPresenter] = []
+    private(set) var presenters: [ProjectPresenter] = []
     private var activationObserver: (any NSObjectProtocol)?
 
     private init(layout: ProjectLayout, key: String) {
@@ -155,6 +155,7 @@ final class ProjectSession {
         document.session.projectIndex = nil
         document.session.projectName = nil
         document.session.projectScriptPath = nil
+        document.shellWindowController?.synchronizeWindowTitleWithDocumentName()
         if attached.isEmpty {
             do { try flush() } catch { Self.presentFailure(Loc.format("project.write.failed", Self.describe(error))) }
             stopWatching()
@@ -165,6 +166,9 @@ final class ProjectSession {
             scheduleIndex(rescan: true, after: .zero)
         }
     }
+
+    /// A script or a collection was created inside the project (plan step 4): the index lists the folder again.
+    func scriptsChanged() { scheduleIndex(rescan: true, after: .zero) }
 
     /// A document's path inside the project changed (a move within the project): the index follows.
     func documentMoved(_ document: FountainDocument) {
@@ -184,6 +188,8 @@ final class ProjectSession {
         document.mirrorCompanionBible(in: self)
         if let selected = s.bibleSelection, !files.bible.entries.contains(where: { $0.id == selected }) { s.bibleSelection = nil }
         if imagesChanged { s.bibleImageRevision += 1 }
+        // The window's title is "Script — Project" while the script is a member.
+        document.shellWindowController?.synchronizeWindowTitleWithDocumentName()
     }
 
     private func broadcast(imagesChanged: Bool = false) {
@@ -423,7 +429,10 @@ final class ProjectSession {
         self.cache = result.cache
         index = result.index
         indexBuilds += 1
-        for document in attachedDocuments { document.session.projectIndex = index }
+        for document in attachedDocuments {
+            document.session.projectIndex = index
+            document.shellWindowController?.projectIndexChanged()
+        }
     }
 }
 
@@ -431,7 +440,7 @@ final class ProjectSession {
 /// the front).
 final class ProjectPresenter: NSObject, NSFilePresenter, @unchecked Sendable {
     let presentedItemURL: URL?
-    let presentedItemOperationQueue = OperationQueue.main
+    let presentedItemOperationQueue = FilePresenterQueue.make("com.exalandru.fountainstudio.project-presenter")
     private let handler: @MainActor @Sendable (URL?) -> Void
 
     init(folder: URL, handler: @escaping @MainActor @Sendable (URL?) -> Void) {

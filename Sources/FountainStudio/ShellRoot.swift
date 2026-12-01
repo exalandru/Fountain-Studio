@@ -48,6 +48,13 @@ struct ShellRoot: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                     .padding(.trailing, 80).padding(.top, session.topInset + Theme.toolbarH + 4)
             }
+            if session.projectPopoverOpen, let model = session.projectPopover, session.showNavigator, session.view == .script, !session.focusMode {
+                // The project block's popover: over the navigator and the page, 8 below the block (toolbar 52 + 16 + 52 + 8).
+                Color.clear.contentShape(Rectangle()).onTapGesture { actions.closeProjectPopover() }
+                ProjectPopoverView(model: model, folderName: actions.projectFolderName, actions: actions)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .padding(.leading, 16).padding(.top, Theme.toolbarH + Theme.s3 + Theme.rowH + 8)
+            }
             if session.paletteOpen {
                 PaletteView(session: session, actions: actions)
             }

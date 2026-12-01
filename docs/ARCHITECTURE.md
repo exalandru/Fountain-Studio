@@ -397,6 +397,90 @@ script), `openBible(character:)`, `FountainDocument.bibleImageData/Thumbnail` (t
 alert are not clicked by a test (their decision, `MigrationModel.existing`, is tested); the standalone (no window) sheet is
 built but only the shared view is captured.
 
+## Project navigation (plan step 4)
+
+Mockup `fs-project.html`, states `project` and `welcome`. Nothing changes on disk (FORMAT.md untouched).
+
+**Collection colours** (`CollectionPalette`, AppModel, pure: the ONE function; the navigator block, the popover, the Welcome
+and the migration sheet all call it). Root scripts (no collection) are `main` (`--col-main` violet). The collections take
+`palette[i % palette.count]`, `i` being the collection's index in the membership order (`CollectionPalette.order(of:)`: first
+appearance among the members, the order the popover and the Welcome list them). So no two collections share a colour until the
+palette (6) is used up, then it wraps; the first collection is teal. (A hash over six colours collided as soon as a few
+collections existed.) The palette is the mockup's tokens: `--col-spin` teal, accent, live, warn, the avatar pink, down. A
+collection inserted before another by the membership order shifts the colours after it. The Welcome's project stack keeps its
+rule (the first collection's colour). No manifest field holds a colour: a user-chosen colour is a later decision.
+Witnesses: `ProjectNavigationTests` (order, no collision within palette size, wrap, popover = Welcome = block).
+
+**Relative dates** (`RelativeDates.text`, AppModel; popover and Welcome): "just now" under a minute, "5 min ago" / "2 h ago"
+(app strings `date.minutesAgo` / `date.hoursAgo`) under a day, then `RelativeDateTimeFormatter` (`.full`, `.named`: yesterday,
+3 days ago, last week, 3 weeks ago), older than 28 days the month (`LLLL`, + the year when it is not the current one). Mixed on
+purpose: no Foundation unit style yields both "2 h ago" and "3 days ago" (`.abbreviated` "2h ago"/"last wk.", `.short` "2 hr.
+ago"; recorded by `foundationsUnitStylesDoNotGiveTheMockupsWording`).
+
+**Project block** (`ProjectBlock`, top of the navigator, member scripts only; a loose script's navigator is unchanged and
+has no "Create project here" row there, the mockup shows none). 52 high (`rowH`), bar in the colour of the current script's
+collection, the project's name, "Collection · Script" (the script alone at the root), chevron. A click toggles
+`session.projectPopoverOpen`; `SessionModel.memberScriptName` is the file name without the extension (the document's
+display name carries it or not, depending on the Finder setting).
+
+**Popover** (`ProjectPopoverView`, drawn by `ShellRoot` over the navigator and the page: left 16, 8 below the block, 352
+wide, arrow at 40; a click outside or Esc closes it, Esc giving the keyboard back to the editor: `escapeClosesProjectPopover`, called by the window's Esc monitor). Its content is `ProjectPopoverModel` (AppModel, pure): the project index's
+scripts grouped by collection, in the index's order (root first, then the collections, each by name), with per row: name,
+current / open-now flags, the title page's revision line, "edited <relative>" from the file's modification date
+(`RelativeDates`), pages and ≈ minutes from the analysis. The window makes it when it
+opens and again at every index rebuild while it is open (`DocumentWindowController.refreshProjectPopover`, called from
+`ProjectSession.buildIndex`); "open now" is any document attached to the project's session, whatever its window. The root's
+group is titled "Main story" (`project.root.name`), as in the mockup. A collection is listed by its scripts: an empty folder
+is not (the index is the one authority for membership). Footer: "New script in <current collection>…", "New collection…",
+"Reveal “<Name>.fountainproject” in Finder" (the folder the mockup names; the Finder selects it inside the project folder).
+A click on a row opens that script through the window's `openDocument` door (a tab of this window, see Window shell) or brings
+the window that shows it to the front; the script of this window just closes the popover.
+
+**New script / new collection** (`DocumentWindowController+Project`, `ProjectFolderOps`). A name prompt (an alert with a text
+field, `NamePrompt`; it comes back with the reason when the name is refused). `ProjectNaming` (pure) decides: a script name is
+trimmed, loses a typed `.fountain`, must pass `isContainedFileName`, no `:`, no control character; a collection name must pass
+`isCollectionFolderName`, no `:` or `\`, and must not end in `.fountainstudio` / `.fountainproject` (the membership rules would
+hide it); both are refused when the folder already holds that name (case and Unicode composition ignored). The script is created
+EMPTY, which is what `File > New` writes for a text nobody typed in; the file and the folder are made inside an
+`NSFileCoordinator` write, never over an existing item (`.withoutOverwriting`; a folder is created without intermediate
+directories), never behind an open document. Then `ProjectSession.scriptsChanged()` rescans and the script opens through
+`openDocument`; opening attaches it to the same session. **New collection** creates the folder, then chains the "New script in
+<it>" prompt (choice: a collection nobody can see is of no use; cancelling the second prompt leaves the empty folder, which the
+popover does not list).
+
+**Titles.** Toolbar: `Project › Script` (the chevron dimmed, weight 400, as in the mockup; the mockup does not dim the project's
+name), subtitle `Collection · Draft · saved`. Window title (Window menu, Mission Control, tab): `Script — Project`
+(`ProjectTitles.windowTitle`, `DocumentWindowController.windowTitle(forDocumentDisplayName:)`), refreshed when the script joins
+or leaves a project. A loose script keeps both unchanged.
+
+**Welcome** (`RecentsModel`, `RecentsResolver`, `WelcomeListing`). Projects first (stack icon with the colour strip, name, one
+dot + "collection · count" per collection, "N scripts", last edit), then the loose scripts as before; New Project…, New
+Screenplay, Open…. The window paints its recents at once as loose rows. The resolution is LAZY and OFF the main actor (the plan's
+STOP: never block launch reading every recent folder): a detached task (1) `ProjectLocator.find` for each recent, which walks up
+from the script and lists only ancestor folders, plus the manifest's name; two recents of one project make ONE row, in the order
+of its most recent script; (2) per project, `ProjectScanner.scan` (I-P2) and the modification dates of its scripts, which fills
+the collections, counts and last edit. A row appears at step 1 (its path shown until step 2); its recents leave the loose list.
+A newer `reload()` supersedes an older resolution (generation check). A click opens the most recently opened script of the
+project that is still a member, else the first script of the membership order. Measured (release build of a copy, fixture of 10
+recents: 5 in two projects, 5 loose, 7 runs each, window controller creation + layout + first draw, `--shell-state welcome`):
+
+| | first Welcome paint (ms) | locator answered | every project listed |
+|---|---|---|---|
+| before (step 3b code) | mean 82, median 78, 69–98 | – | – |
+| after | mean 88, median 89, 84–91 | 11 ms | 90 ms |
+
+The paint is not measurably slower: the mean is about 5 ms higher, inside the spread of the "before" runs (cause not isolated);
+the projects settle about 90 ms after `reload()`. Not measured: a recent on a slow or disconnected volume (the stat of each
+recent's modification date, as before, still runs on the main actor), and a project root with very many files (its scan runs
+off the main actor but is not capped).
+
+**Witnesses.** `ProjectNavigationTests` (AppModel: colours, popover model, names, titles, Welcome grouping) and
+`ProjectNavigationStudioTests` (real documents and folders: a new script lands in the collection, joins the session, refuses
+duplicates, creation is announced to file presenters, the prompt loop, the chained collection, the window title, the Welcome
+resolution off the main thread while `reload()` returns first). The capture hook `--shell-state newscript=Collection/Name`
+proved on a real window that the new script opens as a TAB of the same window, in the same session, and appears in the index
+(`projectpopover=1`, `welcome=1,recents=<file>` complete the hooks; captures use a copy with its own bundle id).
+
 ## FountainEditor (Step 3)
 
 An AppKit TextKit 2 editor, one `NSTextContainer`, hosted in a bare window (`EditorWindow`). The

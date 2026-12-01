@@ -53,7 +53,7 @@ final class FountainDocument: NSDocument {
     /// The bytes of the three JSON files as last read or written: a different disk state is an external edit.
     private var companionBaseline = CompanionFingerprint()
     private var askedAboutCompanions: CompanionFingerprint?
-    private var companionPresenter: CompanionPresenter?
+    private(set) var companionPresenter: CompanionPresenter?
     /// What the Electron import did, until the shell has shown it.
     private(set) var importOutcome: ElectronMigration.Outcome?
     private var importSheetPending = false
@@ -632,7 +632,7 @@ extension FountainDocument {
 /// are caught when the app becomes active and before every save (`handleExternalCompanionChange`).
 final class CompanionPresenter: NSObject, NSFilePresenter, @unchecked Sendable {
     let presentedItemURL: URL?
-    let presentedItemOperationQueue = OperationQueue.main
+    let presentedItemOperationQueue = FilePresenterQueue.make("com.exalandru.fountainstudio.companion-presenter")
     private weak var document: FountainDocument?
 
     @MainActor init(folder: URL, document: FountainDocument) {

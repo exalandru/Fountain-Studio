@@ -7,6 +7,16 @@ struct ToolbarView: View {
     let session: SessionModel
     let actions: DocumentWindowController
 
+    /// "Project › Script" for a project's script (the chevron dimmed, as in the mockup), the script's name alone otherwise.
+    @ViewBuilder private var title: some View {
+        if let project = session.projectName {
+            (Text(project) + Text(" › ").font(Theme.fontSM()).foregroundStyle(Theme.faint) + Text(session.memberScriptName ?? session.title))
+                .font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
+        } else {
+            Text(session.title).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
+        }
+    }
+
     var body: some View {
         let view = Binding(get: { session.view }, set: { actions.perform(.showView($0)) })
         ZStack {
@@ -17,7 +27,7 @@ struct ToolbarView: View {
                     actions.perform(.toggleNavigator)
                 }
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(session.title).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
+                    title
                     Text(session.subtitle).font(.system(size: 11)).foregroundStyle(Theme.faint).lineLimit(1)
                 }
                 .padding(.leading, 4)

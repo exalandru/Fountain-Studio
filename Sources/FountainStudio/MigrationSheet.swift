@@ -301,7 +301,7 @@ struct MigrationSheetView: View {
         let names = model.collectionNames
         return fieldset("migrate.collections", trailing: "\(names.count)") {
             ForEach(Array(model.collectionGroups.enumerated()), id: \.offset) { offset, group in
-                let colour = Theme.collectionColour(group.index)
+                let colour = Color(hex: group.name == nil ? CollectionPalette.main : CollectionPalette.rgb(at: group.index))
                 HStack(spacing: 8) {
                     Capsule().fill(colour).frame(width: 3, height: 14)
                     Text(group.name ?? Loc.string("migrate.root")).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
@@ -540,17 +540,7 @@ extension MigrationModel {
 
     /// The colour of the collection the script of that display name lies in.
     func scriptColour(named name: String) -> Color {
-        guard let script = discovery.scripts.first(where: { $0.name == name }) else { return Theme.collectionColour(0) }
-        let names = collectionNames
-        let index = script.collection.flatMap { names.firstIndex(of: $0) } ?? names.count
-        return Theme.collectionColour(index)
-    }
-}
-
-extension Theme {
-    /// The colour of the n-th collection of a project: the mockup's `--col-main` and `--col-spin`, then the rest of the avatar palette.
-    static func collectionColour(_ index: Int) -> Color {
-        let palette: [UInt32] = [0xa78bfa, 0x2dd4bf, 0xfbbf24, 0xf472b6, 0x5eb8ff, 0x4ade80]
-        return Color(hex: palette[index % palette.count])
+        let collection = discovery.scripts.first(where: { $0.name == name })?.collection
+        return Color(hex: CollectionPalette.rgb(of: collection, in: collectionNames))
     }
 }

@@ -112,6 +112,19 @@ public final class SessionModel {
     /// One analysis per member script (open or closed), nil for a loose script.
     public var projectIndex: ProjectIndex?
     public var isProjectMember: Bool { projectName != nil }
+    /// The collection of this script (the first folder below the project root), nil at the root or for a loose script.
+    /// The member script's name as the project shows it: its file name without the extension (the document's display name
+    /// carries it or not, depending on the Finder setting). Nil for a loose script.
+    public var memberScriptName: String? { projectScriptPath.map(ProjectIndex.displayName(of:)) }
+    public var projectCollection: String? { projectScriptPath.flatMap(ProjectPopoverModel.collection(ofPath:)) }
+    /// The colour of this script's collection among the project's (membership order, `CollectionPalette`).
+    public var projectCollectionColour: UInt32 {
+        CollectionPalette.rgb(of: projectCollection, in: CollectionPalette.order(of: (projectIndex?.scripts ?? []).map(\.collection)))
+    }
+    /// The navigator's project popover (plan step 4): open or not, and what it lists (made when it opens and again when
+    /// the project index changes while it is open).
+    public var projectPopoverOpen = false
+    public var projectPopover: ProjectPopoverModel?
     /// Sheets in this script's OWN companion bible (a loose script's, until a migration; a member's leftover). The Bible
     /// view offers to move them into the project; nothing else reads them.
     public var companionBibleSheets = 0
@@ -280,10 +293,10 @@ public final class SessionModel {
 
     // MARK: Toolbar subtitle
 
-    /// "Draft 3 · edited" (the title page's revision, then the save state).
+    /// "Spin-off · Draft 3 · edited" (the collection of a project's script, the title page's revision, then the save state).
     public var subtitle: String {
         let state = Loc.string(isEdited ? "toolbar.edited" : "toolbar.saved")
-        return analysis.subtitle.isEmpty ? state : analysis.subtitle + " · " + state
+        return [projectCollection, analysis.subtitle.isEmpty ? nil : analysis.subtitle, state].compactMap { $0 }.joined(separator: " · ")
     }
 
     public var title: String { documentName }

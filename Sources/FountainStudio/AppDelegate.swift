@@ -150,8 +150,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         if state["welcome"] != nil {
+            // `recents=<file>`: the recent scripts come from that file (one path per line), never from the owner's list.
+            // The outcome goes to `<ready-file>.timing`: milliseconds until the window was laid out and drawn (the list
+            // is empty or loose at that point), until the locator answered, until every project was listed.
+            // The clock starts before the window controller is made, as it does for the unchanged window it is compared with.
+            let start = DispatchTime.now().uptimeNanoseconds
+            if welcome == nil { welcome = WelcomeWindowController() }
+            if let list = state["recents"] {
+                let urls = ((try? String(contentsOfFile: list, encoding: .utf8)) ?? "").split(separator: "\n").map { URL(fileURLWithPath: String($0)) }
+                welcome?.model.source = { urls }
+            }
             showWelcomeIfNoDocument()
-            if let w = welcome?.window { report(w) }
+            welcome?.window?.contentView?.layoutSubtreeIfNeeded()
+            welcome?.window?.displayIfNeeded()
+            let paint = Double(DispatchTime.now().uptimeNanoseconds - start) / 1e6
+            Task { @MainActor in
+                for _ in 0..<100 where self.welcome?.model.resolved != true { try? await Task.sleep(for: .milliseconds(50)) }
+                try? await Task.sleep(for: .milliseconds(300))
+                let m = self.welcome?.model
+                let line = "firstPaintMs=\(paint) locatedMs=\(m?.locatedMilliseconds ?? -1) loadedMs=\(m?.loadedMilliseconds ?? -1) projects=\(m?.projects.count ?? -1) loose=\(m?.looseEntries.count ?? -1)\n"
+                if let file = Self.value(after: "--ready-file") { try? Data(line.utf8).write(to: URL(fileURLWithPath: file + ".timing")) }
+                if let w = self.welcome?.window { self.report(w) }
+            }
             return
         }
         NSDocumentController.shared.openDocument(withContentsOf: url, display: true) { [weak self] doc, _, error in
@@ -316,6 +336,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                 + "documents=\(NSDocumentController.shared.documents.count)\n"
                             if let file = Self.value(after: "--ready-file") { try? Data(line.utf8).write(to: URL(fileURLWithPath: file + ".openscene")) }
                         }
+                    }
+                    // Project navigation (plan step 4): `projectpopover=1` opens the project block's popover; `newscript=Collection/Name`
+                    // (or `Name` for the root) runs "New script in …" without the prompt; `newcollection=Name` runs "New
+                    // collection…" without the prompts. The outcome of the first two goes to `<ready-file>.newscript`.
+                    if let spec = state["newscript"], let project = doc.projectSession {
+                        let parts = spec.split(separator: "/", maxSplits: 1).map(String.init)
+                        let (collection, name) = parts.count == 2 ? (parts[0], parts[1]) : (nil, spec)
+                        let before = NSDocumentController.shared.documents.count
+                        let result = wc.createScript(named: name, in: collection)
+                        try? await Task.sleep(for: .milliseconds(1500))
+                        var line = "NEWSCRIPT result=\(result) "
+                        if case .success(let url) = result {
+                            let created = NSDocumentController.shared.documents.compactMap { $0 as? FountainDocument }.first { $0.fileURL == url }
+                            let group = wc.window?.tabGroup
+                            line += "file=\(FileManager.default.fileExists(atPath: url.path)) parent=\(url.deletingLastPathComponent().lastPathComponent) "
+                                + "opened=\(created != nil) sameSession=\(created?.projectSession === project) projectPath=\(created?.projectPath ?? "nil") "
+                                + "sameWindowTab=\(created?.shellWindowController?.window?.tabGroup === group && (group?.windows.count ?? 0) == before + 1) "
+                                + "tabs=\(group?.windows.count ?? 0) documents=\(NSDocumentController.shared.documents.count) "
+                                + "inIndex=\(project.index.scripts.contains { $0.path == created?.projectPath })"
+                        }
+                        if let file = Self.value(after: "--ready-file") { try? Data((line + "\n").utf8).write(to: URL(fileURLWithPath: file + ".newscript")) }
+                    }
+                    if let name = state["newcollection"] { wc.createCollection(named: name) }
+                    if state["projectpopover"] != nil, let project = doc.projectSession {
+                        await project.reindexNow()
+                        try? await Task.sleep(for: .milliseconds(300))
+                        wc.openProjectPopover()
+                        try? await Task.sleep(for: .milliseconds(400))
                     }
                     // Project creation / bible merge sheet: `migrate=create` (the script's folder), `migrate=/abs/folder` (that folder),
                     // `migrate=merge` (this member's companion bible into its project); `migratename=NAME`; `decide=1:l+2:b+3:r`

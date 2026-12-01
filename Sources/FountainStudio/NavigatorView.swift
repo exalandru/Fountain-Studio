@@ -11,6 +11,8 @@ struct NavigatorView: View {
         @Bindable var s = session
         VStack(spacing: 0) {
             VStack(spacing: Theme.s2) {
+                // A project's script: the project block first (a loose script's navigator is unchanged).
+                if let name = session.projectName { ProjectBlock(session: session, actions: actions, name: name) }
                 FilterField(placeholder: Loc.string(session.navigatorTab.filterKey), text: $s.navigatorFilter, hint: "⌘⇧O", focus: $filterFocused)
                 Segmented(
                     items: NavigatorTab.allCases.map { .init(value: $0, title: Loc.string($0.titleKey)) },

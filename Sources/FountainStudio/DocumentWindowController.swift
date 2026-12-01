@@ -28,6 +28,8 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
             MainActor.assumeIsolated { done(document, error) }
         }
     }
+    /// How a name for a new script or collection is asked (plan step 4): an alert with a text field. A test seam.
+    var askName: @MainActor (NamePrompt) -> String? = { NamePrompt.run($0) }
     /// The assistant of this window: the inspector tab, the selection tools. Created on first use.
     private(set) lazy var assistant = AssistantController(window: self)
 
@@ -87,6 +89,8 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard event.keyCode == 53 else { return event }
             let handled = MainActor.assumeIsolated { () -> Bool in
+                // Esc closes the project popover first and gives the keyboard back to the editor.
+                if let self, event.window === self.window, self.escapeClosesProjectPopover() { return true }
                 guard let self, self.session.focusMode, !self.session.paletteOpen, event.window === self.window else { return false }
                 self.setFocus(false)
                 return true
@@ -137,6 +141,11 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     private var tabGroupObservation: NSKeyValueObservation?
 
     required init?(coder: NSCoder) { fatalError("not used") }
+
+    /// The title of the window (Window menu, Mission Control, the tab): "Script — Project" for a project's script.
+    override func windowTitle(forDocumentDisplayName displayName: String) -> String {
+        ProjectTitles.windowTitle(script: session.memberScriptName ?? displayName, project: session.projectName)
+    }
 
     override func synchronizeWindowTitleWithDocumentName() {
         super.synchronizeWindowTitleWithDocumentName()
