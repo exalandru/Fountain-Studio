@@ -134,8 +134,8 @@ private struct LeftoverBibleBanner: View {
 }
 
 /// The Bible view of a loose script (plan Q2): no sheets, no inspector. It says where the bible lives and offers to make
-/// the project; a bible the script's companion still holds moves into it.
-private struct LooseBibleState: View {
+/// the project; a bible the script's companion still holds moves into it. The Context tab of a loose script shows it too.
+struct LooseBibleState: View {
     let session: SessionModel
     let actions: DocumentWindowController
 

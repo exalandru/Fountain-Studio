@@ -155,6 +155,8 @@ final class ProjectSession {
         document.session.projectIndex = nil
         document.session.projectName = nil
         document.session.projectScriptPath = nil
+        document.session.canon = CanonFile()
+        document.session.ideas = IdeasFile()
         document.shellWindowController?.synchronizeWindowTitleWithDocumentName()
         if attached.isEmpty {
             do { try flush() } catch { Self.presentFailure(Loc.format("project.write.failed", Self.describe(error))) }
@@ -181,6 +183,8 @@ final class ProjectSession {
     func mirror(into document: FountainDocument, imagesChanged: Bool = false) {
         let s = document.session
         s.bible = files.bible
+        s.canon = files.canon
+        s.ideas = files.ideas
         s.bibleReadOnly = files.isReadOnly
         s.projectName = name
         s.projectScriptPath = document.projectPath
@@ -479,13 +483,17 @@ enum ProjectIndexer {
         var scripts: [ProjectIndexScript] = []
         for member in found.members {
             let analysis: ScriptAnalysis
+            var fileDate: Date?
             if let liveAnalysis = live[member.relativePath] {
                 analysis = liveAnalysis
+                let url = root.appendingPathComponent(member.relativePath)
+                fileDate = (try? FileManager.default.attributesOfItem(atPath: url.path))?[.modificationDate] as? Date
             } else {
                 let url = root.appendingPathComponent(member.relativePath)
                 guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
                     let size = (attributes[.size] as? NSNumber)?.intValue, let modified = attributes[.modificationDate] as? Date
                 else { continue }
+                fileDate = modified
                 let stamp = ProjectIndexCache.Stamp(size: size, modified: modified)
                 if let hit = cache.analysis(for: member.relativePath, stamp: stamp) {
                     analysis = hit
@@ -497,7 +505,7 @@ enum ProjectIndexer {
             }
             scripts.append(ProjectIndexScript(
                 path: member.relativePath, name: ProjectIndex.displayName(of: member.relativePath),
-                collection: member.collection, analysis: analysis))
+                collection: member.collection, analysis: analysis, modified: fileDate))
         }
         return Result(index: ProjectIndex(scripts: scripts), membership: found, cache: next)
     }

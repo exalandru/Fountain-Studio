@@ -102,6 +102,8 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     var catchUpTask: Task<Void, Never>?
     /// Markers and cards of the margin notes (D13), a layer over the text view.
     let notesLayer = NotesLayerView(frame: .zero)
+    /// The peek of a ⌘-click (plan step 5): resolver, card, popover.
+    let peek = PeekPresenter()
     /// Progress of a foreground layout that is long enough to show an indicator (nil: finished).
     public var onLayoutProgress: ((Double?) -> Void)?
     /// Text was laid out in order since the viewport last settled (a pass that ran before may sit at an estimate).
@@ -217,6 +219,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
         isLoading = true
         defer { isLoading = false }
         closeCompletion()
+        dismissPeek()
         completionIndex = CompletionIndex()
         textStorage.beginEditing()
         textStorage.setAttributedString(NSAttributedString(string: text))

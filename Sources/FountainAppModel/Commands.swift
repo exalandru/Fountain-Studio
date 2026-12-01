@@ -32,7 +32,8 @@ public enum NavigatorTab: String, Sendable, CaseIterable {
 }
 
 public enum InspectorTab: String, Sendable, CaseIterable {
-    case scene, assistant, stats
+    /// Scene · Context · Assistant · Stats (plan P7).
+    case scene, context, assistant, stats
     public var titleKey: String { "inspector.\(rawValue)" }
 }
 

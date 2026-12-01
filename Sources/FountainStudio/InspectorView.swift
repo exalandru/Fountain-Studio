@@ -1,7 +1,7 @@
 import FountainAppModel
 import SwiftUI
 
-/// Right inspector (340): Scene · Assistant · Stats.
+/// Right inspector (340): Scene · Context · Assistant · Stats.
 struct InspectorView: View {
     let session: SessionModel
     let actions: DocumentWindowController
@@ -19,19 +19,25 @@ struct InspectorView: View {
                 },
                 selection: $s.inspectorTab, full: true)
                 .padding(.horizontal, Theme.s3).padding(.top, Theme.s3)
-            ScrollView {
-                VStack(alignment: .leading, spacing: Theme.s3) {
-                    switch session.inspectorTab {
-                    case .assistant: AssistantTab(session: session, actions: actions)
-                    case .scene: SceneInspector(scene: session.currentScene, revision: session.revision, revisedOffsets: session.revisedOffsets)
-                    case .stats: StatsTab(session: session, actions: actions)
+            if session.inspectorTab == .context {
+                // Its own scroll view: the Ask field stays at the bottom (`.cx-askbar`).
+                ContextTab(session: session, actions: actions).padding(.top, Theme.s3)
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Theme.s3) {
+                        switch session.inspectorTab {
+                        case .assistant: AssistantTab(session: session, actions: actions)
+                        case .scene: SceneInspector(scene: session.currentScene, revision: session.revision, revisedOffsets: session.revisedOffsets)
+                        case .stats: StatsTab(session: session, actions: actions)
+                        case .context: EmptyView()
+                        }
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(Theme.s3)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(Theme.s3)
+                // Never shown, as in the Bible inspector: a legacy scroller that takes layout width must not exist here either.
+                .scrollIndicators(.never)
             }
-            // Never shown, as in the Bible inspector: a legacy scroller that takes layout width must not exist here either.
-            .scrollIndicators(.never)
         }
         .frame(maxHeight: .infinity)
         .background(Theme.panel)

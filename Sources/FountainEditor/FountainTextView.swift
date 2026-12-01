@@ -74,7 +74,14 @@ public final class FountainTextView: NSTextView {
 
     /// A click on a line the fragment drew below a sheet gap is mapped back to where TextKit laid
     /// that line out (hit testing knows nothing of the offset).
+    ///
+    /// First of all, the peek (plan step 5): a ⌘-click on a sheet's name is consumed as its peek (`PeekGesture`); any
+    /// other click is AppKit's, unchanged (⌘-click / ⌘-drag keep the discontiguous selection), and closes a peek that is
+    /// shown once AppKit has handled it (the page moves back only after the caret is where the author clicked).
     public override func mouseDown(with event: NSEvent) {
+        if let controller, event.type == .leftMouseDown, controller.routePeek(event) { return }
+        let closesPeek = controller?.peekIsShown == true
+        defer { if closesPeek { controller?.dismissPeek() } }
         if let controller, event.type == .leftMouseDown, controller.plan.title != nil, !controller.titleRevealed {
             // The drawn title page: a click edits its source lines.
             let p = convert(event.locationInWindow, from: nil)
@@ -152,7 +159,14 @@ public final class FountainTextView: NSTextView {
 
     public override func cancelOperation(_ sender: Any?) {
         if controller?.dismissCompletion() == true { return }
+        if controller?.dismissPeek() == true { return }
         super.cancelOperation(sender)
+    }
+
+    /// Typing closes the peek (a ⌘ shortcut such as ⌘C does not).
+    public override func keyDown(with event: NSEvent) {
+        if let controller, controller.peekIsShown, !event.modifierFlags.contains(.command) { controller.dismissPeek() }
+        super.keyDown(with: event)
     }
 
     /// F5 / ⌥⎋: ask for suggestions at the caret.

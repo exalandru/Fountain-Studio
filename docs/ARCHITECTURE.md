@@ -481,6 +481,43 @@ resolution off the main thread while `reload()` returns first). The capture hook
 proved on a real window that the new script opens as a TAB of the same window, in the same session, and appears in the index
 (`projectpopover=1`, `welcome=1,recents=<file>` complete the hooks; captures use a copy with its own bundle id).
 
+## Peek and Context (plan step 5)
+
+Both read what is already in memory (the lexed text, `session.bible`, the `ProjectIndex`); nothing is stored (I4), no AI, no Task.
+
+**`SheetMention` (AppModel, pure).** A character cue names the character of the cue (extensions `(V.O.)`/`(CONT'D)` and the dual `^`
+stripped by `splitCharacter`, the analysis's normalisation); a scene heading names the location sheet by the Bible's location key
+(`BibleModel.key`); any other line: the words around the position are matched against every sheet name and alias, case and diacritics
+folded, WHOLE WORDS only (a word is a run of letters and digits, so "Mara's" names Mara, "MARAthon" nothing), the longest match wins
+("RADIO REPAIR SHOP" over "RADIO"). Notes, boneyard, sections, synopses, title page and blank lines name nothing. `SheetMention.sheet(at:in:bible:)`
+works on the lexed document (the text on screen, even before the debounced analysis).
+
+**Gesture.** NSTextView uses ⌘-click for discontiguous selection, so `FountainTextView.mouseDown` first asks
+`PeekGesture.decide(modifiers:clickCount:mention:)`: ⌘ alone, one click, and the click's character names a sheet -> `.peek(id)`: the event
+is consumed (no `super`, the selection does not move); everything else is `.passThrough` (⌘-drag and ⌘-click elsewhere unchanged; a plain
+click never resolves a mention). A loose script has no bible (Q2): the resolver answers nil, the click is AppKit's and nothing is said.
+Tests call the routing function directly; no mouse event is synthesised into the tracking loop.
+
+**Card (`PeekModel.card`).** Name, kind/role line, appearances per script (collection colour dot, scenes, lines), three real lines (scripts
+most recently modified first, then scene order; for a location the scenes' headings / first action lines), "last seen" (last scene of the
+most recently modified script), "Open in Bible" (Bible view, sheet selected). Placement: on the desk beside the line with the margin-card
+machinery (D13: a view of the notes layer; the page moves left by half the reserve, the note cards step aside, a connector), only when the
+inspector and Focus are off and the desk is wide enough (`peekFitsOnDesk`); otherwise a popover anchored on the word. Dismiss: Esc,
+click outside, typing. Instant: built synchronously from the index.
+
+**Context tab (`ContextModel`, `ContextFollower`).** Inspector tabs: Scene · Context · Assistant · Stats (a loose script shows the
+"The bible lives in a project" empty state). Sections in order: In this scene (characters by first cue: role, relations among those present
+in both directions without duplicates, last appearance in ANOTHER script, one real line taken from that last appearance, else from anywhere but this scene), Location (atmosphere,
+other scripts), canon (accepted facts with source) and related ideas: each shown only when non-empty (both empty until steps 8/9), then
+the "Ask the universe" field, disabled (step 7). It rebuilds on a scene change, a new analysis or a project change only, never per keystroke.
+A character opens its peek; a last-appearance chip opens that script at that scene (3a's cross-script open).
+
+**Timings (release, copy of the capture bundle, the fixture "The Last Signal", MARA).** Click-to-card-model (resolution + `PeekModel.card`):
+median 0.05-0.11 ms, max 0.5 ms over 20 peeks (target < 16 ms). Keystroke bench (`proj-step5-bench.sh`, 240 keys in the 120-page fixture,
+full shell), alternating HEAD build / this step, 2 rounds, medians top/middle/end: tight 24.36/16.68/8.63 and 24.39/16.81/8.66 before,
+24.38/16.82/8.78 and 24.47/16.65/8.74 after; with a run loop turn per key 28.20/20.88/13.11 and 28.40/20.92/13.03 before, 28.35/20.95/13.06
+and 28.44/20.95/13.14 after. No difference beyond noise (<= 0.15 ms).
+
 ## FountainEditor (Step 3)
 
 An AppKit TextKit 2 editor, one `NSTextContainer`, hosted in a bare window (`EditorWindow`). The

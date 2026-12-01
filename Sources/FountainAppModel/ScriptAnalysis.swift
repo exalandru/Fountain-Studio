@@ -26,11 +26,26 @@ public struct OutlineScene: Sendable, Equatable, Identifiable {
     public var end: Int
     public var characters: [SceneCharacter]
     public var notes: [String]
+    /// The first action line of the scene (white space collapsed, at most `sampleLength` units), empty when it has none.
+    /// The peek of a location shows it (plan step 5).
+    public var action: String = ""
 }
 
 public struct SceneCharacter: Sendable, Equatable {
     public var name: String
     public var lines: Int
+    /// The first dialogue lines the character speaks in the scene, in order (at most `sampleCount`, white space collapsed,
+    /// at most `sampleLength` units each): the real lines the peek and the Context tab quote (plan step 5).
+    public var samples: [String] = []
+
+    /// Dialogue lines kept per character and scene, and their length: the index holds samples, not the script.
+    public static let sampleCount = 3
+    public static let sampleLength = 240
+
+    static func sample(_ text: String) -> String {
+        let one = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        return one.utf16.count > sampleLength ? String(decoding: Array(one.utf16.prefix(sampleLength)), as: UTF16.self) : one
+    }
 }
 
 public struct OutlineSection: Sendable, Equatable, Identifiable {
@@ -151,10 +166,15 @@ public struct ScriptAnalysis: Sendable, Equatable {
             let pageIndex = i < pagination.scenePages.count ? pagination.scenePages[i] : 0
             var lines: [String: Int] = [:]
             var order: [String] = []
+            var samples: [String: [String]] = [:]
             for e in scene.elements where e.kind == .dialogue {
                 guard let speaker = e.speaker, !speaker.isEmpty else { continue }
                 if lines[speaker] == nil { order.append(speaker) }
                 lines[speaker, default: 0] += max(e.lineCount, 1)
+                if samples[speaker, default: []].count < SceneCharacter.sampleCount {
+                    let one = SceneCharacter.sample(e.text)
+                    if !one.isEmpty { samples[speaker, default: []].append(one) }
+                }
             }
             // A character who only has a cue still belongs to the scene.
             for e in scene.elements where e.kind == .character {
@@ -173,7 +193,8 @@ public struct ScriptAnalysis: Sendable, Equatable {
                     length: Self.eighthsLabel(eighths), eighths: eighths, pages: pages,
                     page: pageIndex < pageLabels.count ? pageLabels[pageIndex] : "1",
                     offset: scene.range.from, end: end,
-                    characters: order.map { SceneCharacter(name: $0, lines: lines[$0] ?? 0) }, notes: notes))
+                    characters: order.map { SceneCharacter(name: $0, lines: lines[$0] ?? 0, samples: samples[$0] ?? []) }, notes: notes,
+                    action: scene.elements.first { $0.kind == .action }.map { SceneCharacter.sample($0.text) } ?? ""))
         }
         scenes = rows
 

@@ -63,14 +63,16 @@ extension FountainEditorController {
         }
     }
 
-    /// Cards are on the desk now: asked for, there is no Focus, and the desk has room for them.
+    /// Cards are on the desk now: asked for, there is no Focus, no peek card holds the desk, and the desk has room for them.
     func notesCardsActive(width: CGFloat) -> Bool {
-        options.showNotes && !options.focus && notesLayer.besidePage && width - NoteMetrics.reserve >= metrics.pageWidth
+        options.showNotes && !options.focus && notesLayer.besidePage && !peek.onDesk && width - NoteMetrics.reserve >= metrics.pageWidth
     }
 
-    /// Left edge of the sheet in the text view; the page moves left to make room for the cards (the mockup's `.noins`).
+    /// Left edge of the sheet in the text view; the page moves left to make room for the cards (the mockup's `.noins`),
+    /// or for the peek card (`.pkmode`, 340 instead of 270).
     func pageLeft(width: CGFloat) -> CGFloat {
-        max(0, (width - metrics.pageWidth - (notesCardsActive(width: width) ? NoteMetrics.reserve : 0)) / 2)
+        let reserve = peek.onDesk ? PeekMetrics.reserve : (notesCardsActive(width: width) ? NoteMetrics.reserve : 0)
+        return max(0, (width - metrics.pageWidth - reserve) / 2)
     }
 
     func notesDisplayChanged() {
@@ -129,6 +131,7 @@ extension FountainEditorController {
             textView.needsDisplay = true
         }
         layer.attach(to: textView)
+        if peek.onDesk { placePeekCard() }
         guard options.showNotes, !options.focus else {
             layer.reconcile([], cardsShown: false, controller: self)
             return

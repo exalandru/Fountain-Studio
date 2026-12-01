@@ -10,13 +10,17 @@ public struct ProjectIndexScript: Sendable, Equatable, Identifiable {
     /// The collection folder, nil at the root of the project.
     public var collection: String?
     public var analysis: ScriptAnalysis
+    /// When the file was last modified on disk; nil for a loose script or when the date is unknown. Orders the scripts
+    /// "most recently modified first" (the peek's lines, the last appearance).
+    public var modified: Date?
     public var id: String { path }
 
-    public init(path: String, name: String, collection: String?, analysis: ScriptAnalysis) {
+    public init(path: String, name: String, collection: String?, analysis: ScriptAnalysis, modified: Date? = nil) {
         self.path = path
         self.name = name
         self.collection = collection
         self.analysis = analysis
+        self.modified = modified
     }
 }
 
@@ -34,6 +38,19 @@ public struct ProjectIndex: Sendable, Equatable {
     }
 
     public func script(at path: String) -> ProjectIndexScript? { scripts.first { $0.path == path } }
+
+    /// The scripts most recently modified first; those without a date last; equal or unknown dates keep the order of the
+    /// membership.
+    public var scriptsByRecency: [ProjectIndexScript] {
+        scripts.enumerated().sorted { a, b in
+            switch (a.element.modified, b.element.modified) {
+            case (let x?, let y?): return x != y ? x > y : a.offset < b.offset
+            case (nil, nil): return a.offset < b.offset
+            case (_?, nil): return true
+            case (nil, _?): return false
+            }
+        }.map(\.element)
+    }
 
     /// The same index with the analysis of `path` replaced (the live text of an open document wins, I-P6).
     /// Unchanged when `path` is not a member.

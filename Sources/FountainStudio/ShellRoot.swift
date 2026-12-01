@@ -74,7 +74,10 @@ struct ShellRoot: View {
         .preferredColorScheme(.dark)
         .onChange(of: session.focusMode) { _, _ in topEdge = false; actions.positionTrafficLights() }
         // Margin notes (D13): cards on the desk while the inspector is hidden, a popover from the marker while it is open.
-        .onChange(of: session.showInspector, initial: true) { _, open in actions.controller.notesBesideThePage = !open }
+        .onChange(of: session.showInspector, initial: true) { _, open in
+            actions.controller.dismissPeek()
+            actions.controller.notesBesideThePage = !open
+        }
     }
 }
 

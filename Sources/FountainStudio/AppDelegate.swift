@@ -321,6 +321,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         try? await Task.sleep(for: .milliseconds(500))
                         if let first = doc.controller.notesLayerFirstMarker { doc.controller.showNotePopover(index: first) }
                     }
+                    // Context tab (plan step 5, `tab=context`): the project index is complete before the tab is drawn.
+                    if state["tab"] == "context", let project = doc.projectSession {
+                        await project.reindexNow()
+                        try? await Task.sleep(for: .milliseconds(300))
+                    }
+                    // Peek (plan step 5): `peek=NAME` peeks the first cue of NAME at or after the caret, through the resolver and the
+                    // card a ⌘-click there uses, 20 times (the last one stays shown); what each cost, from the resolution to the card's
+                    // model, goes to `<ready-file>.peek`.
+                    if let name = state["peek"], let project = doc.projectSession {
+                        await project.reindexNow()
+                        try? await Task.sleep(for: .milliseconds(400))
+                        let ns = doc.controller.text as NSString
+                        let from = doc.controller.textView.selectedRange().location
+                        let cue = ns.range(of: "\n" + name + "\n", range: NSRange(location: from, length: ns.length - from))
+                        var costs: [Double] = []
+                        if cue.location != NSNotFound {
+                            for _ in 0..<20 {
+                                guard wc.peek(at: cue.location + 1), let cost = wc.lastPeekModelTime else { break }
+                                costs.append(Double(cost.components.attoseconds) / 1e15 + Double(cost.components.seconds) * 1000)
+                            }
+                        }
+                        let sorted = costs.sorted()
+                        let line = "PEEK shown=\(doc.controller.peekIsShown) desk=\(doc.controller.peekIsOnDesk) n=\(costs.count) "
+                            + "medianMs=\(sorted.isEmpty ? -1 : sorted[sorted.count / 2]) maxMs=\(sorted.last ?? -1) firstMs=\(costs.first ?? -1)\n"
+                        if let file = Self.value(after: "--ready-file") { try? Data(line.utf8).write(to: URL(fileURLWithPath: file + ".peek")) }
+                    }
                     // Bible "Appears in" across scripts: `openscene=<path below the project>@<scene number>` clicks that scene
                     // (it opens the script like any other); the outcome goes to `<ready-file>.openscene`.
                     if let spec = state["openscene"], let at = spec.lastIndex(of: "@"), let project = doc.projectSession {

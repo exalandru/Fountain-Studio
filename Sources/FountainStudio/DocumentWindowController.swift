@@ -32,6 +32,10 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     var askName: @MainActor (NamePrompt) -> String? = { NamePrompt.run($0) }
     /// The assistant of this window: the inspector tab, the selection tools. Created on first use.
     private(set) lazy var assistant = AssistantController(window: self)
+    /// The Context tab's model, following the caret (plan step 5).
+    let context = ContextFollower()
+    /// What the last peek cost, from the ⌘-click to the card's model (plan step 5: instant, measured).
+    var lastPeekModelTime: Duration?
 
     static let defaultSize = NSSize(width: 1440, height: 900)
 
@@ -79,21 +83,21 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         // The script view owns the keyboard; the other views must not leave it to the editor underneath
         // (⌘V in the Bible would paste into the hidden script).
         session.onViewChanged = { [weak self] view in
-            guard let self, let window = self.window, !self.session.paletteOpen else { return }
+            guard let self else { return }
+            self.controller.dismissPeek()
+            guard let window = self.window, !self.session.paletteOpen else { return }
             if view == .script { window.makeFirstResponder(self.controller.textView) } else { window.makeFirstResponder(window.contentView) }
         }
+        installPeek()
         session.documentName = document.displayName ?? ""
         window.center()
         positionTrafficLights()
-        // Esc leaves Focus mode.
+        // Esc closes a peek, then the project popover, then leaves Focus mode (`escapePressed`).
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard event.keyCode == 53 else { return event }
             let handled = MainActor.assumeIsolated { () -> Bool in
-                // Esc closes the project popover first and gives the keyboard back to the editor.
-                if let self, event.window === self.window, self.escapeClosesProjectPopover() { return true }
-                guard let self, self.session.focusMode, !self.session.paletteOpen, event.window === self.window else { return false }
-                self.setFocus(false)
-                return true
+                guard let self, event.window === self.window else { return false }
+                return self.escapePressed()
             }
             return handled ? nil : event
         }
@@ -117,6 +121,16 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     }
 
     private var preferencesObserver: NSObjectProtocol?
+
+    /// Esc in this window (the key monitor): closes a peek first (plan step 5), then the project popover (giving the
+    /// keyboard back to the editor), then leaves Focus. False: the key goes on (the palette, a sheet, the editor).
+    func escapePressed() -> Bool {
+        if controller.dismissPeek() { return true }
+        if escapeClosesProjectPopover() { return true }
+        guard session.focusMode, !session.paletteOpen else { return false }
+        setFocus(false)
+        return true
+    }
 
     /// Re-reads the preferences into this window: the same stored values the View menu writes.
     func applyPreferences() {

@@ -11,6 +11,8 @@ public final class SessionModel {
     // Derived from the text
     public private(set) var analysis = ScriptAnalysis()
     public private(set) var analysisGeneration = 0
+    /// Incremented when a new analysis is APPLIED (`analysisGeneration` counts the ones asked for, at every keystroke).
+    public private(set) var analysisRevision = 0
     public private(set) var caret = 0
     /// Word count of the first analysis after opening: the Focus tag shows the words added since.
     public private(set) var baselineWords: Int?
@@ -93,7 +95,20 @@ public final class SessionModel {
     }
 
     // Bible (mirror of `bible.json`, kept by the document; the selection and the tab are window state)
-    public var bible = BibleFile()
+    public var bible = BibleFile() {
+        didSet { projectRevision += 1 }
+    }
+    /// The project's accepted canon and idea cards (mirrors of `canon.json` and `ideas.json`, set by the project session;
+    /// empty for a loose script). The Context tab reads them.
+    public var canon = CanonFile() {
+        didSet { projectRevision += 1 }
+    }
+    public var ideas = IdeasFile() {
+        didSet { projectRevision += 1 }
+    }
+    /// Incremented when the bible, canon, ideas or project index mirrors are set: what the Context tab is built from
+    /// besides the analysis (it rebuilds on that, on a new analysis and on a scene change, never per keystroke).
+    public private(set) var projectRevision = 0
     /// The project is read-only (a newer format): the Bible shows but does not edit.
     public var bibleReadOnly = false
     /// Incremented when a portrait file changes, so thumbnails reload.
@@ -110,7 +125,9 @@ public final class SessionModel {
     /// This script's path below the project root (the key of its live analysis in `projectIndex`).
     public var projectScriptPath: String?
     /// One analysis per member script (open or closed), nil for a loose script.
-    public var projectIndex: ProjectIndex?
+    public var projectIndex: ProjectIndex? {
+        didSet { projectRevision += 1 }
+    }
     public var isProjectMember: Bool { projectName != nil }
     /// The collection of this script (the first folder below the project root), nil at the root or for a loose script.
     /// The member script's name as the project shows it: its file name without the extension (the document's display name
@@ -211,6 +228,7 @@ public final class SessionModel {
     private func apply(_ result: ScriptAnalysis) {
         if baselineWords == nil { baselineWords = result.stats.words }
         analysis = result
+        analysisRevision += 1
         onAnalysisChanged?()
     }
 

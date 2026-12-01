@@ -130,6 +130,7 @@ extension DocumentWindowController: NSMenuItemValidation {
 
     func setFocus(_ on: Bool) {
         guard session.focusMode != on else { return }
+        controller.dismissPeek()
         if on { session.view = .script }
         session.focusMode = on
         controller.options.focus = on
