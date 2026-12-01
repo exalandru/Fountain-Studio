@@ -10385,6 +10385,214 @@
           }
         }
       }
+    },
+    "project.error.readOnly": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This project comes from a newer Fountain Studio (format %d): its bible is read-only."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce projet vient d’une version plus récente de Fountain Studio (format %d) : sa bible est en lecture seule."
+          }
+        }
+      }
+    },
+    "project.newer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project files from a newer Fountain Studio (format %d): read-only. The scripts stay editable."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers de projet d’une version plus récente de Fountain Studio (format %d) : lecture seule. Les scénarios restent modifiables."
+          }
+        }
+      }
+    },
+    "project.reloaded": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project reloaded: it was changed by another application."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projet rechargé : il a été modifié par une autre application."
+          }
+        }
+      }
+    },
+    "project.external.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project “%@” was changed by another application."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le projet « %@ » a été modifié par une autre application."
+          }
+        }
+      }
+    },
+    "project.companionBible.ignored": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An older bible sits beside this script: the project’s bible is used."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une ancienne bible se trouve à côté de ce scénario : la bible du projet est utilisée."
+          }
+        }
+      }
+    },
+    "project.write.failed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project could not be saved: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le projet n’a pas pu être enregistré : %@"
+          }
+        }
+      }
+    },
+    "project.write.ok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "project.quit.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some project changes could not be saved."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des modifications du projet n’ont pas pu être enregistrées."
+          }
+        }
+      }
+    },
+    "project.quit.cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don’t Quit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne pas quitter"
+          }
+        }
+      }
+    },
+    "project.quit.anyway": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit Anyway"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter quand même"
+          }
+        }
+      }
+    },
+    "bible.title.project": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bible · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bible · %@"
+          }
+        }
+      }
+    },
+    "bible.orphan.project": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in the project"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Absent du projet"
+          }
+        }
+      }
+    },
+    "bible.noAppearances.project": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in the project yet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore dans le projet"
+          }
+        }
+      }
     }
   }
 }

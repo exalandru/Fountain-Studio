@@ -1,0 +1,469 @@
+import AppKit
+import FountainAppModel
+import FountainCore
+import FountainStore
+
+/// The live model of ONE project, shared by every window of its scripts (plan I-P4, D-A). It is a plain
+/// main-actor object, not `@Observable`: it pushes its state into the `SessionModel` of each attached document
+/// (`mirror(into:)`), and the views keep observing those, as they always did.
+///
+/// Ownership: it owns the five project files as loaded (`files`), what is not yet on disk (`dirty`, `changes`), the
+/// fingerprint of what disk held when it last looked (`baseline`), ONE `UndoManager` for the project's edits, the
+/// project index, and the write. A document never writes the project, and a project write never happens inside a
+/// document's save (I-P5): `flush()` is its own call.
+///
+/// Lifetime: created by the first document that attaches (`attach`), dropped when the last one detaches (after one
+/// last write). Registry key: the standardized, symlink-resolved path of the `.fountainproject` folder.
+@MainActor
+final class ProjectSession {
+    // MARK: Registry
+
+    private static var registry: [String: ProjectSession] = [:]
+    /// Every live session (the app flushes them all at quit).
+    static var live: [ProjectSession] { Array(registry.values) }
+
+    static func key(for layout: ProjectLayout) -> String {
+        layout.folder.resolvingSymlinksInPath().standardizedFileURL.path
+    }
+
+    /// The session of `layout`, created (and read from disk) when none exists; `document` is attached to it.
+    static func attach(_ document: FountainDocument, to layout: ProjectLayout) -> ProjectSession {
+        let key = key(for: layout)
+        let session: ProjectSession
+        if let existing = registry[key] {
+            session = existing
+        } else {
+            session = ProjectSession(layout: ProjectLayout(root: layout.root.resolvingSymlinksInPath().standardizedFileURL, folderName: layout.folderName), key: key)
+            registry[key] = session
+        }
+        session.add(document)
+        return session
+    }
+
+    /// Writes every session's pending changes. Returns the sessions that could not be written, with the error:
+    /// the caller shows them (nothing is swallowed).
+    static func flushAll() -> [(session: ProjectSession, error: any Error)] {
+        live.compactMap { session in
+            do { try session.flush(); return nil } catch { return (session, error) }
+        }
+    }
+
+    /// Shows a failure that no window can show any more (the last document closed). A test seam.
+    static var presentFailure: (String) -> Void = { message in
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = message
+        alert.addButton(withTitle: Loc.string("project.write.ok"))
+        alert.runModal()
+    }
+
+    // MARK: State
+
+    let layout: ProjectLayout
+    let key: String
+    private(set) var files: ProjectSet
+    /// The bytes of the five JSON files as last read or written: a different disk state is an external edit.
+    private(set) var baseline: ProjectFingerprint
+    private(set) var dirty: ProjectDirty = []
+    private(set) var changes = ProjectFileChanges()
+    /// ONE undo stack for the project's own edits (D-C): the window returns it while it shows the Bible.
+    let undoManager: UndoManager = {
+        let manager = UndoManager()
+        manager.levelsOfUndo = 200
+        return manager
+    }()
+    /// The write door; a test seam (fault injection).
+    var storeIO = StoreIO()
+    /// Asked once per disk version when the project's JSON changed on disk while changes are pending: true = reload.
+    var confirmReload: (ProjectSession) -> Bool = { $0.askToReload() }
+    /// The `autosaveSeconds` preference (0 = only on the explicit events). A test seam.
+    var autosaveSeconds: () -> Int = { Preferences.shared.autosaveSeconds }
+    /// How often the project was re-read from disk (tests, and views that must refresh).
+    private(set) var reloads = 0
+    private(set) var lastWriteError: (any Error)?
+    private var askedAbout: ProjectFingerprint?
+    private var writeTask: Task<Void, Never>?
+
+    private struct Weak { weak var document: FountainDocument? }
+    private var attached: [Weak] = []
+    var attachedDocuments: [FountainDocument] { attached.compactMap(\.document) }
+
+    // Index
+    private(set) var index = ProjectIndex()
+    private var membership: ProjectMembership?
+    private var cache = ProjectIndexCache()
+    private var indexGeneration = 0
+    private var indexTask: Task<Void, Never>?
+    private var needsRescan = true
+    /// Counts applied index builds (tests wait on it).
+    private(set) var indexBuilds = 0
+
+    private var presenters: [ProjectPresenter] = []
+    private var activationObserver: (any NSObjectProtocol)?
+
+    private init(layout: ProjectLayout, key: String) {
+        self.layout = layout
+        self.key = key
+        let loaded = ProjectStore.load(layout)
+        files = loaded.set
+        baseline = loaded.fingerprint
+    }
+
+    // MARK: Reading
+
+    var bible: BibleFile { files.bible }
+    var isReadOnly: Bool { files.isReadOnly }
+    /// The project's name: the manifest's, else the project folder's without its extension.
+    var name: String {
+        if !files.manifest.name.isEmpty { return files.manifest.name }
+        let folder = layout.folderName
+        return folder.lowercased().hasSuffix(".fountainproject") ? String(folder.dropLast(".fountainproject".count)) : folder
+    }
+    var readOnlyMessage: String { Loc.format("project.error.readOnly", files.newerFormat ?? 0) }
+
+    /// The path of `url` below the project root, nil when it is not inside it.
+    func relativePath(of url: URL) -> String? {
+        let path = url.resolvingSymlinksInPath().standardizedFileURL.path
+        let prefix = layout.root.path.hasSuffix("/") ? layout.root.path : layout.root.path + "/"
+        return path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : nil
+    }
+
+    /// A portrait: a write still waiting for the next flush, else the file in `bible/`.
+    func imageData(_ name: String) -> Data? {
+        let path = "bible/" + name
+        if let pending = changes.writes.last(where: { $0.path == path }) { return pending.data }
+        if changes.removals.contains(path) { return nil }
+        return try? Data(contentsOf: layout.bibleFolder.appendingPathComponent(name))
+    }
+
+    // MARK: Attach / detach
+
+    private func add(_ document: FountainDocument) {
+        guard !attached.contains(where: { $0.document === document }) else { return }
+        attached.removeAll { $0.document == nil }
+        attached.append(Weak(document: document))
+        if attached.count == 1 { startWatching() }
+        mirror(into: document)
+        if let newer = files.newerFormat { document.session.statusMessage = Loc.format("project.newer", newer) }
+        scheduleIndex(rescan: true, after: .zero)
+    }
+
+    /// Takes `document` out. The last one out writes what is pending, and the session goes.
+    func detach(_ document: FountainDocument) {
+        guard attached.contains(where: { $0.document === document }) else { return }
+        attached.removeAll { $0.document == nil || $0.document === document }
+        document.session.projectIndex = nil
+        document.session.projectName = nil
+        document.session.projectScriptPath = nil
+        if attached.isEmpty {
+            do { try flush() } catch { Self.presentFailure(Loc.format("project.write.failed", Self.describe(error))) }
+            stopWatching()
+            indexTask?.cancel()
+            writeTask?.cancel()
+            if Self.registry[key] === self { Self.registry[key] = nil }
+        } else {
+            scheduleIndex(rescan: true, after: .zero)
+        }
+    }
+
+    /// A document's path inside the project changed (a move within the project): the index follows.
+    func documentMoved(_ document: FountainDocument) {
+        mirror(into: document)
+        scheduleIndex(rescan: true, after: .zero)
+    }
+
+    /// Puts the project into a window's state: the sheets (the selection is kept while its sheet exists), the
+    /// read-only flag, the name, the index.
+    func mirror(into document: FountainDocument, imagesChanged: Bool = false) {
+        let s = document.session
+        s.bible = files.bible
+        s.bibleReadOnly = files.isReadOnly
+        s.projectName = name
+        s.projectScriptPath = document.projectPath
+        s.projectIndex = index
+        if let selected = s.bibleSelection, !files.bible.entries.contains(where: { $0.id == selected }) { s.bibleSelection = nil }
+        if imagesChanged { s.bibleImageRevision += 1 }
+    }
+
+    private func broadcast(imagesChanged: Bool = false) {
+        for document in attachedDocuments { mirror(into: document, imagesChanged: imagesChanged) }
+    }
+
+    private func say(_ message: String) {
+        for document in attachedDocuments { document.session.statusMessage = message }
+    }
+
+    // MARK: Editing
+
+    /// Applies `change` to the bible; false (and no undo step) when it changes nothing or cannot be done. The edit
+    /// is one step of the PROJECT's undo manager; no document is marked edited.
+    @discardableResult
+    func editBible(_ actionKey: String, images: [BibleImageChange] = [], _ change: (inout BibleFile) -> Bool) -> Bool {
+        var next = files.bible
+        guard change(&next) else { return false }
+        return applyBible(next, images: images, actionKey: actionKey)
+    }
+
+    private func applyBible(_ next: BibleFile, images: [BibleImageChange], actionKey: String) -> Bool {
+        if files.isReadOnly { say(readOnlyMessage); return false }
+        let old = files.bible
+        let oldImages = images.map { BibleImageChange(name: $0.name, data: imageData($0.name)) }
+        var edit = ProjectFileChanges()
+        for image in images {
+            if let data = image.data { edit.writes.append((path: "bible/" + image.name, data: data)) } else { edit.removals.append("bible/" + image.name) }
+        }
+        files.bible = next
+        dirty.insert(.bible)
+        // One pending operation per file (the Store writes first, removes last): the newest wins.
+        for write in edit.writes {
+            changes.removals.removeAll { $0 == write.path }
+            changes.writes.removeAll { $0.path == write.path }
+            changes.writes.append(write)
+        }
+        for path in edit.removals {
+            changes.writes.removeAll { $0.path == path }
+            if !changes.removals.contains(path) { changes.removals.append(path) }
+        }
+        broadcast(imagesChanged: !images.isEmpty)
+        undoManager.registerUndo(withTarget: self) { session in
+            MainActor.assumeIsolated { _ = session.applyBible(old, images: oldImages, actionKey: actionKey) }
+        }
+        undoManager.setActionName(Loc.string(actionKey))
+        scheduleWrite()
+        return true
+    }
+
+    // MARK: Writing
+
+    /// Debounced by the `autosaveSeconds` preference; 0 = only on the explicit events (`flush`).
+    private func scheduleWrite() {
+        writeTask?.cancel()
+        let seconds = autosaveSeconds()
+        guard seconds > 0 else { writeTask = nil; return }
+        writeTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(seconds))
+            guard !Task.isCancelled, let self else { return }
+            do { try self.flush() } catch { self.say(Loc.format("project.write.failed", Self.describe(error))) }
+        }
+    }
+
+    /// Writes what is pending, now (an explicit save of any attached document, the last window closing, quit).
+    /// Nothing pending = no disk access. A failure keeps everything pending and is thrown.
+    func flush() throws {
+        writeTask?.cancel()
+        writeTask = nil
+        guard !dirty.isEmpty || !changes.isEmpty else { return }
+        do {
+            files = try ProjectStore.write(files, dirty: dirty, changes: changes, to: layout, io: storeIO)
+            baseline = ProjectStore.fingerprint(layout)
+            dirty = []
+            changes = ProjectFileChanges()
+            askedAbout = nil
+            lastWriteError = nil
+        } catch {
+            lastWriteError = error
+            throw error
+        }
+    }
+
+    var hasPendingChanges: Bool { !dirty.isEmpty || !changes.isEmpty }
+
+    static func describe(_ error: any Error) -> String { (error as? LocalizedError)?.errorDescription ?? "\(error)" }
+
+    // MARK: External edits
+
+    /// Compares the project's JSON on disk with what was loaded or written. No pending change: reload silently and
+    /// tell the windows. Pending changes: ask once per disk version (Keep mine / Reload). Public to the tests.
+    func handleExternalChange() {
+        let disk = ProjectStore.fingerprint(layout)
+        guard disk != baseline else { return }
+        if !hasPendingChanges {
+            reload(announce: Loc.string("project.reloaded"))
+        } else if askedAbout != disk {
+            askedAbout = disk
+            if confirmReload(self) { reload(announce: Loc.string("project.reloaded")) }
+        }
+    }
+
+    private func reload(announce: String) {
+        let loaded = ProjectStore.load(layout)
+        files = loaded.set
+        baseline = loaded.fingerprint
+        dirty = []
+        changes = ProjectFileChanges()
+        askedAbout = nil
+        writeTask?.cancel()
+        writeTask = nil
+        // The recorded steps describe the files that were just replaced: undoing them would resurrect old state.
+        undoManager.removeAllActions()
+        reloads += 1
+        broadcast(imagesChanged: true)
+        say(files.newerFormat.map { Loc.format("project.newer", $0) } ?? announce)
+    }
+
+    private func askToReload() -> Bool {
+        let alert = NSAlert()
+        alert.messageText = Loc.format("project.external.title", name)
+        alert.informativeText = Loc.string("document.external.message")
+        alert.addButton(withTitle: Loc.string("document.external.keep"))
+        alert.addButton(withTitle: Loc.string("document.external.reload"))
+        return alert.runModal() == .alertSecondButtonReturn
+    }
+
+    private func startWatching() {
+        // The project's JSON: an external edit is compared with the fingerprint. The root: a script that appears,
+        // goes or changes triggers a rescan (debounced); what happens inside `.fountainstudio` and
+        // `.fountainproject` folders does not.
+        presenters = [
+            ProjectPresenter(folder: layout.folder) { [weak self] _ in self?.handleExternalChange() },
+            ProjectPresenter(folder: layout.root) { [weak self] url in self?.rootChanged(url) },
+        ]
+        for presenter in presenters { NSFileCoordinator.addFilePresenter(presenter) }
+        activationObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.handleExternalChange()
+                self?.scheduleIndex(rescan: true, after: .zero)
+            }
+        }
+    }
+
+    private func stopWatching() {
+        for presenter in presenters { NSFileCoordinator.removeFilePresenter(presenter) }
+        presenters = []
+        if let activationObserver { NotificationCenter.default.removeObserver(activationObserver) }
+        activationObserver = nil
+    }
+
+    /// A change somewhere below the project root. Public to the tests.
+    func rootChanged(_ url: URL?) {
+        guard let url else { scheduleIndex(rescan: true, after: .milliseconds(500)); return }
+        let inside = url.resolvingSymlinksInPath().standardizedFileURL.pathComponents
+        let rootCount = layout.root.pathComponents.count
+        let below = inside.count > rootCount ? Array(inside[rootCount...]) : []
+        if below.contains(where: { $0.lowercased().hasSuffix(".fountainstudio") || $0.lowercased().hasSuffix(".fountainproject") }) {
+            if below.contains(where: { $0.lowercased().hasSuffix(".fountainproject") }) { handleExternalChange() }
+            return
+        }
+        scheduleIndex(rescan: true, after: .milliseconds(500))
+    }
+
+    // MARK: Index (D-B, I-P6)
+
+    /// An attached document's analysis changed: the index follows its live text (no disk scan needed).
+    func documentAnalysisChanged() { scheduleIndex(rescan: false, after: .milliseconds(200)) }
+
+    private func scheduleIndex(rescan: Bool, after delay: Duration) {
+        if rescan { needsRescan = true }
+        indexTask?.cancel()
+        indexTask = Task { [weak self] in
+            if delay > .zero { try? await Task.sleep(for: delay) }
+            guard !Task.isCancelled else { return }
+            await self?.buildIndex()
+        }
+    }
+
+    /// Rebuilds the index now and waits for it (open, tests). `rescan`: list the project's scripts again.
+    func reindexNow(rescan: Bool = true) async {
+        if rescan { needsRescan = true }
+        indexTask?.cancel()
+        indexTask = nil
+        await buildIndex()
+    }
+
+    /// The live analysis of every attached document, keyed by its path below the root (once it has one).
+    private func liveAnalyses() -> [String: ScriptAnalysis] {
+        var out: [String: ScriptAnalysis] = [:]
+        for document in attachedDocuments {
+            guard let path = document.projectPath, document.session.baselineWords != nil else { continue }
+            out[path] = document.session.analysis
+        }
+        return out
+    }
+
+    private func buildIndex() async {
+        indexGeneration += 1
+        let generation = indexGeneration
+        let rescan = needsRescan || membership == nil
+        let (root, known, cache, live) = (layout.root, rescan ? nil : membership, self.cache, liveAnalyses())
+        let result = await Task.detached(priority: .userInitiated) {
+            ProjectIndexer.build(root: root, membership: known, live: live, cache: cache)
+        }.value
+        // A newer build started meanwhile: its result is the one that counts.
+        guard generation == indexGeneration else { return }
+        if rescan { needsRescan = false }
+        membership = result.membership
+        self.cache = result.cache
+        index = result.index
+        indexBuilds += 1
+        for document in attachedDocuments { document.session.projectIndex = index }
+    }
+}
+
+/// Watches a folder for outside edits (coordinated writes; uncoordinated ones are caught when the app comes back to
+/// the front).
+final class ProjectPresenter: NSObject, NSFilePresenter, @unchecked Sendable {
+    let presentedItemURL: URL?
+    let presentedItemOperationQueue = OperationQueue.main
+    private let handler: @MainActor @Sendable (URL?) -> Void
+
+    init(folder: URL, handler: @escaping @MainActor @Sendable (URL?) -> Void) {
+        presentedItemURL = folder
+        self.handler = handler
+    }
+
+    private func changed(_ url: URL?) {
+        let handler = handler
+        Task { @MainActor in handler(url) }
+    }
+    func presentedItemDidChange() { changed(nil) }
+    func presentedSubitemDidChange(at url: URL) { changed(url) }
+    func presentedSubitemDidAppear(at url: URL) { changed(url) }
+    func accommodatePresentedSubitemDeletion(at url: URL, completionHandler: @escaping @Sendable ((any Error)?) -> Void) {
+        changed(url); completionHandler(nil)
+    }
+}
+
+/// Builds the `ProjectIndex`: the project's scripts (`ProjectScanner`, I-P2), each with its analysis. Live
+/// analyses of open documents win (I-P6); the others are read from disk with `decodeFountainText` and analysed
+/// here (called off the main actor), reusing the cache while (path, size, modification date) are unchanged.
+enum ProjectIndexer {
+    struct Result: Sendable {
+        var index: ProjectIndex
+        var membership: ProjectMembership
+        var cache: ProjectIndexCache
+    }
+
+    /// `membership` nil = scan the root now.
+    nonisolated static func build(
+        root: URL, membership: ProjectMembership?, live: [String: ScriptAnalysis], cache: ProjectIndexCache
+    ) -> Result {
+        let found = membership ?? ProjectScanner.scan(root: root)
+        var next = ProjectIndexCache()
+        var scripts: [ProjectIndexScript] = []
+        for member in found.members {
+            let analysis: ScriptAnalysis
+            if let liveAnalysis = live[member.relativePath] {
+                analysis = liveAnalysis
+            } else {
+                let url = root.appendingPathComponent(member.relativePath)
+                guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
+                    let size = (attributes[.size] as? NSNumber)?.intValue, let modified = attributes[.modificationDate] as? Date
+                else { continue }
+                let stamp = ProjectIndexCache.Stamp(size: size, modified: modified)
+                if let hit = cache.analysis(for: member.relativePath, stamp: stamp) {
+                    analysis = hit
+                } else {
+                    guard let data = try? Data(contentsOf: url) else { continue }
+                    analysis = ScriptAnalysis(text: decodeFountainText(data))
+                }
+                next.entries[member.relativePath] = (stamp, analysis)
+            }
+            scripts.append(ProjectIndexScript(
+                path: member.relativePath, name: ProjectIndex.displayName(of: member.relativePath),
+                collection: member.collection, analysis: analysis))
+        }
+        return Result(index: ProjectIndex(scripts: scripts), membership: found, cache: next)
+    }
+}

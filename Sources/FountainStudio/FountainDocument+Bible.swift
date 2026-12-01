@@ -13,10 +13,13 @@ struct BibleImageChange {
 /// The Bible's edits. Every one goes through `updateCompanions` (the one door) and registers one undo step in
 /// the document's undo manager; the undo restores the sheets AND the portrait files the edit touched.
 extension FountainDocument {
-    var isBibleEditable: Bool { !companions.isReadOnly }
+    /// The sheets this script works on: the project's for a member, else the companion's.
+    private var currentBible: BibleFile { projectSession?.bible ?? companions.bible }
+    var isBibleEditable: Bool { projectSession.map { !$0.isReadOnly } ?? !companions.isReadOnly }
 
     /// The bytes of a portrait: a write still waiting for the next save, else the file in `bible/`.
     func bibleImageData(_ name: String) -> Data? {
+        if let projectSession { return projectSession.imageData(name) }
         let path = "bible/" + name
         if let pending = companionChanges.writes.last(where: { $0.path == path }) { return pending.data }
         if companionChanges.removals.contains(path) { return nil }
@@ -51,6 +54,8 @@ extension FountainDocument {
     /// Applies `change` to the bible; false (and no undo step) when it changes nothing or cannot be done.
     @discardableResult
     func editBible(_ actionKey: String, images: [BibleImageChange] = [], _ change: (inout BibleFile) -> Bool) -> Bool {
+        // The one door: a member's edit goes to the project (its undo manager, its write), a loose script's to the companion.
+        if let projectSession { return projectSession.editBible(actionKey, images: images, change) }
         var next = companions.bible
         guard change(&next) else { return false }
         return applyBible(next, images: images, actionKey: actionKey)
@@ -88,7 +93,7 @@ extension FountainDocument {
             return bible.entries.count != before
         }
         // Nothing was added (the name already has a sheet, or the project is read-only): the existing sheet, if any.
-        if !applied { created = companions.bible.entries.first { $0.kind == kind && BibleModel.covered($0).contains(BibleModel.key(name)) }?.id }
+        if !applied { created = currentBible.entries.first { $0.kind == kind && BibleModel.covered($0).contains(BibleModel.key(name)) }?.id }
         if let created { session.bibleSelection = created; session.bibleTab = BibleTab(kind: kind) }
         return created
     }
@@ -110,7 +115,7 @@ extension FountainDocument {
     }
 
     func deleteBibleEntry(_ id: String) {
-        guard let entry = companions.bible.entries.first(where: { $0.id == id }) else { return }
+        guard let entry = currentBible.entries.first(where: { $0.id == id }) else { return }
         let images = entry.image.map { [BibleImageChange(name: $0, data: nil)] } ?? []
         if editBible("bible.undo.delete", images: images, { BibleEdits.delete(&$0, id: id) != nil }), session.bibleSelection == id {
             session.bibleSelection = nil
@@ -118,7 +123,7 @@ extension FountainDocument {
     }
 
     func removeBiblePortrait(_ id: String) {
-        guard let name = companions.bible.entries.first(where: { $0.id == id })?.image else { return }
+        guard let name = currentBible.entries.first(where: { $0.id == id })?.image else { return }
         editBible("bible.undo.portrait", images: [BibleImageChange(name: name, data: nil)]) {
             BibleEdits.setImage(&$0, id: id, image: nil)
         }
@@ -128,7 +133,7 @@ extension FountainDocument {
     /// A failure says so in the status bar; nothing is written.
     func setBiblePortrait(_ id: String, from source: Data) {
         guard isBibleEditable else {
-            session.statusMessage = Loc.format("document.error.companionsReadOnly", companions.newerFormat ?? 0)
+            session.statusMessage = projectSession?.readOnlyMessage ?? Loc.format("document.error.companionsReadOnly", companions.newerFormat ?? 0)
             return
         }
         Task { @MainActor [weak self] in
@@ -146,7 +151,7 @@ extension FountainDocument {
     }
 
     func storeBiblePortrait(_ id: String, _ output: BiblePortrait.Output) {
-        guard let entry = companions.bible.entries.first(where: { $0.id == id }) else { return }
+        guard let entry = currentBible.entries.first(where: { $0.id == id }) else { return }
         let name = bibleImageName(id: id, ext: output.ext)
         var images = [BibleImageChange(name: name, data: output.data)]
         if let old = entry.image, old != name { images.append(BibleImageChange(name: old, data: nil)) }

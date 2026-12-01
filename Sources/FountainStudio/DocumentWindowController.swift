@@ -20,6 +20,12 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     var exportModel: ExportModel?
     /// State of the Versions sheet while it is open.
     var versionsModel: VersionsModel?
+    /// How another script of the project is opened (the Bible's "Appears in"): the document controller. A test seam.
+    var openDocument: (URL, @escaping @MainActor (NSDocument?, (any Error)?) -> Void) -> Void = { url, done in
+        NSDocumentController.shared.openDocument(withContentsOf: url, display: true) { document, _, error in
+            MainActor.assumeIsolated { done(document, error) }
+        }
+    }
     /// The assistant of this window: the inspector tab, the selection tools. Created on first use.
     private(set) lazy var assistant = AssistantController(window: self)
 
@@ -152,8 +158,13 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         if session.topInset != before { positionTrafficLights() }
     }
 
-    /// Undo / Redo work from the Board and the Timeline too: their edits live in the editor's undo manager.
-    func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? { controller.undoManager }
+    /// Undo / Redo follow the view (D-C). Script, Board and Timeline: their edits live in the editor's undo manager.
+    /// Bible, for a script that belongs to a project: the project's edits, ONE stack shared by every window of it
+    /// (a bible edit never sits in a script's undo history).
+    func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? {
+        if session.view == .bible, let project = document_?.projectSession { return project.undoManager }
+        return controller.undoManager
+    }
 
     func windowDidResize(_ notification: Notification) { positionTrafficLights() }
     func windowDidBecomeKey(_ notification: Notification) {

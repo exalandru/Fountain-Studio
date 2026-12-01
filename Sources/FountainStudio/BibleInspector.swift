@@ -41,10 +41,12 @@ private struct EntryDetail: View {
     @FocusState private var aliasFocused: Bool
 
     private var editable: Bool { !session.bibleReadOnly }
-    private var appearances: [BibleAppearance] { BibleModel.appearances(of: entry, in: session.analysis) }
+    /// The scenes of the sheet, grouped by script (one group for a loose script).
+    private var groups: [BibleScriptAppearances] { BibleModel.appearances(of: entry, in: session.bibleIndex) }
 
     var body: some View {
-        let list = appearances
+        let groups = groups
+        let list = groups.flatMap(\.appearances)
         let image = entry.image.flatMap { name -> NSImage? in
             _ = session.bibleImageRevision
             return actions.document_?.bibleThumbnail(name, maxPixel: 1_000)
@@ -84,7 +86,9 @@ private struct EntryDetail: View {
                     if entry.kind == .character {
                         Tag(text: Loc.count("inspector.lines", list.reduce(0) { $0 + $1.lines }), mono: true)
                     }
-                    if BibleModel.isOrphan(entry, session.analysis) { Tag(text: Loc.string("bible.orphan"), style: .warn) }
+                    if BibleModel.isOrphan(entry, session.bibleIndex) {
+                        Tag(text: Loc.string(session.isProjectMember ? "bible.orphan.project" : "bible.orphan"), style: .warn)
+                    }
                 }
             }
 
@@ -111,10 +115,19 @@ private struct EntryDetail: View {
                 Text(Loc.string("bible.appearsIn")).font(Theme.fontXS()).foregroundStyle(Theme.muted).padding(.bottom, 6)
                 Column(spacing: 0) {
                     if list.isEmpty {
-                        Text(Loc.string("bible.noAppearances")).font(Theme.fontSM()).foregroundStyle(Theme.faint)
+                        Text(Loc.string(session.isProjectMember ? "bible.noAppearances.project" : "bible.noAppearances")).font(Theme.fontSM()).foregroundStyle(Theme.faint)
                             .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
                     }
-                    ForEach(list) { a in AppearanceRow(appearance: a) { actions.goTo(offset: a.offset) } }
+                    ForEach(groups) { group in
+                        // A project's scenes are grouped under the name of their script; a loose script has no header.
+                        if session.isProjectMember {
+                            Text(group.name).font(Theme.fontXS(.semibold)).foregroundStyle(Theme.muted).lineLimit(1)
+                                .frame(maxWidth: .infinity, minHeight: 28, alignment: .leading).padding(.top, 4)
+                        }
+                        ForEach(group.appearances) { a in
+                            AppearanceRow(appearance: a) { actions.openScene(inScript: group.path, offset: a.offset) }
+                        }
+                    }
                 }
                 .padding(.horizontal, 12).padding(.vertical, 6)
                 .background(RoundedRectangle(cornerRadius: Theme.radiusLg).fill(Theme.sunken))

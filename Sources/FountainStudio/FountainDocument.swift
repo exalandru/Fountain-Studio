@@ -79,6 +79,8 @@ final class FountainDocument: NSDocument {
         session.format = controller.options.format
         session.onViewChoicesChanged = { [weak self] in self?.viewChoicesChanged() }
         session.display = Self.display(of: controller.options)
+        // The project index follows the live text of this script (I-P6).
+        session.onAnalysisChanged = { [weak self] in self?.projectSession?.documentAnalysisChanged() }
         // Edits by tools that do not coordinate their writes are caught when the app comes back to the front.
         activationObserver = NotificationCenter.default.addObserver(
             forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main
@@ -125,8 +127,49 @@ final class FountainDocument: NSDocument {
             MainActor.assumeIsolated {
                 guard !suppressCompanionReload, let url = fileURL, url != oldValue else { return }
                 if !Self.sameFile(url, companionsSource) { openCompanions(for: url) } else { registerCompanionPresenter() }
+                syncProjectMembership()
             }
         }
+    }
+
+    // MARK: Project (plan step 3a)
+
+    /// The project this script belongs to (`ProjectLocator.find`), shared with the other windows of it; nil for a
+    /// loose script, which keeps its companion bible exactly as before.
+    private(set) var projectSession: ProjectSession?
+    /// This script's path below the project root while it is a member.
+    private(set) var projectPath: String?
+
+    /// Joins, changes or leaves the project according to where the file is now. Cheap when nothing changed.
+    func syncProjectMembership() {
+        guard let url = fileURL else { leaveProject(); return }
+        guard case .project(let root, let folderName) = ProjectLocator.find(forScript: url) else { leaveProject(); return }
+        let layout = ProjectLayout(root: root, folderName: folderName)
+        if let current = projectSession, current.key == ProjectSession.key(for: layout) {
+            let path = current.relativePath(of: url)
+            if path != projectPath { projectPath = path; current.documentMoved(self) }
+            return
+        }
+        leaveProject()
+        let joined = ProjectSession.attach(self, to: layout)
+        projectSession = joined
+        projectPath = joined.relativePath(of: url)
+        joined.documentMoved(self)
+        // The companion keeps its own bible until the migration (step 3b): it is ignored, not touched.
+        if FileManager.default.fileExists(atPath: CompanionLayout(script: url).bibleFile.path) {
+            session.statusMessage = Loc.string("project.companionBible.ignored")
+        }
+    }
+
+    private func leaveProject() {
+        guard let current = projectSession else { return }
+        projectSession = nil
+        projectPath = nil
+        current.detach(self)
+        // Back to the companion's own bible.
+        session.bible = companionStorage.bible
+        session.bibleReadOnly = companionStorage.isReadOnly
+        session.bibleSelection = nil
     }
 
     override class var autosavesInPlace: Bool { true }
@@ -207,6 +250,7 @@ final class FountainDocument: NSDocument {
                     self.companionsSource = url
                     self.companionBaseline = CompanionStore.fingerprint(CompanionLayout(script: url))
                     self.registerCompanionPresenter(for: url)
+                    self.syncProjectMembership()
                 }
             }
             completionHandler?(error)
@@ -263,11 +307,16 @@ final class FountainDocument: NSDocument {
     private func companionsDidChange(reloaded: Bool) {
         if reloaded { revisionKey = "" }
         defer { syncRevision() }
-        session.bible = companionStorage.bible
         session.assistant = companionStorage.project.assistant
-        session.bibleReadOnly = companionStorage.isReadOnly
-        if let selected = session.bibleSelection, !session.bible.entries.contains(where: { $0.id == selected }) {
-            session.bibleSelection = nil
+        if let project = projectSession {
+            // A member's sheets are the project's; its companion bible is ignored (the migration is step 3b).
+            project.mirror(into: self)
+        } else {
+            session.bible = companionStorage.bible
+            session.bibleReadOnly = companionStorage.isReadOnly
+            if let selected = session.bibleSelection, !session.bible.entries.contains(where: { $0.id == selected }) {
+                session.bibleSelection = nil
+            }
         }
         if reloaded {
             session.bibleImageRevision += 1
@@ -331,6 +380,7 @@ final class FountainDocument: NSDocument {
         viewStateHeld = false
         companionsDidChange(reloaded: true)
         registerCompanionPresenter(for: url)
+        syncProjectMembership()
     }
 
     static func importSummary(_ o: ElectronMigration.Outcome) -> String {
@@ -404,7 +454,32 @@ final class FountainDocument: NSDocument {
         return alert.runModal() == .alertSecondButtonReturn
     }
 
+    /// An explicit save (⌘S, Save As, closing with Save) also writes the project's pending changes: its own call,
+    /// after the document's save transaction has ended (I-P5). Timed autosaves leave the project to its own timer.
+    override func save(
+        to url: URL, ofType typeName: String, for saveOperation: NSDocument.SaveOperationType,
+        completionHandler: @escaping ((any Error)?) -> Void
+    ) {
+        super.save(to: url, ofType: typeName, for: saveOperation) { error in
+            MainActor.assumeIsolated {
+                if error == nil, saveOperation != .autosaveInPlaceOperation, saveOperation != .autosaveElsewhereOperation {
+                    self.flushProject()
+                }
+            }
+            completionHandler(error)
+        }
+    }
+
+    /// Writes the project's pending changes; a failure is shown in this window's status bar (and stays pending).
+    func flushProject() {
+        guard let projectSession else { return }
+        do { try projectSession.flush() } catch {
+            session.statusMessage = Loc.format("project.write.failed", ProjectSession.describe(error))
+        }
+    }
+
     override func close() {
+        leaveProject()
         if let activationObserver { NotificationCenter.default.removeObserver(activationObserver); self.activationObserver = nil }
         if let current = companionPresenter { NSFileCoordinator.removeFilePresenter(current); companionPresenter = nil }
         super.close()

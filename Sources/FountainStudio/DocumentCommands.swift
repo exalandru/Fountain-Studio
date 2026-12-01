@@ -177,6 +177,28 @@ extension DocumentWindowController: NSMenuItemValidation {
         controller.reveal(offset: offset)
     }
 
+    /// A scene of another script of the project (the Bible's "Appears in"): that script opens like any other (a tab of
+    /// this window, or its own window when it is already open) and its caret goes to the scene. A scene of this
+    /// script just goes there.
+    func openScene(inScript path: String, offset: Int) {
+        guard let document = document_, let project = document.projectSession, !path.isEmpty, path != document.projectPath else {
+            goTo(offset: offset)
+            return
+        }
+        let url = project.layout.root.appendingPathComponent(path)
+        openDocument(url) { opened, error in
+            guard let opened = opened as? FountainDocument, let wc = opened.shellWindowController else {
+                if let error { NSApp.presentError(error) }
+                return
+            }
+            // A script that has just been opened is laid out first (a no-op when it already is).
+            Task { @MainActor in
+                await opened.controller.layOutWholeDocument()
+                wc.goTo(offset: offset)
+            }
+        }
+    }
+
     /// A click on a Board card or a Timeline scene: the caret goes to the scene's heading, the view stays
     /// (the inspector and the status bar follow the caret).
     func selectScene(offset: Int) {

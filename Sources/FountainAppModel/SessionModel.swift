@@ -102,6 +102,25 @@ public final class SessionModel {
     public var bibleSearch = ""
     public var bibleSelection: String?
     public var displayOptionsOpen = false
+
+    // The project of the script (plan step 3a). Mirrors of the shared `ProjectSession`, set by the document; a loose
+    // script leaves them nil and the Bible works on this script alone.
+    /// The project's name (the manifest's, else the project folder's): nil for a loose script.
+    public var projectName: String?
+    /// This script's path below the project root (the key of its live analysis in `projectIndex`).
+    public var projectScriptPath: String?
+    /// One analysis per member script (open or closed), nil for a loose script.
+    public var projectIndex: ProjectIndex?
+    public var isProjectMember: Bool { projectName != nil }
+    /// What the Bible derives its facts from: the project's index with THIS script's live analysis in place of the
+    /// indexed one (the text on screen wins, I-P6), or, for a loose script, this script alone.
+    public var bibleIndex: ProjectIndex {
+        guard let index = projectIndex else { return ProjectIndex(single: analysis) }
+        guard let path = projectScriptPath, baselineWords != nil else { return index }
+        return index.replacing(path: path, with: analysis)
+    }
+    /// Called when a new analysis of this script's text was applied (the project index follows the live text).
+    public var onAnalysisChanged: (() -> Void)?
     /// What the assistant remembers about this script (mirror of `script.json`'s `assistant`: findings, voice
     /// analyses, structural repetitions, the last rewrite tone), kept by the document.
     public var assistant = AssistantState()
@@ -174,6 +193,7 @@ public final class SessionModel {
     private func apply(_ result: ScriptAnalysis) {
         if baselineWords == nil { baselineWords = result.stats.words }
         analysis = result
+        onAnalysisChanged?()
     }
 
     private func reanalyze() {

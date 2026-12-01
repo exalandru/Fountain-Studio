@@ -78,6 +78,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DispatchQueue.main.async { [weak self] in self?.showWelcomeIfNoDocument() }
     }
 
+    /// Quit writes every project's pending changes first (the project is not part of any document's save). A project
+    /// that cannot be written is shown: the author chooses between staying (nothing is lost) and quitting anyway.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        let failures = ProjectSession.flushAll()
+        guard !failures.isEmpty else { return .terminateNow }
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = Loc.string("project.quit.title")
+        alert.informativeText = failures
+            .map { Loc.format("project.write.failed", "\($0.session.name) – \(ProjectSession.describe($0.error))") }
+            .joined(separator: "\n")
+        alert.addButton(withTitle: Loc.string("project.quit.cancel"))
+        alert.addButton(withTitle: Loc.string("project.quit.anyway"))
+        return alert.runModal() == .alertSecondButtonReturn ? .terminateNow : .terminateCancel
+    }
+
     func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool { false }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 
@@ -281,6 +297,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         // The first note of the page shown: its marker's popover (the inspector is open).
                         try? await Task.sleep(for: .milliseconds(500))
                         if let first = doc.controller.notesLayerFirstMarker { doc.controller.showNotePopover(index: first) }
+                    }
+                    // Bible "Appears in" across scripts: `openscene=<path below the project>@<scene number>` clicks that scene
+                    // (it opens the script like any other); the outcome goes to `<ready-file>.openscene`.
+                    if let spec = state["openscene"], let at = spec.lastIndex(of: "@"), let project = doc.projectSession {
+                        let path = String(spec[..<at]), number = String(spec[spec.index(after: at)...])
+                        await project.reindexNow()
+                        if let scene = project.index.script(at: path)?.analysis.scenes.first(where: { $0.number == number }) {
+                            wc.openScene(inScript: path, offset: scene.offset)
+                            try? await Task.sleep(for: .milliseconds(1500))
+                            let other = NSDocumentController.shared.documents.compactMap { $0 as? FountainDocument }.first { $0.projectPath == path }
+                            let group = wc.window?.tabGroup
+                            let line = "OPENSCENE opened=\(other != nil) caret=\(other?.controller.textView.selectedRange().location ?? -1) "
+                                + "offset=\(scene.offset) sameWindowTab=\(other?.shellWindowController?.window?.tabGroup === group && (group?.windows.count ?? 0) == 2) "
+                                + "documents=\(NSDocumentController.shared.documents.count)\n"
+                            if let file = Self.value(after: "--ready-file") { try? Data(line.utf8).write(to: URL(fileURLWithPath: file + ".openscene")) }
+                        }
                     }
                     if state["focus"] != nil { wc.setFocus(true) }
                     if state["bench"] != nil {

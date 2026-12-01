@@ -24,9 +24,9 @@ The D numbers cited in this document and in source comments. Gaps (D2, D8–D11)
 | D19 | Lazy viewport-bounded revalidation of the page plan. Superseded by D20. |
 | D20 | Exact page layout: the text is laid out contiguously from a valid watermark to the viewport before it is shown; whole at open, then catch-up in short slices interleaved with typing; a far jump may cost about 250 ms. TextKit 1 rejected. |
 | D21 | Keystroke cost is accepted to grow with the laid-out tail (TextKit 2 updates every fragment below the caret): exact positions on screen take priority. |
-| D22 | (planned; plan D-A) Shared state of a project = one `ProjectSession` per project root, a main-actor object ref-counted by the open documents, owning the project files, its own `UndoManager`, a debounced autosave and a file presenter. Rejected: each document writing the shared files (race, two undo stacks), a hidden `NSDocument`. |
-| D23 | (planned; plan D-B) The project index is derived and in memory (`ProjectIndex`: one `ScriptAnalysis` per member script plus cross-script tables), cached per file by (path, size, date) and per lex generation; never persisted (a persisted index would be a second authority, I4). |
-| D24 | (planned; plan D-C) Undo follows the view: Script view undoes the script, Bible / Ideas undo the project (`windowWillReturnUndoManager` returns the session's manager); a bible edit never sits in a script's undo history. |
+| D22 | (implemented, plan step 3a; plan D-A) Shared state of a project = one `ProjectSession` per project root, a main-actor object ref-counted by the open documents, owning the project files, its own `UndoManager`, a debounced autosave and a file presenter. Rejected: each document writing the shared files (race, two undo stacks), a hidden `NSDocument`. |
+| D23 | (implemented, plan step 3a; plan D-B) The project index is derived and in memory (`ProjectIndex`: one `ScriptAnalysis` per member script plus cross-script tables), cached per file by (path, size, date) and per lex generation; never persisted (a persisted index would be a second authority, I4). |
+| D24 | (implemented, plan step 3a; plan D-C) Undo follows the view: Script view undoes the script, Bible / Ideas undo the project (`windowWillReturnUndoManager` returns the session's manager); a bible edit never sits in a script's undo history. |
 | D25 | (planned; plan D-D) Retrieval for Ask is lexical + entities, zero dependency: scenes of every member script scored by entity hits plus BM25 over folded words, packed under a character budget with `[script · Sc. n · heading]` tags. Embeddings rejected for now. |
 | D26 | (planned; plan D-E) Ask, canon extraction and sparring ask the model for JSON (`script`, `scene`, `quote` per claim), parsed with one bounded repair; every quote is verified by the locator before it is shown as cited. A plain-text answer is never shown as a cited answer. |
 | D27 | (models implemented in Step 1, resolution planned; plan D-F) References are `(script relative path, scene heading, quote)`, never offsets (`SourceRef`); resolved against the current text at display time; a moved script is found again by file name when exactly one candidate exists. |
@@ -220,7 +220,7 @@ testable without a disk.
 ## Projects on disk (plan step 2)
 
 `FountainStore` (Foundation + Core), `docs/FORMAT.md` "Project folder (format 1) > On disk (Step 2)" and "Companion
-format 2". No session and no UI (Step 3): the app behaves as before, the Bible still reads the script companion.
+format 2". The session and the Bible on the project are plan step 3a ("Project session and index" below); creating a project from the UI and the migration of companion bibles are step 3b.
 
 **Rename (D28).** Core `ProjectFile` is `ScriptFile`; `companionFormatVersion` is 2 (`script.json`,
 `versions/index.json`; format 1 reads, everything is written as 2); `bibleFormatVersion` stays 1. `CompanionFile.project`
@@ -244,6 +244,73 @@ home bound, home through a link), scanner (fixture with versions, backups, hidde
 two collections; pruned = unpruned), store (round trip and order, lazy, damaged, newer, paths and sizes, sweep), fault
 injection (fail / kill / disk full at every step of a full write, of a first write, of `create`, and of the
 `project.json` -> `script.json` upgrade).
+
+## Project session and index (plan step 3a)
+
+`FountainStudio/ProjectSession.swift`, `FountainAppModel/ProjectIndex.swift`; decisions D22, D23, D24. A script inside a
+project (`ProjectLocator.find`) uses the PROJECT's bible, shared live by every window of that project. A loose script
+keeps today's behaviour exactly (companion bible, the document's undo manager, a bible edit marks it edited). Not in 3a:
+creating a project from the UI, migrating companion bibles, the migration sheet (3b); navigator, collections, Welcome
+(4); peek / Context (5); Brief / World / relations (6); Canon, Ideas, AI (7–9).
+
+**Ownership.** `ProjectSession` (`@MainActor`, a plain class, NOT `@Observable`: it pushes its state into the
+`SessionModel` of each attached document with `mirror(into:)`, so the views keep observing the window's `SessionModel` as
+before). It owns `ProjectSet` + `ProjectFingerprint` (the bytes last read or written), the dirty flags and pending
+`ProjectFileChanges` (portraits), the read-only state (a newer format: edits refused with `project.error.readOnly`),
+ONE `UndoManager`, the write through `StoreIO` (`ProjectStore.write`) and two `NSFilePresenter`s. Documents never write
+the project; the session never writes a script (I-P5).
+
+**Lifetime.** Registry keyed by the standardized, symlink-resolved path of the `.fountainproject` folder.
+`FountainDocument.syncProjectMembership()` attaches on open (`openCompanions`), on a file URL change (`fileURL` didSet:
+move, Save As) and on `move(to:)`; it detaches on `close()` or when the file leaves the project. The session lives while
+at least one document is attached; the last detach writes what is pending and drops the session. A failure there is shown
+(`ProjectSession.presentFailure`), nothing is swallowed.
+
+**Write triggers.** (1) Debounced by the `autosaveSeconds` preference after a project edit (0 = only on the events
+below); (2) immediately after any attached document's EXPLICIT save (⌘S, Save As, close with Save): the override of
+`save(to:ofType:for:completionHandler:)` calls `flushProject()` in the completion handler, after
+`DocumentSaver.save` has ended, so a project write is its own call and never inside a document's save transaction;
+timed autosaves of the script do not trigger it; (3) the last detach; (4) `applicationShouldTerminate` calls
+`ProjectSession.flushAll()`: a failure is shown with Don't Quit / Quit Anyway. A failed write keeps everything pending.
+
+**Bible routing, one door.** `FountainDocument.editBible` (and `bibleImageData`, `bibleThumbnail`, portrait store /
+import / paste / drop, `isBibleEditable`) read the project for a member and the companion for a loose script; the pure
+`BibleEdits` closures are shared. For a member the edit is applied to the session's bible, portraits go to its pending
+`bible/` changes (same `BiblePortrait` normaliser, 2 MB rule at write), the undo step is registered on the SESSION's undo
+manager, the document's change count is NOT touched, and every attached window's `session.bible` is refreshed (the
+selection stays while its sheet exists). A member whose companion still holds a `bible.json`: the companion bible is left
+on disk and ignored, and the status bar says so once per open (`project.companionBible.ignored`).
+
+**Undo follows the view (D24).** `DocumentWindowController.windowWillReturnUndoManager` returns the session's manager
+while the window shows the Bible view AND the document is a member; otherwise the editor's. AppKit does the rest (the
+window's `undoManager`, the first responder chain, the Edit menu title: proven by `ProjectSessionTests`, through
+`window.undoManager`, `firstResponder.undoManager` and `window.validateMenuItem`). An external reload clears the project's
+undo stack (its steps describe files that were just replaced).
+
+**External edits.** The root presenter: a change below the project root re-scans the scripts (debounced 500 ms), except
+inside `*.fountainstudio` and `*.fountainproject` folders; a change inside `*.fountainproject`, and every app activation,
+compare the five JSON files with the fingerprint: no pending change = reload silently and tell the windows
+(`project.reloaded`); pending changes = ask once per disk version (Keep My Version / Reload from Disk, as the companion).
+
+**The index (D23).** `ProjectIndex` (pure value): per member script, in membership order (root scripts first, then
+collections), its relative path, display name, collection and `ScriptAnalysis`. `ProjectIndexer.build` (off the main
+actor) takes `ProjectScanner.scan`, the LIVE analysis of every attached document (keyed by relative path, I-P6) and, for
+the others, reads the file (`decodeFountainText`) and builds `ScriptAnalysis(text:)`, cached by (relative path, size,
+modification date) in `ProjectIndexCache`; `.fountainstudio/versions/*.fountain` never contributes (the scanner). Rebuilt
+on attach / detach, when an attached document's analysis changes (200 ms after the document's own 250 ms analysis delay;
+no disk listing then), on root presenter events and on activation; a generation counter drops superseded results. Each
+window mirrors the index in `SessionModel.projectIndex`; `SessionModel.bibleIndex` swaps in the window's own live analysis.
+
+**Bible facts across scripts.** `BibleModel.appearances / suggestions / isOrphan / cards / counts` take a `ProjectIndex`;
+the single-analysis forms are thin wrappers over an index of one (one implementation). Appearances are grouped by script
+(`BibleScriptAppearances`), suggestions are names used in ANY member without a sheet, scene counts add up the scripts.
+The Bible header reads "Bible · <project name>" (manifest name, else folder name), "not in the script" becomes "not in the
+project". "Appears in" shows the groups; a click on a scene of the window's script goes there, a click on another
+member's scene opens that script through `NSDocumentController` (a tab of the same window) and reveals the scene.
+
+**What is not proven.** The Edit-menu title is checked through `window.validateMenuItem`, not by clicking the live menu;
+the root presenter is exercised through its handler (`rootChanged`), not by an outside process writing a file; a symlinked
+project folder is keyed by its resolved path only through the locator tests of step 2.
 
 ## FountainEditor (Step 3)
 

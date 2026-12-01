@@ -14,11 +14,12 @@ struct BibleView: View {
 
     var body: some View {
         @Bindable var s = session
-        let analysis = session.analysis
-        let counts = BibleModel.counts(session.bible, analysis)
-        let cards = BibleModel.cards(session.bible, analysis, tab: session.bibleTab, search: session.bibleSearch)
+        // The facts come from every script of the project (this window's own text live), or from this script alone.
+        let index = session.bibleIndex
+        let counts = BibleModel.counts(session.bible, index)
+        let cards = BibleModel.cards(session.bible, index, tab: session.bibleTab, search: session.bibleSearch)
         VStack(spacing: 0) {
-            ViewHeader(title: Loc.string("view.bible"), tags: []) {
+            ViewHeader(title: session.projectName.map { Loc.format("bible.title.project", $0) } ?? Loc.string("view.bible"), tags: []) {
                 Segmented(
                     items: BibleTab.allCases.map { .init(value: $0, title: Loc.string($0.titleKey), count: counts[$0] ?? 0) },
                     selection: $s.bibleTab)
@@ -32,8 +33,8 @@ struct BibleView: View {
             }
         }
         .onAppear { ensureSelection(cards) }
-        .onChange(of: session.bibleTab) { _, _ in ensureSelection(BibleModel.cards(session.bible, session.analysis, tab: session.bibleTab)) }
-        .onChange(of: session.bible.entries.count) { _, _ in ensureSelection(BibleModel.cards(session.bible, session.analysis, tab: session.bibleTab)) }
+        .onChange(of: session.bibleTab) { _, _ in ensureSelection(BibleModel.cards(session.bible, session.bibleIndex, tab: session.bibleTab)) }
+        .onChange(of: session.bible.entries.count) { _, _ in ensureSelection(BibleModel.cards(session.bible, session.bibleIndex, tab: session.bibleTab)) }
     }
 
     /// The inspector always shows a sheet of the tab when there is one (the mockup opens with the first selected).

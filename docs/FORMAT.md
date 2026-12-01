@@ -4,7 +4,7 @@ Status: companion format 2 (`script.json`; format 1, `project.json`, still reads
 `VersionsIndex.swift`, `JSON.swift`, `CompanionSupport.swift`); read and written on disk by
 `FountainStore` (Step 4b: `CompanionStore`, `BackupChain`, `DocumentSaver`, `ElectronMigration`; Step 8b: `VersionStore`). Decision: D12 (`ARCHITECTURE.md`, Decisions).
 
-The project folder (`<Name>.fountainproject/`, several scripts around one bible) is a second, newer format: see "Project folder (format 1)" below. Its models exist in `FountainCore` (Step 1 of the projects plan: `ProjectSupport.swift`, `ManifestFile.swift`, `WorldFile.swift`, `CanonFile.swift`, `IdeasFile.swift`, `ProjectMembership.swift`); it is discovered, read, written and created on disk by `FountainStore` (Step 2: `ProjectStore.swift`, `ProjectDiscovery.swift`). Status: on disk: Step 2; session/UI: Step 3 (the app does not open a project yet and the Bible still reads the script companion's `bible.json`).
+The project folder (`<Name>.fountainproject/`, several scripts around one bible) is a second, newer format: see "Project folder (format 1)" below. Its models exist in `FountainCore` (Step 1 of the projects plan: `ProjectSupport.swift`, `ManifestFile.swift`, `WorldFile.swift`, `CanonFile.swift`, `IdeasFile.swift`, `ProjectMembership.swift`); it is discovered, read, written and created on disk by `FountainStore` (Step 2: `ProjectStore.swift`, `ProjectDiscovery.swift`). Status: on disk: Step 2; session and Bible on the project: Step 3a (a script inside a project uses the project's bible; the companion `bible.json` of such a script is ignored until Step 3b migrates it).
 
 Everything the app adds to a screenplay lives in one folder beside it:
 
@@ -300,10 +300,12 @@ script reads as unlocked and nothing is overwritten.
 
 ## Project folder (format 1)
 
-Status: **models: Step 1; on disk: Step 2; session/UI: Step 3**. `FountainCore` reads, sanitises and encodes the files
+Status: **models: Step 1; on disk: Step 2; session and Bible: Step 3a; creating a project and migrating companion bibles: Step 3b**. `FountainCore` reads, sanitises and encodes the files
 below and decides membership and location from a listing; `FountainStore` lists, reads, writes and creates them
-(see "On disk (Step 2)" at the end of this section). No window opens a project yet and the Bible still reads the
-script companion's `bible.json`: migrating a companion bible into a project is Step 3. The script companion is
+(see "On disk (Step 2)" at the end of this section). A script inside a project (Step 3a) uses the PROJECT's
+`bible.json` and `bible/`, shared by every window of the project (`ARCHITECTURE.md`, "Project session and index").
+**The companion `bible.json` of a member script is ignored** (neither read nor changed) until Step 3b migrates it
+into the project; a loose script keeps reading and writing its companion bible. The script companion is
 format 2 (`script.json`).
 Plan: `.hermes/plans/2026-12-01_projects-and-second-brain.md`.
 
@@ -467,7 +469,7 @@ overwritten later). A file of a **newer major** makes the WHOLE project read-onl
 name: `isContainedFileName`) or `moods/<name>` (`isMoodImageName`), at most 2 MB each; anything else is refused.
 Temporaries (`.<name>.<id>.tmp`) older than 60 s are swept by the next write, recent ones stay (a write in
 progress). `ProjectFingerprint` holds the bytes of the five files (what a session compares to see an external edit;
-the session itself is Step 3).
+the session compares them, Step 3a).
 
 **Create** (`ProjectStore.create(in:name:)`). `<name>.fountainproject/` holding a `manifest.json` with that name is
 built under a hidden sibling `.<id>.creating` and renamed into place, so a failed or killed create never leaves a

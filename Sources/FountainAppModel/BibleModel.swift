@@ -50,6 +50,16 @@ public struct BibleAppearance: Sendable, Equatable, Identifiable {
     public var lines: Int
 }
 
+/// The scenes of one script an entry appears in (the "Appears in" group of a project's Bible).
+public struct BibleScriptAppearances: Sendable, Equatable, Identifiable {
+    /// The script's path below the project root (empty for a loose script).
+    public var path: String
+    public var name: String
+    public var collection: String?
+    public var appearances: [BibleAppearance]
+    public var id: String { path }
+}
+
 /// Pure derivations of the Bible (I4: nothing here is stored; facts and appearances are recomputed from the
 /// analysis on every change of the text, a sheet holds only what the author wrote).
 public enum BibleModel {
@@ -69,10 +79,10 @@ public enum BibleModel {
         }
     }
 
-    /// Scenes the entry appears in. A character appears in a scene where it speaks (or has a cue), a location
-    /// in the scenes whose parsed location is one of its names; objects and notions have no counterpart in the
-    /// parse, so nothing is derived for them.
-    public static func appearances(of entry: BibleEntry, in analysis: ScriptAnalysis) -> [BibleAppearance] {
+        /// Scenes of ONE script the entry appears in. A character appears in a scene where it speaks (or has a cue), a
+    /// location in the scenes whose parsed location is one of its names; objects and notions have no counterpart
+    /// in the parse, so nothing is derived for them.
+    static func sceneAppearances(of entry: BibleEntry, in analysis: ScriptAnalysis) -> [BibleAppearance] {
         let names = covered(entry)
         var out: [BibleAppearance] = []
         for scene in analysis.scenes {
@@ -97,22 +107,53 @@ public enum BibleModel {
         return out
     }
 
-    /// Names of the script that no sheet of the same kind covers, in the order the script introduces them.
-    public static func suggestions(_ bible: BibleFile, _ analysis: ScriptAnalysis, kind: BibleEntryKind) -> [String] {
+    /// The scenes of the entry in every script of the project, grouped by script in the order of the index (the
+    /// membership order: collections, then scripts). Scripts where the entry does not appear are left out.
+    /// This is the one implementation; a loose script is an index of one.
+    public static func appearances(of entry: BibleEntry, in index: ProjectIndex) -> [BibleScriptAppearances] {
+        index.scripts.compactMap { script in
+            let found = sceneAppearances(of: entry, in: script.analysis)
+            return found.isEmpty ? nil : BibleScriptAppearances(
+                path: script.path, name: script.name, collection: script.collection, appearances: found)
+        }
+    }
+
+    /// Scenes the entry appears in, in one script.
+    public static func appearances(of entry: BibleEntry, in analysis: ScriptAnalysis) -> [BibleAppearance] {
+        appearances(of: entry, in: ProjectIndex(single: analysis)).first?.appearances ?? []
+    }
+
+    /// Names used by any script of the index, by kind, in the order the scripts introduce them.
+    static func usedNames(_ index: ProjectIndex, _ kind: BibleEntryKind) -> [String] {
+        index.scripts.flatMap { scriptNames($0.analysis, kind) }
+    }
+
+    /// Names of the project that no sheet of the same kind covers (a name used in ANY member script counts).
+    public static func suggestions(_ bible: BibleFile, _ index: ProjectIndex, kind: BibleEntryKind) -> [String] {
         var claimed = Set<String>()
         for entry in bible.entries where entry.kind == kind { claimed.formUnion(covered(entry)) }
         var seen = Set<String>()
-        return scriptNames(analysis, kind).filter { name in
+        return usedNames(index, kind).filter { name in
             let k = key(name)
             return !k.isEmpty && !claimed.contains(k) && seen.insert(k).inserted
         }
     }
 
+    /// Names of the script that no sheet of the same kind covers, in the order the script introduces them.
+    public static func suggestions(_ bible: BibleFile, _ analysis: ScriptAnalysis, kind: BibleEntryKind) -> [String] {
+        suggestions(bible, ProjectIndex(single: analysis), kind: kind)
+    }
+
+    /// Sheets of a character or a location none of whose names any script of the project uses.
+    public static func isOrphan(_ entry: BibleEntry, _ index: ProjectIndex) -> Bool {
+        guard entry.kind == .character || entry.kind == .location else { return false }
+        let used = Set(usedNames(index, entry.kind).map(key))
+        return covered(entry).isDisjoint(with: used)
+    }
+
     /// Sheets of a character or a location none of whose names the script uses any more.
     public static func isOrphan(_ entry: BibleEntry, _ analysis: ScriptAnalysis) -> Bool {
-        guard entry.kind == .character || entry.kind == .location else { return false }
-        let used = Set(scriptNames(analysis, entry.kind).map(key))
-        return covered(entry).isDisjoint(with: used)
+        isOrphan(entry, ProjectIndex(single: analysis))
     }
 
     static func summary(_ entry: BibleEntry) -> String {
@@ -129,38 +170,46 @@ public enum BibleModel {
     }
 
     /// The gallery of a tab: sheets first (kind, then name), then the suggestions. `search` keeps what matches
-    /// a name, an alias or the prose (accents and case ignored).
-    public static func cards(_ bible: BibleFile, _ analysis: ScriptAnalysis, tab: BibleTab, search: String = "") -> [BibleCard] {
+    /// a name, an alias or the prose (accents and case ignored). The scene counts add up the scripts of the index.
+    public static func cards(_ bible: BibleFile, _ index: ProjectIndex, tab: BibleTab, search: String = "") -> [BibleCard] {
         let f = search.trimmingCharacters(in: .whitespaces)
         let kinds = tab.kinds
+        func total(_ entry: BibleEntry) -> Int { appearances(of: entry, in: index).reduce(0) { $0 + $1.appearances.count } }
         var out: [BibleCard] = []
         for entry in bible.canonicallyOrdered().entries where kinds.contains(entry.kind) && matches(entry, f) {
             out.append(BibleCard(
                 id: entry.id, entryID: entry.id, kind: entry.kind, name: entry.name, summary: summary(entry),
-                image: entry.image, sceneCount: appearances(of: entry, in: analysis).count,
-                orphaned: isOrphan(entry, analysis)))
+                image: entry.image, sceneCount: total(entry), orphaned: isOrphan(entry, index)))
         }
         for kind in kinds {
-            for name in suggestions(bible, analysis, kind: kind) where f.isEmpty || foldedIncludes(name, f) {
+            for name in suggestions(bible, index, kind: kind) where f.isEmpty || foldedIncludes(name, f) {
                 let probe = BibleEntry(id: "suggestion", kind: kind, name: name)
                 out.append(BibleCard(
                     id: "suggestion-\(kind.rawValue)-\(key(name))", entryID: nil, kind: kind, name: name, summary: "",
-                    image: nil, sceneCount: appearances(of: probe, in: analysis).count, orphaned: false))
+                    image: nil, sceneCount: total(probe), orphaned: false))
             }
         }
         return out
     }
 
+    public static func cards(_ bible: BibleFile, _ analysis: ScriptAnalysis, tab: BibleTab, search: String = "") -> [BibleCard] {
+        cards(bible, ProjectIndex(single: analysis), tab: tab, search: search)
+    }
+
     /// The header counts: sheets plus suggestions for characters and locations (the cast and the places of the
-    /// script), sheets for notes.
-    public static func counts(_ bible: BibleFile, _ analysis: ScriptAnalysis) -> [BibleTab: Int] {
+    /// script or project), sheets for notes.
+    public static func counts(_ bible: BibleFile, _ index: ProjectIndex) -> [BibleTab: Int] {
         var out: [BibleTab: Int] = [:]
         for tab in BibleTab.allCases {
             let sheets = bible.entries.filter { tab.kinds.contains($0.kind) }.count
-            let suggested = tab.kinds.reduce(0) { $0 + suggestions(bible, analysis, kind: $1).count }
+            let suggested = tab.kinds.reduce(0) { $0 + suggestions(bible, index, kind: $1).count }
             out[tab] = sheets + suggested
         }
         return out
+    }
+
+    public static func counts(_ bible: BibleFile, _ analysis: ScriptAnalysis) -> [BibleTab: Int] {
+        counts(bible, ProjectIndex(single: analysis))
     }
 }
 
