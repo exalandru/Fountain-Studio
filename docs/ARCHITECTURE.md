@@ -34,7 +34,7 @@ The D numbers cited in this document and in source comments. Gaps (D2, D8–D11)
 
 ## Targets
 
-SwiftPM, Swift 6 language mode, macOS 15, zero external dependencies, no Xcode project.
+SwiftPM, Swift 6 language mode, macOS 27, zero external dependencies, no Xcode project.
 
 | Target | Kind | Owns | Depends on |
 |---|---|---|---|

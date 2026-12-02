@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "FountainStudio",
     defaultLocalization: "en",
-    platforms: [.macOS(.v15)],
+    platforms: [.macOS("27.0")],
     products: [
         .library(name: "FountainCore", targets: ["FountainCore"]),
         .library(name: "FountainStore", targets: ["FountainStore"]),

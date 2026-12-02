@@ -64,7 +64,7 @@ struct ToolPopoverCard: View {
     /// The phrase in its sentence: the part of the line before and after, cut with an ellipsis, the selection marked.
     private var source: some View {
         let before = Self.tail(tool.lineBefore, 90), after = Self.head(tool.lineAfter, 90)
-        return (Text(before) + Text(tool.text).foregroundColor(Theme.accent).bold() + Text(after))
+        return Text("\(Text(before))\(Text(tool.text).foregroundColor(Theme.accent).bold())\(Text(after))")
             .font(Theme.mono(12)).foregroundStyle(Theme.muted).lineLimit(3)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 12).padding(.vertical, 9)

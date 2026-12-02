@@ -46,7 +46,7 @@ private struct SparringPane: View {
         Column(spacing: Theme.s3) {
             header
             summary(current)
-            (Text(Loc.string("ideas.spar.promise.title")).fontWeight(.medium).foregroundColor(Theme.muted) + Text(" " + Loc.string("ideas.spar.promise.text")))
+            Text("\(Text(Loc.string("ideas.spar.promise.title")).fontWeight(.medium).foregroundColor(Theme.muted))\(Text(" " + Loc.string("ideas.spar.promise.text")))")
                 .font(Theme.fontXS()).foregroundStyle(Theme.faint).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             ForEach(SparringKind.allCases, id: \.self) { kind in
                 SparringSection(kind: kind, card: current, list: entry.list(kind), ideas: ideas)

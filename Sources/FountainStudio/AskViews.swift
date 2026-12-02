@@ -143,8 +143,7 @@ struct AnswerCard: View {
     private var notFound: some View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "exclamationmark.triangle").font(.system(size: Theme.iconS - 1)).foregroundStyle(Theme.warn).padding(.top, 2)
-            (Text(Loc.string("context.ask.notFound.title")).fontWeight(.semibold).foregroundColor(Theme.text)
-                + Text(" " + Loc.string("context.ask.notFound.text")))
+            Text("\(Text(Loc.string("context.ask.notFound.title")).fontWeight(.semibold).foregroundColor(Theme.text))\(Text(" " + Loc.string("context.ask.notFound.text")))")
                 .font(Theme.fontSM()).foregroundStyle(Theme.muted).lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)

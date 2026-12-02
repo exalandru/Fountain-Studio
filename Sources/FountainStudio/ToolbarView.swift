@@ -10,7 +10,7 @@ struct ToolbarView: View {
     /// "Project › Script" for a project's script (the chevron dimmed, as in the mockup), the script's name alone otherwise.
     @ViewBuilder private var title: some View {
         if let project = session.projectName {
-            (Text(project) + Text(" › ").font(Theme.fontSM()).foregroundStyle(Theme.faint) + Text(session.memberScriptName ?? session.title))
+            Text("\(Text(project))\(Text(" › ").font(Theme.fontSM()).foregroundStyle(Theme.faint))\(Text(session.memberScriptName ?? session.title))")
                 .font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
         } else {
             Text(session.title).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text).lineLimit(1)

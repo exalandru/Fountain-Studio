@@ -1,7 +1,9 @@
 """Draws assets/dmg/background.png (700x400) and background@2x.png for the disk image window.
 
 Run through `make dmg-background` (Pillow only); the PNGs are committed, so `make dmg` needs no image toolchain.
-Palette follows the app (Theme.swift: bg #0d1117, accentLine #1d6fb8); the icon panel is light so Finder's dark captions read.
+Palette follows the app (Theme.swift: bg #0d1117, accentLine #1d6fb8). Finder draws the icon captions in black over a
+background picture, even in dark mode (measured on macOS 27): the dark header fades to a light field by y = 150, so no edge
+runs near the icons or their captions, wherever Finder puts them.
 
 Layout contract with scripts/make-dmg.sh: the app icon is centred at (190, 185), the Applications link at (510, 185),
 icons are 92 px: the lane between them (x 250...450, y 140...230) and the two icon boxes stay empty. The path bar of
@@ -13,11 +15,12 @@ import sys
 W, H = 700, 400
 APP, APPS, ICON = (190, 185), (510, 185), 92
 LANE = (250, 140, 450, 230)
-BG, PANEL, LINE, ACCENT, TEXT, FAINT = "#0d1117", "#e4eaf1", "#c3ccd8", "#1d6fb8", "#e6edf3", "#7d8a99"
+BG, FIELD, ACCENT, TEXT, FAINT = "#0d1117", "#e9eef4", "#1d6fb8", "#e6edf3", "#6b7785"
+FADE = (70, 150)  # the header fades from BG to FIELD between these rows
 
 # Everything drawn, as boxes, so the clear lane can be checked before anything is rendered.
 ARROW = (300, 170, 400, 200)
-TITLE = (0, 36, W, 90)
+TITLE = (0, 26, W, 80)
 HINT = (0, 300, W, 340)
 
 
@@ -57,12 +60,16 @@ def render(scale: int) -> Image.Image:
     s = scale
     img = Image.new("RGB", (W * s, H * s), BG)
     d = ImageDraw.Draw(img)
-    # A light panel behind the two icons: Finder draws the icon captions in dark text over a background picture.
-    d.rounded_rectangle((40 * s, 112 * s, (W - 40) * s, 270 * s), radius=18 * s, fill=PANEL, outline=LINE, width=s)
+    # The dark header fades (smoothstep) into the light field the icons and their black captions sit on.
+    top, bottom = [int(BG[i:i + 2], 16) for i in (1, 3, 5)], [int(FIELD[i:i + 2], 16) for i in (1, 3, 5)]
+    for y in range(H * s):
+        t = min(max((y / s - FADE[0]) / (FADE[1] - FADE[0]), 0), 1)
+        t = t * t * (3 - 2 * t)
+        d.line((0, y, W * s, y), fill=tuple(round(a + (b - a) * t) for a, b in zip(top, bottom)))
     # The wordmark.
     title, sub = "Fountain Studio", "Drag the app onto Applications"
     f1, f2 = font(30 * s, True), font(13 * s)
-    d.text((W * s / 2, 62 * s), title, font=f1, fill=TEXT, anchor="mm")
+    d.text((W * s / 2, 52 * s), title, font=f1, fill=TEXT, anchor="mm")
     d.text((W * s / 2, 318 * s), sub, font=f2, fill=FAINT, anchor="mm")
     # The arrow (inside the lane).
     x0, y, x1 = ARROW[0] * s, 185 * s, ARROW[2] * s

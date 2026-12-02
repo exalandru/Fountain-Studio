@@ -8,11 +8,11 @@ on:
 jobs:
   verify:
     name: Build and test (macOS)
-    runs-on: macos-15
+    # The editor overrides NSTextView's viewport delegate methods, public only from the macOS 27 SDK (Xcode 27).
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      # Swift 6 toolchain (Xcode 16 or later).
       - run: swift --version
 
       - name: Release build, warnings are errors

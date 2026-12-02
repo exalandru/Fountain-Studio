@@ -12,7 +12,7 @@ production pages.
 Your screenplay stays a plain-text `.fountain` file you can open in any editor. Everything the application adds (layout,
 versions, the bible, revision state) lives in a companion folder beside it, so nothing is locked inside a proprietary document.
 
-It is a native Mac app: SwiftUI and AppKit over a TextKit 2 editor, macOS 15 or later, no third-party dependency. It replaces
+It is a native Mac app: SwiftUI and AppKit over a TextKit 2 editor, macOS 27 or later, no third-party dependency. It replaces
 the earlier Electron version, whose projects open as they are (see [Coming from the Electron version](#coming-from-the-electron-version)).
 
 ## Features
@@ -71,7 +71,7 @@ is kept at the tag `electron-final`.
 
 ## Development
 
-Requires macOS 15 or later and a Swift 6 toolchain (Xcode 16 or later). From the repository root:
+Requires macOS 27 or later and Xcode 27 (the macOS 27 SDK). From the repository root:
 
 ```sh
 make app          # dist/Fountain Studio.app: release build, ad-hoc signed

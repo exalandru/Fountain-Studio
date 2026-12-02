@@ -115,11 +115,11 @@ private struct PaletteRow: View {
         var out = Text("")
         var pos = 0
         for r in item.matched {
-            if r.lowerBound > pos { out = out + Text(ns.substring(with: NSRange(location: pos, length: r.lowerBound - pos))) }
-            out = out + Text(ns.substring(with: NSRange(location: r.lowerBound, length: r.count))).foregroundColor(Theme.accent).fontWeight(.semibold)
+            if r.lowerBound > pos { out = Text("\(out)\(Text(ns.substring(with: NSRange(location: pos, length: r.lowerBound - pos))))") }
+            out = Text("\(out)\(Text(ns.substring(with: NSRange(location: r.lowerBound, length: r.count))).foregroundColor(Theme.accent).fontWeight(.semibold))")
             pos = r.upperBound
         }
-        if pos < ns.length { out = out + Text(ns.substring(from: pos)) }
+        if pos < ns.length { out = Text("\(out)\(Text(ns.substring(from: pos)))") }
         return out
     }
 
