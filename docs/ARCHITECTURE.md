@@ -1488,8 +1488,10 @@ slugline anywhere in the script (derived from the lexed lines, dropped when the 
 document to open: a modal "could not be opened" alert then blocks the launch and no window is reported (the hang of the first Settings
 capture; the disk was not involved). Flags whose value is not a path use `--flag=value` (`--open-settings=assistant`).
 
-**Packaging.** `make dmg` = `make app` + `scripts/make-dmg.sh` -> `dist-dmg/Fountain-Studio-<CFBundleShortVersionString>.dmg` (UDZO, ad-hoc signed,
-not notarized; the app inside is ad-hoc signed, the Makefile has no Developer ID). Three stages (UDRW, Finder AppleScript for the window,
+**Packaging.** `make dmg` = `make app` + `scripts/make-dmg.sh` -> `dist-dmg/Fountain-Studio-<CFBundleShortVersionString>.dmg` (UDZO). The app and the
+image are signed by `scripts/sign.sh` (inside-out, no `--deep`): ad-hoc by default; `make release QUANTUM_SIGN_IDENTITY="Developer ID
+Application: NAME (TEAMID)"` refuses an uncommitted tree (`scripts/release-guard.sh`), signs with the hardened runtime, notarizes and staples
+both (keychain profile `quantum-notary`). `CFBundleVersion` is the commit count (`__BUILD__` in Info.plist, `BUILD=<n>` overrides). Three stages (UDRW, Finder AppleScript for the window,
 UDZO), `.VolumeIcon.icns` from `assets/AppIcon.icns` written after the Finder pass, background `assets/dmg/background*.png` committed and
 redrawn only by `make dmg-background` (`scripts/dmg-background.py`, refuses to draw over the icon lane; the icon panel is light because
 Finder draws icon captions dark). `make dmg DIST=<dir>` builds and packs elsewhere (a running `dist/` app is untouched).
@@ -1511,6 +1513,7 @@ Run from the repository root:
     make run               # build and open
     make install           # copies into /Applications, REPLACING an installed app
     make dmg               # Step 10: dist-dmg/Fountain-Studio-<version>.dmg (DIST=<dir> to build elsewhere)
+    make release           # signed, notarized, stapled app + image (QUANTUM_SIGN_IDENTITY=Developer ID, committed tree)
     make dmg-background    # Step 10: redraw assets/dmg/background*.png
     make editor-demo       # Step 3: open the editor test window (FILE=, STATE= optional)
     make editor-bench      # Step 3: release timings (I5)

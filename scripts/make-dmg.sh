@@ -3,10 +3,8 @@
 # Packages the built app into a dressed disk image: dist-dmg/Fountain-Studio-<version>.dmg.
 # Usage: scripts/make-dmg.sh   (env: APP=<built .app>, OUT=<output dir>; `make dmg` sets both)
 #
-# The image is ad-hoc signed like the app inside it: it is not notarized, and the README says so.
-#
-# Three stages, forced by macOS: Finder's window settings live in a .DS_Store that only Finder can write, on a mounted
-# WRITABLE volume. So: create UDRW, mount, drive Finder, detach, convert to UDZO (see the macos-app-packaging skill).
+# The image is signed like the app inside it, by scripts/sign.sh: ad-hoc by default; with QUANTUM_SIGN_IDENTITY and
+# QUANTUM_NOTARIZE=1 (`make release`), Developer ID signed, notarized and stapled.
 #
 # Three stages, forced by macOS: Finder's window settings (background picture,
 # icon size and coordinates, window frame) live in a `.DS_Store` that only Finder
@@ -178,10 +176,9 @@ MOUNTPOINT=""
 # The conversion preserves the .DS_Store.
 hdiutil convert "$RW" -format UDZO -imagekey zlib-level=9 -quiet -o "$DMG"
 
-# Ad-hoc, as the app inside it is. Not a notarized release; say so in the README
-# rather than implying otherwise.
-codesign --force --sign - "$DMG" >/dev/null 2>&1 || \
-  echo "warning: ad-hoc signing the image failed; it still mounts"
+# Signed like the app inside it; with QUANTUM_NOTARIZE=1 also notarized and stapled. A failure fails the build: a
+# release image that is not notarized must not look finished.
+"$ROOT/scripts/sign.sh" dmg "$DMG"
 
 echo "==> $DMG"
 du -sh "$DMG" | awk '{print "    " $1}'

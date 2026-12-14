@@ -60,8 +60,8 @@ offline. A script is sent only when you ask for an analysis.
 
 ## Install
 
-Open `Fountain-Studio-<version>.dmg` and drag the app onto Applications. The build is ad-hoc signed, not notarized: the first
-time, open the app with right-click > Open.
+Open `Fountain-Studio-<version>.dmg` and drag the app onto Applications. The app is signed with a Developer ID and notarized by
+Apple: it opens like any other app.
 
 ## Coming from the Electron version
 
@@ -77,6 +77,7 @@ Requires macOS 27 or later and Xcode 27 (the macOS 27 SDK). From the repository 
 make app          # dist/Fountain Studio.app: release build, ad-hoc signed
 make run          # build and open
 make dmg          # app + dist-dmg/Fountain-Studio-<version>.dmg
+make release      # signed with QUANTUM_SIGN_IDENTITY (Developer ID), notarized, stapled; committed tree only
 make test         # all test suites, through scripts/swift-test-guarded.sh
 make editor-bench # release timings of the editor on a file
 make clean
