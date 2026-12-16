@@ -84,6 +84,25 @@ private let valid = "{\"suggestions\":[\"countless points\",\"a sea of pixels\",
         #expect(fake.requests[0].request.temperature == 0.9)
     }
 
+    @Test func nameIdeasLoseStockAndUsedNamesAndEndWithTheDrawnSpread() async throws {
+        let fake = FakeCompleter(["{\"suggestions\":[\"Elias Varga\",\"ÉLARA\",\"Jonas Weber\",\"Mara-Lou\",\"Marabel Quist\",\"Odile\"]}"])
+        let out = try await AssistantTasks.names(
+            currentName: "MARA", existingNames: ["JONAS"], sceneContext: "ctx", style: .creative, spreadInitials: ["D", "G", "S"], completer: fake)
+        #expect(out == ["Marabel Quist", "Odile"])
+        #expect(fake.count == 1)
+        let prompt = fake.requests[0].request.messages[0].content
+        #expect(prompt.hasSuffix(buildNameSpreadInstruction(initials: ["D", "G", "S"])) && prompt.contains("letters: D, G, S"))
+        #expect(fake.requests[0].request.systemPrompt == characterNamesSystemPrompt)
+    }
+
+    @Test func anAnswerOfStockNamesOnlyIsRepairedOnce() async throws {
+        let fake = FakeCompleter(["{\"suggestions\":[\"Elias\",\"Mira Vale\"]}", "{\"suggestions\":[\"Bertille Gaudin\"]}"])
+        let out = try await AssistantTasks.names(currentName: "X", existingNames: [], sceneContext: "ctx", style: .common, completer: fake)
+        #expect(out == ["Bertille Gaudin"])
+        #expect(fake.count == 2)
+        #expect(fake.requests[1].request.messages[2] == ChatMessage(.user, nameRepairInstruction))
+    }
+
     @Test func askSendsOneQuestionOnTheProfilesOwnReasoningAndTrimsTheAnswer() async throws {
         let fake = FakeCompleter(["  It repeats the opening image.\n"])
         let out = try await AssistantTasks.ask(question: "  Why does this feel flat? ", selection: "She walks.", sceneContext: "INT. ROOM", completer: fake)

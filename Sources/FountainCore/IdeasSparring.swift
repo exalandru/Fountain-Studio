@@ -54,6 +54,7 @@ public func sparringSystemPrompt(_ kind: SparringKind) -> String {
         return sparringBase + """
 
             Task: ask three to five sharp questions that the idea raises and that the author should answer. Each item is one question. "citations" is always [].
+            \(sparringAnchor)
             """
     case .contradictions:
         return sparringBase + """
@@ -66,9 +67,16 @@ public func sparringSystemPrompt(_ kind: SparringKind) -> String {
         return sparringBase + """
 
             Task: list three to five directions the idea could take, each one a short line that names a choice, not a scene. "citations" is always [].
+            \(sparringAnchor)
             """
     }
 }
+
+/// The defence against stock fiction for the two open runs (see `StockPatterns.swift`): anchored in the card, said
+/// positively, with no stock word named (naming one primes it).
+private let sparringAnchor = """
+    Every item grows out of what is specific to this card and this project. Leave out the first idea any story of this kind would suggest: an item that would fit any other project is not made.
+    """
 
 public func sparringRepairInstruction(_ kind: SparringKind) -> String {
     """

@@ -123,18 +123,24 @@ public enum AssistantTasks {
         }
     }
 
-    /// Character name ideas.
+    /// Character name ideas. The user prompt ends with a spread drawn at random (`spreadInitials`, three initials per
+    /// request), and the answer loses the stock names of machine-written fiction and the names already in use
+    /// (`dropStockAndUsedNames`); an answer with nothing left is repaired once, as an unusable one.
     public static func names(
         currentName: String, existingNames: [String], sceneContext: String, style: CharacterNameStyle, projectContext: String = "",
+        spreadInitials: [Character] = drawNameSpreadInitials(),
         completer: any AiCompleter, onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
     ) async throws -> [String] {
-        try await generateWithRepair(
+        let prompt = buildCharacterNamesPrompt(currentName: currentName, existingNames: existingNames, sceneContext: sceneContext, style: style)
+            + "\n\n" + buildNameSpreadInstruction(initials: spreadInitials)
+        return try await generateWithRepair(
             completer: completer, command: AiCommand.names, system: characterNamesSystemPrompt,
-            userContent: ProjectContextBuilder.wrap(
-                projectContext,
-                around: buildCharacterNamesPrompt(currentName: currentName, existingNames: existingNames, sceneContext: sceneContext, style: style)),
+            userContent: ProjectContextBuilder.wrap(projectContext, around: prompt),
             repair: nameRepairInstruction, mode: .creative, temperature: 0.9, onEvent: onEvent
-        ) { let p = parseCharacterNameSuggestions($0); return p.isEmpty ? nil : p }
+        ) { raw -> [String]? in
+            let p = dropStockAndUsedNames(parseCharacterNameSuggestions(raw), existingNames: existingNames, currentName: currentName)
+            return p.isEmpty ? nil : p
+        }
     }
 
     /// Free question about a selection (new in the native build: the Electron build had no Ask).

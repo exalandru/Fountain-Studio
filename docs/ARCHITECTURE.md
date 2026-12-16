@@ -31,6 +31,7 @@ The D numbers cited in this document and in source comments. Gaps (D2, D8–D11)
 | D26 | (planned; plan D-E) Ask, canon extraction and sparring ask the model for JSON (`script`, `scene`, `quote` per claim), parsed with one bounded repair; every quote is verified by the locator before it is shown as cited. A plain-text answer is never shown as a cited answer. |
 | D27 | (models implemented in Step 1, resolution planned; plan D-F) References are `(script relative path, scene heading, quote)`, never offsets (`SourceRef`); resolved against the current text at display time; a moved script is found again by file name when exactly one candidate exists. |
 | D28 | (manifest: Step 1; `script.json` rename: implemented in Step 2; plan D-G) Vocabulary: "project" names the universe. The project folder's state file is `manifest.json`; the script companion's `project.json` became `script.json` in companion format 2, upgraded lazily (the next write of the script state writes `script.json` and removes `project.json` last; both present = `script.json` wins; opening never writes). |
+| D29 | Stock fiction is fought in code, not by naming it in a prompt (a named word primes it): the names task appends a spread drawn at random (three initials, `buildNameSpreadInstruction`) to its TypeScript-parity user prompt and drops from the answer the first names models overuse and the names in use (`dropStockAndUsedNames`, Core `StockPatterns.swift`); the open sparring runs (Questions, Options) carry an anchor in the card's specifics. Source: "Elias in the Lighthouse, Again?", arXiv 2605.26492. |
 
 ## Targets
 
@@ -732,7 +733,7 @@ run: the user message is `<project>` = the SAME `AssistantController.requestCont
 collection>` (text, kind, the names of the tagged sheets, the collection) and, for Contradictions only, `<canon>`: the accepted facts of the TAGGED sheets
 (Step 8, `sparringFacts`: accepted order, cut to `maxBibleContextCharacters`) with their sources, which are what a citation is copied from. Contradictions on a card
 whose sheets have no accepted fact send nothing and say so. Answer `{ "items": [ { "text", "citations": [ { "script", "scene", "quote" } ] } ] }` through
-`generateWithRepair` (one repair; still not the shape = `invalidResponse`, shown as an error, never as text). Questions and Options: creative, 0.7; Contradictions: factual, 0.2.
+`generateWithRepair` (one repair; still not the shape = `invalidResponse`, shown as an error, never as text). Questions and Options: creative, 0.7; Contradictions: factual, 0.2. Questions and Options end their system prompt with the stock-fiction anchor (D29): every item grows out of the card and the project, the first idea any story of the kind would suggest is left out.
 
 **Parser rules (`parseSparringItems`).** Prose is refused: not a JSON object with an `items` array = nil (repair, then the error state); a non-empty list in which
 nothing is an item is nil too. An item is kept when it is an object with a non-empty `text` of ONE line: over 300 UTF-16 units (`maxSparringItemLength`) or
@@ -1374,7 +1375,7 @@ goes through `AiClient`, which asks a transport to send it and names the command
 | `StubTransport.swift` | in-process transport replaying wire samples: what every test and every capture uses | n/a |
 | `Keys.swift` | `KeychainKeyStore` (generic passwords, `WhenUnlockedThisDeviceOnly`), `AiKeys` (memory fallback, reported), `AiProfileStore` (profiles in UserDefaults, key `assistant.config`) | `main/ai/settings.ts` |
 | `AiSettings.swift` | `apply`: `saveAiConfig` rules (a key leaves with its profile; M4: a key never follows a profile to another origin) | `main/ai/settings.ts` |
-| `Tasks.swift` | `AssistantTasks`: synonyms, rewrite, names, coherence (chunked above 50 000 tokens), voice, repetitions, bible draft, ask; one bounded repair; `buildBibleContext`; `partialVariants` (live preview) | the `*Panel.tsx` / `RewriteDialog` / `CharacterNameDialog` / `BiblePanel` flows |
+| `Tasks.swift` | `AssistantTasks`: synonyms, rewrite, names (spread drawn per request, stock and used names dropped, D29), coherence (chunked above 50 000 tokens), voice, repetitions, bible draft, ask; one bounded repair; `buildBibleContext`; `partialVariants` (live preview) | the `*Panel.tsx` / `RewriteDialog` / `CharacterNameDialog` / `BiblePanel` flows |
 | `FindingLocator.swift` | a finding's reference -> a range of the script (exact, then folded, then leading words, then the scene) | n/a |
 
 **Stored where.** Profiles: UserDefaults (D7). Keys: Keychain only (service `io.fountainstudio.assistant`, account = profile id), or

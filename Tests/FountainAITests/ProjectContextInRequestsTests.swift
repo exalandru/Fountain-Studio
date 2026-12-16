@@ -42,8 +42,11 @@ private func wrapped(_ prompt: String) -> String { "<project>\n\(ctx)\n</project
 
     @Test func names() async throws {
         let r = RecordingCompleter(["{\"suggestions\":[\"Odile\"]}"])
-        _ = try await AssistantTasks.names(currentName: "JULIE", existingNames: ["MARC"], sceneContext: "s", style: .common, projectContext: ctx, completer: r)
-        #expect(r.requests[0].messages == [ChatMessage(.user, wrapped(buildCharacterNamesPrompt(currentName: "JULIE", existingNames: ["MARC"], sceneContext: "s", style: .common)))])
+        _ = try await AssistantTasks.names(
+            currentName: "JULIE", existingNames: ["MARC"], sceneContext: "s", style: .common, projectContext: ctx, spreadInitials: ["B", "K", "T"], completer: r)
+        let prompt = buildCharacterNamesPrompt(currentName: "JULIE", existingNames: ["MARC"], sceneContext: "s", style: .common)
+            + "\n\n" + buildNameSpreadInstruction(initials: ["B", "K", "T"])
+        #expect(r.requests[0].messages == [ChatMessage(.user, wrapped(prompt))])
     }
 
     @Test func ask() async throws {
