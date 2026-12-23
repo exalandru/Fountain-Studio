@@ -66,7 +66,7 @@ import Testing
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
         let keys = AiKeys(store: MemoryKeyStore())
-        if withKey { keys.set("TEST-KEY-NOT-REAL", for: "default") }
+        if withKey { keys.set("TEST-KEY-NOT-REAL", for: "openai") }
         AiRuntime.replace(with: AiService(client: AiClient(transport: stub), profiles: AiProfileStore(defaults: defaults), keys: keys))
         return Rig(doc: doc, wc: wc, url: url, stub: stub, keys: keys)
     }
@@ -225,7 +225,7 @@ import Testing
         defer { r.finish() }
         r.wc.assistant.start(.coherence)
         #expect(r.stub.requests.isEmpty)
-        #expect(SettingsWindowController.shared.state.pane == .assistant)
+        #expect(SettingsWindowController.shared.state.pane == .ai)
         #expect(SettingsWindowController.shared.window?.isVisible == true)
         #expect(r.wc.assistant.run(.coherence).error == Loc.string("ai.error.noKey"))
     }
@@ -392,6 +392,27 @@ import Testing
 
     // MARK: Settings pane
 
+    @Test func everyProviderLogoLoadsFromTheBundle() {
+        for kind in ProviderKind.allCases where kind != .local {
+            let image = ProviderIcons.file(kind).flatMap { ProviderIcons.image(named: $0) }
+            #expect(image?.isValid == true && image?.size == NSSize(width: 16, height: 16), "\(kind)")
+        }
+        // Drawn, not only loaded: the system's SVG reader silently drops a path it cannot parse (compact arc flags).
+        for name in ["openai", "anthropic", "gemini", "mistral", "ollama", "elevenlabs"] {
+            let bitmap = NSBitmapImageRep(
+                bitmapDataPlanes: nil, pixelsWide: 32, pixelsHigh: 32, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
+            ProviderIcons.image(named: name)?.draw(in: NSRect(x: 0, y: 0, width: 32, height: 32))
+            NSGraphicsContext.restoreGraphicsState()
+            var inked = 0
+            for x in 0..<32 { for y in 0..<32 where (bitmap.colorAt(x: x, y: y)?.alphaComponent ?? 0) > 0.5 { inked += 1 } }
+            #expect(inked > 100, "\(name): \(inked) pixels of 1024")
+        }
+        #expect(ProviderIcons.image(named: "elevenlabs") != nil)
+    }
+
     @Test func theSettingsStoreAtOnceTheKeyInTheKeychainStoreAndTheTestUsesTheStub() async throws {
         let r = try await Self.rig(["ok"], withKey: false)
         defer { r.finish() }
@@ -402,7 +423,7 @@ import Testing
         model.keyDraft = "TEST-KEY-NOT-REAL"
         model.saveKey()
         #expect(model.hasKey && model.keyDraft.isEmpty)
-        #expect(r.keys.key(for: "default") == "TEST-KEY-NOT-REAL")
+        #expect(r.keys.key(for: "anthropic") == "TEST-KEY-NOT-REAL")
         // The profile, not the key, is what UserDefaults holds.
         let stored = AiRuntime.service.profiles.load()
         #expect(stored.active.provider == .anthropic && stored.active.reasoningEffort == .high)

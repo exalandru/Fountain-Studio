@@ -20,22 +20,22 @@ enum AiRuntime {
 
     /// Replaces the service by one that answers from memory. Profiles live in a throw-away defaults domain and the
     /// key in memory, so a capture leaves nothing behind.
-    static func installStub(pace: Int = 35, withKey: Bool = true) {
+    static func installStub(pace: Int = 35, withKey: Bool = true, provider: ProviderKind = .anthropic) {
         isStub = true
         let suite = "io.fountainstudio.capture-stub"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         defaults.removePersistentDomain(forName: suite)
         let store = AiProfileStore(defaults: defaults)
-        var claude = ConnectionProfile.preset(.anthropic, id: "claude", name: "Claude")
+        var claude = ConnectionProfile.preset(.anthropic, id: "anthropic", name: "Anthropic")
         claude.model = "claude-sonnet"
         claude.maxTokens = 8_000
         claude.timeoutMs = 300_000
         claude.reasoningEnabled = true
-        var local = ConnectionProfile.preset(.ollama, id: "local", name: "Local")
-        local.model = "qwen3"
-        store.save(AiConfig(activeProfileId: "claude", profiles: [claude, local]))
+        var config = AiConfig(activeProfileId: claude.id, profiles: [claude])
+        config.activate(provider)
+        store.save(config)
         let keys = AiKeys(store: MemoryKeyStore())
-        if withKey { keys.set("sk-ant-stub-not-a-key", for: "claude") }
+        if withKey { keys.set("TEST-KEY-NOT-REAL", for: config.activeProfileId) }
         current = AiService(client: AiClient(transport: StubScenario.transport(pace: pace)), profiles: store, keys: keys)
     }
 

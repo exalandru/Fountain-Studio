@@ -21,20 +21,37 @@ if [ ! -d "$APP" ] || [ "$SRC/Contents/MacOS/FountainStudio" -nt "$APP/Contents/
     codesign --force --deep -s - "$APP"
 fi
 READY="$OUT/$NAME.ready"
+# AppKit reads the command line as `-key value` pairs and opens a word left over as a document. So the system's
+# pairs come first and every one of our flags is a single word, `--flag=value`.
+ARGS=()
+while [ $# -gt 0 ]; do
+    case "$1" in
+    --open | --shell-state | --open-settings | --demo-state) ARGS+=("$1=$2"); shift 2 ;;
+    -[!-]*) echo "pass extra -key value pairs in CAPTURE_EXTRA_ARGS: $1" >&2; exit 2 ;;
+    *) ARGS+=("$1"); shift ;;
+    esac
+done
 rm -f "$READY"
 case "$LANG_" in fr) LOCALE=fr_FR ;; *) LOCALE=en_US ;; esac
 open -n "$APP" --args -ApplePersistenceIgnoreState YES -AppleLanguages "($LANG_)" -AppleLocale "$LOCALE" ${CAPTURE_EXTRA_ARGS:-} \
-    "$@" --ready-file "$READY"
+    "${ARGS[@]}" "--ready-file=$READY"
 PID=""
 for _ in $(seq 1 100); do
-    PID="$(pgrep -n -f "Contents/MacOS/FountainStudio.*--ready-file $READY" || true)"
+    PID="$(pgrep -n -f "Contents/MacOS/FountainStudio.*--ready-file=$READY" || true)"
     [ -n "$PID" ] && break
     sleep 0.1
 done
 [ -n "$PID" ] || { echo "app did not start" >&2; exit 1; }
 echo "pid=$PID" > "$OUT/$NAME.pid"
-trap 'kill "$PID" 2>/dev/null || true' EXIT
-for _ in $(seq 1 200); do [ -s "$READY" ] && break; sleep 0.2; done
+# Stops the process this run started and waits for it to be gone.
+stop() {
+    kill "$PID" 2>/dev/null || return 0
+    for _ in $(seq 1 30); do kill -0 "$PID" 2>/dev/null || return 0; sleep 0.1; done
+    kill -9 "$PID" 2>/dev/null || true
+}
+trap stop EXIT
+for _ in $(seq 1 100); do [ -s "$READY" ] && break; sleep 0.2; done
+[ -s "$READY" ] || { echo "no window reported; do not retry, read the command line: $(ps -o args= -p "$PID")" >&2; exit 1; }
 WID="$(sed -E 's/.*window=([0-9]+).*/\1/' "$READY")"
 sleep 1
 screencapture -x -o -l"$WID" "$OUT/$NAME.png"

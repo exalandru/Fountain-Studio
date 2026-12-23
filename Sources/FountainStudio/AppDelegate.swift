@@ -1,4 +1,5 @@
 import AppKit
+import FountainAI
 import FountainAppModel
 import FountainCore
 import FountainEditor
@@ -27,13 +28,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var observers: [NSObjectProtocol] = []
 
     private static func value(after flag: String) -> String? {
+        if let inline = inlineValue(of: flag) { return inline }
         let args = CommandLine.arguments
         guard let i = args.firstIndex(of: flag), i + 1 < args.count else { return nil }
         return args[i + 1]
     }
 
-    /// `--flag=value`: a value that is a separate argument can be taken by AppKit for a document to open (a modal
-    /// "could not be opened" alert then blocks the launch), so flags whose value is not a path use this form.
+    /// `--flag=value`, the form to use. AppKit reads the command line as `-key value` pairs and opens a word left
+    /// over as a document (a modal "could not be opened" alert then blocks the launch): with a separate value,
+    /// whether that happens depends on how many words come before it.
     private static func inlineValue(of flag: String) -> String? {
         CommandLine.arguments.lazy.compactMap { $0.hasPrefix(flag + "=") ? String($0.dropFirst(flag.count + 1)) : nil }.first
     }
@@ -42,7 +45,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         // Mockup captures only: the assistant answers from memory (see AiRuntime). Never set in normal use.
-        if CommandLine.arguments.contains("--ai-stub") { AiRuntime.installStub(withKey: !CommandLine.arguments.contains("--ai-stub-nokey")) }
+        if CommandLine.arguments.contains("--ai-stub") {
+            AiRuntime.installStub(
+                withKey: !CommandLine.arguments.contains("--ai-stub-nokey"),
+                provider: Self.inlineValue(of: "--ai-stub-provider").flatMap(ProviderKind.init(rawValue:)) ?? .anthropic)
+        }
         _ = FountainDocumentController()
         NSApp.mainMenu = MainMenu.build()
         Preferences.shared.applyAutosave()
@@ -64,9 +71,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let closing = n.object as? NSWindow
             MainActor.assumeIsolated { self?.windowClosed(closing) }
         })
-        // Mockup captures: `--open-settings=general|editor|assistant` shows that pane of the Settings window.
-        if let pane = Self.inlineValue(of: "--open-settings").flatMap(SettingsPane.init(rawValue:)) {
+        // Mockup captures: `--open-settings=general|editor|ai` shows that pane of the Settings window.
+        if let pane = Self.inlineValue(of: "--open-settings").flatMap(SettingsPane.init(argument:)) {
             SettingsWindowController.shared.show(pane)
+            if AiRuntime.isStub, Self.inlineValue(of: "--ai-advanced") != nil { SettingsWindowController.shared.state.assistant?.advanced = true }
+            if AiRuntime.isStub, Self.inlineValue(of: "--ai-provider-list") != nil { SettingsWindowController.shared.state.assistant?.providerListOpen = true }
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(900))
                 if let w = SettingsWindowController.shared.window { self.report(w) }

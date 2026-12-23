@@ -6,6 +6,8 @@ import Foundation
 
 public enum ProviderKind: String, Sendable, CaseIterable, Codable {
     case openai, anthropic, google, ollama, mistral
+    /// Any OpenAI-compatible server on the author's machine or network: the OpenAI wire, a key only if it asks.
+    case local
     /// Profiles written before multi-provider support are OpenAI-compatible.
     public static let `default`: ProviderKind = .openai
 }
@@ -15,19 +17,31 @@ public struct ProviderPreset: Sendable, Equatable {
     public let defaultBaseURL: String
     public let defaultModel: String
     public let apiKeyRequired: Bool
+    /// The provider's page where a key is created; nil for a server of the author's own.
+    public var keyPage: String? = nil
 }
 
 public enum ProviderPresets {
     public static func preset(_ kind: ProviderKind) -> ProviderPreset {
         switch kind {
-        case .openai: ProviderPreset(kind: .openai, defaultBaseURL: "https://api.openai.com", defaultModel: "gpt-5", apiKeyRequired: true)
+        case .openai:
+            ProviderPreset(
+                kind: .openai, defaultBaseURL: "https://api.openai.com", defaultModel: "gpt-5", apiKeyRequired: true,
+                keyPage: "https://platform.openai.com/api-keys")
         case .anthropic:
-            ProviderPreset(kind: .anthropic, defaultBaseURL: "https://api.anthropic.com", defaultModel: "claude-opus-5", apiKeyRequired: true)
+            ProviderPreset(
+                kind: .anthropic, defaultBaseURL: "https://api.anthropic.com", defaultModel: "claude-opus-5", apiKeyRequired: true,
+                keyPage: "https://platform.claude.com/settings/keys")
         case .google:
-            ProviderPreset(kind: .google, defaultBaseURL: "https://generativelanguage.googleapis.com", defaultModel: "gemini-2.5-pro", apiKeyRequired: true)
+            ProviderPreset(
+                kind: .google, defaultBaseURL: "https://generativelanguage.googleapis.com", defaultModel: "gemini-2.5-pro",
+                apiKeyRequired: true, keyPage: "https://aistudio.google.com/apikey")
         case .ollama: ProviderPreset(kind: .ollama, defaultBaseURL: "http://localhost:11434", defaultModel: "llama3.1", apiKeyRequired: false)
         case .mistral:
-            ProviderPreset(kind: .mistral, defaultBaseURL: "https://api.mistral.ai", defaultModel: "mistral-large-latest", apiKeyRequired: true)
+            ProviderPreset(
+                kind: .mistral, defaultBaseURL: "https://api.mistral.ai", defaultModel: "mistral-large-latest", apiKeyRequired: true,
+                keyPage: "https://console.mistral.ai/api-keys")
+        case .local: ProviderPreset(kind: .local, defaultBaseURL: "http://localhost:8080", defaultModel: "qwen3", apiKeyRequired: false)
         }
     }
 }
@@ -72,6 +86,34 @@ public struct ConnectionProfile: Sendable, Equatable, Codable {
     }
 }
 
+/// The Reasoning control of the settings: one choice over the two stored fields.
+public enum ReasoningChoice: String, Sendable, CaseIterable { case off, auto, low, medium, high }
+
+extension ConnectionProfile {
+    /// Off keeps the stored depth, so that switching reasoning back on in another build finds it.
+    public var reasoning: ReasoningChoice {
+        get { reasoningEnabled ? ReasoningChoice(rawValue: reasoningEffort.rawValue) ?? .auto : .off }
+        set {
+            reasoningEnabled = newValue != .off
+            if let effort = ReasoningEffort(rawValue: newValue.rawValue) { reasoningEffort = effort }
+        }
+    }
+}
+
+extension ProviderKind {
+    /// The name a profile created for this provider is stored under (the interface shows the localised one).
+    var profileName: String {
+        switch self {
+        case .openai: "OpenAI"
+        case .anthropic: "Anthropic"
+        case .google: "Google Gemini"
+        case .mistral: "Mistral"
+        case .ollama: "Ollama"
+        case .local: "Local server"
+        }
+    }
+}
+
 public let aiTimeoutMsMin = 60_000
 public let aiTimeoutMsMax = 1_800_000
 
@@ -88,6 +130,30 @@ public struct AiConfig: Sendable, Equatable {
     }
 
     public var active: ConnectionProfile { profiles.first { $0.id == activeProfileId } ?? profiles.first ?? .standard }
+
+    /// One profile per provider, its id the provider's name; the active one wins over the others of its
+    /// provider, otherwise the first one does. `activeProfileId` is then the provider of the helpers.
+    public func onePerProvider() -> AiConfig {
+        let current = active
+        var kept: [ConnectionProfile] = []
+        for p in profiles where !kept.contains(where: { $0.provider == p.provider }) {
+            var chosen = p.provider == current.provider ? current : p
+            chosen.id = chosen.provider.rawValue
+            kept.append(chosen)
+        }
+        return AiConfig(activeProfileId: current.provider.rawValue, profiles: kept)
+    }
+
+    /// The stored profile of `kind`, or a new one with the preset's address and model.
+    public func profile(for kind: ProviderKind) -> ConnectionProfile {
+        profiles.first { $0.provider == kind } ?? .preset(kind, id: kind.rawValue, name: kind.profileName)
+    }
+
+    /// Makes `kind` the helpers' provider; every other provider keeps its address, model and key.
+    public mutating func activate(_ kind: ProviderKind) {
+        if !profiles.contains(where: { $0.provider == kind }) { profiles.append(profile(for: kind)) }
+        activeProfileId = profile(for: kind).id
+    }
 
     /// `sanitizeAiConfig`: whatever was read, the result is a valid configuration (at most 10 profiles).
     public static func sanitize(_ raw: JSONValue?) -> AiConfig {

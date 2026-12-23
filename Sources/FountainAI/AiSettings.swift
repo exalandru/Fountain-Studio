@@ -20,7 +20,7 @@ extension AiProfileStore {
     @discardableResult
     public func apply(_ requested: AiConfig, keyUpdates: [AiKeyUpdate] = [], keys: AiKeys) -> AiConfig {
         let previous = load()
-        let config = AiConfig.sanitize(requested.toJSON())
+        let config = AiConfig.sanitize(requested.onePerProvider().toJSON()).onePerProvider()
         let ids = Set(config.profiles.map(\.id))
         for old in previous.profiles where !ids.contains(old.id) { keys.remove(old.id) }
         let updates = Dictionary(keyUpdates.map { ($0.profileId, $0) }, uniquingKeysWith: { _, last in last })
@@ -32,6 +32,7 @@ extension AiProfileStore {
         }
         for update in keyUpdates where ids.contains(update.profileId) {
             keys.set(update.key ?? "", for: update.profileId)
+            keyCopyDone(update.profileId)
         }
         save(config)
         return config

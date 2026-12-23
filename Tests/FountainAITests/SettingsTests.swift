@@ -18,45 +18,45 @@ import Testing
         let (profiles, keys, cleanup) = store()
         defer { cleanup() }
         let config = AiConfig.standard
-        profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "default", key: "TEST-KEY-NOT-REAL")], keys: keys)
-        #expect(keys.key(for: "default") == "TEST-KEY-NOT-REAL")
+        profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "openai", key: "TEST-KEY-NOT-REAL")], keys: keys)
+        #expect(keys.key(for: "openai") == "TEST-KEY-NOT-REAL")
         #expect(!compactJSON(profiles.load().toJSON()).contains("TEST-KEY"))
-        profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "default", key: nil)], keys: keys)
-        #expect(keys.key(for: "default") == nil)
+        profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "openai", key: nil)], keys: keys)
+        #expect(keys.key(for: "openai") == nil)
     }
 
     @Test func aPathOnlyChangeKeepsTheKeyAndANewHostClearsIt() {
         let (profiles, keys, cleanup) = store()
         defer { cleanup() }
         var config = AiConfig.standard
-        profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "default", key: "K1")], keys: keys)
+        profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "openai", key: "K1")], keys: keys)
         config.profiles[0].baseUrl = "https://api.openai.com/v1"
         profiles.apply(config, keys: keys)
-        #expect(keys.key(for: "default") == "K1")
+        #expect(keys.key(for: "openai") == "K1")
         config.profiles[0].baseUrl = "https://other.example"
         profiles.apply(config, keys: keys)
-        #expect(keys.key(for: "default") == nil)
+        #expect(keys.key(for: "openai") == nil)
         // A fresh key in the same save is kept.
-        profiles.apply(AiConfig.standard, keyUpdates: [AiKeyUpdate(profileId: "default", key: "K2")], keys: keys)
+        profiles.apply(AiConfig.standard, keyUpdates: [AiKeyUpdate(profileId: "openai", key: "K2")], keys: keys)
         config.profiles[0].baseUrl = "http://localhost:8000"
-        profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "default", key: "K3")], keys: keys)
-        #expect(keys.key(for: "default") == "K3")
+        profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "openai", key: "K3")], keys: keys)
+        #expect(keys.key(for: "openai") == "K3")
         // Another port is another origin.
         config.profiles[0].baseUrl = "http://localhost:8001"
         profiles.apply(config, keys: keys)
-        #expect(keys.key(for: "default") == nil)
+        #expect(keys.key(for: "openai") == nil)
     }
 
     @Test func deletingAProfileDeletesItsKey() {
         let (profiles, keys, cleanup) = store()
         defer { cleanup() }
         var config = AiConfig.standard
-        config.profiles.append(.preset(.ollama, id: "local", name: "Local"))
-        profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "local", key: "KL")], keys: keys)
-        #expect(keys.key(for: "local") == "KL")
-        config.profiles.removeAll { $0.id == "local" }
+        config.profiles.append(.preset(.ollama, id: "ollama", name: "Ollama"))
+        profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "ollama", key: "KL")], keys: keys)
+        #expect(keys.key(for: "ollama") == "KL")
+        config.profiles.removeAll { $0.id == "ollama" }
         profiles.apply(config, keys: keys)
-        #expect(keys.key(for: "local") == nil)
+        #expect(keys.key(for: "ollama") == nil)
         // A key for a profile that does not exist is ignored.
         profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "ghost", key: "KG")], keys: keys)
         #expect(keys.key(for: "ghost") == nil)

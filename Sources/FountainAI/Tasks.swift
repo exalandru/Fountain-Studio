@@ -21,6 +21,7 @@ public final class AiService: AiCompleter, @unchecked Sendable {
         self.client = client
         self.profiles = profiles
         self.keys = keys
+        profiles.migrate(keys: keys)
     }
 
     public var activeProfile: ConnectionProfile { profiles.load().active }

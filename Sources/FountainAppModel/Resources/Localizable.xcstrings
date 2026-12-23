@@ -8135,13 +8135,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenAI-compatible"
+            "value": "OpenAI"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compatible OpenAI"
+            "value": "OpenAI"
           }
         }
       }
@@ -8151,13 +8151,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anthropic (Claude)"
+            "value": "Anthropic"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anthropic (Claude)"
+            "value": "Anthropic"
           }
         }
       }
@@ -8167,13 +8167,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Google (Gemini)"
+            "value": "Google Gemini"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Google (Gemini)"
+            "value": "Google Gemini"
           }
         }
       }
@@ -8210,86 +8210,6 @@
         }
       }
     },
-    "assistant.settings.profiles": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profiles"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profils"
-          }
-        }
-      }
-    },
-    "assistant.settings.newProfile": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New profile"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouveau profil"
-          }
-        }
-      }
-    },
-    "assistant.settings.newName": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profile %ld"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profil %ld"
-          }
-        }
-      }
-    },
-    "assistant.settings.deleteProfile": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete this profile"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supprimer ce profil"
-          }
-        }
-      }
-    },
-    "assistant.settings.connection": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connection"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connexion"
-          }
-        }
-      }
-    },
     "assistant.settings.provider": {
       "localizations": {
         "en": {
@@ -8302,38 +8222,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fournisseur"
-          }
-        }
-      }
-    },
-    "assistant.settings.endpoint": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Endpoint"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Endpoint"
-          }
-        }
-      }
-    },
-    "assistant.settings.endpointSub": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Where the script is sent"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Où part le scénario"
           }
         }
       }
@@ -8359,13 +8247,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stored in the macOS Keychain"
+            "value": "In the macOS Keychain."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stockée dans le Trousseau macOS"
+            "value": "Dans le Trousseau macOS."
           }
         }
       }
@@ -8375,13 +8263,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kept in memory for this session only"
+            "value": "Kept in memory for this session only."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gardée en mémoire pour cette session seulement"
+            "value": "Gardée en mémoire pour cette session seulement."
           }
         }
       }
@@ -8391,13 +8279,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Optional for a local server"
+            "value": "Only if your server asks for one."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Facultative pour un serveur local"
+            "value": "Seulement si votre serveur en demande une."
           }
         }
       }
@@ -8418,66 +8306,18 @@
         }
       }
     },
-    "assistant.settings.keyConfigured": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "•••• configured"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "•••• enregistrée"
-          }
-        }
-      }
-    },
-    "assistant.settings.saveKey": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistrer"
-          }
-        }
-      }
-    },
     "assistant.settings.changeKey": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace"
+            "value": "Change"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remplacer"
-          }
-        }
-      }
-    },
-    "assistant.settings.removeKey": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove the key"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retirer la clé"
+            "value": "Modifier"
           }
         }
       }
@@ -8494,22 +8334,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modèle"
-          }
-        }
-      }
-    },
-    "assistant.settings.refreshModels": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "List the models of the endpoint"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lister les modèles de l’endpoint"
           }
         }
       }
@@ -8578,54 +8402,6 @@
         }
       }
     },
-    "assistant.settings.think": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Think before answering"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réfléchir avant de répondre"
-          }
-        }
-      }
-    },
-    "assistant.settings.thinkSub": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slower, better for coherence and voice."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plus lent, meilleur pour la cohérence et la voix."
-          }
-        }
-      }
-    },
-    "assistant.settings.depth": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Depth"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profondeur"
-          }
-        }
-      }
-    },
     "assistant.settings.depth.auto": {
       "localizations": {
         "en": {
@@ -8669,7 +8445,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Moyenne"
+            "value": "Moyen"
           }
         }
       }
@@ -8685,23 +8461,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Élevée"
-          }
-        }
-      }
-    },
-    "assistant.settings.limits": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Limits"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Limites"
+            "value": "Élevé"
           }
         }
       }
@@ -8711,13 +8471,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timeout"
+            "value": "Give up after"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Délai"
+            "value": "Abandonner après"
           }
         }
       }
@@ -8727,13 +8487,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "minutes"
+            "value": "In minutes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "minutes"
+            "value": "En minutes."
           }
         }
       }
@@ -8743,13 +8503,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maximum output"
+            "value": "Longest answer"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sortie maximale"
+            "value": "Réponse la plus longue"
           }
         }
       }
@@ -8759,13 +8519,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "tokens"
+            "value": "In tokens."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "jetons"
+            "value": "En jetons."
           }
         }
       }
@@ -8958,22 +8718,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Éditeur"
-          }
-        }
-      }
-    },
-    "settings.assistant": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Assistant"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Assistant"
           }
         }
       }
@@ -9591,13 +9335,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stored in Keychain"
+            "value": "Saved"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dans le Trousseau"
+            "value": "Enregistrée"
           }
         }
       }
@@ -17022,6 +16766,278 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher dans les idées"
+          }
+        }
+      }
+    },
+    "ai.provider.local": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local server"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveur local"
+          }
+        }
+      }
+    },
+    "ai.providerNote.apiKey": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé d’API"
+          }
+        }
+      }
+    },
+    "ai.providerNote.ollama": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On this Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur ce Mac"
+          }
+        }
+      }
+    },
+    "ai.providerNote.local": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any OpenAI-compatible server"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout serveur compatible OpenAI"
+          }
+        }
+      }
+    },
+    "ai.helpers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helpers"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aides"
+          }
+        }
+      }
+    },
+    "ai.helpers.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synonyms, rewriting, coherence, questions about your project."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synonymes, réécriture, cohérence, questions sur votre projet."
+          }
+        }
+      }
+    },
+    "assistant.settings.serverAddress": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server address"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse du serveur"
+          }
+        }
+      }
+    },
+    "assistant.settings.proxyHint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change it only for a proxy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À modifier seulement pour un proxy."
+          }
+        }
+      }
+    },
+    "assistant.settings.keychainKept": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kept in the macOS Keychain."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservée dans le Trousseau macOS."
+          }
+        }
+      }
+    },
+    "assistant.settings.keyPlaceholderOptional": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultative"
+          }
+        }
+      }
+    },
+    "assistant.settings.getKey": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get a key"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenir une clé"
+          }
+        }
+      }
+    },
+    "assistant.settings.reasoningSub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More is slower, and better for coherence."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus il y en a, plus c’est lent, et meilleur pour la cohérence."
+          }
+        }
+      }
+    },
+    "assistant.settings.depth.off": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun"
+          }
+        }
+      }
+    },
+    "assistant.settings.advanced": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advanced"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avancé"
+          }
+        }
+      }
+    },
+    "assistant.settings.listModels": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List the provider’s models"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lister les modèles du fournisseur"
+          }
+        }
+      }
+    },
+    "assistant.settings.otherModel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other model…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autre modèle…"
+          }
+        }
+      }
+    },
+    "settings.ai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IA"
           }
         }
       }

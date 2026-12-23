@@ -63,7 +63,7 @@ import Testing
     /// Every key of the Settings window exists in both languages.
     @Test func settingsKeysExist() throws {
         let en = try Self.table("en"), fr = try Self.table("fr")
-        for key in ["settings.title", "settings.general", "settings.editor", "settings.assistant", "settings.language.relaunch", "menu.app.settings"] {
+        for key in ["settings.title", "settings.general", "settings.editor", "settings.ai", "settings.language.relaunch", "menu.app.settings"] {
             #expect(en[key] != nil && fr[key] != nil, "missing \(key)")
         }
         #expect(fr["settings.language.relaunch"] != en["settings.language.relaunch"])

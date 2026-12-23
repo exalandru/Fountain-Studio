@@ -99,7 +99,7 @@ public protocol ProviderAdapter: Sendable {
 
 public func providerAdapter(_ kind: ProviderKind) -> any ProviderAdapter {
     switch kind {
-    case .openai, .mistral: OpenAIAdapter(kind: kind)
+    case .openai, .mistral, .local: OpenAIAdapter(kind: kind)
     case .anthropic: AnthropicAdapter()
     case .google: GoogleAdapter()
     case .ollama: OllamaAdapter()
@@ -179,7 +179,7 @@ private func messagesJSON(_ messages: [ChatMessage]) -> [JSONValue] {
 
 struct OpenAIAdapter: ProviderAdapter {
     let kind: ProviderKind
-    var apiKeyRequired: Bool { true }
+    var apiKeyRequired: Bool { kind != .local }
     var framing: Framing { .sse }
 
     private func headers(_ apiKey: String) -> [String: String] {

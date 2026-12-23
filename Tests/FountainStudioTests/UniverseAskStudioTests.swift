@@ -184,7 +184,7 @@ extension DocumentAssistantTests {
         r.wc.ask.start(Self.question)
         #expect(r.stub.requests.isEmpty && !r.wc.ask.running)
         #expect(r.wc.ask.current?.outcome == .failure(Loc.string("ai.error.noKey")))
-        #expect(SettingsWindowController.shared.state.pane == .assistant)
+        #expect(SettingsWindowController.shared.state.pane == .ai)
     }
 
     // MARK: Running, again, dismiss, memory

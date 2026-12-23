@@ -169,12 +169,12 @@ final class GuardProtocol: URLProtocol, @unchecked Sendable {
         var config = AiConfig.standard
         config.profiles[0].baseUrl = "http://localhost:8000"
         store.save(config)
-        keys.set("TEST-KEY-NOT-REAL", for: "default")
-        #expect(keys.key(for: "default") == "TEST-KEY-NOT-REAL")
+        keys.set("TEST-KEY-NOT-REAL", for: "openai")
+        #expect(keys.key(for: "openai") == "TEST-KEY-NOT-REAL")
         let dump = defaults.persistentDomain(forName: suite).map { "\($0)" } ?? ""
         #expect(!dump.contains("TEST-KEY"))
         #expect(!compactJSON(store.load().toJSON()).contains("TEST-KEY"))
-        #expect(store.load() == config)
+        #expect(store.load() == config.onePerProvider())
     }
 
     @Test func whenTheKeychainRefusesTheKeyLivesInMemoryAndTheInterfaceCanSay() {
@@ -201,8 +201,8 @@ final class GuardProtocol: URLProtocol, @unchecked Sendable {
         let suite = "io.fountainstudio.tests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
-        defaults.set(electron, forKey: AiProfileStore.defaultsKey)
-        let config = AiProfileStore(defaults: defaults).load()
+        // As the Electron build wrote it: the shape reads as it is.
+        let config = AiConfig.sanitize(try JSONValue.parse(electron))
         #expect(config.activeProfileId == "local")
         #expect(config.active.provider == .openai)
         #expect(config.active.baseUrl == "http://localhost:8080")

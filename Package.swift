@@ -36,7 +36,7 @@ let package = Package(
                 "FountainCore", "FountainStore", "FountainAI", "FountainPDF", "FountainEditor",
                 "FountainAppModel",
             ],
-            resources: [.copy("Resources/Fonts")]
+            resources: [.copy("Resources/Fonts"), .copy("Resources/Providers")]
         ),
         .testTarget(
             name: "FountainCoreTests",

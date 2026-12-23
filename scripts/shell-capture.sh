@@ -24,20 +24,29 @@ fi
 APP="${APP:-$PWD/dist/Fountain Studio.app}"
 READY="$OUT/$NAME.ready"
 rm -f "$READY"
-open -n "$APP" --args -ApplePersistenceIgnoreState YES -AppleLanguages "(en)" -AppleLocale en_US \
-    --open "$FILE" --shell-state "$STATE" --ready-file "$READY" ${CAPTURE_EXTRA_ARGS:-}
+# AppKit reads the command line as `-key value` pairs and opens a word left over as a document. So the system's
+# pairs come first and every one of our flags is a single word, `--flag=value`.
+open -n "$APP" --args -ApplePersistenceIgnoreState YES -AppleLanguages "(en)" -AppleLocale en_US ${CAPTURE_EXTRA_ARGS:-} \
+    "--open=$FILE" "--shell-state=$STATE" "--ready-file=$READY"
 PID=""
 for _ in $(seq 1 100); do
-    PID="$(pgrep -n -f "Contents/MacOS/FountainStudio.*--ready-file $READY" || true)"
+    PID="$(pgrep -n -f "Contents/MacOS/FountainStudio.*--ready-file=$READY" || true)"
     [ -n "$PID" ] && break
     sleep 0.1
 done
 [ -n "$PID" ] || { echo "app did not start" >&2; exit 1; }
-trap 'kill "$PID" 2>/dev/null || true' EXIT
-for _ in $(seq 1 200); do
+# Stops the process this run started and waits for it to be gone.
+stop() {
+    kill "$PID" 2>/dev/null || return 0
+    for _ in $(seq 1 30); do kill -0 "$PID" 2>/dev/null || return 0; sleep 0.1; done
+    kill -9 "$PID" 2>/dev/null || true
+}
+trap stop EXIT
+for _ in $(seq 1 100); do
     [ -s "$READY" ] && break
     sleep 0.2
 done
+[ -s "$READY" ] || { echo "no window reported; do not retry, read the command line: $(ps -o args= -p "$PID")" >&2; exit 1; }
 WID="$(sed -E 's/.*window=([0-9]+).*/\1/' "$READY")"
 sleep 1
 if [ -n "${CAPTURE_REGION:-}" ]; then

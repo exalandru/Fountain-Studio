@@ -6,19 +6,23 @@ import Observation
 import SwiftUI
 
 enum SettingsPane: String, CaseIterable {
-    case general, editor, assistant
+    case general, editor, ai
 
+    /// `--open-settings=`: `assistant` is the earlier name of the AI pane.
+    init?(argument: String) { self.init(rawValue: argument == "assistant" ? "ai" : argument) }
+
+    var height: CGFloat { self == .ai ? 776 : 620 }
     var titleKey: String { "settings." + rawValue }
     var symbol: String {
         switch self {
         case .general: return "gearshape"
         case .editor: return "textformat"
-        case .assistant: return "sparkles"
+        case .ai: return "sparkles"
         }
     }
 }
 
-/// State of the Settings window: the selected pane and the Assistant pane's model (created when it is first shown).
+/// State of the Settings window: the selected pane and the AI pane's model (created when it is first shown).
 @MainActor
 @Observable
 final class SettingsState {
@@ -27,6 +31,8 @@ final class SettingsState {
     let prefs: Preferences
     /// The language the app was launched with: a different choice only applies at the next launch.
     let launchLanguage: AppLanguage
+    /// The window follows the pane's height.
+    @ObservationIgnored var paneChanged: (SettingsPane) -> Void = { _ in }
 
     init(pane: SettingsPane = .general, prefs: Preferences = .shared) {
         self.pane = pane
@@ -35,9 +41,10 @@ final class SettingsState {
     }
 
     func select(_ new: SettingsPane) {
-        if pane == .assistant, new != .assistant { assistant?.commit(); assistant?.cancel() }
+        if pane == .ai, new != .ai { assistant?.commit(); assistant?.cancel() }
         pane = new
-        if new == .assistant, assistant == nil { assistant = AssistantSettingsModel() }
+        if new == .ai, assistant == nil { assistant = AssistantSettingsModel() }
+        paneChanged(new)
     }
 
     func close() {
@@ -47,8 +54,8 @@ final class SettingsState {
     }
 }
 
-/// The native ⌘, window (mockup states `general`, `editor`, `assistant`): 760 × 620, panes in a segmented control,
-/// no Save / Cancel — every control stores at once.
+/// The native ⌘, window (mockup states `general`, `editor`, `raset*`): 760 wide, 776 high for the AI pane and 620 for
+/// the others, panes in a segmented control, no Save / Cancel — every control stores at once.
 @MainActor
 final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     static let shared = SettingsWindowController()
@@ -76,6 +83,17 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         window.contentView = hosting
         window.center()
         positionTrafficLights()
+        state.paneChanged = { [weak self] in self?.fit($0) }
+    }
+
+    /// The pane's height, the top edge staying where it is.
+    private func fit(_ pane: SettingsPane) {
+        guard let window, window.frame.height != pane.height else { return }
+        var frame = window.frame
+        frame.origin.y += frame.height - pane.height
+        frame.size.height = pane.height
+        window.setFrame(window.screen.map { window.constrainFrameRect(frame, to: $0) } ?? frame, display: true)
+        positionTrafficLights()
     }
 
     required init?(coder: NSCoder) { fatalError("not used") }
@@ -85,6 +103,8 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         positionTrafficLights()
         showWindow(nil)
         window?.makeKeyAndOrderFront(nil)
+        // No field starts focused: the pane opens to be read, not with the address selected.
+        DispatchQueue.main.async { [weak window] in window?.makeFirstResponder(nil) }
     }
 
     func windowWillClose(_ notification: Notification) { state.close() }
@@ -124,11 +144,12 @@ struct SettingsRoot: View {
             switch state.pane {
             case .general: GeneralPane(state: state)
             case .editor: EditorPane(prefs: state.prefs)
-            case .assistant:
+            case .ai:
                 if let model = state.assistant { AssistantSettingsPane(model: model) } else { Color.clear }
             }
         }
-        .frame(width: 760, height: 620)
+        .frame(width: 760)
+        .frame(maxHeight: .infinity, alignment: .top)
         .background(Theme.bg)
         .preferredColorScheme(.dark)
         .ignoresSafeArea()

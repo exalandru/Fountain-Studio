@@ -1368,18 +1368,30 @@ goes through `AiClient`, which asks a transport to send it and names the command
 | File | Role | TypeScript origin |
 |---|---|---|
 | `Profile.swift` | `ConnectionProfile`, `AiConfig` (same JSON shape as the Electron `ai-settings.json`), `sanitize`, presets, `aiEndpointOrigin` | `shared/ai/index.ts`, `origin.ts`, `providers/index.ts` |
-| `Providers.swift` | the four adapters (openai incl. Mistral and local `/v1` servers, anthropic, google, ollama): request plans, `parseFrame`, `degrade`; `compactJSON` writes bodies like `JSON.stringify` | `shared/ai/providers/*` |
+| `Providers.swift` | the four adapters (openai incl. Mistral and the `local` `/v1` server, anthropic, google, ollama): request plans, `parseFrame`, `degrade`; `compactJSON` writes bodies like `JSON.stringify` | `shared/ai/providers/*` |
 | `Stream.swift` | limits, `RequestGuard` (deadline, idle, byte / frame / content caps), SSE and NDJSON reader | `shared/ai/limits.ts`, `main/ai/guard.ts`, `stream.ts` |
 | `Client.swift` | `AiClient`: capability memo per (provider, URL, model), degradation ladder (4 attempts), `chat` / `testConnection` / `listModels`, error classification, origin check | `main/ai/proxy.ts` |
 | `Transport.swift` | `AiTransport`; `URLSessionTransport` (ephemeral, no cache / cookies / credentials, redirects refused, the command in a URLProtocol property that never goes on the wire) | `fetch` of `proxy.ts` |
 | `StubTransport.swift` | in-process transport replaying wire samples: what every test and every capture uses | n/a |
-| `Keys.swift` | `KeychainKeyStore` (generic passwords, `WhenUnlockedThisDeviceOnly`), `AiKeys` (memory fallback, reported), `AiProfileStore` (profiles in UserDefaults, key `assistant.config`) | `main/ai/settings.ts` |
+| `Keys.swift` | `KeychainKeyStore` (generic passwords, `WhenUnlockedThisDeviceOnly`), `AiKeys` (account `helpers.<provider>`, memory fallback, reported), `AiProfileStore` (profiles in UserDefaults, key `ai.config`; migration from `assistant.config`) | `main/ai/settings.ts` |
 | `AiSettings.swift` | `apply`: `saveAiConfig` rules (a key leaves with its profile; M4: a key never follows a profile to another origin) | `main/ai/settings.ts` |
 | `Tasks.swift` | `AssistantTasks`: synonyms, rewrite, names (spread drawn per request, stock and used names dropped, D29), coherence (chunked above 50 000 tokens), voice, repetitions, bible draft, ask; one bounded repair; `buildBibleContext`; `partialVariants` (live preview) | the `*Panel.tsx` / `RewriteDialog` / `CharacterNameDialog` / `BiblePanel` flows |
 | `FindingLocator.swift` | a finding's reference -> a range of the script (exact, then folded, then leading words, then the scene) | n/a |
 
-**Stored where.** Profiles: UserDefaults (D7). Keys: Keychain only (service `io.fountainstudio.assistant`, account = profile id), or
-memory for the session when the Keychain refuses (the settings sheet says so). Findings, voice analyses, structural repetitions and
+**Providers and profiles.** `ProviderKind`: openai, anthropic, google, mistral, ollama, `local` (any OpenAI-compatible server:
+the OpenAI wire, key optional, default `http://localhost:8080`). There is ONE profile per provider, its id the provider's raw value;
+`activeProfileId` is the helpers' provider (`AiConfig.onePerProvider` / `activate`). Switching provider keeps each one's address,
+model, limits and key. `ReasoningChoice` (Off / Auto / Low / Medium / High) is a view over `reasoningEnabled` + `reasoningEffort`.
+
+**Migration** (`AiProfileStore.migrate`, run by `AiService.init`). While `ai.config` is absent, `load()` computes it from
+`assistant.config`: per provider the active profile, else the first; an `openai` profile whose origin is not api.openai.com becomes
+`local`. `migrate` writes `ai.config` and copies each kept profile's key, only to a profile that still has the origin of the old one.
+Providers still to copy are listed in `ai.config.keysToCopy`: a Keychain refusal is retried at the next launch, and a key the author
+sets or removes meanwhile drops off the list. The old blob and the old items are never written: an older build keeps working.
+
+**Stored where.** Profiles: UserDefaults (D7). Keys: Keychain only (service `io.fountainstudio.assistant`, account
+`helpers.<provider>`; the accounts without a prefix are the earlier builds' and are only read — a profile id holds no dot, so the two
+cannot meet), or memory for the session when the Keychain refuses (the settings pane says so). Findings, voice analyses, structural repetitions and
 the last rewrite tone: `script.json` > `assistant` through `updateCompanions` (`FountainDocument+Assistant.swift`), no undo step
 (they are a cache). The Electron `ai-settings.json` is NOT imported: the plan does not ask for it (its profile shape is accepted by
 `AiConfig.sanitize`, the secrets file is never read).
@@ -1392,10 +1404,11 @@ Electron build, tag `electron-final`): the header is a drag handle (grab cursor)
 (`ToolPlacement`, pure, tested): it opens under the selection (above the selection bar when there is no room below); once dragged, its position
 is kept for the window's session and the next popover opens there; containment dominates persistence: the kept position is clamped into the
 area at every layout with the card's MEASURED size (shrinking the window pulls the card in, enlarging it again gives the position back; no
-presumed height). Not persisted across launches. (The earlier "detach into a floating panel" is gone.) `AssistantSettingsSheet` applies every edit at once (no Save / Cancel).
+presumed height). Not persisted across launches. (The earlier "detach into a floating panel" is gone.) The settings apply every edit at once (no Save / Cancel).
 
 **Stub for captures.** `--ai-stub` (never set in normal use) makes `AiRuntime` build the service on `StubScenario`: canned answers in
-the wire format of the active profile, profiles in a throw-away defaults domain, the key in memory. Capture states: `selecttext=TEXT`,
+the wire format of the active profile, profiles in a throw-away defaults domain, the key in memory (`--ai-stub-provider=<kind>`,
+`--ai-stub-nokey`; with `--open-settings=ai`: `--ai-advanced=1`, `--ai-provider-list=1`). Capture states: `selecttext=TEXT`,
 `assistant=synonyms|rewrite|ask|review|settings` (+ `question=`, `voice=1`, `repetitions=1`, `names=1`, `test=1`).
 
 **Tests.** `FountainAITests`: wire parity against `Tests/Fixtures/ai-wire/*.json` (written by `native/scripts/oracle-ai-wire.ts` at the tag `electron-final`, which
@@ -1460,17 +1473,26 @@ not with D21's.
 
 ## Settings, spelling, packaging (Step 10)
 
-**Settings window** (⌘, , `SettingsWindow.swift`, mockup states `general` / `editor` / `assistant`): 760 × 620, three panes in a segmented
+**Settings window** (⌘, , `SettingsWindow.swift`, mockup states `general` / `editor` / `raset*`): 760 wide, 776 high for the AI pane and
+620 for the others (the top edge stays put), three panes (General, Editor, AI) in a segmented
 control, no Save / Cancel, every control stores at once. `Preferences` (main actor, `@Observable`) is the one model over one
 `UserDefaults`; the stored keys are `appLanguage` (+ `AppleLanguages`, applied by AppKit at the next launch only), `spellingLanguage`,
 `autosaveSeconds` (0 / 30 / 60 / 300; 0 = written when the document closes), `backupCount` (0...20, read by `FountainDocument` through
 `Preferences.shared`), `minutesPerPage` (0.1...10, feeds `calculateStatistics` through `SessionModel.minutesPerPage`) and the display keys. The
 display options are NOT a second copy: Editor-pane toggles write the `display.*` keys the View menu and the Display popover write
 (`DisplayDefaults`), and `.displayDefaultsSaved` / `.preferencesChanged` notifications keep Settings and every open window in step.
-`display.lineBar` (the element bar) exists only here. The Assistant pane is `AssistantSettingsPane` over `AssistantSettingsModel`
-(created when the pane is first shown); the document-window sheet of Step 9 is gone: the Assistant menu, the inspector's
+`display.lineBar` (the element bar) exists only here. The AI pane is `AssistantSettingsPane` over `AssistantSettingsModel`
+(created when the pane is first shown): one Helpers block, one provider (the Speech block is not there yet). `--open-settings=ai`
+shows it (`assistant` is still accepted). The key field stores on Return, on leaving it and on closing; the address likewise, and an
+address that is not http(s) is not stored. Nothing is requested unless the author presses Test connection or "List the provider's
+models". The provider list is drawn by the app (`.ra-menu`), not a native menu, to put the note on the same line as the name.
+The document-window sheet of Step 9 is gone: the Assistant menu, the inspector's
 button and a refused analysis (no key) all call `openAssistantSettings()`, which shows this pane. Zoom is the
 same stepper as the Display popover (`display.zoom`).
+
+**Provider logos** (`ProviderIcons`): Lobe Icons SVG in `Resources/Providers`, template images at 16 pt; the local server is the
+`server.rack` symbol. macOS's SVG reader drops a path whose arc flags are written without separators, so the copies have them
+separated (a test draws each one).
 
 **Spelling.** Default `auto`: `SpellingChoice.language(of:)` takes the dominant language of the PROSE of the script (NaturalLanguage, over the first
 20 000 characters of action, dialogue, lyrics and synopses taken from the lexer, emphasis marks removed; confidence > 0.5) among the languages
@@ -1485,9 +1507,13 @@ choices as Settings > General > Spelling (`SpellingChoice.choices()`, one source
 sluglines, cues, transitions, page breaks, title-page keys and the boneyard, and none on a word that is a character name or a word of a
 slugline anywhere in the script (derived from the lexed lines, dropped when the lexer state changes). Prose is checked.
 
-**Launch arguments and AppKit.** A launch argument whose value is a separate word (`--open-settings assistant`) is taken by AppKit for a
-document to open: a modal "could not be opened" alert then blocks the launch and no window is reported (the hang of the first Settings
-capture; the disk was not involved). Flags whose value is not a path use `--flag=value` (`--open-settings=assistant`).
+**Launch arguments and AppKit.** AppKit reads the command line as `-key value` PAIRS (the `NSUserDefaults` argument domain),
+whatever the words mean to the app: a flag swallows the next word, `--flag=value` included. A word left over that does not start
+with `-` is opened as a document, and a modal "could not be opened" alert blocks the launch with no window reported. So
+`--open /path` or `--ready-file /path` works or hangs depending on how many words precede it (`=value` on the OTHER flags does
+not help). Rule for launchers: the system pairs first (`-AppleLanguages "(en)"`), then every app flag as ONE word
+(`--open=/path`, `--ready-file=/path`, `--open-settings=ai`). The app accepts both forms; `shell-capture.sh` and
+`step10-capture.sh` pass only the single-word one.
 
 **Packaging.** `make dmg` = `make app` + `scripts/make-dmg.sh` -> `dist-dmg/Fountain-Studio-<CFBundleShortVersionString>.dmg` (UDZO). The app and the
 image are signed by `scripts/sign.sh` (inside-out, no `--deep`): ad-hoc by default; `make release QUANTUM_SIGN_IDENTITY="Developer ID

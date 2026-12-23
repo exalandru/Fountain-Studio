@@ -17,7 +17,7 @@ public struct KeychainError: Error, Equatable, Sendable {
     public var message: String { (SecCopyErrorMessageString(status, nil) as String?) ?? "Keychain error \(status)" }
 }
 
-/// Generic-password items: `service` names the app, `account` the profile id.
+/// Generic-password items: `service` names the app, `account` is chosen by `AiKeys`.
 public struct KeychainKeyStore: KeyStore {
     public let service: String
 
@@ -69,6 +69,9 @@ public final class MemoryKeyStore: KeyStore, @unchecked Sendable {
 
 /// The keys of the profiles: the Keychain first; when it refuses a write the key is kept in memory for the session
 /// and `sessionOnly` says so (the interface tells the author).
+///
+/// The account of a profile is `helpers.<id>`. The builds that stored `assistant.config` used the bare profile id:
+/// those items are only ever READ (by the migration). A profile id holds no dot (`sanitize`), so the two never meet.
 public final class AiKeys: @unchecked Sendable {
     private let store: any KeyStore
     private let session = MemoryKeyStore()
@@ -77,49 +80,108 @@ public final class AiKeys: @unchecked Sendable {
 
     public init(store: any KeyStore) { self.store = store }
 
+    public static func account(for profileId: String) -> String { "helpers." + profileId }
+
     public func key(for profileId: String) -> String? {
-        if let k = try? session.read(account: profileId) { return k }
-        return (try? store.read(account: profileId)) ?? nil
+        let account = Self.account(for: profileId)
+        if let k = try? session.read(account: account) { return k }
+        return (try? store.read(account: account)) ?? nil
     }
 
     public func hasKey(for profileId: String) -> Bool { !(key(for: profileId) ?? "").isEmpty }
 
     /// True when the key lives in memory only.
-    public func sessionOnly(_ profileId: String) -> Bool { lock.lock(); defer { lock.unlock() }; return sessionAccounts.contains(profileId) }
+    public func sessionOnly(_ profileId: String) -> Bool {
+        lock.lock(); defer { lock.unlock() }; return sessionAccounts.contains(Self.account(for: profileId))
+    }
 
     /// Stores `key` (an empty string removes it). Returns false when only memory could hold it.
     @discardableResult
     public func set(_ key: String, for profileId: String) -> Bool {
-        lock.lock(); sessionAccounts.remove(profileId); lock.unlock()
-        try? session.delete(account: profileId)
-        if key.isEmpty { try? store.delete(account: profileId); return true }
+        let account = Self.account(for: profileId)
+        lock.lock(); sessionAccounts.remove(account); lock.unlock()
+        try? session.delete(account: account)
+        if key.isEmpty { try? store.delete(account: account); return true }
         do {
-            try store.write(key, account: profileId)
+            try store.write(key, account: account)
             return true
         } catch {
-            try? session.write(key, account: profileId)
-            lock.lock(); sessionAccounts.insert(profileId); lock.unlock()
+            try? session.write(key, account: account)
+            lock.lock(); sessionAccounts.insert(account); lock.unlock()
             return false
         }
     }
 
     public func remove(_ profileId: String) { set("", for: profileId) }
+
+    /// The key an earlier build stored for its profile `id`. Read only; throws when the Keychain refuses.
+    func previousKey(_ id: String) throws -> String? { try store.read(account: id) }
 }
 
-/// The profiles, in UserDefaults as JSON text (`ai.config`): the shape of the Electron `ai-settings.json`.
+/// The profiles, in UserDefaults as JSON text (`ai.config`): the shape of the Electron `ai-settings.json`, one
+/// profile per provider. Until `ai.config` exists it is computed from `assistant.config`, which is never written.
 public struct AiProfileStore: @unchecked Sendable {
-    public static let defaultsKey = "assistant.config"
+    public static let defaultsKey = "ai.config"
+    public static let previousDefaultsKey = "assistant.config"
+    /// The providers whose key has not been copied to its new account yet.
+    static let pendingKeysDefaultsKey = "ai.config.keysToCopy"
     private let defaults: UserDefaults
 
     public init(defaults: UserDefaults = .standard) { self.defaults = defaults }
 
     public func load() -> AiConfig {
-        guard let text = defaults.string(forKey: Self.defaultsKey) else { return .standard }
-        return AiConfig.sanitize(try? JSONValue.parse(text))
+        if let text = defaults.string(forKey: Self.defaultsKey) { return AiConfig.sanitize(try? JSONValue.parse(text)).onePerProvider() }
+        return previous()?.config ?? AiConfig.standard.onePerProvider()
     }
 
     public func save(_ config: AiConfig) {
-        let clean = AiConfig.sanitize(config.toJSON())
+        let clean = AiConfig.sanitize(config.onePerProvider().toJSON()).onePerProvider()
         defaults.set(compactJSON(clean.toJSON()), forKey: Self.defaultsKey)
+    }
+
+    /// Writes `ai.config` from `assistant.config` when it is absent and copies each kept profile's key to its new
+    /// account, only to a profile that still has the origin the key was stored for. A copy the Keychain refuses is
+    /// tried again at the next launch. Running it again changes nothing. The old blob and items are left as they are.
+    public func migrate(keys: AiKeys) {
+        guard let previous = previous() else { return }
+        if defaults.string(forKey: Self.defaultsKey) == nil {
+            // The list first: an interruption between the two writes starts the migration over.
+            defaults.set(previous.config.profiles.map(\.id), forKey: Self.pendingKeysDefaultsKey)
+            save(previous.config)
+        }
+        let current = load()
+        for id in defaults.stringArray(forKey: Self.pendingKeysDefaultsKey) ?? [] {
+            guard let source = previous.sources[id], let target = current.profiles.first(where: { $0.id == id }),
+                sameAiEndpointOrigin(source.baseUrl, target.baseUrl), keys.sessionOnly(id) || !keys.hasKey(for: id)
+            else { keyCopyDone(id); continue }
+            do {
+                guard let key = try keys.previousKey(source.id), !key.isEmpty else { keyCopyDone(id); continue }
+                if keys.set(key, for: id) { keyCopyDone(id) }
+            } catch {}
+        }
+    }
+
+    /// Nothing is left to copy for this provider (copied, nothing to copy, or the author set its key since).
+    func keyCopyDone(_ id: String) {
+        guard let pending = defaults.stringArray(forKey: Self.pendingKeysDefaultsKey), pending.contains(id) else { return }
+        defaults.set(pending.filter { $0 != id }, forKey: Self.pendingKeysDefaultsKey)
+    }
+
+    /// The configuration of `assistant.config` normalised, and for each new profile the old one it comes from.
+    /// An `openai` profile that points elsewhere than api.openai.com is a local server.
+    private func previous() -> (config: AiConfig, sources: [String: ConnectionProfile])? {
+        guard let text = defaults.string(forKey: Self.previousDefaultsKey) else { return nil }
+        let old = AiConfig.sanitize(try? JSONValue.parse(text))
+        let official = ProviderPresets.preset(.openai).defaultBaseURL
+        var moved = old
+        for i in moved.profiles.indices where moved.profiles[i].provider == .openai {
+            if !sameAiEndpointOrigin(moved.profiles[i].baseUrl, official) { moved.profiles[i].provider = .local }
+        }
+        var sources: [String: ConnectionProfile] = [:]
+        // The same choice as `onePerProvider`: the active profile, else the first of its provider.
+        for (index, p) in moved.profiles.enumerated() where p.id == moved.activeProfileId || sources[p.provider.rawValue] == nil {
+            sources[p.provider.rawValue] = old.profiles[index]
+        }
+        return (moved.onePerProvider(), sources)
     }
 }
