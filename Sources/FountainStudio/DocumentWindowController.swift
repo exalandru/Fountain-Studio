@@ -32,6 +32,8 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     var askName: @MainActor (NamePrompt) -> String? = { NamePrompt.run($0) }
     /// The assistant of this window: the inspector tab, the selection tools. Created on first use.
     private(set) lazy var assistant = AssistantController(window: self)
+    /// Reading aloud in this window: the player, the bar, the voices. Created on first use.
+    private(set) lazy var readAloud = ReadAloudController(window: self)
     /// The Context tab's model, following the caret (plan step 5).
     let context = ContextFollower()
     /// "Ask the universe" (plan step 7): the question, the answers of this session. Created on first use.
@@ -78,6 +80,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         document.controller.onSelectionOrTextChanged = { [weak self] in
             guard let self else { return }
             self.session.caretMoved(to: self.controller.textView.selectedRange().location)
+            self.readAloud.authorMoved()
             self.selectionChanged()
             self.session.currentElement = self.controller.currentElement.flatMap { BarElement.allCases.firstIndex(of: $0) }.flatMap { LineElementCommand(rawValue: $0 + 1) }
         }
@@ -90,6 +93,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         session.onViewChanged = { [weak self] view in
             guard let self else { return }
             self.controller.dismissPeek()
+            self.readAloud.viewChanged(view)
             guard let window = self.window, !self.session.paletteOpen else { return }
             if view == .script { window.makeFirstResponder(self.controller.textView) } else { window.makeFirstResponder(window.contentView) }
         }
@@ -132,8 +136,24 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     func escapePressed() -> Bool {
         if controller.dismissPeek() { return true }
         if escapeClosesProjectPopover() { return true }
+        if escapeClosesReading() { return true }
         guard session.focusMode, !session.paletteOpen else { return false }
         setFocus(false)
+        return true
+    }
+
+    /// Esc and reading aloud: the open popover first, then the reading itself. A completion popup, a tool popover, the
+    /// find bar and the sheets keep their own Esc.
+    private func escapeClosesReading() -> Bool {
+        if readAloud.menu != nil { readAloud.menu = nil; return true }
+        if readAloud.voices != nil { readAloud.closeVoices(); return true }
+        if readAloud.firstUse != nil { readAloud.dismissFirstUse(); return true }
+        if readAloud.optionsOpen { readAloud.optionsOpen = false; return true }
+        guard readAloud.isActive, !session.paletteOpen, !session.exportOpen, !session.versionsOpen, !session.migrationOpen,
+            !controller.isCompletionVisible, assistant.tool == nil, window?.attachedSheet == nil,
+            window?.firstResponder === controller.textView || window?.firstResponder === window?.contentView || window?.firstResponder === window
+        else { return false }
+        readAloud.stop()
         return true
     }
 
@@ -174,6 +194,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     // MARK: Traffic lights (centred in the 52 pt toolbar)
 
     func windowWillClose(_ notification: Notification) {
+        readAloud.close()
         assistant.cancelAll()
         ask.cancel()
         canonReview.cancel()

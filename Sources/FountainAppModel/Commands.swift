@@ -73,6 +73,8 @@ public enum AppCommand: Hashable, Sendable {
     case zoomOut, zoomIn, actualSize
     /// The assistant: its inspector tab, the selection tools, its settings.
     case showAssistant, assistantSettings, runSynonyms, runRewrite, runAsk
+    /// Reading aloud: play / pause / resume, from the scene, the selection, moving about, stop, the voices.
+    case readAloud, readScene, readSelection, readPrevious, readNext, readStop, readingVoices
 
     public var titleKey: String {
         switch self {
@@ -116,6 +118,13 @@ public enum AppCommand: Hashable, Sendable {
         case .runSynonyms: return "menu.assistant.synonyms"
         case .runRewrite: return "menu.assistant.rewrite"
         case .runAsk: return "menu.assistant.ask"
+        case .readAloud: return "menu.playback.read"
+        case .readScene: return "menu.playback.readScene"
+        case .readSelection: return "menu.playback.readSelection"
+        case .readPrevious: return "menu.playback.previous"
+        case .readNext: return "menu.playback.next"
+        case .readStop: return "menu.playback.stop"
+        case .readingVoices: return "menu.playback.voices"
         }
     }
 
@@ -153,6 +162,10 @@ public enum AppCommand: Hashable, Sendable {
         case .showAssistant: return ("a", true, false, true, false)  // ⌥⌘A
         case .assistantSettings: return nil  // ⌘, is the app's Settings window
         case .runSynonyms, .runRewrite, .runAsk: return nil
+        case .readAloud: return ("r", true, false, true, false)  // ⌥⌘R
+        case .readPrevious: return ("\u{F702}", true, false, true, false)  // ⌥⌘←
+        case .readNext: return ("\u{F703}", true, false, true, false)  // ⌥⌘→
+        case .readScene, .readSelection, .readStop, .readingVoices: return nil  // Esc stops, outside the menu
         }
     }
 
@@ -191,13 +204,19 @@ public enum AppCommand: Hashable, Sendable {
         case .assistantSettings: return "gearshape"
         case .runSynonyms: return "text.magnifyingglass"
         case .runRewrite: return "pencil.line"
+        case .readAloud, .readScene, .readSelection: return "play.fill"
+        case .readPrevious: return "backward.end.fill"
+        case .readNext: return "forward.end.fill"
+        case .readStop: return "xmark"
+        case .readingVoices: return "person.2"
         }
     }
 
     /// "⇧⌘T" display form.
     public var shortcut: String? {
         guard let k = key else { return nil }
-        return (k.control ? "⌃" : "") + (k.option ? "⌥" : "") + (k.shift ? "⇧" : "") + (k.command ? "⌘" : "") + k.character.uppercased()
+        return (k.control ? "⌃" : "") + (k.option ? "⌥" : "") + (k.shift ? "⇧" : "") + (k.command ? "⌘" : "")
+            + (k.character == "\u{F702}" ? "←" : k.character == "\u{F703}" ? "→" : k.character.uppercased())
     }
 
     /// Commands the palette offers (menu-only items such as Save As stay in the menu).
@@ -207,6 +226,7 @@ public enum AppCommand: Hashable, Sendable {
         + [.toggleNavigator, .toggleInspector, .focusMode, .typewriterMode,
            .toggleSceneNumbers, .toggleSectionsAndSynopses, .toggleNotes, .toggleBoneyard, .toggleFormatted,
            .paperNight, .paperWhite, .zoomIn, .zoomOut, .actualSize, .formatBold, .formatItalic, .formatUnderline,
-           .showAssistant, .runSynonyms, .runRewrite, .runAsk, .assistantSettings]
+           .showAssistant, .runSynonyms, .runRewrite, .runAsk, .assistantSettings,
+           .readAloud, .readScene, .readSelection, .readStop, .readingVoices]
         + LineElementCommand.allCases.map { .setElement($0) }
 }

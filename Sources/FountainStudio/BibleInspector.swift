@@ -126,6 +126,10 @@ private struct EntryDetail: View {
                 }
             }
 
+            if entry.kind == .character {
+                ReadingVoiceSection(entry: entry, session: session, actions: actions, scripts: groups.filter { $0.appearances.contains { $0.lines > 0 } }.count)
+            }
+
             if session.bibleTab == .canon { CanonCallouts(canon: actions.canonReview) }
 
             if entry.kind == .character { RelationsSection(entry: entry, session: session, actions: actions) }

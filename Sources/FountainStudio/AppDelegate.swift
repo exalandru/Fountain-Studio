@@ -50,6 +50,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 withKey: !CommandLine.arguments.contains("--ai-stub-nokey"),
                 provider: Self.inlineValue(of: "--ai-stub-provider").flatMap(ProviderKind.init(rawValue:)) ?? .anthropic)
         }
+        // Captures only (with `--ai-stub`): the speech provider to show, the loudness of the output (0: the real engine
+        // runs and nothing is heard) and a log of the units played.
+        if AiRuntime.isStub {
+            var settings = AiRuntime.speech.store.load()
+            if let p = Self.inlineValue(of: "--speech-provider").flatMap(SpeechProvider.init(rawValue:)) { settings.provider = p }
+            if CommandLine.arguments.contains("--speech-answered") { settings.firstUseAnswered = true }
+            AiRuntime.speech.store.save(settings)
+            if let volume = Self.inlineValue(of: "--capture-reading-volume").flatMap({ Float($0) }) {
+                AiRuntime.speech.makeOutput = { EngineSpeechOutput(volume: volume) }
+            }
+            AiRuntime.speech.log = Self.inlineValue(of: "--capture-reading-log").map { URL(fileURLWithPath: $0) }
+        }
         _ = FountainDocumentController()
         NSApp.mainMenu = MainMenu.build()
         Preferences.shared.applyAutosave()
@@ -76,6 +88,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             SettingsWindowController.shared.show(pane)
             if AiRuntime.isStub, Self.inlineValue(of: "--ai-advanced") != nil { SettingsWindowController.shared.state.assistant?.advanced = true }
             if AiRuntime.isStub, Self.inlineValue(of: "--ai-provider-list") != nil { SettingsWindowController.shared.state.assistant?.providerListOpen = true }
+            if AiRuntime.isStub, Self.inlineValue(of: "--ai-speech-list") != nil {
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(300))
+                    SettingsWindowController.shared.state.speech?.menu = "settings"
+                }
+            }
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(900))
                 if let w = SettingsWindowController.shared.window { self.report(w) }
@@ -500,6 +518,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                             }
                         }
                         try? await Task.sleep(for: .milliseconds(500))
+                    }
+                    // Read aloud (needs `--ai-stub`): `read=TEXT` puts the caret before TEXT (`_` = space; `read=1` leaves it) and
+                    // presses Play; `readoptions=1` opens the options, `voices=NAME` the voices sheet with that role; `readwait=1`
+                    // reports the window only once the reading has ended (the log of `--capture-reading-log=` has the units).
+                    if let from = state["read"], AiRuntime.isStub {
+                        if from != "1" {
+                            let r = (doc.controller.text as NSString).range(of: from.replacingOccurrences(of: "_", with: " "))
+                            if r.location != NSNotFound { doc.controller.setSelection(NSRange(location: r.location, length: 0)) }
+                        }
+                        wc.window?.makeKeyAndOrderFront(nil)
+                        wc.readAloud.toggle()
+                        try? await Task.sleep(for: .milliseconds(1500))
+                        if state["readoptions"] != nil { wc.readAloud.optionsOpen = true }
+                        if state["readwait"] != nil {
+                            for _ in 0..<150 { if !wc.readAloud.isActive || wc.readAloud.failure != nil { break }; try? await Task.sleep(for: .milliseconds(100)) }
+                            let line = "after: active=\(wc.readAloud.isActive) highlight=\(doc.controller.readingMark == nil ? "none" : "still") edited=\(doc.isDocumentEdited) canUndo=\(doc.controller.undoManager.canUndo)\n"
+                            if let log = AiRuntime.speech.log, let handle = try? FileHandle(forWritingTo: log) {
+                                _ = try? handle.seekToEnd()
+                                try? handle.write(contentsOf: Data(line.utf8))
+                                try? handle.close()
+                            }
+                        }
+                    }
+                    if let role = state["voices"], AiRuntime.isStub {
+                        wc.readAloud.openVoices(for: role)
+                        try? await Task.sleep(for: .milliseconds(600))
                     }
                     if state["focus"] != nil { wc.setFocus(true) }
                     if state["bench"] != nil {

@@ -69,6 +69,13 @@ extension DocumentWindowController: NSMenuItemValidation {
         case .runSynonyms: assistant.openTool(.synonyms)
         case .runRewrite: assistant.openTool(.rewrite)
         case .runAsk: assistant.openTool(.ask)
+        case .readAloud: readAloud.toggle()
+        case .readScene: readAloud.start(.sceneStart)
+        case .readSelection: readAloud.start(.selection)
+        case .readPrevious: readAloud.previous()
+        case .readNext: readAloud.next()
+        case .readStop: readAloud.stop()
+        case .readingVoices: readAloud.openVoices()
         }
     }
 
@@ -149,6 +156,8 @@ extension DocumentWindowController: NSMenuItemValidation {
         case .lockProduction: return session.revision == nil
         case .issueRevision, .unlockProduction: return session.revision != nil
         case .revert: return document_.map { $0.fileURL != nil && $0.isDocumentEdited } ?? false
+        case .readSelection: return session.view == .script && controller.textView.selectedRange().length > 0
+        case .readPrevious, .readNext, .readStop: return readAloud.isActive
         default: return true
         }
     }
@@ -248,6 +257,9 @@ extension DocumentWindowController: NSMenuItemValidation {
     func validateMenuItem(_ item: NSMenuItem) -> Bool {
         if let box = item.representedObject as? CommandBox {
             if let checked = isChecked(box.command) { item.state = checked ? .on : .off }
+            if box.command == .readAloud {
+                item.title = Loc.string(!readAloud.isActive ? "menu.playback.read" : readAloud.isRunning ? "menu.playback.pause" : "menu.playback.resume")
+            }
             return isEnabled(box.command)
         }
         if item.action == #selector(focusNavigatorFilter(_:)) { return true }

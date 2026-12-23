@@ -1482,7 +1482,7 @@ control, no Save / Cancel, every control stores at once. `Preferences` (main act
 display options are NOT a second copy: Editor-pane toggles write the `display.*` keys the View menu and the Display popover write
 (`DisplayDefaults`), and `.displayDefaultsSaved` / `.preferencesChanged` notifications keep Settings and every open window in step.
 `display.lineBar` (the element bar) exists only here. The AI pane is `AssistantSettingsPane` over `AssistantSettingsModel`
-(created when the pane is first shown): one Helpers block, one provider (the Speech block is not there yet). `--open-settings=ai`
+(created when the pane is first shown) and `SpeechSettingsModel`: two blocks, Helpers and Speech, one provider each (see "Read aloud: in the app"). `--open-settings=ai`
 shows it (`assistant` is still accepted). The key field stores on Return, on leaving it and on closing; the address likewise, and an
 address that is not http(s) is not stored. Nothing is requested unless the author presses Test connection or "List the provider's
 models". The provider list is drawn by the app (`.ra-menu`), not a native menu, to put the note on the same line as the name.
@@ -1532,8 +1532,6 @@ in the same way as at Step 5 (spelling off, tight: +2.6 / +3.1 / +1.2); recorded
 
 ## Read aloud: the engine (plan read-aloud step 2)
 
-No UI yet: the player, the voices sheet and the Speech block of the settings are step 3.
-
 | Where | What |
 |---|---|
 | `FountainCore/ReadingUnits.swift` | `readingUnits(_:options:)`: from the parse, one unit per element with its speaker, spoken text (marks, notes, boneyard removed; whitespace as one space), cues, source range and scene. Cue extensions, parentheticals, sections, synopses, page breaks and the title page are never read. `readingCues` maps a parenthetical (EN, FR) to `ReadingCue`; a part that is not exactly a known term directs nothing and leaves no trace. |
@@ -1546,6 +1544,38 @@ No UI yet: the player, the voices sheet and the Speech block of the settings are
 | `FountainStudio/ReadingVoices.swift` | `scriptLanguage` and `suggestedVoices` (deterministic, never written). |
 
 Chosen reading voices are stored per provider on the bible sheet or in `script.json` (`FORMAT.md`).
+
+## Read aloud: in the app (plan read-aloud step 3)
+
+| Where | What |
+|---|---|
+| `FountainAppModel/ReadAloudPlayer.swift` | The player, a pure state machine (idle, preparing, playing, paused, failed): events in, effects out. Requests carry a `generation`, audio a `take`: a clip or an end of clip that arrives after stop, pause, a skip, an edit or a change of voices is dropped. One request at a time, at most 3 units ahead (R1). A failure ahead is said when the reading reaches that unit. `ReadingSpan`: from the caret, end of scene, selection (whole units). |
+| `FountainEditor/EditorReading.swift` | `readingMark`: drawn by `drawDesk` under the text (the whole speech block for a line, the element otherwise), one rectangle per sheet; `scrollToReadingMark` puts it a third of the way down. Nothing is written to the storage (R4). |
+| `FountainStudio/ReadAloudController.swift` | One per window (`DocumentWindowController.readAloud`): carries out the effects, casts the voices, asks the cache / Mac / provider, watches edits, caret, scrolling and view changes. A new reading pauses the one of another window. |
+| `SpeechService.swift`, `SpeechOutput.swift` | The outside world, replaced by tests and captures: client, settings, keys, cache, Mac voices, and the loudspeaker (`AVAudioEngine` + time-pitch: speed costs no request). Voice lists are asked once per provider and kept for the session. |
+| `ReadingCast.swift` | Who reads with which voice: sheet, else `script.json`, else the suggestion. A stored voice the provider no longer lists is replaced for the reading and kept. Among Mac voices the old synthetic family is suggested only when the language has no other. |
+| `ReadAloudViews.swift`, `VoicesSheet.swift`, `SpeechSettingsPane.swift` | Reading bar (in place of the line bar), first-use question, options, voices sheet, the sheet's "Reading voice", the Speech block of Settings. |
+
+**Following.** The page follows the reading until the author scrolls (wheel, trackpad, scroller, Home / End / Page keys) or moves the
+caret; Play, Resume, Previous, Next or a new reading take it up again. Reduce Motion: no scroll animation, a still spinner.
+
+**Pausing.** An edit of the script pauses; Play computes the units again from the caret (a selection is then no longer the scope).
+Leaving the script view and opening the voices sheet pause. The provider changes only by the author's hand (R3): the options,
+the sheet, Settings or "Continue with Mac voices", which changes the Speech setting.
+
+**Sound device.** `AVAudioEngine` stops by itself when its device changes (headphones unplugged) and never reports the clip as heard:
+`SpeechOutput.interrupted` makes the player start the current unit again, or on the next Play when paused.
+
+**First use.** Play shows the question and nothing is listed or sent until "Start reading" (`speech.config` `firstUseAnswered`).
+The bar's options (`dialogueOnly`, `stopAtSceneEnd`, `announceNames`, `speed`) are stored in `speech.config` too.
+
+**Shortcuts** (Playback menu): ⌥⌘R read / pause / resume, ⌥⌘← and ⌥⌘→ previous and next line, Esc stops. The space bar and the media
+keys are left alone.
+
+**Captures** (only with `--ai-stub`, which also stubs speech): `--speech-provider=`, `--speech-answered`, `--speech-stub-hang`,
+`--speech-stub-fail=network|key`, `--capture-reading-volume=0`, `--capture-reading-log=<file>`, `--ai-speech-list=1`; shell states
+`read=1|TEXT`, `readoptions=1`, `readwait=1`, `voices=NAME`. A rebuilt ad-hoc copy that opens a document on an external volume
+blocks in `open()` on the macOS permission prompt: put the documents, ready file and log in the scratch folder.
 
 ## Build
 

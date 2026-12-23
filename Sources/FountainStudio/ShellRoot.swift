@@ -10,6 +10,17 @@ struct ShellRoot: View {
     @State private var topEdge = false
     private let layout = SidebarLayout.shared
 
+    /// The first-use question, under the toolbar's play button (mockup: 119 from the right edge).
+    @ViewBuilder private var readingPopovers: some View {
+        let reading = actions.readAloud
+        if let model = reading.firstUse, !session.focusMode {
+            Color.clear.contentShape(Rectangle()).onTapGesture { reading.dismissFirstUse() }
+            FirstUseView(model: model, reading: reading)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                .padding(.trailing, 119).padding(.top, session.topInset + Theme.toolbarH + 5)
+        }
+    }
+
     var body: some View {
         ZStack(alignment: .top) {
             VStack(spacing: 0) {
@@ -55,6 +66,7 @@ struct ShellRoot: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .padding(.leading, 16).padding(.top, Theme.toolbarH + Theme.s3 + Theme.rowH + 8)
             }
+            readingPopovers
             if session.paletteOpen {
                 PaletteView(session: session, actions: actions)
             }
@@ -67,7 +79,11 @@ struct ShellRoot: View {
             if session.migrationOpen, let model = actions.migrationModel {
                 MigrationSheetView(model: model)
             }
+            if let voices = actions.readAloud.voices {
+                VoicesSheetView(model: voices, reading: actions.readAloud, session: session)
+            }
         }
+        .speechMenu(open: Binding(get: { actions.readAloud.menu }, set: { actions.readAloud.menu = $0 }))
         .padding(.top, session.topInset)
         .background(Theme.bg)
         .ignoresSafeArea()
@@ -155,11 +171,25 @@ struct MainArea: View {
                     }
                 }
                 ElementBar(session: session, actions: actions)
-                    .opacity(session.focusMode || !session.display.lineBar ? 0 : 1)
-                    .allowsHitTesting(session.display.lineBar && !session.focusMode)
+                    // The reading bar takes the line bar's place.
+                    .opacity(session.focusMode || !session.display.lineBar || actions.readAloud.isActive ? 0 : 1)
+                    .allowsHitTesting(session.display.lineBar && !session.focusMode && !actions.readAloud.isActive)
+                    .accessibilityHidden(actions.readAloud.isActive)
                     // Docked: the bar's left edge is the sheet's, its bottom edge the bottom of the script view.
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(.leading, session.sheetWidth > 0 ? session.sheetLeading : max(0, (800 - actions.controller.metrics.pageWidth) / 2))
+                if actions.readAloud.isActive {
+                    let reading = actions.readAloud
+                    if reading.optionsOpen {
+                        Color.clear.contentShape(Rectangle()).onTapGesture { reading.optionsOpen = false; reading.menu = nil }
+                        ReadingOptionsView(reading: reading)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                            .padding(.bottom, 82)
+                    }
+                    ReadingBar(reading: reading)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                        .padding(.bottom, Theme.s4)
+                }
                 if session.focusMode {
                     HStack(spacing: 6) {
                         Tag(text: session.pageStatus, mono: true)

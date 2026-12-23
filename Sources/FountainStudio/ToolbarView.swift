@@ -33,6 +33,9 @@ struct ToolbarView: View {
                 .padding(.leading, 4)
                 Spacer(minLength: 0)
                 IconButton(symbol: "magnifyingglass", help: Loc.string("toolbar.find") + " (⌘F)") { actions.perform(.find) }
+                IconButton(symbol: "play.fill", help: Loc.string("toolbar.read") + " (⌥⌘R)", on: actions.readAloud.isActive || actions.readAloud.firstUse != nil) {
+                    actions.perform(.readAloud)
+                }
                 IconButton(symbol: "viewfinder", help: Loc.string("toolbar.focus") + " (⇧⌘F)", on: session.focusMode) { actions.perform(.focusMode) }
                 IconButton(symbol: "eye", help: Loc.string("toolbar.display"), on: session.displayOptionsOpen) { session.displayOptionsOpen.toggle() }
                 Rectangle().fill(Theme.line).frame(width: 1, height: 20).padding(.horizontal, 2)

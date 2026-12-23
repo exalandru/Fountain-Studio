@@ -552,6 +552,7 @@ final class FountainDocument: NSDocument {
     // MARK: State
 
     private func textDidChange() {
+        shellWindowController?.readAloud.textChanged()
         session.textChanged(controller.lex)
     }
 

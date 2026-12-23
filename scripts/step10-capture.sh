@@ -50,9 +50,11 @@ stop() {
     kill -9 "$PID" 2>/dev/null || true
 }
 trap stop EXIT
-for _ in $(seq 1 100); do [ -s "$READY" ] && break; sleep 0.2; done
+for _ in $(seq 1 ${READY_TRIES:-100}); do [ -s "$READY" ] && break; sleep 0.2; done
 [ -s "$READY" ] || { echo "no window reported; do not retry, read the command line: $(ps -o args= -p "$PID")" >&2; exit 1; }
 WID="$(sed -E 's/.*window=([0-9]+).*/\1/' "$READY")"
+# CAPTURE_ACTIVATE=1: bring the running copy to the front (with Stage Manager a background window is captured tilted).
+[ -z "${CAPTURE_ACTIVATE:-}" ] || open "$APP"
 sleep 1
 screencapture -x -o -l"$WID" "$OUT/$NAME.png"
 echo "captured $OUT/$NAME.png window=$WID pid=$PID"

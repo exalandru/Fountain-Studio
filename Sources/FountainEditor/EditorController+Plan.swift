@@ -591,8 +591,11 @@ extension FountainEditorController {
 
     // MARK: Typewriter
 
-    func caretRect() -> NSRect? {
-        let offset = min(textView.selectedRange().location, textStorage.length)
+    func caretRect() -> NSRect? { textRect(at: textView.selectedRange().location) }
+
+    /// Where the line of `target` starts (view space), the text above it laid out first.
+    func textRect(at target: Int) -> NSRect? {
+        let offset = max(0, min(target, textStorage.length))
         guard let location = contentStorage.location(contentStorage.documentRange.location, offsetBy: offset)
         else { return nil }
         // The text above the caret is laid out in order first: a caret far from the laid-out part

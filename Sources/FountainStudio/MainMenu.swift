@@ -12,6 +12,7 @@ enum MainMenu {
         main.addItem(submenuItem(formatMenu()))
         main.addItem(submenuItem(lineMenu()))
         main.addItem(submenuItem(viewMenu()))
+        main.addItem(submenuItem(playbackMenu()))
         main.addItem(submenuItem(assistantMenu()))
         let window = windowMenu()
         main.addItem(submenuItem(window))
@@ -168,6 +169,17 @@ enum MainMenu {
         command(m, .commandPalette)
         m.addItem(.separator())
         add(m, "menu.view.fullScreen", #selector(NSWindow.toggleFullScreen(_:)), "f", [.command, .control])
+        return m
+    }
+
+    /// Reading aloud. The space bar and the media keys are left alone.
+    private static func playbackMenu() -> NSMenu {
+        let m = NSMenu(title: Loc.string("menu.playback"))
+        for c in [AppCommand.readAloud, .readScene, .readSelection] { command(m, c) }
+        m.addItem(.separator())
+        for c in [AppCommand.readPrevious, .readNext, .readStop] { command(m, c) }
+        m.addItem(.separator())
+        command(m, .readingVoices)
         return m
     }
 

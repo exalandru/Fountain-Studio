@@ -10,6 +10,18 @@ enum AiRuntime {
     private(set) static var isStub = false
     private static var current: AiService?
 
+    private static var currentSpeech: SpeechService?
+
+    /// Reading aloud: the same transport rules (no redirect, a command name) as every other request.
+    static var speech: SpeechService {
+        if let currentSpeech { return currentSpeech }
+        let speech = SpeechService(client: SpeechClient(transport: URLSessionTransport()), store: SpeechSettingsStore(), cache: .standard())
+        currentSpeech = speech
+        return speech
+    }
+
+    static func replaceSpeech(with speech: SpeechService) { currentSpeech = speech }
+
     static var service: AiService {
         if let current { return current }
         let service = AiService(
@@ -37,6 +49,12 @@ enum AiRuntime {
         let keys = AiKeys(store: MemoryKeyStore())
         if withKey { keys.set("TEST-KEY-NOT-REAL", for: config.activeProfileId) }
         current = AiService(client: AiClient(transport: StubScenario.transport(pace: pace)), profiles: store, keys: keys)
+        // Speech too answers from memory: its settings in the throw-away domain, its cache in a temporary folder.
+        let clips = FileManager.default.temporaryDirectory.appending(path: "fs-capture-readaloud", directoryHint: .isDirectory)
+        try? FileManager.default.removeItem(at: clips)
+        currentSpeech = SpeechService(
+            client: SpeechClient(transport: StubSpeech.transport()), store: SpeechSettingsStore(defaults: defaults),
+            cache: ReadAloudCache(folder: clips))
     }
 
     /// Settings edits go to this service's profile store and keys.

@@ -12,6 +12,13 @@ public struct SpeechSettings: Sendable, Equatable, Codable {
     public var firstUseAnswered = false
     /// The origin the local server's own speech key was entered for.
     public var localKeyOrigin: String?
+    // The reading bar's options.
+    public var dialogueOnly = false
+    public var stopAtSceneEnd = false
+    public var announceNames = false
+    public var speed = 1.0
+
+    public static let speeds: [Double] = [0.8, 1, 1.25, 1.5]
 
     public init() {}
 
@@ -25,6 +32,10 @@ public struct SpeechSettings: Sendable, Equatable, Codable {
         actParentheticals = (try? c.decode(Bool.self, forKey: .actParentheticals)) ?? true
         firstUseAnswered = (try? c.decode(Bool.self, forKey: .firstUseAnswered)) ?? false
         localKeyOrigin = try? c.decode(String.self, forKey: .localKeyOrigin)
+        dialogueOnly = (try? c.decode(Bool.self, forKey: .dialogueOnly)) ?? false
+        stopAtSceneEnd = (try? c.decode(Bool.self, forKey: .stopAtSceneEnd)) ?? false
+        announceNames = (try? c.decode(Bool.self, forKey: .announceNames)) ?? false
+        if let value = try? c.decode(Double.self, forKey: .speed), Self.speeds.contains(value) { speed = value }
     }
 }
 

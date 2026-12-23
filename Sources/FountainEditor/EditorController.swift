@@ -71,6 +71,14 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     public var onPlanApplied: (() -> Void)?
     /// Called when the caret moves or the text changes (the line bar listens).
     public var onSelectionOrTextChanged: (() -> Void)?
+    /// Read aloud: the passage being heard, drawn under the text (never an attribute of the storage, R4).
+    public var readingMark: ReadingMark? {
+        didSet { if readingMark != oldValue { textView.needsDisplay = true } }
+    }
+    /// No caret while the script is being read aloud.
+    public var hidesCaretForReading = false {
+        didSet { if hidesCaretForReading != oldValue { updateCaretColour() } }
+    }
     /// Called after each edit of the characters (not by `load`), once the lexed document is current.
     public var onTextChanged: (() -> Void)?
     /// Called when the sheet's left edge or width in the text view changes (window resize, room made for cards).
@@ -250,7 +258,7 @@ public final class FountainEditorController: NSObject, NSTextStorageDelegate, NS
     func updateCaretColour() {
         let line = lineIndex(containing: min(textView.selectedRange().location, lex.utf16Count))
         let hidden = line < collapsed.count && collapsed[line] && textView.selectedRange().length == 0
-        let wanted = hidden ? NSColor.clear : DeskTokens.accent.nsColor
+        let wanted = hidden || hidesCaretForReading ? NSColor.clear : DeskTokens.accent.nsColor
         if textView.insertionPointColor != wanted { textView.insertionPointColor = wanted }
     }
 

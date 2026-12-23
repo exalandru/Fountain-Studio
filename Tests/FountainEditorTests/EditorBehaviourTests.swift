@@ -1079,3 +1079,32 @@ enum FrenchScript {
         return out.joined(separator: "\n") + "\n"
     }
 }
+
+/// Read aloud, the editor's part: the passage is drawn (the storage is untouched) and the page follows it.
+@MainActor
+struct ReadingMarkTests {
+    @Test func theMarkIsDrawnUnderTheTextAndThePageFollowsIt() throws {
+        var text = "INT. HALL - DAY\n\n"
+        for i in 0..<200 { text += "Action line number \(i).\n\n" }
+        text += "MARA\n(softly)\nHere I am.\n\nThe end.\n"
+        let c = makeEditor(text)
+        c.computePlanNow()
+        let before = NSAttributedString(attributedString: c.textStorage)
+        let r = (text as NSString).range(of: "Here I am.")
+        c.readingMark = ReadingMark(range: r, speech: true)
+        let lines = try #require(c.readingLines)
+        #expect(c.lex.lines[lines.lowerBound].kind == .character && lines.count == 3)
+        c.scrollToReadingMark(animated: false)
+        let rect = try #require(c.readingMarkRects.first)
+        let visible = c.scrollView.contentView.bounds
+        #expect(visible.minY > 1_000 && visible.intersects(rect))
+        // Drawn: pixels of the accent's edge strip are in the view's own drawing.
+        let bitmap = try #require(c.textView.bitmapImageRepForCachingDisplay(in: rect))
+        c.textView.cacheDisplay(in: rect, to: bitmap)
+        let edge = try #require(bitmap.colorAt(x: 1, y: bitmap.pixelsHigh / 2)?.usingColorSpace(.sRGB))
+        #expect(edge.blueComponent > 0.8 && edge.redComponent < 0.6)
+        c.readingMark = nil
+        #expect(c.readingMarkRects.isEmpty)
+        #expect(NSAttributedString(attributedString: c.textStorage).isEqual(to: before) && !c.undoManager.canUndo)
+    }
+}

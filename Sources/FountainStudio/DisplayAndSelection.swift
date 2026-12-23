@@ -120,6 +120,14 @@ struct SelectionBar: View {
             tool(Loc.string("selection.synonyms"), .synonyms)
             tool(Loc.string("selection.rewrite"), .rewrite)
             tool(Loc.string("selection.ask"), .ask, symbol: "sparkles")
+            Rectangle().fill(Theme.line).frame(width: 1).padding(.vertical, 4).padding(.horizontal, 2)
+            Button { actions.perform(.readSelection) } label: {
+                Image(systemName: "play.fill").font(.system(size: 11)).frame(width: Theme.hS, height: Theme.hS)
+                    .foregroundStyle(Theme.text).contentShape(Rectangle())
+            }
+            .buttonStyle(.handLift)
+            .help(Loc.string("menu.playback.readSelection"))
+            .accessibilityLabel(Loc.string("menu.playback.readSelection"))
         }
         .padding(4)
         .background(ZStack { Blur(material: .hudWindow); Theme.panel.opacity(0.86) })

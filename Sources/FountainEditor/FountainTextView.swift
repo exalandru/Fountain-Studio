@@ -373,6 +373,7 @@ extension FountainEditorController {
             }
         }
 
+        drawReadingMark(context: context, dirty: dirty)
         let frames = viewportFrames(visible: dirty)
         drawCurrentSceneBar(frames: frames, pageLeft: pageLeft, context: context, dirty: dirty)
         if options.showSceneNumbers { drawSceneNumbers(frames: frames, contentLeft: contentLeft, palette: palette) }

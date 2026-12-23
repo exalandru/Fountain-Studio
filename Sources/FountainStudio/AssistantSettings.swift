@@ -202,9 +202,10 @@ extension DocumentWindowController {
     func openAssistantSettings() { SettingsWindowController.shared.show(.ai) }
 }
 
-/// Settings > AI (mockup states `raset*`): one block for the helpers, one provider.
+/// Settings > AI (mockup states `raset*`): two blocks, one provider each.
 struct AssistantSettingsPane: View {
     @Bindable var model: AssistantSettingsModel
+    @Bindable var speech: SpeechSettingsModel
     @FocusState private var focus: Field?
 
     private enum Field { case address, key, model }
@@ -213,11 +214,12 @@ struct AssistantSettingsPane: View {
         ScrollView {
             VStack(spacing: Theme.s3) {
                 helpers
-                // The Speech block goes here when the app can read aloud.
+                SpeechSettingsBlock(model: speech)
             }
             .padding(.horizontal, Theme.s4).padding(.vertical, Theme.s3)
         }
         .scrollIndicators(.never)
+        .speechMenu(open: $speech.menu)
         .onChange(of: focus) { old, _ in
             // Leaving a field stores it, like Return.
             switch old {
@@ -382,7 +384,7 @@ struct AssistantSettingsPane: View {
     private var keyField: some View {
         boxed(
             HStack(spacing: 8) {
-                Image(systemName: "key").font(.system(size: Theme.iconS - 2)).foregroundStyle(Theme.muted)
+                Image(systemName: "key.horizontal").font(.system(size: Theme.iconS - 2)).foregroundStyle(Theme.muted)
                 SecureField(
                     Loc.string(model.keyRequired ? "assistant.settings.keyPlaceholder" : "assistant.settings.keyPlaceholderOptional"),
                     text: $model.keyDraft)

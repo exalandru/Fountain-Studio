@@ -28,6 +28,7 @@ enum SettingsPane: String, CaseIterable {
 final class SettingsState {
     var pane: SettingsPane
     private(set) var assistant: AssistantSettingsModel?
+    private(set) var speech: SpeechSettingsModel?
     let prefs: Preferences
     /// The language the app was launched with: a different choice only applies at the next launch.
     let launchLanguage: AppLanguage
@@ -41,9 +42,10 @@ final class SettingsState {
     }
 
     func select(_ new: SettingsPane) {
-        if pane == .ai, new != .ai { assistant?.commit(); assistant?.cancel() }
+        if pane == .ai, new != .ai { assistant?.commit(); assistant?.cancel(); speech?.commit(); speech?.cancel() }
         pane = new
         if new == .ai, assistant == nil { assistant = AssistantSettingsModel() }
+        if new == .ai, speech == nil { speech = SpeechSettingsModel() }
         paneChanged(new)
     }
 
@@ -51,6 +53,9 @@ final class SettingsState {
         assistant?.commit()
         assistant?.cancel()
         assistant = nil
+        speech?.commit()
+        speech?.cancel()
+        speech = nil
     }
 }
 
@@ -145,7 +150,7 @@ struct SettingsRoot: View {
             case .general: GeneralPane(state: state)
             case .editor: EditorPane(prefs: state.prefs)
             case .ai:
-                if let model = state.assistant { AssistantSettingsPane(model: model) } else { Color.clear }
+                if let model = state.assistant, let speech = state.speech { AssistantSettingsPane(model: model, speech: speech) } else { Color.clear }
             }
         }
         .frame(width: 760)
