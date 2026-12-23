@@ -24,15 +24,26 @@ enum AiRuntime {
 
     static var service: AiService {
         if let current { return current }
+        let transport = URLSessionTransport()
+        let keychain = KeychainKeyStore()
         let service = AiService(
-            client: AiClient(transport: URLSessionTransport()), profiles: AiProfileStore(), keys: AiKeys(store: KeychainKeyStore()))
+            client: AiClient(transport: transport), profiles: AiProfileStore(), keys: AiKeys(store: keychain),
+            chatGPT: ChatGPTSession(transport: transport, store: keychain))
+        observe(service)
         current = service
         return service
     }
 
+    /// A change of the ChatGPT session or limit, from any thread, reaches the windows.
+    private static func observe(_ service: AiService) {
+        service.planChanged = { Task { @MainActor in NotificationCenter.default.post(name: .aiConfigChanged, object: nil) } }
+    }
+
     /// Replaces the service by one that answers from memory. Profiles live in a throw-away defaults domain and the
     /// key in memory, so a capture leaves nothing behind.
-    static func installStub(pace: Int = 35, withKey: Bool = true, provider: ProviderKind = .anthropic) {
+    /// `chatGPT` (captures of the OpenAI states): `out` not signed in, `plan` on the plan, `welcome` right after
+    /// the first sign-in, `limit` the plan's limit reached. The account is made up and lives in memory.
+    static func installStub(pace: Int = 35, withKey: Bool = true, provider: ProviderKind = .anthropic, chatGPT: String? = nil) {
         isStub = true
         let suite = "io.fountainstudio.capture-stub"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
@@ -47,8 +58,22 @@ enum AiRuntime {
         config.activate(provider)
         store.save(config)
         let keys = AiKeys(store: MemoryKeyStore())
-        if withKey { keys.set("TEST-KEY-NOT-REAL", for: config.activeProfileId) }
-        current = AiService(client: AiClient(transport: StubScenario.transport(pace: pace)), profiles: store, keys: keys)
+        if withKey && chatGPT == nil { keys.set("TEST-KEY-NOT-REAL", for: config.activeProfileId) }
+        let account = MemoryKeyStore()
+        if let chatGPT, chatGPT != "out" {
+            try? account.write(
+                "{\"clientID\":\"oaiapp_capture\",\"subject\":\"capture\",\"email\":\"writer@example.com\",\"idToken\":\"-\",\"accessToken\":\"-\",\"refreshToken\":\"-\",\"expiresAt\":9000000000,\"scopes\":[\"\(ChatGPT.planScope)\"]}",
+                account: "chatgpt.session")
+            store.openAIAccess = .plan
+            store.setPlanModels([ChatGPTModel(slug: "gpt-6.1-sol", name: "GPT-6.1 Sol")])
+            store.planWelcomeShown = chatGPT != "welcome"
+        }
+        let service = AiService(
+            client: AiClient(transport: StubScenario.transport(pace: pace)), profiles: store, keys: keys,
+            chatGPT: ChatGPTSession(transport: StubScenario.transport(pace: pace), store: account))
+        if chatGPT == "limit" { service.setPlanLimitReached(true) }
+        observe(service)
+        current = service
         // Speech too answers from memory: its settings in the throw-away domain, its cache in a temporary folder.
         let clips = FileManager.default.temporaryDirectory.appending(path: "fs-capture-readaloud", directoryHint: .isDirectory)
         try? FileManager.default.removeItem(at: clips)

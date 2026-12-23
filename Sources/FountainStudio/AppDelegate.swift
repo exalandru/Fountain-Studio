@@ -8,6 +8,9 @@ import FountainPDF
 @main
 enum AppMain {
     static func main() {
+        if let file = CommandLine.arguments.lazy.compactMap({ $0.hasPrefix("--loopback-probe=") ? String($0.dropFirst(17)) : nil }).first {
+            LoopbackProbe.run(reportingTo: file)
+        }
         MainActor.assumeIsolated {
             FontRegistry.registerBundledFonts()
             let app = NSApplication.shared
@@ -15,6 +18,28 @@ enum AppMain {
             app.delegate = delegate
             withExtendedLifetime(delegate) { app.run() }
         }
+    }
+}
+
+/// `--loopback-probe=<file>`: proves that the signed bundle may listen on 127.0.0.1 for the sign-in callback. No
+/// window, no browser, nothing sent anywhere else: the app calls its own listener once, writes the result and exits.
+enum LoopbackProbe {
+    static func run(reportingTo file: String) -> Never {
+        let done = DispatchSemaphore(value: 0)
+        Task.detached {
+            var result = "failed"
+            if let listener = try? LoopbackListener() {
+                let pages = CallbackPages(received: "ok", declined: "ok", refused: "no")
+                async let answer = listener.callback(state: "probe", pages: pages, timeout: .seconds(10))
+                let plan = RequestPlan(method: .get, url: listener.redirectURI + "?state=probe&code=probe", headers: [:])
+                let status = (try? await URLSessionTransport().send(plan, command: "chatgpt.probe"))?.status
+                if status == 200, (try? await answer)?["code"] == "probe" { result = "ok \(listener.redirectURI)" }
+            }
+            try? result.write(toFile: file, atomically: true, encoding: .utf8)
+            done.signal()
+        }
+        done.wait()
+        exit(0)
     }
 }
 
@@ -48,7 +73,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if CommandLine.arguments.contains("--ai-stub") {
             AiRuntime.installStub(
                 withKey: !CommandLine.arguments.contains("--ai-stub-nokey"),
-                provider: Self.inlineValue(of: "--ai-stub-provider").flatMap(ProviderKind.init(rawValue:)) ?? .anthropic)
+                provider: Self.inlineValue(of: "--ai-stub-provider").flatMap(ProviderKind.init(rawValue:)) ?? .anthropic,
+                chatGPT: Self.inlineValue(of: "--ai-chatgpt"))
         }
         // Captures only (with `--ai-stub`): the speech provider to show, the loudness of the output (0: the real engine
         // runs and nothing is heard) and a log of the units played.

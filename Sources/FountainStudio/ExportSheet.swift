@@ -333,6 +333,8 @@ struct SheetButton: View {
     enum Kind { case ghost, normal, primary }
     let title: String
     var symbol: String?
+    /// The symbol after the title (« Manage usage ↗ »).
+    var trailingSymbol = false
     var kind: Kind = .normal
     var disabled = false
     /// `.btn.s`: 28 high (inspector rows).
@@ -343,8 +345,9 @@ struct SheetButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                if let symbol { Image(systemName: symbol).font(.system(size: Theme.iconS - 1)) }
+                if let symbol, !trailingSymbol { Image(systemName: symbol).font(.system(size: Theme.iconS - 1)) }
                 Text(title).font(Theme.fontSM(kind == .primary ? .semibold : .regular)).lineLimit(1).fixedSize()
+                if let symbol, trailingSymbol { Image(systemName: symbol).font(.system(size: Theme.iconS - 3)) }
             }
             .padding(.horizontal, small ? 10 : 14).frame(height: small ? Theme.hS : Theme.hL)
             .foregroundStyle(kind == .primary ? Color(hex: 0x06121f) : (hover ? Theme.text : (kind == .ghost ? Theme.muted : Theme.text)))

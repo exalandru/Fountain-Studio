@@ -30,6 +30,16 @@ final class AssistantSettingsModel {
     var advanced = false
     var providerListOpen = false
     var test: TestState = .none
+    /// « You're using your ChatGPT plan », after the first sign-in.
+    var showWelcome = false
+    var showPrivacy = false
+    private(set) var signingIn = false
+    private(set) var signingOut = false
+    /// Why the last sign-in or sign-out did not finish.
+    private(set) var accountMessage: String?
+    private var signInTask: Task<Void, Never>?
+    /// The system browser; replaced by tests.
+    var openBrowser: @Sendable (URL) async -> Bool = { url in await MainActor.run { NSWorkspace.shared.open(url) } }
     private(set) var models: [String] = []
     private(set) var keyRevision = 0
     private var testTask: Task<Void, Never>?
@@ -39,7 +49,15 @@ final class AssistantSettingsModel {
     init(service: AiService = AiRuntime.service) {
         self.service = service
         config = service.profiles.load()
+        if service.profiles.load().active.provider == .openai, service.usesChatGPTPlan { showWelcome = !service.profiles.planWelcomeShown }
+        observer = NotificationCenter.default.addObserver(forName: .aiConfigChanged, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.accountRevision += 1 }
+        }
     }
+
+    private var accountRevision = 0
+    @ObservationIgnored nonisolated(unsafe) private var observer: NSObjectProtocol?
+    deinit { if let observer { NotificationCenter.default.removeObserver(observer) } }
 
     var profile: ConnectionProfile { config.active }
     var provider: ProviderKind { profile.provider }
@@ -49,7 +67,149 @@ final class AssistantSettingsModel {
     /// A server of the author's own: its address is a main setting, not an advanced one.
     var isOwnServer: Bool { provider == .local || provider == .ollama }
     /// Ollama takes no key; one carried over from an earlier profile stays visible so that it can be removed.
-    var showsKey: Bool { provider != .ollama || hasKey }
+    var showsKey: Bool { openAIRow.map { $0 == .key } ?? (provider != .ollama || hasKey) }
+
+    // MARK: OpenAI account (mockup states `raset`, `rasetout`)
+
+    enum OpenAIRow: Equatable { case key, signedOut, plan, planOff }
+
+    /// Nil for any other provider.
+    var openAIRow: OpenAIRow? {
+        _ = (accountRevision, keyRevision)
+        guard provider == .openai else { return nil }
+        guard let session = service.chatGPT else { return .key }
+        switch service.openAIAccess {
+        case .key: return .key
+        case .none: return .signedOut
+        case .plan:
+            let status = session.status
+            if !status.signedIn { return .signedOut }
+            return status.planEnabled ? .plan : .planOff
+        }
+    }
+
+    var onPlan: Bool { openAIRow == .plan || openAIRow == .planOff }
+    var account: ChatGPTStatus { _ = (accountRevision, keyRevision); return service.chatGPT?.status ?? ChatGPTStatus() }
+    /// The plan was chosen and its session is gone (revoked or expired): said until the author acts.
+    var sessionEnded: Bool { openAIRow == .signedOut && service.openAIAccess == .plan && account.registered }
+
+    var offersPlan: Bool { service.chatGPT != nil }
+
+    var planModels: [ChatGPTModel] { _ = (accountRevision, keyRevision); return service.profiles.planModels }
+    var planModel: ChatGPTModel? { _ = (accountRevision, keyRevision); return service.planModel }
+
+    func setPlanModel(_ slug: String) {
+        service.profiles.planModel = slug
+        forgetResults()
+        accountChanged()
+    }
+
+    private func accountChanged() {
+        keyRevision += 1
+        NotificationCenter.default.post(name: .aiConfigChanged, object: nil)
+    }
+
+    func useAPIKey() {
+        cancelSignIn()
+        accountMessage = nil
+        service.profiles.openAIAccess = .key
+        forgetResults()
+        accountChanged()
+    }
+
+    /// From the key row: back to the plan when still signed in, else to the sign-in button. The key is kept.
+    func useChatGPTPlan() {
+        commitDrafts()
+        service.profiles.openAIAccess = account.signedIn ? .plan : OpenAIAccess.none
+        forgetResults()
+        accountChanged()
+    }
+
+    func useAnotherAccount() {
+        guard let session = service.chatGPT else { return }
+        Task {
+            do { try await session.forgetAccount() } catch { accountMessage = Self.accountMessage(error) }
+            accountChanged()
+        }
+    }
+
+    /// « Continue with ChatGPT »: the browser opens, the app waits (five minutes at most).
+    func continueWithChatGPT() {
+        guard let session = service.chatGPT, !signingIn else { return }
+        signingIn = true
+        accountMessage = nil
+        let pages = CallbackPages(
+            received: Loc.string("ai.chatgpt.page.received"), declined: Loc.string("ai.chatgpt.page.declined"),
+            refused: Loc.string("ai.chatgpt.page.refused"))
+        let open = openBrowser
+        let service = self.service
+        signInTask = Task { [weak self] in
+            do {
+                let plan = try await session.signIn(pages: pages, openBrowser: open)
+                service.profiles.openAIAccess = .plan
+                service.setPlanLimitReached(false)
+                self?.accountChanged()
+                NSApp?.activate()
+                // The account's models, asked once here so that opening the settings asks nothing.
+                if plan {
+                    try await service.refreshPlanModels()
+                    if !service.profiles.planWelcomeShown { self?.showWelcome = true }
+                }
+            } catch {
+                if !Task.isCancelled { self?.accountMessage = Self.accountMessage(error) }
+            }
+            // A cancelled attempt leaves the state to whoever cancelled it (and to the attempt that may follow).
+            guard !Task.isCancelled else { return }
+            self?.signingIn = false
+            self?.accountChanged()
+        }
+    }
+
+    func cancelSignIn() {
+        signInTask?.cancel()
+        signInTask = nil
+        signingIn = false
+    }
+
+    /// Done with the sign-in task (tests).
+    func signInFinished() async { await signInTask?.value }
+
+    func dismissWelcome() {
+        showWelcome = false
+        service.profiles.planWelcomeShown = true
+    }
+
+    func signOut() async {
+        guard let session = service.chatGPT, !signingOut else { return }
+        signingOut = true
+        accountMessage = nil
+        forgetResults()
+        // Nothing more is paid by the plan, and nothing moves to a key by itself.
+        service.profiles.openAIAccess = OpenAIAccess.none
+        service.setPlanLimitReached(false)
+        accountChanged()
+        if await !session.signOut() { accountMessage = Loc.string("ai.chatgpt.signOutUnconfirmed") }
+        signingOut = false
+        accountChanged()
+    }
+
+    private static func accountMessage(_ error: Error) -> String? {
+        guard let failure = error as? ChatGPTError else { return AssistantController.message(for: error) }
+        let key: String
+        switch failure {
+        case .cancelled: return nil
+        case .denied: key = "denied"
+        case .timedOut: key = "timedOut"
+        case .identity: key = "identity"
+        case .otherAccount: key = "otherAccount"
+        case .network: key = "network"
+        case .storage: key = "storage"
+        case .listener: key = "listener"
+        case .browser: key = "browser"
+        default: key = "failed"
+        }
+        return Loc.string("ai.chatgpt.error." + key)
+    }
 
     /// What the model menu offers: the current one, the preset's, then what the provider listed.
     var modelChoices: [String] {
@@ -101,6 +261,7 @@ final class AssistantSettingsModel {
         keyDraft = ""
         editingKey = false
         guard !key.isEmpty else { return }
+        if provider == .openai { service.profiles.openAIAccess = .key }
         _ = service.profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: profile.id, key: key)], keys: service.keys)
         keysChanged()
     }
@@ -146,6 +307,18 @@ final class AssistantSettingsModel {
         commitAddress()
         testTask?.cancel()
         test = .testing
+        if onPlan {
+            let service = self.service
+            testTask = Task { [weak self] in
+                do {
+                    let result = try await service.testPlan()
+                    if !Task.isCancelled { self?.test = .connected(model: result.model, ms: result.latencyMs) }
+                } catch {
+                    if !Task.isCancelled, AiClient.classify(error).code != .cancelled { self?.test = .failed(AssistantController.message(for: error)) }
+                }
+            }
+            return
+        }
         let p = profile
         let service = self.service
         let typed = keyDraft.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -163,6 +336,16 @@ final class AssistantSettingsModel {
     func refreshModels() {
         commitAddress()
         modelsTask?.cancel()
+        if onPlan {
+            let service = self.service
+            modelsTask = Task { [weak self] in
+                do { try await service.refreshPlanModels() } catch {
+                    if !Task.isCancelled, AiClient.classify(error).code != .cancelled { self?.test = .failed(AssistantController.message(for: error)) }
+                }
+                self?.keyRevision += 1
+            }
+            return
+        }
         let p = profile
         let service = self.service
         let typed = keyDraft.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -215,6 +398,9 @@ struct AssistantSettingsPane: View {
             VStack(spacing: Theme.s3) {
                 helpers
                 SpeechSettingsBlock(model: speech)
+                // Before any sign-in or key: what is sent, to whom, where it stays (the mockup leaves this room free).
+                Button(Loc.string("ai.privacy.link")) { model.showPrivacy = true }
+                    .buttonStyle(.hand).font(Theme.fontXS()).foregroundStyle(Theme.muted).underline()
             }
             .padding(.horizontal, Theme.s4).padding(.vertical, Theme.s3)
         }
@@ -244,8 +430,9 @@ struct AssistantSettingsPane: View {
             .padding(.horizontal, Theme.s3).padding(.top, 14).padding(.bottom, 10)
             row(Loc.string("assistant.settings.provider")) { providerMenu }
             if model.isOwnServer { row(Loc.string("assistant.settings.serverAddress")) { addressField } }
-            if model.showsKey { row(Loc.string("assistant.settings.apiKey"), keyHint) { keyControl } }
-            row(Loc.string("assistant.settings.model")) { modelControl }
+            if let account = model.openAIRow, account != .key { accountRow(account) }
+            if model.showsKey { keyRow }
+            row(Loc.string("assistant.settings.model")) { if model.onPlan { planModelControl } else { modelControl } }
             row(Loc.string("assistant.settings.reasoning"), Loc.string("assistant.settings.reasoningSub")) {
                 Segmented(
                     items: ReasoningChoice.allCases.map { .init(value: $0, title: Loc.string("assistant.settings.depth." + $0.rawValue)) },
@@ -257,6 +444,111 @@ struct AssistantSettingsPane: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: Theme.radiusLg).fill(Theme.fieldset))
         .overlay(RoundedRectangle(cornerRadius: Theme.radiusLg).strokeBorder(Theme.lineSoft))
+    }
+
+    // MARK: ChatGPT account
+
+    @ViewBuilder private func accountRow(_ state: AssistantSettingsModel.OpenAIRow) -> some View {
+        let account = model.account
+        HStack(spacing: Theme.s2) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(Loc.string("ai.chatgpt.account")).font(Theme.fontSM()).foregroundStyle(Theme.text)
+                hint(accountHint(state))
+                if state != .signedOut, let email = account.email { hint(email) }
+                if let message = model.accountMessage ?? (model.sessionEnded ? Loc.string("ai.error.planSignIn") : nil) {
+                    Text(message).font(Theme.fontXS()).foregroundStyle(Theme.warn).fixedSize(horizontal: false, vertical: true)
+                }
+                if state == .signedOut, account.registered, !model.signingIn {
+                    HStack(spacing: 4) {
+                        if let email = account.email { hint(Loc.format("ai.chatgpt.lastAccount", email)) }
+                        link("ai.chatgpt.otherAccount") { model.useAnotherAccount() }
+                    }
+                }
+            }
+            Spacer(minLength: Theme.s2)
+            if model.signingIn {
+                HStack(spacing: 8) {
+                    ProgressDot()
+                    SheetButton(title: Loc.string("assistant.settings.keyCancel"), kind: .ghost) { model.cancelSignIn() }
+                }
+            } else {
+                switch state {
+                case .plan:
+                    Tag(text: Loc.string("ai.chatgpt.usingPlan"), style: .live, symbol: "checkmark")
+                    SheetButton(title: Loc.string("ai.chatgpt.manageUsage"), symbol: "arrow.up.right", trailingSymbol: true, kind: .ghost) { ChatGPTLinks.openUsage() }
+                    signOutButton
+                case .planOff:
+                    signOutButton
+                    SheetButton(title: Loc.string("ai.chatgpt.useKey"), kind: .ghost) { model.useAPIKey() }
+                    chatGPTButton
+                default:
+                    SheetButton(title: Loc.string("ai.chatgpt.useKey"), kind: .ghost) { model.useAPIKey() }
+                    chatGPTButton
+                }
+            }
+        }
+        .padding(.horizontal, Theme.s3).padding(.vertical, 6)
+        .frame(minHeight: 46)
+        .overlay(alignment: .top) { Rectangle().fill(Theme.lineSoft).frame(height: 1) }
+    }
+
+    private func accountHint(_ state: AssistantSettingsModel.OpenAIRow) -> String {
+        if model.signingIn { return Loc.string("ai.chatgpt.waiting") }
+        switch state {
+        case .plan: return Loc.string("ai.chatgpt.planHint")
+        case .planOff: return Loc.string("ai.chatgpt.planOffHint")
+        default: return Loc.string("ai.chatgpt.signedOutHint")
+        }
+    }
+
+    private var signOutButton: some View {
+        SheetButton(title: Loc.string("ai.chatgpt.signOut"), kind: .ghost, disabled: model.signingOut) { Task { await model.signOut() } }
+    }
+
+    /// Text only, white (mockup `.ra-gpt`): no logo.
+    private var chatGPTButton: some View {
+        Button { model.continueWithChatGPT() } label: {
+            Text(Loc.string("ai.chatgpt.continue")).font(Theme.fontSM(.semibold)).foregroundStyle(Color(hex: 0x0d0d0d)).lineLimit(1).fixedSize()
+                .padding(.horizontal, 16).frame(height: Theme.hL)
+                .background(RoundedRectangle(cornerRadius: Theme.radius).fill(.white))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.handLift).disabled(model.signingOut)
+    }
+
+    private func hint(_ text: String) -> some View {
+        Text(text).font(Theme.fontXS()).foregroundStyle(Theme.faint).fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func link(_ key: String, _ action: @escaping () -> Void) -> some View {
+        Button(Loc.string(key), action: action).buttonStyle(.hand).font(Theme.fontXS()).foregroundStyle(Theme.accent)
+    }
+
+    @ViewBuilder private var keyRow: some View {
+        if model.openAIRow == .key, model.offersPlan {
+            HStack(spacing: Theme.s2) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(Loc.string("assistant.settings.apiKey")).font(Theme.fontSM()).foregroundStyle(Theme.text)
+                    if model.hasKey { hint(keyHint) }
+                    link("ai.chatgpt.useMyPlan") { model.useChatGPTPlan() }
+                }
+                Spacer(minLength: Theme.s2)
+                keyControl
+            }
+            .padding(.horizontal, Theme.s3).padding(.vertical, 6)
+            .frame(minHeight: 46)
+            .overlay(alignment: .top) { Rectangle().fill(Theme.lineSoft).frame(height: 1) }
+        } else {
+            row(Loc.string("assistant.settings.apiKey"), keyHint) { keyControl }
+        }
+    }
+
+    @ViewBuilder private var planModelControl: some View {
+        menu(model.planModel?.name ?? "—") {
+            ForEach(model.planModels, id: \.slug) { item in Button(item.name) { model.setPlanModel(item.slug) } }
+            Divider()
+            Button(Loc.string("assistant.settings.listModels")) { model.refreshModels() }
+        }
     }
 
     private func row<Control: View>(_ title: String, _ hint: String? = nil, @ViewBuilder _ control: () -> Control) -> some View {
@@ -430,13 +722,16 @@ struct AssistantSettingsPane: View {
     }
 
     @ViewBuilder private var advancedRows: some View {
-        if !model.isOwnServer {
+        if !model.isOwnServer && !model.onPlan {
             row(Loc.string("assistant.settings.serverAddress"), Loc.string("assistant.settings.proxyHint")) { addressField }
         }
         let kind = model.provider
-        row(Loc.string("assistant.settings.maxTokens"), Loc.string("assistant.settings.tokens")) {
-            NumberField(value: model.profile.maxTokens, range: 64...200_000, width: 96) { v in model.edit(of: kind) { $0.maxTokens = v } }
-                .id(kind)
+        // The plan takes no output limit.
+        if !model.onPlan {
+            row(Loc.string("assistant.settings.maxTokens"), Loc.string("assistant.settings.tokens")) {
+                NumberField(value: model.profile.maxTokens, range: 64...200_000, width: 96) { v in model.edit(of: kind) { $0.maxTokens = v } }
+                    .id(kind)
+            }
         }
         row(Loc.string("assistant.settings.timeout"), Loc.string("assistant.settings.minutes")) {
             NumberField(value: model.profile.timeoutMs / 60_000, range: 1...30, width: 72) { v in model.edit(of: kind) { $0.timeoutMs = v * 60_000 } }
@@ -476,7 +771,7 @@ private struct ProviderListRow: View {
                 ProviderIcon(kind: kind)
                 Text(Loc.string("ai.provider." + kind.rawValue)).font(Theme.fontSM()).foregroundStyle(Theme.text)
                 Spacer(minLength: Theme.s2)
-                Text(Loc.string("ai.providerNote." + (kind == .ollama || kind == .local ? kind.rawValue : "apiKey")))
+                Text(Loc.string("ai.providerNote." + (kind == .ollama || kind == .local ? kind.rawValue : kind == .openai ? "planOrKey" : "apiKey")))
                     .font(Theme.fontXS()).foregroundStyle(Theme.faint)
             }
             .lineLimit(1)

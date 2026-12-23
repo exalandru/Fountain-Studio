@@ -11,26 +11,150 @@ public protocol AiCompleter: Sendable {
     func complete(_ request: ChatRequest, command: String, onEvent: @escaping @Sendable (AiEvent) -> Void) async throws -> String
 }
 
-/// The active profile and its key, resolved at each request, through the client.
+/// The active profile and its key, resolved at each request, through the client. For OpenAI it is either the API
+/// key or the ChatGPT plan, as the author chose: the app never moves from one to the other by itself.
 public final class AiService: AiCompleter, @unchecked Sendable {
     public let client: AiClient
     public let profiles: AiProfileStore
     public let keys: AiKeys
+    public let chatGPT: ChatGPTSession?
+    /// The session, the plan's limit state or the model list changed (the interface re-reads).
+    public var planChanged: @Sendable () -> Void = {}
+    private let lock = NSLock()
+    private var limited = false
 
-    public init(client: AiClient, profiles: AiProfileStore, keys: AiKeys) {
+    public init(client: AiClient, profiles: AiProfileStore, keys: AiKeys, chatGPT: ChatGPTSession? = nil) {
         self.client = client
         self.profiles = profiles
         self.keys = keys
+        self.chatGPT = chatGPT
         profiles.migrate(keys: keys)
     }
 
-    public var activeProfile: ConnectionProfile { profiles.load().active }
+    /// How OpenAI is paid. Nothing chosen: the key when one is stored, as before.
+    public var openAIAccess: OpenAIAccess {
+        profiles.openAIAccess ?? (keys.hasKey(for: ProviderKind.openai.rawValue) ? .key : .none)
+    }
+
+    private func onPlan(_ profile: ConnectionProfile) -> Bool {
+        chatGPT != nil && profile.provider == .openai && openAIAccess == .plan
+    }
+
+    /// The helpers are OpenAI on the ChatGPT plan.
+    public var usesChatGPTPlan: Bool { onPlan(profiles.load().active) }
+
+    /// The plan's model: the chosen one while the account lists it, else the first listed.
+    public var planModel: ChatGPTModel? {
+        let models = profiles.planModels
+        return models.first { $0.slug == profiles.planModel } ?? models.first
+    }
+
+    /// The profile commands run with; on the plan, its model is one of the account's.
+    public var activeProfile: ConnectionProfile {
+        var profile = profiles.load().active
+        if onPlan(profile) { profile.model = planModel?.slug ?? "" }
+        return profile
+    }
+
+    /// A command can be sent. Reads the Keychain, sends nothing.
+    public var isReady: Bool {
+        let profile = activeProfile
+        if onPlan(profile) { return chatGPT?.status.planEnabled == true }
+        if profile.provider == .openai && openAIAccess != .key { return false }
+        return !ProviderPresets.preset(profile.provider).apiKeyRequired || keys.hasKey(for: profile.id)
+    }
+
+    /// The plan refused the last request for its usage limit.
+    public var planLimitReached: Bool { lock.lock(); defer { lock.unlock() }; return limited }
+
+    public func setPlanLimitReached(_ value: Bool) {
+        lock.lock(); let changed = limited != value; limited = value; lock.unlock()
+        if changed { planChanged() }
+    }
 
     public func complete(_ request: ChatRequest, command: String, onEvent: @escaping @Sendable (AiEvent) -> Void) async throws -> String {
         let profile = activeProfile
+        if onPlan(profile), let chatGPT {
+            return try await planComplete(chatGPT, profile, request, command: command, onEvent: onEvent)
+        }
+        // A stored key the author has not chosen (signed out of the plan) is not used.
+        if profile.provider == .openai && openAIAccess != .key && keys.hasKey(for: profile.id) { throw AiError(.openAINotSetUp) }
+        if profile.provider == .openai && openAIAccess == .plan { throw AiError(.planSignIn) }
         let key = keys.key(for: profile.id) ?? ""
         if key.isEmpty && ProviderPresets.preset(profile.provider).apiKeyRequired { throw AiError(.unauthorized, "No API key is stored for this profile.") }
         return try await client.chat(profile: profile, apiKey: key, request: request, command: command, onEvent: onEvent).text
+    }
+
+    /// One request on the plan. A refused token is renewed once; a temporary unavailability is retried twice.
+    private func planComplete(
+        _ session: ChatGPTSession, _ profile: ConnectionProfile, _ request: ChatRequest, command: String,
+        onEvent: @escaping @Sendable (AiEvent) -> Void
+    ) async throws -> String {
+        setPlanLimitReached(false)
+        do {
+            if profile.model.isEmpty { try await refreshPlanModels() }
+            var profile = profile
+            profile.model = activeProfile.model
+            let client = self.client
+            let prepared = profile
+            let work = Task { () -> String in
+                var token = try await session.accessToken()
+                var renewed = false
+                var retries = 0
+                while true {
+                    try Task.checkCancellation()
+                    do {
+                        return try await client.planChat(
+                            profile: prepared, accessToken: token, request: request, command: command, onEvent: onEvent
+                        ).text
+                    } catch is PlanTokenRefused where !renewed {
+                        renewed = true
+                        token = try await session.accessToken(stale: token)
+                    } catch let error as AiError where error.code == .planUnavailable && error.detail.hasPrefix("HTTP") && retries < 2 {
+                        // Refused before any answer: safe to ask again.
+                        retries += 1
+                        try await Task.sleep(for: self.planRetryDelay * retries)
+                    }
+                }
+            }
+            let id = try await session.track { work.cancel() }
+            do {
+                let text = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+                await session.untrack(id)
+                return text
+            } catch {
+                await session.untrack(id)
+                throw error
+            }
+        } catch {
+            let failure = AiClient.classify(error)
+            if failure.code == .usageLimit { setPlanLimitReached(true) }
+            if failure.code == .planSignIn { planChanged() }
+            throw failure
+        }
+    }
+
+    var planRetryDelay: Duration = .seconds(1)
+
+    /// Asks the account for its models and keeps the list, so that opening the settings asks nothing.
+    public func refreshPlanModels() async throws {
+        guard let chatGPT else { return }
+        let models = try await chatGPT.models()
+        profiles.setPlanModels(models)
+        planChanged()
+    }
+
+    /// « Test connection » on the plan: one minimal request.
+    public func testPlan() async throws -> ConnectionTestResult {
+        var profile = activeProfile
+        profile.reasoningEnabled = false
+        let started = ContinuousClock.now
+        _ = try await complete(
+            ChatRequest(mode: .factual, systemPrompt: "", messages: [ChatMessage(.user, "Reply only: OK")]),
+            command: "ai.testConnection", onEvent: { _ in })
+        let elapsed = ContinuousClock.now - started
+        let ms = Int(elapsed.components.seconds * 1000 + elapsed.components.attoseconds / 1_000_000_000_000_000)
+        return ConnectionTestResult(latencyMs: max(0, ms), model: planModel?.name ?? activeProfile.model)
     }
 }
 

@@ -18993,6 +18993,726 @@
           }
         }
       }
+    },
+    "ai.chatgpt.account": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.tag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT plan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forfait ChatGPT"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.usingPlan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Using ChatGPT plan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forfait ChatGPT utilisé"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.planHint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requests count toward your ChatGPT plan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les demandes comptent dans votre forfait ChatGPT."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.planOffHint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in, but your plan is not enabled for this app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté, mais votre forfait n’est pas activé pour cette app."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.signedOutHint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use your Plus or Pro plan, or pay per use with a key."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez votre forfait Plus ou Pro, ou payez à l’usage avec une clé."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.continue": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with ChatGPT"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer avec ChatGPT"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.waiting": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for your browser…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de votre navigateur…"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.useKey": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use an API key"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser une clé API"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.useMyPlan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use my ChatGPT plan instead"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser plutôt mon forfait ChatGPT"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.manageUsage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage usage"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gérer l’utilisation"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.signOut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se déconnecter"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.lastAccount": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last used: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier compte : %@."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.otherAccount": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use another account"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser un autre compte"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.signOutUnconfirmed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed out here. ChatGPT did not confirm it: you can disconnect the app in ChatGPT settings."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déconnecté sur ce Mac. ChatGPT ne l’a pas confirmé : vous pouvez retirer l’app dans les réglages de ChatGPT."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.welcome.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’re using your ChatGPT plan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous utilisez votre forfait ChatGPT"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.welcome.counts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you ask the assistant in Fountain Studio now counts toward your ChatGPT plan. Nothing runs unless you ask for it."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que vous demandez à l’assistant dans Fountain Studio compte désormais dans votre forfait ChatGPT. Rien ne se lance sans que vous le demandiez."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.welcome.limit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can set a limit for this app, or disconnect it, in your ChatGPT settings."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez fixer une limite pour cette app, ou la déconnecter, dans les réglages de ChatGPT."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.welcome.gotIt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compris"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.limit.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT · Usage limit reached"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT · Limite d’utilisation atteinte"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.limit.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your plan or the limit you set for Fountain Studio is used up. Review it in your ChatGPT settings."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre forfait, ou la limite fixée pour Fountain Studio, est épuisé. Vérifiez dans les réglages de ChatGPT."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.limit.change": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change provider"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changer de fournisseur"
+          }
+        }
+      }
+    },
+    "ai.chatgpt.page.received": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in received. You can close this window and return to Fountain Studio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion reçue. Vous pouvez fermer cette fenêtre et revenir à Fountain Studio."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.page.declined": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in was not completed. You can close this window and return to Fountain Studio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion n’a pas abouti. Vous pouvez fermer cette fenêtre et revenir à Fountain Studio."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.page.refused": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This request was refused."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette demande a été refusée."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.error.denied": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in was declined in the browser."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion a été refusée dans le navigateur."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.error.timedOut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No answer from the browser in time. Try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de réponse du navigateur à temps. Réessayez."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.error.identity": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sign-in could not be verified, so nothing was saved."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion n’a pas pu être vérifiée : rien n’a été enregistré."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.error.otherAccount": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That is not the account used before. Choose “Use another account” to switch."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce n’est pas le compte utilisé auparavant. Choisissez « Utiliser un autre compte » pour en changer."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.error.network": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT could not be reached."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT est injoignable."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.error.storage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Keychain refused to keep the sign-in."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le trousseau a refusé de conserver la connexion."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.error.listener": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app could not wait for the browser on this Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app n’a pas pu attendre le navigateur sur ce Mac."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.error.browser": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The browser could not be opened."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’ouvrir le navigateur."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.error.failed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sign-in did not finish. Try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion n’a pas abouti. Réessayez."
+          }
+        }
+      }
+    },
+    "ai.providerNote.planOrKey": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT plan or API key"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forfait ChatGPT ou clé API"
+          }
+        }
+      }
+    },
+    "ai.error.truncated": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The answer was cut off before it was complete."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La réponse a été coupée avant la fin."
+          }
+        }
+      }
+    },
+    "ai.error.usageLimit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT usage limit reached. Review it in your ChatGPT settings."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite d’utilisation ChatGPT atteinte. Vérifiez dans les réglages de ChatGPT."
+          }
+        }
+      }
+    },
+    "ai.error.planSignIn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your ChatGPT session has ended. Sign in again in the AI settings."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre session ChatGPT est terminée. Reconnectez-vous dans les réglages IA."
+          }
+        }
+      }
+    },
+    "ai.error.planNotEnabled": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your ChatGPT plan is not enabled for this app. Enable it in the AI settings."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre forfait ChatGPT n’est pas activé pour cette app. Activez-le dans les réglages IA."
+          }
+        }
+      }
+    },
+    "ai.error.planNotEligible": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT plan use is not available for this account or workspace."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le forfait ChatGPT n’est pas utilisable avec ce compte ou cet espace de travail."
+          }
+        }
+      }
+    },
+    "ai.error.planUnavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT plan use is temporarily unavailable. Try again later."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le forfait ChatGPT est momentanément indisponible. Réessayez plus tard."
+          }
+        }
+      }
+    },
+    "ai.error.planRefused": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT refused the request."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT a refusé la demande."
+          }
+        }
+      }
+    },
+    "ai.error.openAINotSetUp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with ChatGPT or choose an API key in the AI settings first."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous avec ChatGPT ou choisissez d’abord une clé API dans les réglages IA."
+          }
+        }
+      }
+    },
+    "ai.privacy.link": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy statement"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déclaration de confidentialité"
+          }
+        }
+      }
+    },
+    "ai.privacy.close": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
+        }
+      }
     }
   }
 }

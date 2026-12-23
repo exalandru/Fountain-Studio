@@ -14,7 +14,11 @@ struct AssistantTab: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.s2) {
+            if assistant.planLimitReached { limitCard }
             header
+            if assistant.usesChatGPTPlan && !assistant.planLimitReached {
+                SheetButton(title: Loc.string("ai.chatgpt.manageUsage"), symbol: "arrow.up.right", trailingSymbol: true, kind: .ghost, small: true) { ChatGPTLinks.openUsage() }
+            }
             ForEach(AssistantController.Section.allCases, id: \.self) { section in
                 SectionCard(section: section, session: session, assistant: assistant)
             }
@@ -41,6 +45,26 @@ struct AssistantTab: View {
             ) { assistant.start(assistant.expandedSection) }
             .fixedSize().layoutPriority(1)
         }
+    }
+
+    /// The plan's usage limit refused the last request (mockup state `ralimit`).
+    private var limitCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(Loc.string("ai.chatgpt.limit.title")).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text)
+            Text(Loc.string("ai.chatgpt.limit.body")).font(Theme.fontSM()).foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 8) {
+                SheetButton(title: Loc.string("ai.chatgpt.manageUsage"), kind: .primary) { ChatGPTLinks.openUsage() }
+                SheetButton(title: Loc.string("ai.chatgpt.limit.change"), kind: .ghost) {
+                    actions.openAssistantSettings()
+                    SettingsWindowController.shared.state.assistant?.providerListOpen = true
+                }
+            }
+        }
+        .padding(Theme.s2)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: Theme.radiusLg).fill(Theme.sunken))
+        .overlay(RoundedRectangle(cornerRadius: Theme.radiusLg).strokeBorder(Theme.lineSoft))
     }
 
     private func hasResults(_ s: AssistantController.Section) -> Bool { assistant.state(s).analyzedAt != nil }

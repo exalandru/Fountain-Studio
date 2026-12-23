@@ -206,7 +206,7 @@ final class IdeasController {
         guard !isRunning(key), canEdit, let card = card(id), let project else { return }
         guard !card.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         guard window.assistant.isConfigured else {
-            errors[key] = Loc.string("ai.error.noKey")
+            errors[key] = window.assistant.notReadyMessage
             window.openAssistantSettings()
             return
         }

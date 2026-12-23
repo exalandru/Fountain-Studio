@@ -73,10 +73,16 @@ public struct StreamFrame: Sendable, Equatable {
     public var content = ""
     public var reasoning = false
     public var error: String?
-    public init(content: String = "", reasoning: Bool = false, error: String? = nil) {
+    /// The provider's machine-readable code of `error`.
+    public var errorCode: String?
+    /// The provider's event saying the answer is whole.
+    public var completed = false
+    public init(content: String = "", reasoning: Bool = false, error: String? = nil, errorCode: String? = nil, completed: Bool = false) {
         self.content = content
         self.reasoning = reasoning
         self.error = error
+        self.errorCode = errorCode
+        self.completed = completed
     }
     static let empty = StreamFrame()
 }
@@ -87,6 +93,8 @@ public protocol ProviderAdapter: Sendable {
     var kind: ProviderKind { get }
     var apiKeyRequired: Bool { get }
     var framing: Framing { get }
+    /// The answer counts only when a frame said it was completed (a cut stream is an error).
+    var requiresCompletion: Bool { get }
     func modelsRequest(_ profile: ConnectionProfile, apiKey: String) -> RequestPlan
     func parseModels(_ json: JSONValue?) -> [String]
     func probeRequest(_ profile: ConnectionProfile, apiKey: String, _ caps: ProviderCapabilities) -> RequestPlan
@@ -95,6 +103,10 @@ public protocol ProviderAdapter: Sendable {
     func parseFrame(_ data: String) -> StreamFrame
     /// Called when an endpoint rejects a request with 400/422: a reduced capability set worth retrying, or nil.
     func degrade(_ current: ProviderCapabilities, status: Int, body: String) -> ProviderCapabilities?
+}
+
+extension ProviderAdapter {
+    public var requiresCompletion: Bool { false }
 }
 
 public func providerAdapter(_ kind: ProviderKind) -> any ProviderAdapter {

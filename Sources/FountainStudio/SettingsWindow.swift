@@ -50,6 +50,8 @@ final class SettingsState {
     }
 
     func close() {
+        // A sign-in waiting for the browser ends with the window: its listener closes.
+        assistant?.cancelSignIn()
         assistant?.commit()
         assistant?.cancel()
         assistant = nil
@@ -156,6 +158,10 @@ struct SettingsRoot: View {
         .frame(width: 760)
         .frame(maxHeight: .infinity, alignment: .top)
         .background(Theme.bg)
+        .overlay {
+            // Over the whole window, header included (mockup `.ra-plan`).
+            if state.pane == .ai, let model = state.assistant { ChatGPTOverlays(model: model) }
+        }
         .preferredColorScheme(.dark)
         .ignoresSafeArea()
     }

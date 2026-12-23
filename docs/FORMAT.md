@@ -577,6 +577,11 @@ provider's default), `localAddress` (`http://localhost:8080`), `actParenthetical
 
 Keys are in the Keychain: `helpers.<provider>` and `speech.<provider>`.
 
+ChatGPT sign-in, same Keychain service, JSON text. `chatgpt.session` (removed at sign-out): `clientID`, `subject`, `email`,
+`idToken`, `accessToken`, `refreshToken`, `expiresAt` (seconds since 1970), `scopes`. `chatgpt.registration` (kept): `hostID`
+(`urn:uuid:…`), `clientID`, `subject`, `email`. `UserDefaults`: `ai.openai.access` (`plan` / `key` / `none`; absent = `key`
+when a key is stored), `ai.openai.planModel`, `ai.openai.planModels` (JSON data, `[{slug, name}]`), `ai.chatgpt.welcomeShown`.
+
 `~/Library/Caches/<bundle id>/ReadAloud/`: one audio file (WAV or MP3, no extension) per clip, named by the SHA-256 of what it
 depends on; disposable, at most 500 MB, the least recently used removed first.
 

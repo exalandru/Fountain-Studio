@@ -134,7 +134,7 @@ public struct AiProfileStore: @unchecked Sendable {
     public static let previousDefaultsKey = "assistant.config"
     /// The providers whose key has not been copied to its new account yet.
     static let pendingKeysDefaultsKey = "ai.config.keysToCopy"
-    private let defaults: UserDefaults
+    let defaults: UserDefaults
 
     public init(defaults: UserDefaults = .standard) { self.defaults = defaults }
 

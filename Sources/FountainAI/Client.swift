@@ -42,26 +42,31 @@ public final class AiClient: @unchecked Sendable {
 
     private func key(_ p: ConnectionProfile) -> String { "\(p.provider.rawValue)|\(p.baseUrl)|\(p.model)" }
 
-    func knownSupport(_ p: ConnectionProfile) -> ProviderCapabilities {
-        lock.lock(); defer { lock.unlock() }
-        return supported[key(p)] ?? .all
+    /// The plan's route refuses other fields than the key's one: each has its own memo.
+    private func memoKey(_ p: ConnectionProfile, _ adapter: any ProviderAdapter) -> String {
+        adapter.requiresCompletion ? "plan|" + key(p) : key(p)
     }
 
-    private func remember(_ p: ConnectionProfile, before: ProviderCapabilities, after: ProviderCapabilities) {
+    func knownSupport(_ p: ConnectionProfile, memo: String? = nil) -> ProviderCapabilities {
         lock.lock(); defer { lock.unlock() }
-        var next = supported[key(p)] ?? .all
+        return supported[memo ?? key(p)] ?? .all
+    }
+
+    private func remember(_ memo: String, before: ProviderCapabilities, after: ProviderCapabilities) {
+        lock.lock(); defer { lock.unlock() }
+        var next = supported[memo] ?? .all
         if before.reasoning && !after.reasoning { next.reasoning = false }
         if before.gradedReasoning && !after.gradedReasoning { next.gradedReasoning = false }
         if before.disableReasoning && !after.disableReasoning { next.disableReasoning = false }
         if before.temperature && !after.temperature { next.temperature = false }
-        supported[key(p)] = next
+        supported[memo] = next
     }
 
     /// What this request would ideally use, narrowed by what the endpoint already refused. Switching reasoning off
     /// asks for it to be off rather than saying nothing: a local model that reasons by default would otherwise
     /// keep reasoning through the whole deadline while the setting claims it is disabled.
-    func effectiveCapabilities(_ p: ConnectionProfile, _ request: ChatRequest? = nil) -> ProviderCapabilities {
-        let support = knownSupport(p)
+    func effectiveCapabilities(_ p: ConnectionProfile, _ request: ChatRequest? = nil, memo: String? = nil) -> ProviderCapabilities {
+        let support = knownSupport(p, memo: memo)
         let wants = request?.reasoning == .disabled ? false : p.reasoningEnabled
         return ProviderCapabilities(
             reasoning: wants && support.reasoning, gradedReasoning: wants && p.reasoningEffort != .auto && support.gradedReasoning,
@@ -70,8 +75,9 @@ public final class AiClient: @unchecked Sendable {
 
     // MARK: Exchange plumbing
 
-    private func guarded<T: Sendable>(_ profile: ConnectionProfile, _ body: @escaping @Sendable (RequestGuard, RequestLimits) async throws -> T) async throws -> T {
-        let limits = limitOverrides(RequestLimits(timeoutMs: profile.timeoutMs))
+    private func guarded<T: Sendable>(_ profile: ConnectionProfile, mayReason: Bool = false, _ body: @escaping @Sendable (RequestGuard, RequestLimits) async throws -> T) async throws -> T {
+        let idle = mayReason ? min(RequestLimits.reasoningIdleCapMs, max(1, profile.timeoutMs)) : nil
+        let limits = limitOverrides(RequestLimits(timeoutMs: profile.timeoutMs, idleMs: idle))
         let guardian = RequestGuard(limits: limits)
         let task = Task { try await body(guardian, limits) }
         guardian.attach { task.cancel() }
@@ -111,7 +117,7 @@ public final class AiClient: @unchecked Sendable {
             if ok || !(response.status == 400 || response.status == 422) || attempt >= Self.maxAttempts { return (response, caps) }
             let body = try await errorBody(response, guardian, profile.timeoutMs)
             guard let next = adapter.degrade(caps, status: response.status, body: body) else { throw HttpError(status: response.status, body: body) }
-            remember(profile, before: caps, after: next)
+            remember(memoKey(profile, adapter), before: caps, after: next)
             caps = next
             attempt += 1
         }
@@ -157,19 +163,52 @@ public final class AiClient: @unchecked Sendable {
         profile: ConnectionProfile, apiKey: String, request: ChatRequest, command: String,
         onEvent: @escaping @Sendable (AiEvent) -> Void = { _ in }
     ) async throws -> ChatOutcome {
+        try await exchange(providerAdapter(profile.provider), profile, apiKey: apiKey, request: request, command: command, onEvent: onEvent)
+    }
+
+    /// The same, on the ChatGPT plan: the access token, the Responses route, success on `response.completed` only.
+    /// Throws `PlanTokenRefused` when the token is not accepted.
+    func planChat(
+        profile: ConnectionProfile, accessToken: String, request: ChatRequest, command: String,
+        onEvent: @escaping @Sendable (AiEvent) -> Void
+    ) async throws -> ChatOutcome {
+        try await exchange(ChatGPTPlanAdapter(), profile, apiKey: accessToken, request: request, command: command, onEvent: onEvent)
+    }
+
+    private func exchange(
+        _ adapter: any ProviderAdapter, _ profile: ConnectionProfile, apiKey: String, request: ChatRequest, command: String,
+        onEvent: @escaping @Sendable (AiEvent) -> Void
+    ) async throws -> ChatOutcome {
         do {
-            return try await guarded(profile) { [self] guardian, limits in
-                let adapter = providerAdapter(profile.provider)
+            // On the plan a model may reason even when asked not to (a refused level is left out).
+            let mayReason = adapter.requiresCompletion || effectiveCapabilities(profile, request).reasoning
+            return try await guarded(profile, mayReason: mayReason) { [self] guardian, limits in
+                let memo = memoKey(profile, adapter)
+                let plan = adapter.requiresCompletion
                 let (response, caps) = try await sendWithDegradation(
-                    adapter, profile, command: command, initial: effectiveCapabilities(profile, request), guardian: guardian,
+                    adapter, profile, command: command, initial: effectiveCapabilities(profile, request, memo: memo), guardian: guardian,
                     build: { adapter.chatRequest(profile, apiKey: apiKey, request, $0) })
-                if !(200..<300).contains(response.status) { throw HttpError(status: response.status, body: try await errorBody(response, guardian, profile.timeoutMs)) }
+                if !(200..<300).contains(response.status) {
+                    let body = try await errorBody(response, guardian, profile.timeoutMs)
+                    if plan { throw planError(status: response.status, body: body, headers: response.headers) }
+                    throw HttpError(status: response.status, body: body)
+                }
                 let collected = Collector()
                 let stream = try await readProviderStream(
                     response, framing: adapter.framing, parseFrame: { adapter.parseFrame($0) },
                     onChunk: { collected.append($0); onEvent(.chunk($0)) }, onReasoning: { onEvent(.reasoning) },
                     guardian: guardian, limits: limits)
-                if let e = stream.error { throw AiError(.unknown, e) }
+                // A cancelled stream just ends: that is a cancellation, not a cut or a whole answer.
+                try guardian.throwIfAborted()
+                if let e = stream.error {
+                    if plan {
+                        throw planError(
+                            status: nil, code: stream.errorCode, param: nil, detail: String(e.prefix(200)),
+                            requestID: response.headers["x-request-id"])
+                    }
+                    throw AiError(.unknown, e)
+                }
+                if plan && !stream.completed { throw AiError(.truncated) }
                 if !stream.contentReceived {
                     throw AiError(
                         .emptyResponse,
@@ -179,6 +218,8 @@ public final class AiClient: @unchecked Sendable {
                 }
                 return ChatOutcome(text: collected.text, reasoningUsed: caps.reasoning)
             }
+        } catch let refused as PlanTokenRefused {
+            throw refused
         } catch { throw AiClient.classify(error) }
     }
 
@@ -187,6 +228,16 @@ public final class AiClient: @unchecked Sendable {
     /// Maps whatever went wrong to an `AiError`. Idempotent on an `AiError`.
     public static func classify(_ error: Error) -> AiError {
         if let e = error as? AiError { return e }
+        if error is PlanTokenRefused { return AiError(.planRefused, "HTTP 401") }
+        if let account = error as? ChatGPTError {
+            switch account {
+            case .signedOut, .sessionEnded: return AiError(.planSignIn)
+            case .planNotEnabled: return AiError(.planNotEnabled)
+            case .cancelled: return AiError(.cancelled, "The request was cancelled.")
+            case .network: return AiError(.network, "The endpoint could not be reached.")
+            default: return AiError(.unknown)
+            }
+        }
         if let g = error as? GuardFailure { return AiError(g.code, g.message) }
         if let o = error as? AiOriginError { return AiError(.unauthorized, o.message) }
         if let h = error as? HttpError {

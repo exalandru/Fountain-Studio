@@ -68,14 +68,35 @@ final class AssistantController {
 
     var profile: ConnectionProfile { _ = configRevision; return service.activeProfile }
 
-    /// The key is present, or the provider needs none.
+    /// A command can be sent: a key, a provider that needs none, or the ChatGPT plan.
     var isConfigured: Bool {
         _ = configRevision
-        return !ProviderPresets.preset(profile.provider).apiKeyRequired || service.keys.hasKey(for: profile.id)
+        return service.isReady
     }
 
-    /// "Anthropic · claude-sonnet".
-    var providerTag: String { Loc.string("ai.provider." + profile.provider.rawValue) + " · " + profile.model }
+    /// What is said when it cannot.
+    var notReadyMessage: String {
+        guard profile.provider == .openai else { return Loc.string("ai.error.noKey") }
+        if service.usesChatGPTPlan { return Loc.string("ai.error." + (service.chatGPT?.status.signedIn == true ? "planNotEnabled" : "planSignIn")) }
+        // A key is stored but the author signed out of the plan and has not chosen it again.
+        return Loc.string(service.keys.hasKey(for: profile.id) ? "ai.error.openAINotSetUp" : "ai.error.noKey")
+    }
+
+    var usesChatGPTPlan: Bool {
+        _ = configRevision
+        return service.usesChatGPTPlan
+    }
+
+    var planLimitReached: Bool {
+        _ = configRevision
+        return service.usesChatGPTPlan && service.planLimitReached
+    }
+
+    /// "Anthropic · claude-sonnet", "ChatGPT plan · GPT-6.1 Sol".
+    var providerTag: String {
+        if usesChatGPTPlan { return Loc.string("ai.chatgpt.tag") + " · " + (service.planModel?.name ?? "") }
+        return Loc.string("ai.provider." + profile.provider.rawValue) + " · " + profile.model
+    }
 
     static var promptLocale: PromptLocale {
         (Locale.preferredLanguages.first ?? "en").hasPrefix("fr") ? .fr : .en
@@ -100,7 +121,7 @@ final class AssistantController {
     func start(_ section: Section) {
         guard !isRunning(section), let document = window.document_ else { return }
         guard isConfigured else {
-            runs[section] = Run(error: Loc.string("ai.error.noKey"))
+            runs[section] = Run(error: notReadyMessage)
             window.openAssistantSettings()
             return
         }
@@ -201,7 +222,7 @@ final class AssistantController {
         let e = AiClient.classify(error)
         let base = Loc.string("ai.error." + e.code.rawValue)
         switch e.code {
-        case .invalidRequest, .unknown:
+        case .invalidRequest, .unknown, .planRefused:
             let detail = String(e.detail.prefix(300))
             return detail.isEmpty ? base : base + " " + detail
         default: return base
@@ -281,7 +302,7 @@ final class AssistantController {
             bibleDrafts[entryID]?.running != true
         else { return }
         guard isConfigured else {
-            bibleDrafts[entryID] = Run(error: Loc.string("ai.error.noKey"))
+            bibleDrafts[entryID] = Run(error: notReadyMessage)
             window.openAssistantSettings()
             return
         }
@@ -535,7 +556,7 @@ final class ToolSession {
         guard let owner else { return }
         task?.cancel()
         guard owner.isConfigured else {
-            error = Loc.string("ai.error.noKey")
+            error = owner.notReadyMessage
             owner.window.openAssistantSettings()
             return
         }

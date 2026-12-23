@@ -66,7 +66,7 @@ final class AskController {
         let asked = (question ?? draft).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !asked.isEmpty, !running, canAsk else { return }
         guard window.assistant.isConfigured else {
-            push(Entry(question: asked, outcome: .failure(Loc.string("ai.error.noKey")), model: "", elapsed: 0, passages: []))
+            push(Entry(question: asked, outcome: .failure(window.assistant.notReadyMessage), model: "", elapsed: 0, passages: []))
             window.openAssistantSettings()
             return
         }

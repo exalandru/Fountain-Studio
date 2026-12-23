@@ -38,3 +38,35 @@ extension AiProfileStore {
         return config
     }
 }
+
+/// How OpenAI is paid: the ChatGPT plan, an API key, or nothing chosen yet.
+public enum OpenAIAccess: String, Sendable { case plan, key, none }
+
+// The ChatGPT plan's choices, in UserDefaults: no token, no address, no key.
+extension AiProfileStore {
+    public var openAIAccess: OpenAIAccess? {
+        get { defaults.string(forKey: "ai.openai.access").flatMap(OpenAIAccess.init(rawValue:)) }
+        nonmutating set { defaults.set(newValue?.rawValue, forKey: "ai.openai.access") }
+    }
+
+    /// The model chosen for the plan (the key's model stays in the profile).
+    public var planModel: String? {
+        get { defaults.string(forKey: "ai.openai.planModel") }
+        nonmutating set { defaults.set(newValue, forKey: "ai.openai.planModel") }
+    }
+
+    /// The account's models as last listed.
+    public var planModels: [ChatGPTModel] {
+        defaults.data(forKey: "ai.openai.planModels").flatMap { try? JSONDecoder().decode([ChatGPTModel].self, from: $0) } ?? []
+    }
+
+    public func setPlanModels(_ models: [ChatGPTModel]) {
+        defaults.set(try? JSONEncoder().encode(models), forKey: "ai.openai.planModels")
+    }
+
+    /// The « you are using your plan » message was shown.
+    public var planWelcomeShown: Bool {
+        get { defaults.bool(forKey: "ai.chatgpt.welcomeShown") }
+        nonmutating set { defaults.set(newValue, forKey: "ai.chatgpt.welcomeShown") }
+    }
+}

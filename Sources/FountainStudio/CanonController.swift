@@ -86,7 +86,7 @@ final class CanonController {
     func start() {
         guard !running, canRun, let project else { return }
         guard window.assistant.isConfigured else {
-            error = Loc.string("ai.error.noKey")
+            error = window.assistant.notReadyMessage
             window.openAssistantSettings()
             return
         }

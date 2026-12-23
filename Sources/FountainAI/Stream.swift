@@ -14,6 +14,8 @@ public struct RequestLimits: Sendable, Equatable {
     public var maxContentChars: Int
 
     public static let idleCapMs = 30_000
+    /// While a model may reason: many services send nothing at all until the answer starts.
+    public static let reasoningIdleCapMs = 300_000
     public static let defaultMaxResponseBytes = 2 * 1024 * 1024
     public static let defaultMaxFrameBytes = 512 * 1024
     public static let defaultMaxContentChars = 1_000_000
@@ -34,6 +36,11 @@ public struct RequestLimits: Sendable, Equatable {
 
 public enum AiErrorCode: String, Sendable, CaseIterable {
     case unauthorized, rateLimit, timeout, contextLength, emptyResponse, network, invalidRequest, cancelled, responseTooLarge, unknown
+    /// The stream ended before the provider said the answer was whole.
+    case truncated
+    // The ChatGPT plan: limit reached, session over, permission missing, account or policy excluded, temporary,
+    // refused, or no way of paying chosen for OpenAI.
+    case usageLimit, planSignIn, planNotEnabled, planNotEligible, planUnavailable, planRefused, openAINotSetUp
 }
 
 /// An error the assistant reports. `code` is what the interface localizes; `detail` is the English text of the
@@ -162,6 +169,8 @@ struct StreamOutcome: Sendable {
     var contentReceived = false
     var reasoningReceived = false
     var error: String?
+    var errorCode: String?
+    var completed = false
 }
 
 private func assertContentLength(_ response: TransportResponse, _ limit: Int) throws {
@@ -209,7 +218,8 @@ func readProviderStream(
     func accept(_ data: String) throws {
         guardian.noteNetworkProgress(0)
         let frame = parseFrame(data)
-        if let e = frame.error, outcome.error == nil { outcome.error = e }
+        if let e = frame.error, outcome.error == nil { outcome.error = e; outcome.errorCode = frame.errorCode }
+        if frame.completed { outcome.completed = true }
         if frame.reasoning && !outcome.reasoningReceived { outcome.reasoningReceived = true; onReasoning() }
         if !frame.content.isEmpty {
             outcome.contentReceived = true

@@ -1369,7 +1369,7 @@ goes through `AiClient`, which asks a transport to send it and names the command
 |---|---|---|
 | `Profile.swift` | `ConnectionProfile`, `AiConfig` (same JSON shape as the Electron `ai-settings.json`), `sanitize`, presets, `aiEndpointOrigin` | `shared/ai/index.ts`, `origin.ts`, `providers/index.ts` |
 | `Providers.swift` | the four adapters (openai incl. Mistral and the `local` `/v1` server, anthropic, google, ollama): request plans, `parseFrame`, `degrade`; `compactJSON` writes bodies like `JSON.stringify` | `shared/ai/providers/*` |
-| `Stream.swift` | limits, `RequestGuard` (deadline, idle, byte / frame / content caps), SSE and NDJSON reader | `shared/ai/limits.ts`, `main/ai/guard.ts`, `stream.ts` |
+| `Stream.swift` | limits, `RequestGuard` (deadline, idle: 30 s, 5 min when the model may reason, byte / frame / content caps), SSE and NDJSON reader | `shared/ai/limits.ts`, `main/ai/guard.ts`, `stream.ts` |
 | `Client.swift` | `AiClient`: capability memo per (provider, URL, model), degradation ladder (4 attempts), `chat` / `testConnection` / `listModels`, error classification, origin check | `main/ai/proxy.ts` |
 | `Transport.swift` | `AiTransport`; `URLSessionTransport` (ephemeral, no cache / cookies / credentials, redirects refused, the command in a URLProtocol property that never goes on the wire) | `fetch` of `proxy.ts` |
 | `StubTransport.swift` | in-process transport replaying wire samples: what every test and every capture uses | n/a |
@@ -1576,6 +1576,29 @@ keys are left alone.
 `--speech-stub-fail=network|key`, `--capture-reading-volume=0`, `--capture-reading-log=<file>`, `--ai-speech-list=1`; shell states
 `read=1|TEXT`, `readoptions=1`, `readwait=1`, `voices=NAME`. A rebuilt ad-hoc copy that opens a document on an external volume
 blocks in `open()` on the macOS permission prompt: put the documents, ready file and log in the scratch folder.
+
+## Continue with ChatGPT (plan read-aloud step 4)
+
+The helpers on OpenAI are paid by an API key or by the author's ChatGPT plan (`OpenAIAccess`: `plan` / `key` / `none`, never changed
+by the app's own initiative). The plan follows OpenAI's documented flow for open source apps: public client, PKCE, dynamic
+registration (`dynamic_agent_client`, then the issued client ID), no secret, no server of ours. Endpoints, scopes and names are in
+`FountainAI/ChatGPT.swift` and nowhere else.
+
+| Where | What |
+|---|---|
+| `LoopbackListener.swift` | A socket bound to 127.0.0.1, random port, path `/auth/callback`, one attempt, 5 minutes at most. One valid `GET` (right `Host` and `state`); anything else is answered 400 and ignored. Fixed pages, nothing echoed. |
+| `ChatGPTIdentity.swift` | ID token: RS256 only, signature against the published JWKS (Security), `iss`, `aud` / `azp`, `exp` / `iat` / `nbf` (5 s), `nonce`, `sub`. |
+| `ChatGPTSession.swift` (actor) | Sign-in, one account. Keychain item `chatgpt.session` (tokens, removed at sign-out) and `chatgpt.registration` (host ID, issued client ID, subject, email; no token). Renewal 60 s before expiry, serialised, the rotated refresh token stored before use; a terminal refresh error removes the tokens. Sign-out stops requests, revokes (3 tries), always removes the record. |
+| `ChatGPTPlan.swift` | `POST /v1/responses`: `model`, `instructions`, `input`, `reasoning.effort`, `store: false`, `stream: true`; no `temperature`, no output limit, no system message. Success only on `response.completed`. A refused `reasoning` is dropped and remembered. Documented error codes to `AiErrorCode`. |
+| `AiService` (`Tasks.swift`) | Picks the route; one renewal on 401, two retries of a 503 refusal, none on the usage limit (flag for the card). The model list is asked at sign-in and on demand, then kept. |
+| `FountainStudio` | The Account row, the welcome message and the privacy sheet (`ChatGPTViews.swift`), the limit card (`AssistantTab`). |
+
+`UserDefaults`: `ai.openai.access`, `ai.openai.planModel`, `ai.openai.planModels` (slug and name), `ai.chatgpt.welcomeShown`; no
+token. Speech has no path to the ChatGPT token (it is not an `AiKeys` account). Nothing is sent by opening the settings.
+
+The app is not sandboxed and needs no entitlement to listen on the loopback: `<app>/Contents/MacOS/FountainStudio
+--loopback-probe=<file>` proves it on a signed bundle (no window, no browser). `PRIVACY.md` at the root is a resource of the app.
+Captures: `--ai-stub --ai-stub-provider=openai --ai-chatgpt=out|plan|welcome|limit`.
 
 ## Build
 

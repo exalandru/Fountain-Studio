@@ -55,8 +55,14 @@ No key and no model are bundled: you point the application at your own provider:
 Ollama, or any OpenAI-compatible endpoint, including a server on your own machine. Your key is stored in the macOS Keychain;
 when the Keychain refuses it, the key is held for the session only rather than written to disk in the clear.
 
-Nothing else reaches the network. There is no updater, no telemetry and no account: every feature other than these ones works
-offline. A script is sent only when you ask for an analysis.
+With OpenAI you can also use your ChatGPT plan instead of a key (**Use your ChatGPT plan**: "Continue with ChatGPT" in the AI
+settings, for eligible Plus and Pro accounts; [learn more](https://help.openai.com)). The app is free either way, and OpenAI does
+not sponsor or endorse it.
+
+The script can also be read aloud, with Mac voices or a speech provider of your choice.
+
+Nothing else reaches the network. There is no updater, no telemetry and no account with us: every feature other than these ones
+works offline. Text is sent only when you ask. See the [privacy statement](PRIVACY.md).
 
 ## Install
 

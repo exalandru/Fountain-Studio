@@ -215,6 +215,24 @@ private final class Events: @unchecked Sendable {
         #expect(error?.detail.contains("stopped sending") == true)
     }
 
+    @Test func aModelThatMayReasonIsGivenLongerSilences() async throws {
+        final class Seen: @unchecked Sendable { let lock = NSLock(); var idle: [Int] = [] }
+        let seen = Seen()
+        let client = AiClient(
+            transport: StubTransport { _, _ in .sse(okStream) },
+            limits: { limits in seen.lock.withLock { seen.idle.append(limits.idleMs) }; return limits })
+        var profile = openAI()
+        profile.timeoutMs = 600_000
+        profile.reasoningEnabled = false
+        _ = try await client.chat(profile: profile, apiKey: "K", request: request(), command: "test")
+        profile.reasoningEnabled = true
+        _ = try await client.chat(profile: profile, apiKey: "K", request: request(), command: "test")
+        // Never longer than the author's own limit.
+        profile.timeoutMs = 60_000
+        _ = try await client.chat(profile: profile, apiKey: "K", request: request(), command: "test")
+        #expect(seen.lock.withLock { seen.idle } == [30_000, 300_000, 60_000])
+    }
+
     @Test func aResponseOverTheLocalLimitIsRefused() async {
         let big = String(repeating: "x", count: 5_000)
         let frames = (0..<20).map { _ in "data: {\"choices\":[{\"delta\":{\"content\":\"\(big)\"}}]}\n\n" }.joined()
