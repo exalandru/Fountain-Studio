@@ -131,9 +131,12 @@ Called `project.json` in companion format 1; same schema, only the name and `for
     "inconsistencies": { "items": [], "analyzedAt": null },
     "voiceConsistency": {},
     "repetitions": { "items": [], "analyzedAt": null }
-  }
+  },
+  "reading": { "voices": { "": { "mistral": "voice_592" }, "JONAS": { "google": "Puck" } } }
 }
 ```
+
+`reading` is absent until a reading voice is chosen.
 
 Every key may be absent (the default shown is used). Types and limits:
 
@@ -174,6 +177,11 @@ laziness as everything else: with no companion folder on disk, a choice is kept 
 Switching a view mode never creates the folder and never marks an untouched script as edited; with the folder
 present it is a companion change like any other (the document becomes "edited" and autosaves it).
 
+`reading.voices` (**minor addition**): the reading voices of who has no bible sheet, keyed by character name (`""` is the narrator;
+at most 300 names of at most 200 units), then by speech provider (`mistral` `elevenlabs` `google` `local` `mac`; at most 8
+entries, the voice id a non-empty string of at most 200 units, others dropped). Unknown fields of `reading` are kept.
+Suggested voices are computed and never written.
+
 `items` is a list of at most 500 findings; `analyzedAt` a finite number or null.
 
 A finding: `id` (string, at most 100 units), `type` (`continuity` `chronology` `character` `location`
@@ -211,6 +219,7 @@ outside the lists, is dropped; a reference with a missing or non-string part is 
 | `fields` | object; only the keys of the kind survive, string values only, each at most 4 000 units, newlines kept. Character: `role wants fears arc voice background`; location: `atmosphere meaning history`; object: `significance history`; concept: `definition rules` |
 | `draftedAt` | finite number or null (the time of the last AI draft into the sheet) |
 | `updatedAt` | finite number, default 0 |
+| `readingVoices` | optional, written only when one was chosen: `{ provider: voice id }`, the rules of `script.json` `reading.voices`; when a bible is merged into a project, voices the result lacks are added and existing ones stay |
 | `relations` | optional, written only when not empty: links to other sheets (see "`bible.json` of a project: `relations`") |
 
 Facts about a sheet (scene count, lines, appearances) are never stored: they are derived from the parse
@@ -559,6 +568,17 @@ Core's `ProjectMembership.resolve` decides, alone. The walk skips the descent in
 (symlinks, hidden entries, packages, `*.fountainstudio`, `*.fountainproject`, a subfolder holding a project of its
 own, whose project folder is still listed so that Core sees the nesting); `prune: false` lists everything, and a test
 holds that both give the same members and the same exclusion report.
+
+## Speech settings and audio cache (outside the companion folders)
+
+`UserDefaults` key `speech.config`, JSON text, no key in it: `provider` (`mistral`), `models` (`{ provider: model }`, absent = the
+provider's default), `localAddress` (`http://localhost:8080`), `actParentheticals` (true), `firstUseAnswered` (false),
+`localKeyOrigin` (origin the local server's speech key was entered for, absent without one). A wrong value reads as the default.
+
+Keys are in the Keychain: `helpers.<provider>` and `speech.<provider>`.
+
+`~/Library/Caches/<bundle id>/ReadAloud/`: one audio file (WAV or MP3, no extension) per clip, named by the SHA-256 of what it
+depends on; disposable, at most 500 MB, the least recently used removed first.
 
 ## Electron inventory
 

@@ -51,6 +51,26 @@ public func isBibleImageName(_ image: String, id: String) -> Bool {
 /// companion went to format 2 (`script.json`); it is its own constant and does not follow it.
 public let bibleFormatVersion = 1
 
+public let maxReadingVoices = 8
+
+/// Reading voices by speech provider: `{ "mistral": "<voice id>" }`. Non-strings, empty or over-long values are dropped.
+func parseReadingVoices(_ value: JSONValue?) -> OrderedMap<String> {
+    var out = OrderedMap<String>()
+    for (provider, voice) in (value?.objectValue ?? OrderedMap()).entries {
+        guard out.count < maxReadingVoices, !provider.isEmpty, provider.utf16.count <= 40,
+            let id = voice.stringValue, !id.isEmpty, id.utf16.count <= 200
+        else { continue }
+        out[provider] = id
+    }
+    return out
+}
+
+func readingVoicesJSON(_ voices: OrderedMap<String>) -> JSONValue {
+    var out = OrderedMap<JSONValue>()
+    for (provider, voice) in voices.entries { out[provider] = .string(voice) }
+    return .object(out)
+}
+
 public let maxBibleRelations = 50
 public let maxBibleRelationLength = 300
 
@@ -115,6 +135,9 @@ public struct BibleEntry: Equatable, Sendable {
     /// Links to other sheets (at most 50). Written only when not empty; read by `BibleFile` only (the
     /// Electron importer keeps a `relations` field of an old file as an unknown one).
     public var relations: [BibleRelation]
+    /// The voice that reads this character aloud, per speech provider. Written only when one was chosen; read by
+    /// `BibleFile` only, like `relations`.
+    public var readingVoices = OrderedMap<String>()
     /// Fields of the entry this version does not know, kept verbatim.
     public var extra: OrderedMap<JSONValue>
 
@@ -136,7 +159,7 @@ public struct BibleEntry: Equatable, Sendable {
     }
 
     static let known = ["id", "kind", "name", "aliases", "image", "fields", "draftedAt", "updatedAt"]
-    static let knownWithRelations = known + ["relations"]
+    static let knownWithRelations = known + ["relations", "readingVoices"]
 
     func toJSON() -> JSONValue {
         var prose = OrderedMap<JSONValue>()
@@ -148,6 +171,7 @@ public struct BibleEntry: Equatable, Sendable {
             ("draftedAt", jsonOptionalNumber(draftedAt)), ("updatedAt", .number(updatedAt)),
         ]
         if !relations.isEmpty { pairs.append(("relations", .array(relations.map { $0.toJSON() }))) }
+        if !readingVoices.isEmpty { pairs.append(("readingVoices", readingVoicesJSON(readingVoices))) }
         return jsonObject(pairs, extra: extra)
     }
 }
@@ -219,12 +243,13 @@ func parseBibleEntries(
 
         let extra = entry.extra(known: readsRelations ? BibleEntry.knownWithRelations : BibleEntry.known)
         for key in extra.keys { notes.unknownFields.append("entries[\(position)].\(key)") }
-        entries.append(
-            BibleEntry(
+        var added = BibleEntry(
                 id: id, kind: kind, name: name, aliases: aliases, image: image, fields: fields,
                 draftedAt: entry.finite("draftedAt"), updatedAt: entry.finite("updatedAt") ?? 0,
                 relations: readsRelations ? BibleRelation.parseList(entry["relations"], ownerId: id) : [],
-                extra: keepsUnknownFields ? extra : OrderedMap()))
+                extra: keepsUnknownFields ? extra : OrderedMap())
+        if readsRelations { added.readingVoices = parseReadingVoices(entry["readingVoices"]) }
+        entries.append(added)
     }
     return entries
 }

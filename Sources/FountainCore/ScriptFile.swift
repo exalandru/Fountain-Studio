@@ -452,12 +452,18 @@ public struct ScriptFile: Equatable, Sendable, Codable {
     public var view = ViewState()
     public var revision = RevisionState()
     public var assistant = AssistantState()
+    /// `reading.voices`: the reading voices of who has no sheet, by character name ("" = the narrator), then by speech
+    /// provider. Absent from the file until one is chosen.
+    public var readingVoices = OrderedMap<OrderedMap<String>>()
+    /// Fields of `reading` this version does not know, kept verbatim.
+    public var readingExtra = OrderedMap<JSONValue>()
     /// Fields of the root this version does not know, kept verbatim.
     public var extra = OrderedMap<JSONValue>()
 
     public init() {}
 
-    static let known = ["format", "view", "revision", "assistant"]
+    static let known = ["format", "view", "revision", "assistant", "reading"]
+    static let maxReadingNames = 300
 
     /// Reads and sanitises a file. Throws `CompanionError`: a newer `format` is refused (the
     /// caller opens the project read-only), an unreadable file is the caller's to report.
@@ -466,15 +472,27 @@ public struct ScriptFile: Equatable, Sendable, Codable {
         view = ViewState.parse(root["view"])
         revision = RevisionState.parse(root["revision"])
         assistant = AssistantState.parse(root["assistant"])
+        let reading = Rec(root["reading"])
+        for (name, value) in (reading["voices"]?.objectValue ?? OrderedMap()).entries {
+            let voices = parseReadingVoices(value)
+            if readingVoices.count < Self.maxReadingNames, name.utf16.count <= 200, !voices.isEmpty { readingVoices[name] = voices }
+        }
+        readingExtra = reading.extra(known: ["voices"])
         extra = root.extra(known: Self.known)
     }
 
     public func toJSON() -> JSONValue {
-        jsonObject(
-            [
-                ("format", jsonNumber(companionFormatVersion)), ("view", view.toJSON()),
-                ("revision", revision.toJSON()), ("assistant", assistant.toJSON()),
-            ], extra: extra)
+        var pairs: [(String, JSONValue)] = [
+            ("format", jsonNumber(companionFormatVersion)), ("view", view.toJSON()),
+            ("revision", revision.toJSON()), ("assistant", assistant.toJSON()),
+        ]
+        if !readingVoices.isEmpty || !readingExtra.isEmpty {
+            var voices = OrderedMap<JSONValue>()
+            for (name, chosen) in readingVoices.entries { voices[name] = readingVoicesJSON(chosen) }
+            let reading: [(String, JSONValue)] = readingVoices.isEmpty ? [] : [("voices", .object(voices))]
+            pairs.append(("reading", jsonObject(reading, extra: readingExtra)))
+        }
+        return jsonObject(pairs, extra: extra)
     }
 
     /// Sorted keys, two-space indentation, trailing newline.

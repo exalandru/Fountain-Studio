@@ -81,12 +81,12 @@ public final class AiKeys: @unchecked Sendable {
     public init(store: any KeyStore) { self.store = store }
 
     public static func account(for profileId: String) -> String { "helpers." + profileId }
+    /// The account of the key entered for speech alone.
+    public static func speechAccount(for provider: String) -> String { "speech." + provider }
 
-    public func key(for profileId: String) -> String? {
-        let account = Self.account(for: profileId)
-        if let k = try? session.read(account: account) { return k }
-        return (try? store.read(account: account)) ?? nil
-    }
+    public func key(for profileId: String) -> String? { value(Self.account(for: profileId)) }
+
+    public func speechKey(for provider: String) -> String? { value(Self.speechAccount(for: provider)) }
 
     public func hasKey(for profileId: String) -> Bool { !(key(for: profileId) ?? "").isEmpty }
 
@@ -97,8 +97,19 @@ public final class AiKeys: @unchecked Sendable {
 
     /// Stores `key` (an empty string removes it). Returns false when only memory could hold it.
     @discardableResult
-    public func set(_ key: String, for profileId: String) -> Bool {
-        let account = Self.account(for: profileId)
+    public func set(_ key: String, for profileId: String) -> Bool { put(key, Self.account(for: profileId)) }
+
+    @discardableResult
+    public func setSpeechKey(_ key: String, for provider: String) -> Bool { put(key, Self.speechAccount(for: provider)) }
+
+    public func remove(_ profileId: String) { set("", for: profileId) }
+
+    private func value(_ account: String) -> String? {
+        if let k = try? session.read(account: account) { return k }
+        return (try? store.read(account: account)) ?? nil
+    }
+
+    private func put(_ key: String, _ account: String) -> Bool {
         lock.lock(); sessionAccounts.remove(account); lock.unlock()
         try? session.delete(account: account)
         if key.isEmpty { try? store.delete(account: account); return true }
@@ -111,8 +122,6 @@ public final class AiKeys: @unchecked Sendable {
             return false
         }
     }
-
-    public func remove(_ profileId: String) { set("", for: profileId) }
 
     /// The key an earlier build stored for its profile `id`. Read only; throws when the Keychain refuses.
     func previousKey(_ id: String) throws -> String? { try store.read(account: id) }

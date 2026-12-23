@@ -425,6 +425,12 @@ public enum BibleMerge {
             changed = true
         }
 
+        // Reading voices: what the result lacks is filled; a voice it already has stays.
+        for (provider, voice) in entry.readingVoices.entries where slot.entry.readingVoices[provider] == nil {
+            slot.entry.readingVoices[provider] = voice
+            changed = true
+        }
+
         // The picture.
         if let image = entry.image, let fingerprint = source.imageFingerprints[image] {
             let to = bibleImageName(id: slot.id, ext: ext(of: image))

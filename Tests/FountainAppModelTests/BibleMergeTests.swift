@@ -31,6 +31,17 @@ import Testing
 
     static func entry(_ file: BibleFile, _ name: String) -> BibleEntry? { file.entries.first { $0.name == name } }
 
+    @Test func chosenReadingVoicesFollowTheSheet() throws {
+        var a = Self.sheet("bib-m", "MARA")
+        a.readingVoices["mistral"] = "left"
+        var b = Self.sheet("bib-x", "MARA")
+        b.readingVoices["mistral"] = "right"
+        b.readingVoices["google"] = "Kore"
+        let plan = BibleMerge.plan(base: BibleFile(entries: [a]), incoming: [Self.incoming("Ep1", [b])])
+        let voices = try Self.merged(plan).bible.entries[0].readingVoices
+        #expect(voices["mistral"] == "left" && voices["google"] == "Kore")
+    }
+
     // MARK: Identical, fill, conflict
 
     @Test func identicalSheetsAndFieldsMergeSilently() throws {

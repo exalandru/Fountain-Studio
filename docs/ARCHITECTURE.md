@@ -1530,6 +1530,23 @@ Key 0 of the end run: 178-200 ms, once per jump (unchanged). One run with spelli
 continuous spell checking costs about 1.5-3 ms per key. Against the Step 5 re-run (21.5 / 13.6 / 7.3, 23.4 / 13.5 / 9.6) the machine was slower
 in the same way as at Step 5 (spelling off, tight: +2.6 / +3.1 / +1.2); recorded, not asserted.
 
+## Read aloud: the engine (plan read-aloud step 2)
+
+No UI yet: the player, the voices sheet and the Speech block of the settings are step 3.
+
+| Where | What |
+|---|---|
+| `FountainCore/ReadingUnits.swift` | `readingUnits(_:options:)`: from the parse, one unit per element with its speaker, spoken text (marks, notes, boneyard removed; whitespace as one space), cues, source range and scene. Cue extensions, parentheticals, sections, synopses, page breaks and the title page are never read. `readingCues` maps a parenthetical (EN, FR) to `ReadingCue`; a part that is not exactly a known term directs nothing and leaves no trace. |
+| `FountainAI/Speech.swift` | `SpeechProvider`, `SpeechRequest`, `SpeechVoice`, `SpeechError`, `SpeechClient` (speak, list voices, check a key) over `AiTransport`: one deadline per request, 48 MB cap, commands `speech.speak` / `speech.voices` / `speech.testKey`. |
+| `FountainAI/SpeechAdapters.swift` | Mistral (`/v1/audio/speech`, `/v2/audio/voices`), ElevenLabs (`/v1/text-to-speech/{voice}`, `/v2/voices`), Gemini (`:generateContent`, `/v1beta/voices`), local server (`/v1/audio/speech`, `/v1/audio/voices?model=`). `[ ] < > |` of the script are replaced before sending, so no script text acts as a tag; a cue a provider cannot act is left out. |
+| `FountainAI/SpeechSettings.swift` | `speech.config` in `UserDefaults` (no key) and the key rule: account `speech.<provider>`, else the Helpers key of the same account when that profile has the same origin; the local server's own key is bound to the origin it was entered for. Online providers are only called at their official address. |
+| `FountainStudio/MacVoices.swift` | Mac voices rendered to memory (WAV); cues shift pitch, rate, volume. The synthesizer delivers on the main queue, so the silence limit is counted there. |
+| `FountainStudio/SpeechAudio.swift` | `decodeSpeechAudio`: WAV or MP3 to `AVAudioPCMBuffer`. |
+| `FountainStudio/ReadAloudCache.swift` | `~/Library/Caches/<bundle id>/ReadAloud/`, name = SHA-256 of provider, model, voice, text, cues, language (R7); 500 MB, least recently used first. |
+| `FountainStudio/ReadingVoices.swift` | `scriptLanguage` and `suggestedVoices` (deterministic, never written). |
+
+Chosen reading voices are stored per provider on the bible sheet or in `script.json` (`FORMAT.md`).
+
 ## Build
 
 Run from the repository root:
