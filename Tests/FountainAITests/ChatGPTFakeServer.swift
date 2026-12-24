@@ -13,12 +13,20 @@ final class RecordingKeyStore: KeyStore, @unchecked Sendable {
     private let lock = NSLock()
     private var items: [String: String] = [:]
     var failWrites = false
-    func read(account: String) throws -> String? { lock.withLock { items[account] } }
+    var failReads = false
+    var failDeletes = false
+    func read(account: String) throws -> String? {
+        if failReads { throw KeychainError(status: -2) }
+        return lock.withLock { items[account] }
+    }
     func write(_ key: String, account: String) throws {
         if failWrites { throw KeychainError(status: -1) }
         lock.withLock { items[account] = key }
     }
-    func delete(account: String) throws { lock.withLock { items[account] = nil } }
+    func delete(account: String) throws {
+        if failDeletes { throw KeychainError(status: -3) }
+        lock.withLock { items[account] = nil }
+    }
     var all: [String: String] { lock.withLock { items } }
 }
 
@@ -79,6 +87,8 @@ final class FakeOpenAI: AiTransport, @unchecked Sendable {
     var responses: [StubTransport.Reply] = [FakeOpenAI.answer("OK")]
     var onResponsesRequest: (@Sendable (RequestPlan) -> Void)?
     var refreshDelayMs = 0
+    /// The error code exchanges of an authorization code are refused with.
+    var rejectsCode: String?
 
     let issuedClientID = "oaiapp_TEST"
     private let lock = NSLock()
@@ -205,6 +215,7 @@ final class FakeOpenAI: AiTransport, @unchecked Sendable {
         let invalid = StubTransport.Reply.json("{\"error\":\"invalid_grant\"}", status: 400)
         if form["client_secret"] != nil || form["resource"] != ChatGPT.apiBase || form["client_id"] != issuedClientID { return invalid }
         if form["grant_type"] == "authorization_code" {
+            if let rejectsCode { return .json("{\"error\":\"\(rejectsCode)\"}", status: 400) }
             guard let query = lock.withLock({ codes.removeValue(forKey: form["code"] ?? "") }),
                 query["redirect_uri"] == form["redirect_uri"], let verifier = form["code_verifier"],
                 pkceChallenge(verifier) == query["code_challenge"]

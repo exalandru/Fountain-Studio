@@ -1,4 +1,5 @@
 import FountainAI
+import FountainAppModel
 import Foundation
 import Testing
 
@@ -7,15 +8,27 @@ import Testing
 // The ChatGPT account in the AI settings: which row shows, what switching keeps, and that opening the pane asks
 // nothing. The account is preloaded in memory; the sign-in flow itself is tested in FountainAITests.
 
+/// A Keychain that can refuse to delete.
+private final class Stubborn: KeyStore, @unchecked Sendable {
+    private let items = MemoryKeyStore()
+    var refusesDeletes = false
+    func read(account: String) throws -> String? { try items.read(account: account) }
+    func write(_ key: String, account: String) throws { try items.write(key, account: account) }
+    func delete(account: String) throws {
+        if refusesDeletes { throw CocoaError(.fileWriteNoPermission) }
+        try items.delete(account: account)
+    }
+}
+
 @MainActor
 @Suite struct ChatGPTSettingsTests {
     private struct Rig {
         let transport = StubTransport { _, _ in .json("{}", status: 500) }
-        let account = MemoryKeyStore()
+        let account = Stubborn()
         let keys = AiKeys(store: MemoryKeyStore())
         let profiles: AiProfileStore
         let service: AiService
-        let suite = "io.fountainstudio.tests.chatgptui.\(UUID().uuidString)"
+        let suite = testSuite("io.fountainstudio.tests.chatgptui")
 
         init(signedIn: Bool, scopes: String = "chatgpt.tokens.use.direct") {
             profiles = AiProfileStore(defaults: UserDefaults(suiteName: suite)!)
@@ -88,6 +101,17 @@ import Testing
         #expect(rig.keys.key(for: "openai") == "MY-KEY" && !rig.service.isReady)
     }
 
+    @Test func aSignOutTheKeychainRefusesStaysShownWithItsReason() async {
+        let rig = Rig(signedIn: true)
+        defer { rig.cleanup() }
+        rig.profiles.openAIAccess = .plan
+        rig.account.refusesDeletes = true
+        let model = AssistantSettingsModel(service: rig.service)
+        await model.signOut()
+        #expect(model.openAIRow == .plan && !model.signingOut)
+        #expect(model.accountMessage == Loc.string("ai.chatgpt.signOutKept"))
+    }
+
     @Test func cancellingASignInClosesItAndStoresNothing() async {
         let rig = Rig(signedIn: false)
         defer { rig.cleanup() }
@@ -114,5 +138,12 @@ import Testing
         #expect(PrivacyStatement.text == (try String(contentsOf: file, encoding: .utf8)))
         let blocks = PrivacyStatement.blocks(PrivacyStatement.text)
         #expect(blocks.first?.heading == 1 && blocks.count > 10)
+
+        let french = PrivacyStatement.text(file: "PRIVACY.fr")
+        #expect(french == (try String(contentsOf: file.deletingLastPathComponent().appendingPathComponent("PRIVACY.fr.md"), encoding: .utf8)))
+        let translated = PrivacyStatement.blocks(french)
+        // The same headings and as many blocks; the link to the other language is not shown.
+        #expect(translated.map(\.heading) == blocks.map(\.heading))
+        #expect(!(blocks + translated).contains { $0.text.contains("](PRIVACY") })
     }
 }

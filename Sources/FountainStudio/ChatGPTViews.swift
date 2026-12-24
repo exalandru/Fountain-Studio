@@ -11,10 +11,13 @@ enum ChatGPTLinks {
     }
 }
 
-/// `PRIVACY.md`, the repository's file, shipped inside the app: readable without a network.
+/// `PRIVACY.md` or `PRIVACY.fr.md`, the repository's files, shipped inside the app: readable without a network.
 enum PrivacyStatement {
-    static var text: String {
-        Bundle.module.url(forResource: "PRIVACY", withExtension: "md").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+    /// The statement in the interface's language: the string catalog names the file.
+    static var text: String { text(file: Loc.string("ai.privacy.file")) }
+
+    static func text(file: String) -> String {
+        Bundle.module.url(forResource: file, withExtension: "md").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
     }
 
     /// Headings and paragraphs or list items, one block each: all the Markdown the file uses.
@@ -26,7 +29,10 @@ enum PrivacyStatement {
             paragraph = []
         }
         for line in text.split(separator: "\n", omittingEmptySubsequences: false).map({ $0.trimmingCharacters(in: .whitespaces) }) {
-            if line.isEmpty {
+            // The link to the other language is for the repository: it leads nowhere inside the app.
+            if line.hasPrefix("[") && line.contains("](PRIVACY") {
+                flush()
+            } else if line.isEmpty {
                 flush()
             } else if line.hasPrefix("#") {
                 flush()

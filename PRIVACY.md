@@ -1,5 +1,7 @@
 # Privacy
 
+[Version française](PRIVACY.fr.md)
+
 Fountain Studio is a free, open source app that runs on your Mac. We run no server. We collect nothing: no account with us, no
 analytics, no telemetry, no crash reports, no update check. OpenAI and the other providers named below do not sponsor or
 endorse the app.
@@ -40,12 +42,14 @@ conversations, and the app never asks for your password or cookies.
   apply to them.
 - A token is renewed only when a request of yours needs it. Speech never uses it.
 - Sign out stops the requests, asks OpenAI to revoke the sign-in and removes the tokens from this Mac, even when OpenAI cannot
-  be reached; the app then tells you. You can also disconnect the app in ChatGPT's settings.
+  be reached; the app then tells you. If the Keychain refuses to remove them, they stay on this Mac and the app says so. You can
+  also disconnect the app in ChatGPT's settings.
 
 ## What is kept on your Mac, and how to delete it
 
 - API keys: in the macOS Keychain. Remove them in the AI settings. If the Keychain refuses a key, it is kept in memory until
-  you quit.
+  you quit. After an update from an earlier version, the Keychain item that version made is kept on purpose, so that it still
+  works: it still holds your key, and removing the key in the AI settings does not remove it (delete it by hand, see below).
 - ChatGPT sign-in: tokens in one Keychain item, removed by Sign out. After signing out, a second item keeps the identifier of
   this installation, the client identifier OpenAI issued to you, your account identifier and your email address, so that the
   next sign-in reuses them.

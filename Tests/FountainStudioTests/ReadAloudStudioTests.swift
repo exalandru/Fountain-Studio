@@ -53,6 +53,31 @@ struct ReadAloudStudioTests {
         #expect(throws: SpeechError(.badAnswer)) { _ = try decodeSpeechAudio(Data("not audio".utf8)) }
     }
 
+    /// Minor 11: a clip that cannot be written is not a bad clip.
+    @Test func aFullDiskIsNotTakenForBadAudio() {
+        let nowhere = FileManager.default.temporaryDirectory.appending(path: "fs-no-such-\(UUID().uuidString)/folder")
+        do {
+            _ = try decodeSpeechAudio(speechWAV([0, 0], sampleRate: 8_000), in: nowhere)
+            Issue.record("nothing was thrown")
+        } catch { #expect((error as? SpeechError)?.code == .diskFull) }
+    }
+
+    /// Minor 13: two servers whose addresses have the same letters and digits do not share clips.
+    @Test func theCacheNameHoldsTheServersOriginInTheHash() {
+        let request = SpeechRequest(model: "m", voice: "v", text: "Hi.")
+        let one = ReadAloudCache.name(provider: .local, request: request, server: "http://10.1.11.1:8080")
+        let two = ReadAloudCache.name(provider: .local, request: request, server: "http://10.11.1.1:8080")
+        #expect(one != two && one.count == 64 && two.count == 64)
+    }
+
+    /// Minor 6.
+    @Test @MainActor func eachErrorSaysWhatCanBeDone() {
+        #expect(speechFailure(SpeechError(.unreachable), provider: .local).hint == Loc.string("speech.hint.unreachableLocal"))
+        #expect(speechFailure(SpeechError(.unreachable), provider: .mistral).hint == Loc.string("speech.hint.unreachable"))
+        #expect(speechFailure(SpeechError(.voiceUnavailable), provider: .mistral).fix == .voices)
+        #expect(speechFailure(SpeechError(.noOutput), provider: .mistral).title == Loc.string("speech.error.noOutput"))
+    }
+
     // MARK: Cache
 
     private func cache(limit: Int = 1_000) -> ReadAloudCache {

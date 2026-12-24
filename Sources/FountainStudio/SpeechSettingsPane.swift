@@ -24,14 +24,32 @@ func speechModelName(_ id: String) -> String {
 final class SpeechSettingsModel {
     enum KeyCheck: Equatable {
         case none, checking, accepted
+        /// A server with no voice list: there is nothing that would check its key.
+        case unverifiable
         case failed(SpeechError.Code, String)
     }
 
     private(set) var settings: SpeechSettings
-    var keyDraft = ""
+    var keyDraft = "" {
+        didSet {
+            if keyDraft.isEmpty { keyProvider = nil } else if keyProvider == nil { keyProvider = provider }
+        }
+    }
     var editingKey = false
     var addressDraft: String?
-    var typingModel = false
+    /// What is typed by hand, and the provider the field was opened for: the provider can be changed elsewhere (the
+    /// reading bar) before it is stored.
+    struct ModelDraft {
+        let provider: SpeechProvider
+        var text: String
+    }
+    var modelDraft: ModelDraft?
+    var typingModel: Bool {
+        get { modelDraft != nil }
+        set { modelDraft = newValue ? ModelDraft(provider: provider, text: model) : nil }
+    }
+    /// The provider the typed key was entered for.
+    @ObservationIgnored private var keyProvider: SpeechProvider?
     var menu: String?
     private(set) var check: KeyCheck = .none
     private(set) var models: [String] = []
@@ -80,7 +98,14 @@ final class SpeechSettingsModel {
 
     /// The window shows again: what the reading bar changed meanwhile.
     func refresh() {
+        let before = provider
         settings = service.store.load()
+        if provider != before {
+            // What was typed goes to the provider it was typed for, and its results leave with it.
+            commitDrafts()
+            forgetResults()
+            models = []
+        }
         cacheBytes = service.cache.size()
         keyRevision += 1
     }
@@ -100,6 +125,11 @@ final class SpeechSettingsModel {
         forgetResults()
         models = []
         store { $0.provider = provider }
+    }
+
+    func commitModel() {
+        guard let draft = modelDraft else { return }
+        setModel(draft.text, of: draft.provider)
     }
 
     func setModel(_ name: String, of provider: SpeechProvider) {
@@ -128,12 +158,16 @@ final class SpeechSettingsModel {
     /// Keeps the typed key (the field is cleared, a key is never shown back) and has the provider check it.
     func saveKey() {
         let key = keyDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        let target = keyProvider ?? provider
         keyDraft = ""
         editingKey = false
-        guard !key.isEmpty, provider != .mac else { return }
+        guard !key.isEmpty, target != .mac else { return }
         var next = service.store.load()
-        keyIsSessionOnly = !service.store.setKey(key, for: provider, settings: &next, keys: service.keys())
+        let kept = service.store.setKey(key, for: target, settings: &next, keys: service.keys())
         keysChanged()
+        // Typed for a provider since left: stored for it, and nothing is said or asked here.
+        guard target == provider else { return }
+        keyIsSessionOnly = !kept
         checkKey()
     }
 
@@ -166,6 +200,11 @@ final class SpeechSettingsModel {
             } catch {
                 guard !Task.isCancelled, !(error is CancellationError) else { return }
                 let code = (error as? SpeechError)?.code ?? .badAnswer
+                // A server without a voice list answers 404 or something that is not one.
+                if settings.provider == .local && (code == .textRefused || code == .badAnswer) {
+                    self?.check = .unverifiable
+                    return
+                }
                 self?.check = .failed(code, Loc.format(SpeechError(code).messageKey, settings.provider.displayName))
             }
         }
@@ -204,7 +243,7 @@ final class SpeechSettingsModel {
     private func commitDrafts() {
         commitAddress()
         saveKey()
-        typingModel = false
+        commitModel()
     }
 
     func commit() { commitDrafts() }
@@ -218,7 +257,6 @@ final class SpeechSettingsModel {
 struct SpeechSettingsBlock: View {
     @Bindable var model: SpeechSettingsModel
     @FocusState private var focus: Field?
-    @State private var typedModel = ""
 
     private enum Field { case address, key, model }
 
@@ -259,7 +297,7 @@ struct SpeechSettingsBlock: View {
             switch old {
             case .address: model.commitAddress()
             case .key: model.saveKey()
-            case .model: model.setModel(typedModel, of: model.provider)
+            case .model: model.commitModel()
             case nil: break
             }
         }
@@ -278,6 +316,7 @@ struct SpeechSettingsBlock: View {
 
     private var keyHint: String {
         if case .failed(_, let message) = model.check { return message }
+        if model.check == .unverifiable { return Loc.string("speech.settings.keyUnchecked") }
         if model.keyIsSessionOnly { return Loc.string("assistant.settings.keySession") }
         return Loc.string(model.provider == .local ? "assistant.settings.keyOptional" : "assistant.settings.keychain")
     }
@@ -307,6 +346,7 @@ struct SpeechSettingsBlock: View {
             TextField("", text: Binding(get: { model.addressDraft ?? model.settings.localAddress }, set: { model.addressDraft = $0 }))
                 .textFieldStyle(.plain).font(Theme.mono(Theme.fontSMSize)).focused($focus, equals: .address)
                 .onSubmit { model.commitAddress() }
+                .accessibilityLabel(Loc.string("assistant.settings.serverAddress"))
                 .padding(.horizontal, 10).frame(width: 280, height: Theme.hL))
     }
 
@@ -356,11 +396,13 @@ struct SpeechSettingsBlock: View {
         let provider = model.provider
         if model.typingModel {
             boxed(
-                TextField("", text: $typedModel).textFieldStyle(.plain).font(Theme.mono(Theme.fontSMSize))
+                TextField("", text: Binding(get: { model.modelDraft?.text ?? "" }, set: { model.modelDraft?.text = $0 }))
+                    .textFieldStyle(.plain).font(Theme.mono(Theme.fontSMSize))
                     .focused($focus, equals: .model)
-                    .onSubmit { model.setModel(typedModel, of: provider) }
+                    .onSubmit { model.commitModel() }
+                    .accessibilityLabel(Loc.string("assistant.settings.model"))
                     .padding(.horizontal, 10).frame(width: 230, height: Theme.hL))
-                .onAppear { typedModel = model.model; focus = .model }
+                .onAppear { focus = .model }
         } else {
             Menu {
                 ForEach(choices, id: \.self) { id in Button(speechModelName(id)) { model.setModel(id, of: provider) } }

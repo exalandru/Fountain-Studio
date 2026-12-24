@@ -40,6 +40,8 @@ final class ReadAloudController {
     /// The voice reading the current unit, and whether the author's choice is no longer offered.
     private(set) var voiceName = ""
     private(set) var voiceMissing = false
+    /// Said by the bar's tooltip when no voice speaks the script's language; empty otherwise.
+    private(set) var languageNote = ""
     /// The page follows the reading until the author scrolls or moves the caret.
     private(set) var following = true
 
@@ -63,6 +65,8 @@ final class ReadAloudController {
     @ObservationIgnored private var startedAt = ContinuousClock.now
     /// The reading in progress (or paused) in any window: a new one pauses it.
     private static weak var current: ReadAloudController?
+    /// The window whose voice sample was asked last: one voice at a time.
+    private static weak var sampler: ReadAloudController?
 
     init(window: DocumentWindowController, service: @escaping () -> SpeechService = { AiRuntime.speech }) {
         self.window = window
@@ -109,6 +113,7 @@ final class ReadAloudController {
         }
         if Self.current !== self { Self.current?.pause() }
         Self.current = self
+        Self.sampler?.stopSample()
         following = true
         startedAt = .now
         installMonitors()
@@ -122,6 +127,7 @@ final class ReadAloudController {
         following = true
         if Self.current !== self { Self.current?.pause() }
         Self.current = self
+        Self.sampler?.stopSample()
         send(.play)
         present(scroll: true)
     }
@@ -310,6 +316,8 @@ final class ReadAloudController {
             request?.cancel()
             request = nil
         case .prepare(let index, let generation):
+            // An effect before this one may have voided it (the output failed).
+            guard generation == player.generation else { return }
             prepare(index, generation: generation)
         case .play(let index, let take):
             guard let buffer = clips[index] else { return send(.playbackFailed(failure(SpeechError(.badAnswer)), take: take)) }
@@ -325,7 +333,8 @@ final class ReadAloudController {
                 send(.playbackFailed(failure(error), take: take))
             }
         case .pauseAudio: output?.pause()
-        case .resumeAudio: output?.resume()
+        case .resumeAudio:
+            do { try output?.resume() } catch { send(.playbackFailed(failure(error), take: player.take)) }
         case .stopAudio: output?.stop()
         case .reload:
             guard let editor else { return }
@@ -354,8 +363,7 @@ final class ReadAloudController {
         let settings = settings
         request = Task { [weak self] in
             do {
-                guard let data = try await self?.clip(for: unit, settings: settings) else { return }
-                let buffer = try await decodedClip(data)
+                guard let buffer = try await self?.clip(for: unit, settings: settings) else { return }
                 guard let self, self.player.generation == generation, !Task.isCancelled else { return }
                 self.clips[index] = buffer.buffer
                 self.send(.prepared(index, generation: generation))
@@ -369,7 +377,9 @@ final class ReadAloudController {
     }
 
     /// The audio of one unit: from the cache (R7), else the Mac or the provider.
-    private func clip(for unit: ReadingUnit, settings: SpeechSettings) async throws -> Data {
+    private func clip(for unit: ReadingUnit, settings: SpeechSettings) async throws -> DecodedClip {
+        // Nothing to say: nothing to ask of anyone.
+        if !unit.text.contains(where: { $0.isLetter || $0.isNumber }) { return try await decodedClip(silentBeat()) }
         let service = service()
         let provider = settings.provider
         let cast = try await cast(settings)
@@ -380,20 +390,28 @@ final class ReadAloudController {
         let request = SpeechRequest(
             model: provider == .mac ? "" : settings.model(for: provider), voice: voice, text: unit.text,
             cues: settings.actParentheticals ? unit.cues : [], language: language)
-        var name = ReadAloudCache.name(provider: provider, request: request)
-        // A server's voices and models belong to its address.
-        if provider == .local { name += "-" + (aiEndpointOrigin(settings.localAddress) ?? "").filter { $0.isLetter || $0.isNumber } }
-        if let data = service.cache.clip(name) { return data }
-        let data: Data
-        if provider == .mac {
-            data = try await service.renderMac(request.text, request.voice, request.cues)
-        } else {
-            data = try await service.client.speak(
+        let name = ReadAloudCache.name(
+            provider: provider, request: request, server: provider == .local ? aiEndpointOrigin(settings.localAddress) : nil)
+        return try await Self.audio(cachedAs: name, in: service.cache) {
+            if provider == .mac { return try await service.renderMac(request.text, request.voice, request.cues) }
+            return try await service.client.speak(
                 request, provider: provider, localAddress: settings.localAddress, key: service.key(settings)?.key ?? "")
         }
+    }
+
+    /// The clip kept under `name`, else the one `fetch` gives, kept only once it has been decoded. A kept file that
+    /// does not decode is deleted and asked for once. `name` nil: nothing is read from the cache or kept.
+    private static func audio(cachedAs name: String?, in cache: ReadAloudCache, fetch: () async throws -> Data) async throws -> DecodedClip {
+        if let name, let data = cache.clip(name) {
+            do { return try await decodedClip(data) } catch let error as SpeechError where error.code == .badAnswer {
+                cache.remove(name)
+            }
+        }
+        let data = try await fetch()
+        let clip = try await decodedClip(data)
         try Task.checkCancellation()
-        service.cache.store(data, name)
-        return data
+        if let name { cache.store(data, name) }
+        return clip
     }
 
     private func cast(_ settings: SpeechSettings) async throws -> ReadingCast {
@@ -407,17 +425,7 @@ final class ReadAloudController {
     }
 
     private func failure(_ error: any Error) -> ReadingFailure {
-        let error = error as? SpeechError ?? SpeechError(.badAnswer)
-        let fix: ReadingFailure.Fix =
-            switch error.code {
-            case .noKey, .keyRefused: .key
-            case .noModel: .settings
-            case .voiceUnavailable: .voices
-            case .noCredit, .busy, .unreachable, .textRefused, .badAnswer: .retry
-            }
-        return ReadingFailure(
-            title: Loc.format(error.messageKey, settings.provider.displayName), hint: Loc.string("speech.hint." + error.code.rawValue),
-            detail: error.detail, fix: fix)
+        speechFailure(error as? SpeechError ?? SpeechError(.badAnswer), provider: settings.provider)
     }
 
     // MARK: - What is shown
@@ -432,6 +440,7 @@ final class ReadAloudController {
                 removeMonitors()
                 voiceName = ""
                 voiceMissing = false
+                languageNote = ""
             }
             return
         }
@@ -447,9 +456,11 @@ final class ReadAloudController {
             let id = cast.voices[role] ?? ""
             voiceName = listed.first { $0.id == id }?.name ?? id
             voiceMissing = cast.missing[role] != nil
+            languageNote = unspokenLanguage(language, voices: listed).map { Loc.format("reading.noLanguageVoice", $0) } ?? ""
         } else {
             voiceName = ""
             voiceMissing = false
+            languageNote = ""
         }
     }
 
@@ -535,6 +546,9 @@ final class ReadAloudController {
     /// Speaks `text` with `voice`, apart from the reading. Online samples are billed, as the sheet says.
     func sample(_ text: String, role: String, voice: String, settings: SpeechSettings, done: @escaping @MainActor (ReadingFailure?) -> Void) {
         pause()
+        if Self.current !== self { Self.current?.pause() }
+        if Self.sampler !== self { Self.sampler?.stopSample() }
+        Self.sampler = self
         stopSample()
         let service = service()
         self.settings = settings
@@ -543,17 +557,18 @@ final class ReadAloudController {
                 let language = scriptLanguage([ReadingUnit(kind: .dialogue, text: text, range: SourceRange(from: 0, to: 0))])
                 let provider = settings.provider
                 let request = SpeechRequest(model: provider == .mac ? "" : settings.model(for: provider), voice: voice, text: text, language: self?.language ?? language)
-                let name = ReadAloudCache.name(provider: provider, request: request)
-                let data: Data
-                if provider != .local, let cached = service.cache.clip(name) {
-                    data = cached
-                } else if provider == .mac {
-                    data = try await service.renderMac(text, voice, [])
+                // A server's sample is not kept.
+                let name = provider == .local ? nil : ReadAloudCache.name(provider: provider, request: request)
+                let buffer: DecodedClip
+                if !text.contains(where: { $0.isLetter || $0.isNumber }) {
+                    buffer = try await decodedClip(silentBeat())
                 } else {
-                    data = try await service.client.speak(request, provider: provider, localAddress: settings.localAddress, key: service.key(settings)?.key ?? "")
-                    if provider != .local { service.cache.store(data, name) }
+                    buffer = try await Self.audio(cachedAs: name, in: service.cache) {
+                        if provider == .mac { return try await service.renderMac(text, voice, []) }
+                        return try await service.client.speak(
+                            request, provider: provider, localAddress: settings.localAddress, key: service.key(settings)?.key ?? "")
+                    }
                 }
-                let buffer = try await decodedClip(data)
                 guard let self, !Task.isCancelled else { return }
                 if self.sampleOutput == nil { self.sampleOutput = service.makeOutput() }
                 try self.sampleOutput?.play(buffer.buffer) { done(nil) }
@@ -570,6 +585,22 @@ final class ReadAloudController {
         sampleTask = nil
         sampleOutput?.stop()
     }
+}
+
+/// What the reading bar and the voices sheet say of an error, with what to do about it.
+@MainActor
+func speechFailure(_ error: SpeechError, provider: SpeechProvider) -> ReadingFailure {
+    let fix: ReadingFailure.Fix =
+        switch error.code {
+        case .noKey, .keyRefused: .key
+        case .noModel: .settings
+        case .voiceUnavailable: .voices
+        case .noCredit, .busy, .unreachable, .textRefused, .badAnswer, .noOutput, .diskFull: .retry
+        }
+    // A server that is off is not an internet problem.
+    let hint = error.code == .unreachable && provider == .local ? "unreachableLocal" : error.code.rawValue
+    return ReadingFailure(
+        title: Loc.format(error.messageKey, provider.displayName), hint: Loc.string("speech.hint." + hint), detail: error.detail, fix: fix)
 }
 
 /// A decoded clip on its way back from the decoding task; nobody else holds it.

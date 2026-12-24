@@ -12,7 +12,7 @@ import Testing
 @MainActor
 @Suite(.serialized) struct PreferencesTests {
     static func suite() -> (UserDefaults, String) {
-        let name = "fs-test-prefs-" + UUID().uuidString
+        let name = testSuite("fs-test-prefs")
         let d = UserDefaults(suiteName: name)!
         d.removePersistentDomain(forName: name)
         return (d, name)
@@ -142,7 +142,7 @@ import Testing
 /// The zoom is one stored value (`display.zoom`), the same for every window and for Settings.
 @MainActor @Suite struct ZoomDefaultsTests {
     @Test func zoomIsStoredOnceAndReadBackAsAStep() {
-        let name = "fs-zoom-test-\(UUID().uuidString)"
+        let name = testSuite("fs-zoom-test")
         let d = UserDefaults(suiteName: name)!
         defer { d.removePersistentDomain(forName: name) }
         var o = EditorOptions()

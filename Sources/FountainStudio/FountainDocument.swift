@@ -222,6 +222,8 @@ final class FountainDocument: NSDocument {
             session.documentName = displayName
             session.isEdited = false
             session.textChanged(controller.lex)
+            // A revert or a change on disk replaces the text without the editor's edit notification.
+            shellWindowController?.readAloud.textChanged()
         }
     }
 

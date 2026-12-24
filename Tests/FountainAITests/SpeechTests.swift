@@ -154,7 +154,7 @@ struct SpeechTests {
     private func failure(_ provider: SpeechProvider, _ reply: StubTransport.Reply, key: String = "SECRET-KEY", model: String = "m") async -> SpeechError? {
         let stub = StubTransport { _, _ in reply }
         do {
-            _ = try await SpeechClient(transport: stub, timeout: .milliseconds(200)).speak(
+            _ = try await SpeechClient(transport: stub, timeout: .milliseconds(200), retryDelay: .zero).speak(
                 SpeechRequest(model: model, voice: "v", text: "Hi."), provider: provider, localAddress: "http://localhost:8080", key: key)
             return nil
         } catch {
@@ -171,7 +171,7 @@ struct SpeechTests {
         (429, #"{"detail":{"code":"rate_limit_exceeded"}}"#, .busy),
         (503, "down", .busy),
         (422, #"{"detail":[{"msg":"bad"}]}"#, .textRefused),
-        (404, #"{"detail":{"code":"voice_not_found","message":"No such voice"}}"#, .textRefused),
+        (404, #"{"detail":{"code":"voice_not_found","message":"No such voice"}}"#, .voiceUnavailable),
         (302, "", .unreachable),
     ] as [(Int, String, SpeechError.Code)])
     func statusesBecomeWhatTheAuthorIsTold(_ status: Int, _ body: String, _ code: SpeechError.Code) async {
@@ -210,7 +210,7 @@ struct SpeechTests {
     // MARK: Settings and keys
 
     private func defaults() -> UserDefaults {
-        let suite = "fs-speech-\(UUID().uuidString)"
+        let suite = testSuite("fs-speech")
         let d = UserDefaults(suiteName: suite)!
         d.removePersistentDomain(forName: suite)
         return d
@@ -263,7 +263,7 @@ struct SpeechTests {
         settings.localAddress = "http://elsewhere:8080"
         #expect(store.key(for: .local, settings: settings, helpers: helpers, keys: keys) == nil)
         helpers.profiles.append(.preset(.local, id: "local", name: "Local"))
-        keys.set("HELPERS-LOCAL", for: "local")
+        keys.set("HELPERS-LOCAL", for: "local", at: "http://localhost:8080")
         #expect(store.key(for: .local, settings: settings, helpers: helpers, keys: keys) == nil)
         settings.localAddress = "http://localhost:8080"
         store.setKey("", for: .local, settings: &settings, keys: keys)

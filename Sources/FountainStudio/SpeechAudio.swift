@@ -3,13 +3,14 @@ import FountainAI
 import Foundation
 
 /// A clip (WAV or MP3, as a provider or a Mac voice gave it) decoded for the player.
-func decodeSpeechAudio(_ data: Data) throws -> AVAudioPCMBuffer {
+func decodeSpeechAudio(_ data: Data, in folder: URL = FileManager.default.temporaryDirectory) throws -> AVAudioPCMBuffer {
     // AVAudioFile reads files, and picks the decoder from the extension.
     let ext = data.starts(with: Array("RIFF".utf8)) ? "wav" : "mp3"
-    let file = FileManager.default.temporaryDirectory.appending(path: "reading-\(UUID().uuidString).\(ext)")
+    let file = folder.appending(path: "reading-\(UUID().uuidString).\(ext)")
     defer { try? FileManager.default.removeItem(at: file) }
+    // A full disk says nothing about the clip.
+    do { try data.write(to: file) } catch { throw SpeechError(.diskFull, error.localizedDescription) }
     do {
-        try data.write(to: file)
         let audio = try AVAudioFile(forReading: file)
         guard audio.length > 0, audio.length < 50_000_000,
             let buffer = AVAudioPCMBuffer(pcmFormat: audio.processingFormat, frameCapacity: AVAudioFrameCount(audio.length))
@@ -23,6 +24,9 @@ func decodeSpeechAudio(_ data: Data) throws -> AVAudioPCMBuffer {
         throw SpeechError(.badAnswer)
     }
 }
+
+/// What a line with no word ("…", "--") sounds like, with every provider: half a second of silence.
+func silentBeat() -> Data { speechWAV([Float](repeating: 0, count: 11_025), sampleRate: 22_050) }
 
 /// 16-bit mono WAV.
 func speechWAV(_ samples: [Float], sampleRate: Double) -> Data {

@@ -73,6 +73,8 @@ public struct ReadAloudPlayer: Equatable, Sendable {
     public private(set) var stale = false
     /// The output holds the clip of `index`, paused midway.
     private var audioHeld = false
+    /// That clip reached its end just as it was paused: the next Play goes on to the following unit.
+    private var heardOut = false
     /// A unit ahead could not be prepared: said when the reading gets there, not before (nothing is skipped).
     private var held: (index: Int, failure: ReadingFailure)?
 
@@ -80,7 +82,7 @@ public struct ReadAloudPlayer: Equatable, Sendable {
 
     public static func == (a: ReadAloudPlayer, b: ReadAloudPlayer) -> Bool {
         a.phase == b.phase && a.count == b.count && a.index == b.index && a.generation == b.generation && a.take == b.take
-            && a.ready == b.ready && a.inFlight == b.inFlight && a.stale == b.stale && a.audioHeld == b.audioHeld
+            && a.ready == b.ready && a.inFlight == b.inFlight && a.stale == b.stale && a.audioHeld == b.audioHeld && a.heardOut == b.heardOut
             && a.held?.index == b.held?.index && a.held?.failure == b.held?.failure
     }
 
@@ -115,6 +117,10 @@ public struct ReadAloudPlayer: Equatable, Sendable {
             if audioHeld {
                 audioHeld = false
                 phase = .playing
+                if heardOut {
+                    heardOut = false
+                    return send(.finished(take: take))
+                }
                 return [.resumeAudio] + topUp()
             }
             if ready.contains(index) {
@@ -133,6 +139,7 @@ public struct ReadAloudPlayer: Equatable, Sendable {
             held = nil
             phase = .paused
             audioHeld = playing
+            heardOut = false
             return playing ? [.cancel, .pauseAudio] : [.cancel]
 
         case .stop:
@@ -207,7 +214,12 @@ public struct ReadAloudPlayer: Equatable, Sendable {
             return []
 
         case .finished(let t):
-            guard t == take, phase == .playing else { return [] }
+            guard t == take else { return [] }
+            if phase == .paused, audioHeld {
+                heardOut = true
+                return []
+            }
+            guard phase == .playing else { return [] }
             ready.remove(index)
             guard index + 1 < count else {
                 voidEverything()

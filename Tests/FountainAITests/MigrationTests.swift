@@ -36,7 +36,7 @@ import Testing
     }
 
     private struct Rig {
-        let suite = "io.fountainstudio.tests.migration.\(UUID().uuidString)"
+        let suite = testSuite("io.fountainstudio.tests.migration")
         let defaults: UserDefaults
         let store: AiProfileStore
         let blob: String
@@ -90,11 +90,11 @@ import Testing
         #expect(config.activeProfileId == "anthropic" && config.profiles.map(\.id) == ["anthropic", "mistral", "ollama"])
         #expect(config.active.model == "second")
         #expect(config.profile(for: .mistral).model == "kept")
-        #expect(keys.key(for: "anthropic") == "K-A2" && keys.key(for: "mistral") == "K-M1" && keys.key(for: "ollama") == "K-OLLAMA")
+        #expect(keys.key(for: "anthropic") == "K-A2" && keys.key(for: "mistral") == "K-M1" && keys.key(for: "ollama", at: o.baseUrl) == "K-OLLAMA")
         // Switching to the local server afterwards does not pick up the old item named "local".
         config.activate(.local)
         rig.store.apply(config, keys: keys)
-        #expect(keys.key(for: "local") == nil)
+        #expect(keys.key(for: "local", at: config.profile(for: .local).baseUrl) == nil)
         for (account, key) in ["a1": "K-A1", "a2": "K-A2", "m1": "K-M1", "m2": "K-M2", "local": "K-OLLAMA"] {
             #expect(chain.items[account] == key)
         }
@@ -115,7 +115,7 @@ import Testing
         #expect(config.activeProfileId == "local" && config.active.provider == .local)
         #expect(config.active.baseUrl == "http://192.168.1.5:8000/v1" && config.active.model == "qwen3")
         #expect(config.profile(for: .openai).baseUrl == "https://api.openai.com")
-        #expect(keys.key(for: "local") == "K-MINE" && keys.key(for: "openai") == "K-CLOUD")
+        #expect(keys.key(for: "local", at: hosted.baseUrl) == "K-MINE" && keys.key(for: "openai") == "K-CLOUD")
         #expect(chain.items["mine"] == "K-MINE" && chain.items["cloud"] == "K-CLOUD")
     }
 
@@ -131,7 +131,7 @@ import Testing
         #expect(config.activeProfileId == "local" && config.profiles.map(\.id) == ["openai", "local"])
         #expect(config.active.provider == .local && config.active.baseUrl == "http://localhost:8080")
         #expect(config.active.maxTokens == 4096 && config.active.timeoutMs == 300_000)
-        #expect(keys.key(for: "local") == "K-L" && keys.key(for: "openai") == nil)
+        #expect(keys.key(for: "local", at: "http://localhost:8080") == "K-L" && keys.key(for: "openai") == nil)
         #expect(rig.untouched)
     }
 
@@ -185,7 +185,7 @@ import Testing
     }
 
     @Test func nothingIsWrittenWithoutAnEarlierConfiguration() {
-        let suite = "io.fountainstudio.tests.migration.\(UUID().uuidString)"
+        let suite = testSuite("io.fountainstudio.tests.migration")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let chain = Keychain([:])
@@ -208,7 +208,7 @@ import Testing
         rig.store.apply(config, keys: keys)
         config = rig.store.load()
         #expect(config.active.id == "local" && config.active.baseUrl == "http://localhost:8080")
-        #expect(keys.key(for: "local") == nil)
+        #expect(keys.key(for: "local", at: config.active.baseUrl) == nil)
         config.activate(.openai)
         rig.store.apply(config, keys: keys)
         #expect(rig.store.load().active.model == "gpt-x" && keys.key(for: "openai") == "K-O")

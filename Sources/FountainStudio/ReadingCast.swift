@@ -43,7 +43,7 @@ struct ReadingCast: Equatable {
         }
         // The Mac's old synthetic family is only suggested when the language has nothing else.
         let natural = voices.filter { voice in
-            !voice.id.contains(".eloquence.") && language.map { voice.language?.lowercased().hasPrefix($0) == true } ?? true
+            !voice.id.contains(".eloquence.") && language.map { voice.speaks($0) } ?? true
         }
         cast.voices = suggestedVoices(for: roles, voices: natural.isEmpty ? voices : natural, chosen: valid, language: language)
         if voices.isEmpty { cast.voices = valid }

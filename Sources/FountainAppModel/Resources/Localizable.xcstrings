@@ -13,7 +13,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune clé API pour %@"
+            "value": "Aucune clé d’API pour %@"
           }
         }
       }
@@ -142,6 +142,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ : cette voix n’est pas disponible"
+          }
+        }
+      }
+    },
+    "speech.error.noOutput": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Mac could not play the audio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce Mac n’a pas pu lire le son"
+          }
+        }
+      }
+    },
+    "speech.error.diskFull": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Mac could not write the audio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce Mac n’a pas pu enregistrer le son"
           }
         }
       }
@@ -16989,7 +17021,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aides"
+            "value": "Assistant"
           }
         }
       }
@@ -17101,7 +17133,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plus il y en a, plus c’est lent, et meilleur pour la cohérence."
+            "value": "Plus lent, mais meilleur pour la cohérence."
           }
         }
       }
@@ -17117,7 +17149,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucun"
+            "value": "Désactivé"
           }
         }
       }
@@ -17166,6 +17198,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autre modèle…"
+          }
+        }
+      }
+    },
+    "assistant.settings.noModel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No model"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun modèle"
           }
         }
       }
@@ -17373,7 +17421,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réglages › IA › Voix."
+            "value": "Réglages › IA › Lecture à voix haute."
           }
         }
       }
@@ -17447,13 +17495,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The reading stopped on this line; nothing was skipped."
+            "value": "Nothing was skipped. Shorten the line, or go to the next one."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La lecture s’est arrêtée sur cette ligne ; rien n’a été sauté."
+            "value": "Rien n’a été sauté. Raccourcissez la réplique ou passez à la suivante."
           }
         }
       }
@@ -17490,6 +17538,54 @@
         }
       }
     },
+    "speech.hint.noOutput": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the sound output device, then try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez la sortie audio, puis réessayez."
+          }
+        }
+      }
+    },
+    "speech.hint.diskFull": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the free space on the disk, then try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez l’espace libre sur le disque, puis réessayez."
+          }
+        }
+      }
+    },
+    "speech.hint.unreachableLocal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check that your server is running, and its address in Settings › AI."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez que votre serveur fonctionne, et son adresse dans Réglages › IA."
+          }
+        }
+      }
+    },
     "speech.settings.title": {
       "localizations": {
         "en": {
@@ -17501,7 +17597,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voix"
+            "value": "Lecture à voix haute"
           }
         }
       }
@@ -17725,7 +17821,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partagée avec les aides"
+            "value": "Partagée avec l’assistant"
           }
         }
       }
@@ -17742,6 +17838,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "En utiliser une autre"
+          }
+        }
+      }
+    },
+    "speech.settings.keyUnchecked": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This server has no voice list: the key cannot be checked."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce serveur n’a pas de liste des voix : la clé ne peut pas être vérifiée."
           }
         }
       }
@@ -17917,7 +18029,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réplique précédente"
+            "value": "Passage précédent"
           }
         }
       }
@@ -17933,7 +18045,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réplique suivante"
+            "value": "Passage suivant"
           }
         }
       }
@@ -18029,7 +18141,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Une voix par personnage, avec le jeu. Les répliques lues sont envoyées au service et facturées sur votre compte."
+            "value": "Une voix par personnage, avec interprétation. Les répliques lues sont envoyées au service et facturées sur votre compte."
           }
         }
       }
@@ -18061,7 +18173,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gratuites et hors ligne. Diction plus plate."
+            "value": "Gratuites et hors ligne. Interprétation plus neutre."
           }
         }
       }
@@ -18077,7 +18189,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clé partagée avec les aides"
+            "value": "Clé partagée avec l’assistant"
           }
         }
       }
@@ -18109,7 +18221,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collez une clé API"
+            "value": "Collez une clé d’API"
           }
         }
       }
@@ -18317,7 +18429,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réplique précédente"
+            "value": "Passage précédent"
           }
         }
       }
@@ -18333,7 +18445,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réplique suivante"
+            "value": "Passage suivant"
           }
         }
       }
@@ -18510,6 +18622,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "La voix choisie n’est plus proposée : une voix suggérée lit."
+          }
+        }
+      }
+    },
+    "reading.noLanguageVoice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No voice in %@: voices of other languages read the script."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune voix en %@ : des voix d’autres langues lisent le scénario."
           }
         }
       }
@@ -18814,6 +18942,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Liste des voix…"
+          }
+        }
+      }
+    },
+    "reading.voices.none": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ lists no voice for this account. Add one there, then open this list again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ n’affiche aucune voix pour ce compte. Ajoutez-en une chez ce fournisseur, puis rouvrez cette liste."
           }
         }
       }
@@ -19133,7 +19277,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utiliser une clé API"
+            "value": "Utiliser une clé d’API"
           }
         }
       }
@@ -19230,6 +19374,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déconnecté sur ce Mac. ChatGPT ne l’a pas confirmé : vous pouvez retirer l’app dans les réglages de ChatGPT."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.signOutKept": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Keychain refused to remove the sign-in: it is still stored on this Mac. Try Sign out again, or disconnect the app in ChatGPT settings."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Trousseau a refusé de supprimer la connexion : elle est toujours enregistrée sur ce Mac. Essayez de nouveau de vous déconnecter, ou retirez l’app dans les réglages de ChatGPT."
           }
         }
       }
@@ -19442,6 +19602,38 @@
         }
       }
     },
+    "ai.chatgpt.error.clock": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sign-in could not be verified, so nothing was saved. Check that this Mac’s date and time are set automatically."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion n’a pas pu être vérifiée : rien n’a été enregistré. Vérifiez que la date et l’heure de ce Mac sont réglées automatiquement."
+          }
+        }
+      }
+    },
+    "ai.chatgpt.error.client": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT no longer accepts this installation’s registration. Sign out, choose “Use another account”, then sign in again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT n’accepte plus l’enregistrement de cette installation. Déconnectez-vous, choisissez « Utiliser un autre compte », puis reconnectez-vous."
+          }
+        }
+      }
+    },
     "ai.chatgpt.error.otherAccount": {
       "localizations": {
         "en": {
@@ -19485,7 +19677,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le trousseau a refusé de conserver la connexion."
+            "value": "Le Trousseau a refusé de conserver la connexion."
           }
         }
       }
@@ -19549,7 +19741,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Forfait ChatGPT ou clé API"
+            "value": "Forfait ChatGPT ou clé d’API"
           }
         }
       }
@@ -19666,6 +19858,22 @@
         }
       }
     },
+    "ai.error.planClient": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT no longer accepts this installation’s registration. In the AI settings: Sign out, then “Use another account”."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ChatGPT n’accepte plus l’enregistrement de cette installation. Dans les réglages IA : déconnectez-vous, puis « Utiliser un autre compte »."
+          }
+        }
+      }
+    },
     "ai.error.openAINotSetUp": {
       "localizations": {
         "en": {
@@ -19677,7 +19885,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connectez-vous avec ChatGPT ou choisissez d’abord une clé API dans les réglages IA."
+            "value": "Connectez-vous avec ChatGPT ou choisissez d’abord une clé d’API dans les réglages IA."
           }
         }
       }
@@ -19694,6 +19902,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déclaration de confidentialité"
+          }
+        }
+      }
+    },
+    "ai.privacy.file": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PRIVACY"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PRIVACY.fr"
+          }
+        }
+      }
+    },
+    "interface.language": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fr"
           }
         }
       }

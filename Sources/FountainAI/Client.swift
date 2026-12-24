@@ -233,6 +233,7 @@ public final class AiClient: @unchecked Sendable {
             switch account {
             case .signedOut, .sessionEnded: return AiError(.planSignIn)
             case .planNotEnabled: return AiError(.planNotEnabled)
+            case .clientRejected: return AiError(.planClient)
             case .cancelled: return AiError(.cancelled, "The request was cancelled.")
             case .network: return AiError(.network, "The endpoint could not be reached.")
             default: return AiError(.unknown)

@@ -22,17 +22,21 @@ extension AiProfileStore {
         let previous = load()
         let config = AiConfig.sanitize(requested.onePerProvider().toJSON()).onePerProvider()
         let ids = Set(config.profiles.map(\.id))
-        for old in previous.profiles where !ids.contains(old.id) { keys.remove(old.id) }
+        for old in previous.profiles where !ids.contains(old.id) { keys.remove(old.id, at: old.baseUrl) }
         let updates = Dictionary(keyUpdates.map { ($0.profileId, $0) }, uniquingKeysWith: { _, last in last })
         for profile in config.profiles {
-            guard let prior = previous.profiles.first(where: { $0.id == profile.id }), keys.hasKey(for: profile.id) else { continue }
+            guard let prior = previous.profiles.first(where: { $0.id == profile.id }), keys.hasKey(for: profile.id, at: prior.baseUrl)
+            else { continue }
             if sameAiEndpointOrigin(prior.baseUrl, profile.baseUrl) { continue }
-            if let key = updates[profile.id]?.key, !key.isEmpty { continue }
-            keys.remove(profile.id)
+            // A fresh key replaces the old one, except where each origin has its own account.
+            if !AiKeys.isAddressBound(profile.id), let key = updates[profile.id]?.key, !key.isEmpty { continue }
+            keys.remove(profile.id, at: prior.baseUrl)
         }
-        for update in keyUpdates where ids.contains(update.profileId) {
-            keys.set(update.key ?? "", for: update.profileId)
-            keyCopyDone(update.profileId)
+        for update in keyUpdates {
+            guard let profile = config.profiles.first(where: { $0.id == update.profileId }) else { continue }
+            keys.set(update.key ?? "", for: profile.id, at: profile.baseUrl)
+            keyCopyDone(profile.id)
+            keyBindingDone(profile.id, keys: keys)
         }
         save(config)
         return config

@@ -58,7 +58,7 @@ enum AiRuntime {
         config.activate(provider)
         store.save(config)
         let keys = AiKeys(store: MemoryKeyStore())
-        if withKey && chatGPT == nil { keys.set("TEST-KEY-NOT-REAL", for: config.activeProfileId) }
+        if withKey && chatGPT == nil { keys.set("TEST-KEY-NOT-REAL", for: config.activeProfileId, at: config.active.baseUrl) }
         let account = MemoryKeyStore()
         if let chatGPT, chatGPT != "out" {
             try? account.write(

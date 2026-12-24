@@ -36,8 +36,8 @@ let package = Package(
                 "FountainCore", "FountainStore", "FountainAI", "FountainPDF", "FountainEditor",
                 "FountainAppModel",
             ],
-            // PRIVACY.md is the repository's own file: the app shows it without a network.
-            resources: [.copy("Resources/Fonts"), .copy("Resources/Providers"), .copy("../../PRIVACY.md")]
+            // PRIVACY.md and its French version are the repository's own files: the app shows them without a network.
+            resources: [.copy("Resources/Fonts"), .copy("Resources/Providers"), .copy("../../PRIVACY.md"), .copy("../../PRIVACY.fr.md")]
         ),
         .testTarget(
             name: "FountainCoreTests",

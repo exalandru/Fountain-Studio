@@ -57,8 +57,10 @@ public enum ChatGPTError: Error, Equatable, Sendable {
     /// The sign-in returned another account than the one this Mac is registered for.
     case otherAccount
     case network
-    /// The Keychain refused the credentials.
+    /// The Keychain refused to read, write or remove the credentials.
     case storage
+    /// OpenAI does not accept the client ID issued to this installation (`invalid_client`).
+    case clientRejected
     case listener
     case browser
     /// Not signed in.

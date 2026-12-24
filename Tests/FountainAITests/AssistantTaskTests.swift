@@ -201,7 +201,7 @@ private let valid = "{\"suggestions\":[\"countless points\",\"a sea of pixels\",
 
     @Test func theServiceRefusesToSendWithoutAKeyWhereOneIsRequired() async {
         let stub = StubTransport { _, _ in .sse("") }
-        let suite = "io.fountainstudio.tests.\(UUID().uuidString)"
+        let suite = testSuite("io.fountainstudio.tests")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let service = AiService(client: AiClient(transport: stub), profiles: AiProfileStore(defaults: defaults), keys: AiKeys(store: MemoryKeyStore()))

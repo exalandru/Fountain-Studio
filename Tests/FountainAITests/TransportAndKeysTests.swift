@@ -161,7 +161,7 @@ final class GuardProtocol: URLProtocol, @unchecked Sendable {
     }
 
     @Test func aKeyIsNeverWrittenToUserDefaultsOrTheProfileJSON() throws {
-        let suite = "io.fountainstudio.tests.\(UUID().uuidString)"
+        let suite = testSuite("io.fountainstudio.tests")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = AiProfileStore(defaults: defaults)
@@ -198,7 +198,7 @@ final class GuardProtocol: URLProtocol, @unchecked Sendable {
         let electron = """
             {"version":1,"activeProfileId":"local","profiles":[{"id":"default","name":"OpenAI","provider":"openai","baseUrl":"https://api.openai.com","model":"gpt-5","timeoutMs":600000,"maxTokens":8192,"reasoningEnabled":false,"reasoningEffort":"auto"},{"id":"local","name":"Local","baseUrl":"http://localhost:8080","model":"qwen3","timeoutMs":300000,"maxTokens":4096}]}
             """
-        let suite = "io.fountainstudio.tests.\(UUID().uuidString)"
+        let suite = testSuite("io.fountainstudio.tests")
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         // As the Electron build wrote it: the shape reads as it is.

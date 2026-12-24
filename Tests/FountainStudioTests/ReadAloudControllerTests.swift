@@ -20,11 +20,21 @@ import Testing
         var played = 0
         var paused = false
         var stopped = 0
+        var failsToPlay = false
+        var failsToResume = false
         private var done: (@MainActor () -> Void)?
         var holds: Bool { done != nil }
-        func play(_ buffer: AVAudioPCMBuffer, done: @escaping @MainActor () -> Void) throws { played += 1; paused = false; self.done = done }
+        func play(_ buffer: AVAudioPCMBuffer, done: @escaping @MainActor () -> Void) throws {
+            if failsToPlay { throw SpeechError(.noOutput) }
+            played += 1
+            paused = false
+            self.done = done
+        }
         func pause() { paused = true }
-        func resume() { paused = false }
+        func resume() throws {
+            if failsToResume { throw SpeechError(.noOutput) }
+            paused = false
+        }
         func stop() { stopped += 1; done = nil }
         func finish() {
             let d = done
@@ -103,7 +113,7 @@ import Testing
             if flags.status != 200 { return .init(status: flags.status, chunks: [Data("{}".utf8)]) }
             return .json("{\"audio_data\":\"\(clip.base64EncodedString())\"}")
         }
-        let suite = "io.fountainstudio.tests.readaloud.\(UUID().uuidString)"
+        let suite = testSuite("io.fountainstudio.tests.readaloud")
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
         let store = SpeechSettingsStore(defaults: defaults)
@@ -112,7 +122,7 @@ import Testing
         settings.firstUseAnswered = answered
         store.save(settings)
         let speech = SpeechService(
-            client: SpeechClient(transport: stub), store: store,
+            client: SpeechClient(transport: stub, retryDelay: .milliseconds(1)), store: store,
             cache: ReadAloudCache(folder: dir.appendingPathComponent("cache")))
         let keys = AiKeys(store: MemoryKeyStore())
         if key { keys.setSpeechKey("TEST-KEY-NOT-REAL", for: "mistral") }

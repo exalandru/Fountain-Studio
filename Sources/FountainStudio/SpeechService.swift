@@ -54,7 +54,8 @@ final class SpeechService {
         do {
             let voices = try await client.voices(
                 provider: provider, model: settings.model(for: provider), localAddress: settings.localAddress, key: key(settings)?.key ?? "")
-            listed[name] = voices
+            // An account with no voice yet may get one: an empty list of an online provider is asked for again.
+            if !voices.isEmpty || provider == .local { listed[name] = voices }
             return voices
         } catch let error as SpeechError where provider == .local && (error.code == .textRefused || error.code == .badAnswer) {
             // A server without a voice list speaks with its own voice.

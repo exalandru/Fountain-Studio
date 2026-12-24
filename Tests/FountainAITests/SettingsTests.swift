@@ -9,7 +9,7 @@ import Testing
 
 @Suite struct SettingsTests {
     private func store() -> (AiProfileStore, AiKeys, () -> Void) {
-        let suite = "io.fountainstudio.tests.settings.\(UUID().uuidString)"
+        let suite = testSuite("io.fountainstudio.tests.settings")
         let defaults = UserDefaults(suiteName: suite)!
         return (AiProfileStore(defaults: defaults), AiKeys(store: MemoryKeyStore()), { defaults.removePersistentDomain(forName: suite) })
     }
@@ -53,10 +53,10 @@ import Testing
         var config = AiConfig.standard
         config.profiles.append(.preset(.ollama, id: "ollama", name: "Ollama"))
         profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "ollama", key: "KL")], keys: keys)
-        #expect(keys.key(for: "ollama") == "KL")
+        #expect(keys.key(for: "ollama", at: "http://localhost:11434") == "KL")
         config.profiles.removeAll { $0.id == "ollama" }
         profiles.apply(config, keys: keys)
-        #expect(keys.key(for: "ollama") == nil)
+        #expect(keys.key(for: "ollama", at: "http://localhost:11434") == nil)
         // A key for a profile that does not exist is ignored.
         profiles.apply(config, keyUpdates: [AiKeyUpdate(profileId: "ghost", key: "KG")], keys: keys)
         #expect(keys.key(for: "ghost") == nil)

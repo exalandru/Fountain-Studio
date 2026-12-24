@@ -1484,8 +1484,8 @@ display options are NOT a second copy: Editor-pane toggles write the `display.*`
 `display.lineBar` (the element bar) exists only here. The AI pane is `AssistantSettingsPane` over `AssistantSettingsModel`
 (created when the pane is first shown) and `SpeechSettingsModel`: two blocks, Helpers and Speech, one provider each (see "Read aloud: in the app"). `--open-settings=ai`
 shows it (`assistant` is still accepted). The key field stores on Return, on leaving it and on closing; the address likewise, and an
-address that is not http(s) is not stored. Nothing is requested unless the author presses Test connection or "List the provider's
-models". The provider list is drawn by the app (`.ra-menu`), not a native menu, to put the note on the same line as the name.
+address that is not http(s) is not stored. A request leaves only for what the author just asked: Test connection, a model list,
+a speech key just saved (checked at no cost on the voice list), or a sign-in (the account's models are then listed). The provider list is drawn by the app (`.ra-menu`), not a native menu, to put the note on the same line as the name.
 The document-window sheet of Step 9 is gone: the Assistant menu, the inspector's
 button and a refused analysis (no key) all call `openAssistantSettings()`, which shows this pane. Zoom is the
 same stepper as the Display popover (`display.zoom`).
@@ -1535,9 +1535,9 @@ in the same way as at Step 5 (spelling off, tight: +2.6 / +3.1 / +1.2); recorded
 | Where | What |
 |---|---|
 | `FountainCore/ReadingUnits.swift` | `readingUnits(_:options:)`: from the parse, one unit per element with its speaker, spoken text (marks, notes, boneyard removed; whitespace as one space), cues, source range and scene. Cue extensions, parentheticals, sections, synopses, page breaks and the title page are never read. `readingCues` maps a parenthetical (EN, FR) to `ReadingCue`; a part that is not exactly a known term directs nothing and leaves no trace. |
-| `FountainAI/Speech.swift` | `SpeechProvider`, `SpeechRequest`, `SpeechVoice`, `SpeechError`, `SpeechClient` (speak, list voices, check a key) over `AiTransport`: one deadline per request, 48 MB cap, commands `speech.speak` / `speech.voices` / `speech.testKey`. |
-| `FountainAI/SpeechAdapters.swift` | Mistral (`/v1/audio/speech`, `/v2/audio/voices`), ElevenLabs (`/v1/text-to-speech/{voice}`, `/v2/voices`), Gemini (`:generateContent`, `/v1beta/voices`), local server (`/v1/audio/speech`, `/v1/audio/voices?model=`). `[ ] < > |` of the script are replaced before sending, so no script text acts as a tag; a cue a provider cannot act is left out. |
-| `FountainAI/SpeechSettings.swift` | `speech.config` in `UserDefaults` (no key) and the key rule: account `speech.<provider>`, else the Helpers key of the same account when that profile has the same origin; the local server's own key is bound to the origin it was entered for. Online providers are only called at their official address. |
+| `FountainAI/Speech.swift` | `SpeechProvider`, `SpeechRequest`, `SpeechVoice`, `SpeechError`, `SpeechClient` (speak, list voices, check a key) over `AiTransport`: one deadline per request, 48 MB cap, commands `speech.speak` / `speech.voices` / `speech.testKey`. A line refused as busy (429, 503) is asked again at most twice, honouring `Retry-After` up to 20 s; Pause, Stop and closing cancel the wait. |
+| `FountainAI/SpeechAdapters.swift` | Mistral (`/v1/audio/speech`, `/v2/audio/voices`), ElevenLabs (`/v1/text-to-speech/{voice}`, `/v2/voices`), Gemini (`:generateContent`, `/v1beta/voices`), local server (`/v1/audio/speech`, `/v1/audio/voices?model=`). `[ ] < > |` of the script are replaced before sending, so no script text acts as a tag; a cue a provider cannot act is left out. Mistral gets no emotion or pace tag when the first sentence exceeds `MistralSpeech.longestTaggedSentence` (documented risk of early end). |
+| `FountainAI/SpeechSettings.swift` | `speech.config` in `UserDefaults` (no key) and the key rule: account `speech.<provider>`, else the Helpers key of the same account when that profile has the same origin. For a server the author chooses the origin is part of the account (`speech.local|<origin>`, `helpers.local|<origin>`, `helpers.ollama|<origin>`), so a refused write or delete cannot hand a key to another address. Online providers are only called at their official address. |
 | `FountainStudio/MacVoices.swift` | Mac voices rendered to memory (WAV); cues shift pitch, rate, volume. The synthesizer delivers on the main queue, so the silence limit is counted there. |
 | `FountainStudio/SpeechAudio.swift` | `decodeSpeechAudio`: WAV or MP3 to `AVAudioPCMBuffer`. |
 | `FountainStudio/ReadAloudCache.swift` | `~/Library/Caches/<bundle id>/ReadAloud/`, name = SHA-256 of provider, model, voice, text, cues, language (R7); 500 MB, least recently used first. |
@@ -1555,6 +1555,15 @@ Chosen reading voices are stored per provider on the bible sheet or in `script.j
 | `SpeechService.swift`, `SpeechOutput.swift` | The outside world, replaced by tests and captures: client, settings, keys, cache, Mac voices, and the loudspeaker (`AVAudioEngine` + time-pitch: speed costs no request). Voice lists are asked once per provider and kept for the session. |
 | `ReadingCast.swift` | Who reads with which voice: sheet, else `script.json`, else the suggestion. A stored voice the provider no longer lists is replaced for the reading and kept. Among Mac voices the old synthetic family is suggested only when the language has no other. |
 | `ReadAloudViews.swift`, `VoicesSheet.swift`, `SpeechSettingsPane.swift` | Reading bar (in place of the line bar), first-use question, options, voices sheet, the sheet's "Reading voice", the Speech block of Settings. |
+
+**Cache.** A clip is kept only once it has been decoded; a kept file that does not decode is deleted and asked for once. A line
+with no letter or digit is a beat of silence for every provider and is not sent.
+
+**ChatGPT session and several copies of the app.** A renewal is stored only if the stored refresh token is still the one that was
+sent; a sign-out or sign-in made meanwhile wins (after a sign-out the late tokens are revoked). There is no lock across processes,
+so two windows remain: between that read and the write, a sign-out elsewhere can still be overwritten; and of two copies renewing
+together, the loser is told the token was reused and removes the record, after which the winner discards its own result (both
+sign in again). Serialising renewals across processes would close both.
 
 **Following.** The page follows the reading until the author scrolls (wheel, trackpad, scroller, Home / End / Page keys) or moves the
 caret; Play, Resume, Previous, Next or a new reading take it up again. Reduce Motion: no scroll animation, a still spinner.

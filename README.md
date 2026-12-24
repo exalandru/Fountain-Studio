@@ -62,7 +62,7 @@ not sponsor or endorse it.
 The script can also be read aloud, with Mac voices or a speech provider of your choice.
 
 Nothing else reaches the network. There is no updater, no telemetry and no account with us: every feature other than these ones
-works offline. Text is sent only when you ask. See the [privacy statement](PRIVACY.md).
+works offline. Text is sent only when you ask. See the [privacy statement](PRIVACY.md) ([en français](PRIVACY.fr.md)).
 
 ## Install
 

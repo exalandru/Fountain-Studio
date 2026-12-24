@@ -47,9 +47,11 @@ public actor ChatGPTSession {
 
     // MARK: Records
 
-    private nonisolated func read<T: Decodable>(_ type: T.Type, _ account: String) -> T? {
-        guard let text = (try? store.read(account: account)) ?? nil else { return nil }
-        return try? JSONDecoder().decode(T.self, from: Data(text.utf8))
+    /// Nil: there is no such record. A Keychain that cannot be read is not an empty one.
+    private nonisolated func read<T: Decodable>(_ type: T.Type, _ account: String) throws -> T? {
+        let stored: String?
+        do { stored = try store.read(account: account) } catch { throw ChatGPTError.storage }
+        return stored.flatMap { try? JSONDecoder().decode(T.self, from: Data($0.utf8)) }
     }
 
     private func write<T: Encodable>(_ value: T, _ account: String) throws {
@@ -59,8 +61,8 @@ public actor ChatGPTSession {
     }
 
     public nonisolated var status: ChatGPTStatus {
-        let registration = read(ChatGPTRegistration.self, Self.registrationAccount)
-        let tokens = read(ChatGPTTokens.self, Self.tokensAccount)
+        let registration = try? read(ChatGPTRegistration.self, Self.registrationAccount)
+        let tokens = try? read(ChatGPTTokens.self, Self.tokensAccount)
         return ChatGPTStatus(
             signedIn: tokens != nil, planEnabled: tokens?.planEnabled ?? false, email: tokens?.email ?? registration?.email,
             registered: registration?.clientID != nil)
@@ -68,7 +70,7 @@ public actor ChatGPTSession {
 
     /// The host ID is chosen and stored before the first sign-in.
     private func registration() throws -> ChatGPTRegistration {
-        if let stored = read(ChatGPTRegistration.self, Self.registrationAccount) { return stored }
+        if let stored = try read(ChatGPTRegistration.self, Self.registrationAccount) { return stored }
         let new = ChatGPTRegistration(hostID: "urn:uuid:" + UUID().uuidString.lowercased())
         try write(new, Self.registrationAccount)
         return new
@@ -76,7 +78,9 @@ public actor ChatGPTSession {
 
     /// Drops the registration kept for the previous account (the host keeps its ID): the next sign-in registers anew.
     public func forgetAccount() throws {
-        guard read(ChatGPTTokens.self, Self.tokensAccount) == nil, let old = read(ChatGPTRegistration.self, Self.registrationAccount) else { return }
+        guard try read(ChatGPTTokens.self, Self.tokensAccount) == nil,
+            let old = try read(ChatGPTRegistration.self, Self.registrationAccount)
+        else { return }
         try write(ChatGPTRegistration(hostID: old.hostID), Self.registrationAccount)
     }
 
@@ -139,7 +143,7 @@ public actor ChatGPTSession {
 
     private func perform(pages: CallbackPages, timeout: Duration, openBrowser: @Sendable (URL) async -> Bool) async throws -> Bool {
         var registration = try registration()
-        let current = read(ChatGPTTokens.self, Self.tokensAccount)
+        let current = try read(ChatGPTTokens.self, Self.tokensAccount)
         let state = try secureRandomToken(), nonce = try secureRandomToken(), verifier = try secureRandomToken()
         let listener = try LoopbackListener()
         defer { listener.stop() }
@@ -191,6 +195,7 @@ public actor ChatGPTSession {
                 ("redirect_uri", redirect), ("resource", ChatGPT.apiBase),
             ], command: ChatGPT.Command.signIn)
         guard status == 200, let body = json?.objectValue else {
+            if Self.errorCode(json) == "invalid_client", registration.clientID != nil { throw ChatGPTError.clientRejected }
             // The code is spent; the issued client ID is kept for the next attempt.
             if Self.errorCode(json) == "invalid_grant", registration.clientID == nil {
                 registration.clientID = clientID
@@ -227,7 +232,7 @@ public actor ChatGPTSession {
     /// refused; it is not handed out again.
     func accessToken(stale: String? = nil) async throws -> String {
         if let renewal { return try await renewal.value }
-        guard !leaving, let tokens = read(ChatGPTTokens.self, Self.tokensAccount) else { throw ChatGPTError.signedOut }
+        guard !leaving, let tokens = try read(ChatGPTTokens.self, Self.tokensAccount) else { throw ChatGPTError.signedOut }
         guard tokens.planEnabled else { throw ChatGPTError.planNotEnabled }
         if tokens.accessToken != stale, tokens.expiresAt - Self.renewalMargin > now().timeIntervalSince1970 { return tokens.accessToken }
         // No suspension since the check above: concurrent callers all wait for this one.
@@ -249,9 +254,10 @@ public actor ChatGPTSession {
             [("grant_type", "refresh_token"), ("client_id", tokens.clientID), ("refresh_token", refresh), ("resource", ChatGPT.apiBase)],
             command: ChatGPT.Command.refresh)
         if status != 200 {
+            if Self.errorCode(json) == "invalid_client" { throw ChatGPTError.clientRejected }
             guard let code = Self.errorCode(json), Self.unusable.contains(code) else { throw ChatGPTError.network }
             // Another copy of the app may have renewed in the meantime: then its token is the good one.
-            if let other = read(ChatGPTTokens.self, Self.tokensAccount), other.refreshToken != refresh { return other.accessToken }
+            if let other = try read(ChatGPTTokens.self, Self.tokensAccount), other.refreshToken != refresh { return other.accessToken }
             throw end()
         }
         guard let body = json?.objectValue, let access = body["access_token"]?.stringValue, !access.isEmpty,
@@ -262,6 +268,23 @@ public actor ChatGPTSession {
         next.refreshToken = replacement
         next.expiresAt = now().timeIntervalSince1970 + (body["expires_in"]?.numberValue ?? 3_600)
         if let scope = body["scope"]?.stringValue { next.scopes = scope.split(separator: " ").map(String.init) }
+        // Stored only over the session that asked: a sign-out or a sign-in (here or in another copy of the app) while
+        // OpenAI answered wins. The window left between this read and the write would need a lock across processes.
+        let stored: ChatGPTTokens?
+        do { stored = try read(ChatGPTTokens.self, Self.tokensAccount) } catch {
+            _ = await revoke(replacement, clientID: tokens.clientID)
+            throw ChatGPTError.storage
+        }
+        guard let stored else {
+            // Signed out: the tokens just issued are not left usable.
+            _ = await revoke(replacement, clientID: tokens.clientID)
+            throw ChatGPTError.signedOut
+        }
+        guard stored.refreshToken == refresh else {
+            // Another session: it is the one to use. Revoking here could end it too.
+            guard stored.planEnabled else { throw ChatGPTError.planNotEnabled }
+            return stored.accessToken
+        }
         do {
             // Stored before anything uses it: the old refresh token is spent.
             try write(next, Self.tokensAccount)
@@ -309,9 +332,9 @@ public actor ChatGPTSession {
     func untrack(_ id: UUID) { running[id] = nil }
 
     /// Stops the requests, revokes the refresh token, and removes the token record whatever happens. Returns false
-    /// when the revocation could not be confirmed.
+    /// when the revocation could not be confirmed; throws `storage` when the Keychain refuses to remove the record.
     @discardableResult
-    public func signOut() async -> Bool {
+    public func signOut() async throws -> Bool {
         leaving = true
         defer { leaving = false }
         attempt?.cancel()
@@ -319,12 +342,20 @@ public actor ChatGPTSession {
         running = [:]
         // A renewal in flight finishes first: the token to revoke is the latest one.
         _ = await renewal?.result
-        let tokens = read(ChatGPTTokens.self, Self.tokensAccount)
-        defer { try? store.delete(account: Self.tokensAccount) }
-        guard let tokens, let refresh = tokens.refreshToken else { return true }
+        var confirmed = true
+        do {
+            if let tokens = try read(ChatGPTTokens.self, Self.tokensAccount), let refresh = tokens.refreshToken {
+                confirmed = await revokeWithRetries(refresh, clientID: tokens.clientID)
+            }
+        } catch { confirmed = false }
+        do { try store.delete(account: Self.tokensAccount) } catch { throw ChatGPTError.storage }
+        return confirmed
+    }
+
+    private func revokeWithRetries(_ refresh: String, clientID: String) async -> Bool {
         for retry in 0..<3 {
             if retry > 0 { try? await Task.sleep(for: retryDelay * (1 << (retry - 1))) }
-            if let confirmed = await revoke(refresh, clientID: tokens.clientID) { return confirmed }
+            if let confirmed = await revoke(refresh, clientID: clientID) { return confirmed }
         }
         return false
     }

@@ -573,9 +573,14 @@ holds that both give the same members and the same exclusion report.
 
 `UserDefaults` key `speech.config`, JSON text, no key in it: `provider` (`mistral`), `models` (`{ provider: model }`, absent = the
 provider's default), `localAddress` (`http://localhost:8080`), `actParentheticals` (true), `firstUseAnswered` (false),
-`localKeyOrigin` (origin the local server's speech key was entered for, absent without one). A wrong value reads as the default.
+`dialogueOnly` (false), `stopAtSceneEnd` (false), `announceNames` (false), `speed` (1; one of 0.8, 1, 1.25, 1.5),
+`localKeyOrigin` (only for a speech key still in the account `speech.local`, which did not name its address; never set anew).
+A wrong value reads as the default.
 
-Keys are in the Keychain: `helpers.<provider>` and `speech.<provider>`.
+Keys are in the Keychain: `helpers.<provider>` and `speech.<provider>`; for a server whose address the author chooses,
+`helpers.local|<origin>`, `helpers.ollama|<origin>` and `speech.local|<origin>` (`<origin>` = `scheme://host:port`).
+`UserDefaults` `ai.config.keysToBind` (`{ provider: origin }`): keys still to move from `helpers.<provider>` to the account of
+that origin.
 
 ChatGPT sign-in, same Keychain service, JSON text. `chatgpt.session` (removed at sign-out): `clientID`, `subject`, `email`,
 `idToken`, `accessToken`, `refreshToken`, `expiresAt` (seconds since 1970), `scopes`. `chatgpt.registration` (kept): `hostID`
@@ -583,7 +588,7 @@ ChatGPT sign-in, same Keychain service, JSON text. `chatgpt.session` (removed at
 when a key is stored), `ai.openai.planModel`, `ai.openai.planModels` (JSON data, `[{slug, name}]`), `ai.chatgpt.welcomeShown`.
 
 `~/Library/Caches/<bundle id>/ReadAloud/`: one audio file (WAV or MP3, no extension) per clip, named by the SHA-256 of what it
-depends on; disposable, at most 500 MB, the least recently used removed first.
+depends on (provider, model, voice, text, cues, language, and for a local server its origin); disposable, at most 500 MB, the least recently used removed first.
 
 ## Electron inventory
 

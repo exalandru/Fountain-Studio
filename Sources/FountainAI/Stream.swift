@@ -40,7 +40,7 @@ public enum AiErrorCode: String, Sendable, CaseIterable {
     case truncated
     // The ChatGPT plan: limit reached, session over, permission missing, account or policy excluded, temporary,
     // refused, or no way of paying chosen for OpenAI.
-    case usageLimit, planSignIn, planNotEnabled, planNotEligible, planUnavailable, planRefused, openAINotSetUp
+    case usageLimit, planSignIn, planNotEnabled, planNotEligible, planUnavailable, planRefused, openAINotSetUp, planClient
 }
 
 /// An error the assistant reports. `code` is what the interface localizes; `detail` is the English text of the

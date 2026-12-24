@@ -85,7 +85,7 @@ struct ReadAloudPlayerTests {
         deliver(&p)
         #expect(p.send(.pause) == [.cancel, .pauseAudio])
         let take = p.take
-        #expect(p.send(.finished(take: take)).isEmpty)
+        // (An end received during the pause is another case: `anEndReceivedJustAsItIsPausedIsRemembered`.)
         #expect(p.send(.play).first == .resumeAudio)
         #expect(p.phase == .playing && p.take == take)
     }
@@ -158,6 +158,20 @@ struct ReadAloudPlayerTests {
         deliver(&p)
         _ = p.send(.playbackFailed(failure, take: p.take))
         #expect(p.phase == .failed(failure))
+    }
+
+    @Test func anEndReceivedJustAsItIsPausedIsRemembered() {
+        var p = loaded(2)
+        deliver(&p)
+        let take = p.take
+        _ = p.send(.pause)
+        #expect(p.send(.finished(take: take)).isEmpty && p.index == 0)
+        // Play goes on to the next line instead of resuming an empty output.
+        #expect(p.send(.play).contains(.play(1, take: p.take)))
+        #expect(p.phase == .playing && p.index == 1)
+        _ = p.send(.pause)
+        _ = p.send(.finished(take: p.take))
+        #expect(p.send(.play) == [.stopAudio, .ended])
     }
 
     // MARK: What a reading covers

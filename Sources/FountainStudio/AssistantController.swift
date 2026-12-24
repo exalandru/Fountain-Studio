@@ -79,7 +79,7 @@ final class AssistantController {
         guard profile.provider == .openai else { return Loc.string("ai.error.noKey") }
         if service.usesChatGPTPlan { return Loc.string("ai.error." + (service.chatGPT?.status.signedIn == true ? "planNotEnabled" : "planSignIn")) }
         // A key is stored but the author signed out of the plan and has not chosen it again.
-        return Loc.string(service.keys.hasKey(for: profile.id) ? "ai.error.openAINotSetUp" : "ai.error.noKey")
+        return Loc.string(service.keys.hasKey(for: profile.id, at: profile.baseUrl) ? "ai.error.openAINotSetUp" : "ai.error.noKey")
     }
 
     var usesChatGPTPlan: Bool {

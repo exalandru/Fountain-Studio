@@ -241,22 +241,30 @@ struct FirstUseView: View {
 
     private func choice(natural: Bool, @ViewBuilder _ extra: () -> some View) -> some View {
         let on = model.natural == natural
-        return HStack(alignment: .top, spacing: 10) {
-            Circle().strokeBorder(on ? Theme.accent : Theme.faint, lineWidth: on ? 5 : 1.5).frame(width: 16, height: 16).padding(.top, 1)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(Loc.string(natural ? "reading.first.natural" : "reading.first.mac")).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text)
-                Text(Loc.string(natural ? "reading.first.naturalHint" : "reading.first.macHint")).font(Theme.fontXS()).foregroundStyle(Theme.muted)
-                    .fixedSize(horizontal: false, vertical: true).padding(.top, 2)
-                extra()
+        return VStack(alignment: .leading, spacing: 0) {
+            // The choice is a button; the controls under it are its neighbours, not its content.
+            Button { model.natural = natural } label: {
+                HStack(alignment: .top, spacing: 10) {
+                    Circle().strokeBorder(on ? Theme.accent : Theme.faint, lineWidth: on ? 5 : 1.5).frame(width: 16, height: 16).padding(.top, 1)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(Loc.string(natural ? "reading.first.natural" : "reading.first.mac")).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text)
+                        Text(Loc.string(natural ? "reading.first.naturalHint" : "reading.first.macHint")).font(Theme.fontXS()).foregroundStyle(Theme.muted)
+                            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true).padding(.top, 2)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .contentShape(Rectangle())
             }
-            Spacer(minLength: 0)
+            .buttonStyle(.hand)
+            .accessibilityAddTraits(on ? .isSelected : [])
+            VStack(alignment: .leading, spacing: 0) { extra() }.padding(.leading, 26)
         }
         .padding(12)
         .background(RoundedRectangle(cornerRadius: Theme.radius).fill(on ? Theme.accentTint : Theme.sunken))
         .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(on ? Theme.accentLine : Theme.lineSoft))
         .contentShape(Rectangle())
         .onTapGesture { model.natural = natural }
-        .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
         .padding(.bottom, 8)
     }
 }
@@ -402,7 +410,7 @@ struct ReadingBar: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 6).frame(width: 232)
-        .help(reading.voiceMissing ? Loc.string("reading.voiceMissing") : "")
+        .help([reading.voiceMissing ? Loc.string("reading.voiceMissing") : "", reading.languageNote].filter { !$0.isEmpty }.joined(separator: " "))
         .accessibilityElement(children: .combine)
     }
 

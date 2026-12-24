@@ -175,7 +175,7 @@ enum Fixture {
 /// Resizable sidebars: defaults are the mockup's, widths are clamped, stored app-wide and reset by a double click.
 @MainActor @Suite struct SidebarLayoutTests {
     private func suite() -> (UserDefaults, String) {
-        let name = "fs-sidebar-test-\(UUID().uuidString)"
+        let name = testSuite("fs-sidebar-test")
         return (UserDefaults(suiteName: name)!, name)
     }
 

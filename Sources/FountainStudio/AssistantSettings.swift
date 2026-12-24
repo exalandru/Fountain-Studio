@@ -61,8 +61,8 @@ final class AssistantSettingsModel {
 
     var profile: ConnectionProfile { config.active }
     var provider: ProviderKind { profile.provider }
-    var hasKey: Bool { _ = keyRevision; return service.keys.hasKey(for: profile.id) }
-    var keyIsSessionOnly: Bool { service.keys.sessionOnly(profile.id) }
+    var hasKey: Bool { _ = keyRevision; return service.keys.hasKey(for: profile.id, at: profile.baseUrl) }
+    var keyIsSessionOnly: Bool { service.keys.sessionOnly(profile.id, at: profile.baseUrl) }
     var keyRequired: Bool { ProviderPresets.preset(provider).apiKeyRequired }
     /// A server of the author's own: its address is a main setting, not an advanced one.
     var isOwnServer: Bool { provider == .local || provider == .ollama }
@@ -185,10 +185,17 @@ final class AssistantSettingsModel {
         accountMessage = nil
         forgetResults()
         // Nothing more is paid by the plan, and nothing moves to a key by itself.
+        let before = service.profiles.openAIAccess
         service.profiles.openAIAccess = OpenAIAccess.none
         service.setPlanLimitReached(false)
         accountChanged()
-        if await !session.signOut() { accountMessage = Loc.string("ai.chatgpt.signOutUnconfirmed") }
+        do {
+            if try await !session.signOut() { accountMessage = Loc.string("ai.chatgpt.signOutUnconfirmed") }
+        } catch {
+            // The tokens are still stored: the account stays shown, with Sign out.
+            service.profiles.openAIAccess = before
+            accountMessage = Loc.string("ai.chatgpt.signOutKept")
+        }
         signingOut = false
         accountChanged()
     }
@@ -200,7 +207,9 @@ final class AssistantSettingsModel {
         case .cancelled: return nil
         case .denied: key = "denied"
         case .timedOut: key = "timedOut"
+        case .identity(.expired): key = "clock"
         case .identity: key = "identity"
+        case .clientRejected: key = "client"
         case .otherAccount: key = "otherAccount"
         case .network: key = "network"
         case .storage: key = "storage"
@@ -298,9 +307,9 @@ final class AssistantSettingsModel {
 
     /// The key to send to `p`: the typed one, else the stored one, which only goes to the origin it was saved for.
     private func key(for p: ConnectionProfile, typed: String) throws -> String {
-        try authorizeAiProfile(
-            requested: p, stored: service.profiles.load().profiles.first { $0.id == p.id }, storedKey: service.keys.key(for: p.id),
-            keyOverride: typed)
+        let stored = service.profiles.load().profiles.first { $0.id == p.id }
+        return try authorizeAiProfile(
+            requested: p, stored: stored, storedKey: service.keys.key(for: p.id, at: (stored ?? p).baseUrl), keyOverride: typed)
     }
 
     func testConnection() {
@@ -544,7 +553,7 @@ struct AssistantSettingsPane: View {
     }
 
     @ViewBuilder private var planModelControl: some View {
-        menu(model.planModel?.name ?? "—") {
+        menu(model.planModel?.name ?? Loc.string("assistant.settings.noModel")) {
             ForEach(model.planModels, id: \.slug) { item in Button(item.name) { model.setPlanModel(item.slug) } }
             Divider()
             Button(Loc.string("assistant.settings.listModels")) { model.refreshModels() }
@@ -605,6 +614,7 @@ struct AssistantSettingsPane: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.hand).fixedSize()
+        .accessibilityLabel(Loc.string("assistant.settings.provider") + ": " + Loc.string("ai.provider." + model.provider.rawValue))
         .anchorPreference(key: ProviderAnchor.self, value: .bounds) { $0 }
     }
 
@@ -633,6 +643,7 @@ struct AssistantSettingsPane: View {
             TextField("", text: Binding(get: { model.addressDraft ?? model.profile.baseUrl }, set: { model.addressDraft = $0 }))
                 .textFieldStyle(.plain).font(Theme.mono(Theme.fontSMSize)).focused($focus, equals: .address)
                 .onSubmit { model.commitAddress() }
+                .accessibilityLabel(Loc.string("assistant.settings.serverAddress"))
                 .padding(.horizontal, 10).frame(width: 280, height: Theme.hL))
     }
 
@@ -729,12 +740,12 @@ struct AssistantSettingsPane: View {
         // The plan takes no output limit.
         if !model.onPlan {
             row(Loc.string("assistant.settings.maxTokens"), Loc.string("assistant.settings.tokens")) {
-                NumberField(value: model.profile.maxTokens, range: 64...200_000, width: 96) { v in model.edit(of: kind) { $0.maxTokens = v } }
+                NumberField(label: Loc.string("assistant.settings.maxTokens"), value: model.profile.maxTokens, range: 64...200_000, width: 96) { v in model.edit(of: kind) { $0.maxTokens = v } }
                     .id(kind)
             }
         }
         row(Loc.string("assistant.settings.timeout"), Loc.string("assistant.settings.minutes")) {
-            NumberField(value: model.profile.timeoutMs / 60_000, range: 1...30, width: 72) { v in model.edit(of: kind) { $0.timeoutMs = v * 60_000 } }
+            NumberField(label: Loc.string("assistant.settings.timeout"), value: model.profile.timeoutMs / 60_000, range: 1...30, width: 72) { v in model.edit(of: kind) { $0.timeoutMs = v * 60_000 } }
                 .id(kind)
         }
     }
@@ -796,6 +807,7 @@ private struct ModelNameField: View {
         TextField("", text: $text)
             .textFieldStyle(.plain).font(Theme.mono(Theme.fontSMSize)).focused($focused)
             .onSubmit { commit(text) }
+            .accessibilityLabel(Loc.string("assistant.settings.model"))
             .padding(.horizontal, 10).frame(width: 230, height: Theme.hL)
             .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
             .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))
@@ -806,6 +818,7 @@ private struct ModelNameField: View {
 
 /// A bounded whole number: applied on Return or when the field is left, so that typing is never clamped midway.
 private struct NumberField: View {
+    let label: String
     let value: Int
     let range: ClosedRange<Int>
     let width: CGFloat
@@ -817,6 +830,7 @@ private struct NumberField: View {
         TextField("", text: $text)
             .textFieldStyle(.plain).font(Theme.mono(Theme.fontSMSize)).focused($focused).multilineTextAlignment(.trailing)
             .onSubmit(apply)
+            .accessibilityLabel(label)
             .padding(.horizontal, 10).frame(width: width, height: Theme.hL)
             .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.sunken))
             .overlay(RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line))

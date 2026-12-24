@@ -62,7 +62,7 @@ enum MacVoices {
     static func render(_ text: String, voice: String, cues: [ReadingCue] = [], timeout: Duration = .seconds(30)) async throws -> Data {
         guard let chosen = AVSpeechSynthesisVoice(identifier: voice) else { throw SpeechError(.voiceUnavailable) }
         if !text.contains(where: { $0.isLetter || $0.isNumber }) {
-            return speechWAV([Float](repeating: 0, count: 11_025), sampleRate: 22_050)
+            return silentBeat()
         }
         let delivery = delivery(cues)
         let utterance = AVSpeechUtterance(string: text)

@@ -15,9 +15,11 @@ struct ReadAloudCache: Sendable {
         return ReadAloudCache(folder: caches.appending(path: app, directoryHint: .isDirectory).appending(path: "ReadAloud", directoryHint: .isDirectory))
     }
 
-    /// SHA-256 of provider, model, voice, spoken text, direction and language.
-    static func name(provider: SpeechProvider, request: SpeechRequest) -> String {
-        let fields = [provider.rawValue, request.model, request.voice, request.text, request.cues.map(\.rawValue).joined(separator: ","), request.language ?? ""]
+    /// SHA-256 of provider, model, voice, spoken text, direction and language; for a server of the author's, of its
+    /// origin too (`server`), since its voices and models belong to it.
+    static func name(provider: SpeechProvider, request: SpeechRequest, server: String? = nil) -> String {
+        var fields = [provider.rawValue, request.model, request.voice, request.text, request.cues.map(\.rawValue).joined(separator: ","), request.language ?? ""]
+        if let server { fields.append(server) }
         // Length-prefixed: two different lists can never give the same bytes.
         var bytes = Data()
         for field in fields { bytes.append(Data("\(field.utf8.count):\(field)".utf8)) }
@@ -38,6 +40,8 @@ struct ReadAloudCache: Sendable {
         guard (try? data.write(to: folder.appending(path: name), options: .atomic)) != nil else { return }
         trim(keeping: name)
     }
+
+    func remove(_ name: String) { try? FileManager.default.removeItem(at: folder.appending(path: name)) }
 
     /// Bytes kept.
     func size() -> Int { files().reduce(0) { $0 + $1.size } }

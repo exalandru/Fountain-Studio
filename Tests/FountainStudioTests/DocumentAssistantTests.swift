@@ -62,7 +62,7 @@ import Testing
             let text = frames(script.take())
             return .sse(text, pieces: max(1, text.components(separatedBy: "\n\n").count - 1), delayMs: delayMs)
         }
-        let suite = "io.fountainstudio.tests.assistant.\(UUID().uuidString)"
+        let suite = testSuite("io.fountainstudio.tests.assistant")
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
         let keys = AiKeys(store: MemoryKeyStore())
@@ -130,7 +130,7 @@ import Testing
         let r = try await Self.rig([])
         defer { r.finish() }
         let gate = GatedTransport()
-        AiRuntime.replace(with: AiService(client: AiClient(transport: gate), profiles: AiProfileStore(defaults: UserDefaults(suiteName: "io.fountainstudio.tests.gate.\(UUID().uuidString)")!), keys: r.keys))
+        AiRuntime.replace(with: AiService(client: AiClient(transport: gate), profiles: AiProfileStore(defaults: UserDefaults(suiteName: testSuite("io.fountainstudio.tests.gate"))!), keys: r.keys))
         let original = r.doc.controller.text
         let range = Self.select("Hi.", in: r.doc)
         r.wc.assistant.openTool(.rewrite)

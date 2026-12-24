@@ -89,11 +89,20 @@ final class VoicesModel {
     var shownVoices: [SpeechVoice] {
         var list = voices
         if !allLanguages, let language {
-            let speaking = list.filter { $0.language?.lowercased().hasPrefix(language) == true }
+            let speaking = list.filter { $0.speaks(language) }
             if !speaking.isEmpty { list = speaking }
         }
         let query = search.trimmingCharacters(in: .whitespaces).lowercased()
         return query.isEmpty ? list : list.filter { ($0.name + " " + $0.detail).lowercased().contains(query) }
+    }
+
+    /// What the list says before its voices: the account has none, or none speaks the script's language.
+    var note: String? {
+        guard !loading, error == nil else { return nil }
+        if voices.isEmpty {
+            return settings.provider == .local || settings.provider == .mac ? nil : Loc.format("reading.voices.none", settings.provider.displayName)
+        }
+        return unspokenLanguage(language, voices: voices).map { Loc.format("reading.noLanguageVoice", $0) }
     }
 
     /// One list request, made because the author opened the sheet or chose a provider (R1); kept for the session.
@@ -117,10 +126,7 @@ final class VoicesModel {
                 self.loading = false
             } catch {
                 guard let self, !Task.isCancelled, !(error is CancellationError) else { return }
-                let error = error as? SpeechError ?? SpeechError(.badAnswer)
-                self.error = ReadingFailure(
-                    title: Loc.format(error.messageKey, settings.provider.displayName), hint: Loc.string("speech.hint." + error.code.rawValue),
-                    detail: error.detail)
+                self.error = speechFailure(error as? SpeechError ?? SpeechError(.badAnswer), provider: settings.provider)
                 self.loading = false
             }
         }
@@ -260,19 +266,28 @@ struct VoicesSheetView: View {
                     let missing = cast.missing[role.name] != nil
                     let title = role.name.isEmpty ? Loc.string("reading.narrator") : role.name
                     HStack(spacing: 12) {
-                        SpeakerAvatar(name: role.name)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(title).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
-                            Text(role.name.isEmpty ? Loc.string("reading.voices.narratorHint") : Loc.count("inspector.lines", role.lines))
-                                .font(Theme.fontXS()).foregroundStyle(Theme.faint).lineLimit(1)
+                        // A button of its own, beside the sample's: reachable with VoiceOver and the keyboard.
+                        Button { model.selected = role.name } label: {
+                            HStack(spacing: 12) {
+                                SpeakerAvatar(name: role.name)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(title).font(Theme.fontSM(.semibold)).foregroundStyle(Theme.text).lineLimit(1)
+                                    Text(role.name.isEmpty ? Loc.string("reading.voices.narratorHint") : Loc.count("inspector.lines", role.lines))
+                                        .font(Theme.fontXS()).foregroundStyle(Theme.faint).lineLimit(1)
+                                }
+                                Spacer(minLength: 0)
+                                VStack(alignment: .trailing, spacing: 1) {
+                                    Text(model.name(of: voice)).font(Theme.fontSM()).foregroundStyle(Theme.muted).lineLimit(1)
+                                    Text(Loc.string(missing ? "reading.voices.missing" : cast.chosen.contains(role.name) ? "reading.voices.chosen" : "reading.voices.suggested"))
+                                        .font(.system(size: 11)).foregroundStyle(missing ? Theme.warn : Theme.faint).lineLimit(1)
+                                }
+                                .help(missing ? Loc.string("reading.voiceMissing") : "")
+                            }
+                            .frame(maxHeight: .infinity)
+                            .contentShape(Rectangle())
                         }
-                        Spacer(minLength: 0)
-                        VStack(alignment: .trailing, spacing: 1) {
-                            Text(model.name(of: voice)).font(Theme.fontSM()).foregroundStyle(Theme.muted).lineLimit(1)
-                            Text(Loc.string(missing ? "reading.voices.missing" : cast.chosen.contains(role.name) ? "reading.voices.chosen" : "reading.voices.suggested"))
-                                .font(.system(size: 11)).foregroundStyle(missing ? Theme.warn : Theme.faint).lineLimit(1)
-                        }
-                        .help(missing ? Loc.string("reading.voiceMissing") : "")
+                        .buttonStyle(.hand)
+                        .accessibilityAddTraits(model.selected == role.name ? .isSelected : [])
                         SampleButton(
                             playing: model.isSampling(role.name, voice), disabled: !model.canSample(role.name) || model.voices.isEmpty,
                             label: Loc.format("reading.voices.listen", title)
@@ -280,10 +295,6 @@ struct VoicesSheetView: View {
                     }
                     .padding(.horizontal, 10).frame(height: 52)
                     .background(RoundedRectangle(cornerRadius: Theme.radius).fill(model.selected == role.name ? Theme.accentTint : .clear))
-                    .contentShape(Rectangle())
-                    .onTapGesture { model.selected = role.name }
-                    .handCursor()
-                    .accessibilityAddTraits(model.selected == role.name ? .isSelected : [])
                 }
             }
             .padding(.vertical, Theme.s3).padding(.horizontal, Theme.s2)
@@ -313,6 +324,10 @@ struct VoicesSheetView: View {
                     if model.loading {
                         HStack(spacing: 8) { ProgressDot(); Text(Loc.string("reading.voices.loading")).font(Theme.fontSM()).foregroundStyle(Theme.muted) }
                             .padding(.top, Theme.s3)
+                    }
+                    if let note = model.note {
+                        Text(note).font(Theme.fontSM()).foregroundStyle(Theme.warn).fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 10).padding(.vertical, 6)
                     }
                     ForEach(model.shownVoices) { voice in row(voice, cast: cast, current: current) }
                 }
@@ -382,8 +397,9 @@ struct ReadingVoiceSection: View {
 
     var body: some View {
         let reading = actions.readAloud
-        // The sheet's choice and the provider are read again after either changes.
+        // The sheet's choice and the provider are read again after either changes, and the lines after the script does.
         _ = changed
+        _ = session.analysisRevision
         let settings = reading.service().store.load()
         let provider = settings.provider
         let role = BibleModel.key(entry.name)

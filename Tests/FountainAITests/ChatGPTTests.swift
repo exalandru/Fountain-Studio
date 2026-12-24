@@ -16,7 +16,7 @@ private struct Rig {
     let service: AiService
     let keys: AiKeys
     let profiles: AiProfileStore
-    let suite = "io.fountainstudio.tests.chatgpt.\(UUID().uuidString)"
+    let suite = testSuite("io.fountainstudio.tests.chatgpt")
 
     init() {
         session = ChatGPTSession(transport: server, store: store, retryDelay: .milliseconds(1))
@@ -115,7 +115,7 @@ private func expectCode<T>(_ code: AiErrorCode, _ body: () async throws -> T) as
         let rig = Rig()
         defer { rig.cleanup() }
         _ = try await rig.signIn()
-        await rig.session.signOut()
+        try await rig.session.signOut()
         _ = try await rig.signIn()
         let first = rig.server.authorizeQueries[0], second = rig.server.authorizeQueries[1]
         #expect(second["client_id"] == "oaiapp_TEST")
@@ -162,7 +162,7 @@ private func expectCode<T>(_ code: AiErrorCode, _ body: () async throws -> T) as
         let rig = Rig()
         defer { rig.cleanup() }
         _ = try await rig.signIn()
-        await rig.session.signOut()
+        try await rig.session.signOut()
         rig.server.flaw = .otherSubject
         await expectError(.otherAccount) { try await rig.signIn() }
         #expect(rig.stored == nil)
@@ -283,9 +283,9 @@ private func expectCode<T>(_ code: AiErrorCode, _ body: () async throws -> T) as
         defer { rig.cleanup() }
         try await rig.ready()
         rig.server.responses = [.json("{}", status: 401)]
-        for answer in [FakeOpenAI.RefreshAnswer.offline, .unavailable, .reject("invalid_client")] {
+        for (answer, code) in [(FakeOpenAI.RefreshAnswer.offline, AiErrorCode.network), (.unavailable, .network), (.reject("invalid_client"), .planClient)] {
             rig.server.refreshAnswer = answer
-            await expectCode(.network) { try await rig.ask() }
+            await expectCode(code) { try await rig.ask() }
             #expect(rig.stored != nil)
         }
     }
@@ -321,7 +321,7 @@ private func expectCode<T>(_ code: AiErrorCode, _ body: () async throws -> T) as
         rig.keys.set("SAVED-KEY", for: "openai")
         try await rig.ready()
         let refresh = try #require(rig.stored?.refreshToken)
-        #expect(await rig.session.signOut())
+        #expect(try await rig.session.signOut())
         let revoke = try #require(rig.server.requests(to: "https://auth.openai.com/test/revoke").first)
         #expect(revoke.method == .post && revoke.headers["Content-Type"] == "application/x-www-form-urlencoded")
         #expect(formFields(revoke.body) == ["token": refresh, "token_type_hint": "refresh_token", "client_id": "oaiapp_TEST"])
@@ -337,7 +337,7 @@ private func expectCode<T>(_ code: AiErrorCode, _ body: () async throws -> T) as
         try await rig.ready()
         rig.server.offline = true
         let before = rig.server.requests(to: ChatGPT.discoveryURL).count
-        #expect(await rig.session.signOut() == false)
+        #expect(try await rig.session.signOut() == false)
         #expect(rig.stored == nil)
         #expect(rig.server.requests(to: ChatGPT.discoveryURL).count == before + 3)
     }
@@ -349,7 +349,7 @@ private func expectCode<T>(_ code: AiErrorCode, _ body: () async throws -> T) as
         rig.server.responses = [StubTransport.Reply(hangs: true)]
         let task = Task { try await rig.ask() }
         while rig.server.requests(to: ChatGPT.responsesURL).isEmpty { try await Task.sleep(for: .milliseconds(5)) }
-        await rig.session.signOut()
+        try await rig.session.signOut()
         await expectCode(.cancelled) { try await task.value }
     }
 }
@@ -541,7 +541,7 @@ private func expectCode<T>(_ code: AiErrorCode, _ body: () async throws -> T) as
         try await rig.ready()
         rig.server.expiresIn = 3_600
         _ = try await rig.ask()
-        await rig.session.signOut()
+        try await rig.session.signOut()
         for (plan, command) in rig.server.requests {
             let url = try #require(URL(string: plan.url))
             #expect(url.scheme == "https" && ["auth.openai.com", "api.openai.com"].contains(url.host!), "\(plan.url)")

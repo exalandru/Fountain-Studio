@@ -65,20 +65,29 @@ public struct SpeechVoice: Sendable, Equatable, Identifiable {
     public var id: String
     public var name: String
     public var detail: String
-    /// A language tag as the provider writes it ("fr", "fr_fr", "fr-FR"); nil when it does not say.
-    public var language: String?
+    /// Language tags as the provider writes them ("fr", "fr_fr", "fr-FR"); empty when it does not say.
+    public var languages: [String]
+    public var language: String? { languages.first }
 
-    public init(id: String, name: String, detail: String = "", language: String? = nil) {
+    public init(id: String, name: String, detail: String = "", language: String? = nil, languages: [String] = []) {
         self.id = id
         self.name = name
         self.detail = detail
-        self.language = language
+        self.languages = languages.isEmpty ? [language].compactMap { $0 } : languages
+    }
+
+    /// Whether one of the voice's languages has the primary subtag of `tag` ("fi" is not "fil").
+    public func speaks(_ tag: String) -> Bool {
+        func primary(_ tag: String) -> Substring { tag.lowercased().prefix { $0 != "-" && $0 != "_" } }
+        return languages.contains { primary($0) == primary(tag) }
     }
 }
 
 public struct SpeechError: Error, Equatable, Sendable {
     public enum Code: String, Sendable, CaseIterable {
         case noKey, noModel, keyRefused, noCredit, busy, unreachable, textRefused, badAnswer, voiceUnavailable
+        /// This Mac: the sound output does not start; the clip cannot be written to the disk.
+        case noOutput, diskFull
     }
     public var code: Code
     /// The provider's own words, cut and with the key removed; often empty.
@@ -97,10 +106,16 @@ public struct SpeechClient: Sendable {
     private let timeout: Duration
     static let maxBytes = 48 * 1024 * 1024
     static let maxPages = 20
+    /// A line refused as busy (429, 503) is asked again this many times at most.
+    static let maxRetries = 2
+    /// A provider asking to wait longer than this is not waited for.
+    static let longestRetryAfter = 20.0
+    private let retryDelay: Duration
 
-    public init(transport: any AiTransport, timeout: Duration = .seconds(90)) {
+    public init(transport: any AiTransport, timeout: Duration = .seconds(90), retryDelay: Duration = .seconds(1)) {
         self.transport = transport
         self.timeout = timeout
+        self.retryDelay = retryDelay
     }
 
     /// The clip's bytes (WAV or MP3). `localAddress` is read for the local server only.
@@ -108,7 +123,20 @@ public struct SpeechClient: Sendable {
         _ request: SpeechRequest, provider: SpeechProvider, localAddress: String, key: String, command: String = "speech.speak"
     ) async throws -> Data {
         let adapter = try adapter(provider, localAddress: localAddress, model: request.model, key: key)
-        let body = try await exchange(adapter.speakPlan(request, key: key), key: key, command: command)
+        let plan = adapter.speakPlan(request, key: key)
+        // Documented as the answer for an unknown voice; a server speaking with its own voice has none to choose.
+        let notFound: SpeechError.Code = provider == .local ? .textRefused : .voiceUnavailable
+        var retries = 0
+        var answer = try await exchange(plan, command: command)
+        while retries < Self.maxRetries, answer.status == 429 || answer.status == 503,
+            speechError(status: answer.status, body: answer.body, key: key).code == .busy, let wait = wait(answer.retryAfter, retries)
+        {
+            retries += 1
+            // Pause, Stop and closing cancel the task, and the wait with it.
+            try await Task.sleep(for: wait)
+            answer = try await exchange(plan, command: command)
+        }
+        let body = try accepted(answer, key: key, notFound: notFound)
         let audio = try adapter.audio(body)
         if audio.isEmpty { throw SpeechError(.badAnswer) }
         return audio
@@ -139,7 +167,7 @@ public struct SpeechClient: Sendable {
     }
 
     private func page(_ adapter: any SpeechAdapter, token: String?, key: String, command: String) async throws -> (voices: [SpeechVoice], next: String?) {
-        let body = try await exchange(adapter.voicesPlan(token: token, key: key), key: key, command: command)
+        let body = try accepted(try await exchange(adapter.voicesPlan(token: token, key: key), command: command), key: key)
         guard let json = (try? JSONValue.parse(String(decoding: body, as: UTF8.self)))?.objectValue else { throw SpeechError(.badAnswer) }
         return try adapter.voices(json)
     }
@@ -158,11 +186,36 @@ public struct SpeechClient: Sendable {
         }
     }
 
-    private func exchange(_ plan: RequestPlan, key: String, command: String) async throws -> Data {
+    private struct Answer: Sendable {
+        var status: Int
+        var retryAfter: String?
+        var body: Data
+    }
+
+    private func accepted(_ answer: Answer, key: String, notFound: SpeechError.Code = .textRefused) throws -> Data {
+        if !(200..<300).contains(answer.status) { throw speechError(status: answer.status, body: answer.body, key: key, notFound: notFound) }
+        return answer.body
+    }
+
+    /// `Retry-After` (seconds or an HTTP date), else a growing delay. Nil: not worth waiting for.
+    private func wait(_ retryAfter: String?, _ retries: Int) -> Duration? {
+        guard let text = retryAfter?.trimmingCharacters(in: .whitespaces), !text.isEmpty else { return retryDelay * (retries + 1) }
+        var seconds = Double(text)
+        if seconds == nil {
+            let format = DateFormatter()
+            format.locale = Locale(identifier: "en_US_POSIX")
+            format.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
+            seconds = format.date(from: text).map { max(0, $0.timeIntervalSinceNow) }
+        }
+        guard let seconds else { return retryDelay * (retries + 1) }
+        return seconds >= 0 && seconds <= Self.longestRetryAfter ? .seconds(seconds) : nil
+    }
+
+    private func exchange(_ plan: RequestPlan, command: String) async throws -> Answer {
         let transport = transport
         let timeout = timeout
         do {
-            return try await withThrowingTaskGroup(of: Data.self) { group in
+            return try await withThrowingTaskGroup(of: Answer.self) { group in
                 group.addTask {
                     let response = try await transport.send(plan, command: command)
                     var data = Data()
@@ -172,8 +225,7 @@ public struct SpeechClient: Sendable {
                     }
                     // A cancelled stream ends quietly: a truncated clip is never returned.
                     try Task.checkCancellation()
-                    if !(200..<300).contains(response.status) { throw speechError(status: response.status, body: data, key: key) }
-                    return data
+                    return Answer(status: response.status, retryAfter: response.headers["retry-after"], body: data)
                 }
                 group.addTask {
                     try await Task.sleep(for: timeout)
@@ -192,7 +244,7 @@ public struct SpeechClient: Sendable {
 }
 
 /// HTTP status (and the provider's error code) to what the author is told.
-func speechError(status: Int, body: Data, key: String) -> SpeechError {
+func speechError(status: Int, body: Data, key: String, notFound: SpeechError.Code = .textRefused) -> SpeechError {
     var text = String(decoding: body.prefix(20_000), as: UTF8.self)
     if !key.isEmpty { text = text.replacingOccurrences(of: key, with: "•••") }
     let lower = text.lowercased()
@@ -208,7 +260,9 @@ func speechError(status: Int, body: Data, key: String) -> SpeechError {
             .keyRefused
         } else if status == 429 || status >= 500 {
             .busy
-        } else if status == 400 || status == 404 || status == 413 || status == 422 {
+        } else if status == 404 {
+            notFound
+        } else if status == 400 || status == 413 || status == 422 {
             .textRefused
         } else {
             // A redirect (refused by the transport) or anything else that is not the API.

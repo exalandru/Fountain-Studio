@@ -10,7 +10,8 @@ public struct SpeechSettings: Sendable, Equatable, Codable {
     public var actParentheticals = true
     /// The first-use question was answered.
     public var firstUseAnswered = false
-    /// The origin the local server's own speech key was entered for.
+    /// The origin of the local server's speech key still in its old account, which did not name it
+    /// (`speech.local`); set to nil once that key is replaced or removed. Never set to a new origin.
     public var localKeyOrigin: String?
     // The reading bar's options.
     public var dialogueOnly = false
@@ -64,10 +65,14 @@ public struct SpeechSettingsStore: @unchecked Sendable {
     public func key(for provider: SpeechProvider, settings: SpeechSettings, helpers: AiConfig, keys: AiKeys) -> (key: String, shared: Bool)? {
         guard provider != .mac else { return nil }
         let address = provider.officialAddress ?? settings.localAddress
-        let ownAllowed = provider != .local || (settings.localKeyOrigin != nil && settings.localKeyOrigin == aiEndpointOrigin(address))
-        if ownAllowed, let own = keys.speechKey(for: provider.rawValue), !own.isEmpty { return (own, false) }
+        if let own = keys.speechKey(for: provider.rawValue, at: address), !own.isEmpty { return (own, false) }
+        if provider == .local, let origin = settings.localKeyOrigin, origin == aiEndpointOrigin(address),
+            let own = keys.unboundSpeechKey(provider.rawValue), !own.isEmpty
+        {
+            return (own, false)
+        }
         guard let kind = provider.helpersKind, let profile = helpers.profiles.first(where: { $0.provider == kind }),
-            sameAiEndpointOrigin(profile.baseUrl, address), let key = keys.key(for: profile.id), !key.isEmpty
+            sameAiEndpointOrigin(profile.baseUrl, address), let key = keys.key(for: profile.id, at: profile.baseUrl), !key.isEmpty
         else { return nil }
         return (key, true)
     }
@@ -77,8 +82,11 @@ public struct SpeechSettingsStore: @unchecked Sendable {
     @discardableResult
     public func setKey(_ key: String, for provider: SpeechProvider, settings: inout SpeechSettings, keys: AiKeys) -> Bool {
         guard provider != .mac else { return true }
-        if provider == .local { settings.localKeyOrigin = key.isEmpty ? nil : aiEndpointOrigin(settings.localAddress) }
+        if provider == .local, settings.localKeyOrigin == aiEndpointOrigin(settings.localAddress) {
+            keys.removeUnboundSpeechKey(provider.rawValue)
+            settings.localKeyOrigin = nil
+        }
         save(settings)
-        return keys.setSpeechKey(key, for: provider.rawValue)
+        return keys.setSpeechKey(key, for: provider.rawValue, at: provider.officialAddress ?? settings.localAddress)
     }
 }

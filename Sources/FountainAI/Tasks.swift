@@ -61,7 +61,7 @@ public final class AiService: AiCompleter, @unchecked Sendable {
         let profile = activeProfile
         if onPlan(profile) { return chatGPT?.status.planEnabled == true }
         if profile.provider == .openai && openAIAccess != .key { return false }
-        return !ProviderPresets.preset(profile.provider).apiKeyRequired || keys.hasKey(for: profile.id)
+        return !ProviderPresets.preset(profile.provider).apiKeyRequired || keys.hasKey(for: profile.id, at: profile.baseUrl)
     }
 
     /// The plan refused the last request for its usage limit.
@@ -78,9 +78,9 @@ public final class AiService: AiCompleter, @unchecked Sendable {
             return try await planComplete(chatGPT, profile, request, command: command, onEvent: onEvent)
         }
         // A stored key the author has not chosen (signed out of the plan) is not used.
-        if profile.provider == .openai && openAIAccess != .key && keys.hasKey(for: profile.id) { throw AiError(.openAINotSetUp) }
+        if profile.provider == .openai && openAIAccess != .key && keys.hasKey(for: profile.id, at: profile.baseUrl) { throw AiError(.openAINotSetUp) }
         if profile.provider == .openai && openAIAccess == .plan { throw AiError(.planSignIn) }
-        let key = keys.key(for: profile.id) ?? ""
+        let key = keys.key(for: profile.id, at: profile.baseUrl) ?? ""
         if key.isEmpty && ProviderPresets.preset(profile.provider).apiKeyRequired { throw AiError(.unauthorized, "No API key is stored for this profile.") }
         return try await client.chat(profile: profile, apiKey: key, request: request, command: command, onEvent: onEvent).text
     }

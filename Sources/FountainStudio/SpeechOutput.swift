@@ -11,7 +11,7 @@ protocol SpeechOutput: AnyObject {
     /// `stop` or another `play`.
     func play(_ buffer: AVAudioPCMBuffer, done: @escaping @MainActor () -> Void) throws
     func pause()
-    func resume()
+    func resume() throws
     func stop()
 }
 
@@ -68,7 +68,7 @@ final class EngineSpeechOutput: SpeechOutput {
             }
             if !engine.isRunning { try engine.start() }
         } catch {
-            throw SpeechError(.badAnswer, error.localizedDescription)
+            throw SpeechError(.noOutput, error.localizedDescription)
         }
         player.scheduleBuffer(buffer, at: nil, options: [], completionCallbackType: .dataPlayedBack) { [weak self] _ in
             Task { @MainActor in
@@ -76,14 +76,18 @@ final class EngineSpeechOutput: SpeechOutput {
                 if let self, self.ticket == mine { done() }
             }
         }
-        do { try player.playAudio() } catch { throw SpeechError(.badAnswer, error.localizedDescription) }
+        do { try player.playAudio() } catch { throw SpeechError(.noOutput, error.localizedDescription) }
     }
 
     func pause() { player.pause() }
 
-    func resume() {
-        if !engine.isRunning { try? engine.start() }
-        try? player.playAudio()
+    func resume() throws {
+        do {
+            if !engine.isRunning { try engine.start() }
+            try player.playAudio()
+        } catch {
+            throw SpeechError(.noOutput, error.localizedDescription)
+        }
     }
 
     func stop() {

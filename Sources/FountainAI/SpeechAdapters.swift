@@ -58,8 +58,22 @@ private func list(_ json: OrderedMap<JSONValue>, _ key: String) throws -> [Order
 struct MistralSpeech: SpeechAdapter {
     private let base = SpeechProvider.mistral.officialAddress!
 
+    /// Documented risk: after an emotion or pace tag a long sentence can end the audio early, at a comma. Past this
+    /// many characters in the first sentence neither is sent. The value is to be tuned by listening.
+    static let longestTaggedSentence = 120
+
+    private func firstSentence(_ text: String) -> Substring {
+        var i = text.startIndex
+        while i < text.endIndex {
+            let next = text.index(after: i)
+            if ".!?…".contains(text[i]), next == text.endIndex || text[next].isWhitespace { return text[..<next] }
+            i = next
+        }
+        return text[...]
+    }
+
     /// Documented limit: one emotion and one pace for the same words. The first of each is kept.
-    private func tags(_ cues: [ReadingCue]) -> String {
+    private func tags(_ cues: [ReadingCue], text: String) -> String {
         var emotion = "", pace = "", sounds = ""
         for cue in cues {
             switch cue {
@@ -70,12 +84,13 @@ struct MistralSpeech: SpeechAdapter {
             case .whisper, .shout, .cry: break
             }
         }
+        if firstSentence(text).count > Self.longestTaggedSentence { return sounds }
         return emotion + pace + sounds
     }
 
     func speakPlan(_ r: SpeechRequest, key: String) -> RequestPlan {
         var body: [(String, JSONValue)] = [
-            ("model", .string(r.model)), ("input", .string(tags(r.cues) + neutralisedSpeechText(r.text))), ("voice_id", .string(r.voice)),
+            ("model", .string(r.model)), ("input", .string(tags(r.cues, text: r.text) + neutralisedSpeechText(r.text))), ("voice_id", .string(r.voice)),
             ("response_format", .string("wav")), ("watermarking", .bool(true)),
         ]
         if let language = r.language { body.append(("language", .string(language))) }
@@ -95,7 +110,7 @@ struct MistralSpeech: SpeechAdapter {
             guard let id = item["slug"]?.stringValue ?? item["id"]?.stringValue else { return nil }
             let languages = item["languages"]?.arrayValue?.compactMap(\.stringValue) ?? []
             let detail = [languages.joined(separator: ", "), item["gender"]?.stringValue ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")
-            return SpeechVoice(id: id, name: item["name"]?.stringValue ?? id, detail: detail, language: languages.first)
+            return SpeechVoice(id: id, name: item["name"]?.stringValue ?? id, detail: detail, languages: languages)
         }
         return (voices, json["next_page_token"]?.stringValue)
     }
