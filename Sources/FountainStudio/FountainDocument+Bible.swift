@@ -76,7 +76,7 @@ extension FountainDocument {
         }
         // Nothing was added (the name already has a sheet, or the project is read-only): the existing sheet, if any.
         if !applied { created = currentBible.entries.first { $0.kind == kind && BibleModel.covered($0).contains(BibleModel.key(name)) }?.id }
-        if let created { session.bibleSelection = created; session.bibleTab = BibleTab(kind: kind) }
+        if let created { session.bibleSelection = created; session.bibleTab = BibleTab(kind: kind); session.showSheetInspector = true }
         return created
     }
 

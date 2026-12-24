@@ -34,7 +34,7 @@ extension DocumentWindowController: NSMenuItemValidation {
             if v == .script { window?.makeFirstResponder(tv) }
         case .toggleNavigator:
             if session.view != .script { session.view = .script; session.showNavigator = true } else { session.showNavigator.toggle() }
-        case .toggleInspector: session.showInspector.toggle()
+        case .toggleInspector: session.inspectorShown.toggle()
         case .focusMode: setFocus(!session.focusMode)
         case .typewriterMode: controller.options.typewriter.toggle(); displayChanged()
         case .toggleNotes: controller.options.showNotes.toggle(); displayChanged()
@@ -174,7 +174,7 @@ extension DocumentWindowController: NSMenuItemValidation {
         case .typewriterMode: return o.typewriter
         case .focusMode: return session.focusMode
         case .toggleNavigator: return session.showNavigator && session.view == .script
-        case .toggleInspector: return session.showInspector
+        case .toggleInspector: return session.inspectorShown
         case .showView(let v): return session.view == v
         case .toggleSectionsAndSynopses: return o.showSections && o.showSynopses
         case .paperNight: return o.paper == .night

@@ -238,7 +238,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         FileHandle.standardError.write(Data("no window controller: wcs=\(doc.windowControllers) windows=\(NSApp.windows.map { $0.title }) docs=\(NSDocumentController.shared.documents.count)\n".utf8)); return
                     }
                     if state["navigator"] == "0" { doc.session.showNavigator = false }
-                    if state["inspector"] == "0" { doc.session.showInspector = false }
+                    // The captures show it unless told otherwise.
+                    doc.session.showInspector = state["inspector"] != "0"
+                    doc.session.showSheetInspector = state["inspector"] != "0"
                     if let n = state["notes"] { doc.controller.options.showNotes = n != "0"; wc.displayChanged() }
                     if let t = state["tab"], let tab = InspectorTab(rawValue: t) { doc.session.inspectorTab = tab }
                     if let n = state["scene"].flatMap({ Int($0) }), let sc = doc.session.analysis.scenes.first(where: { $0.number == String(n) }) { wc.goTo(offset: sc.offset) }

@@ -63,7 +63,16 @@ public final class SessionModel {
     /// Called when the view changes: the window moves the keyboard focus (the hidden editor must not keep it).
     public var onViewChanged: ((ShellView) -> Void)?
     public var showNavigator = true
-    public var showInspector = true
+    /// The inspector beside the script, the board and the timeline: closed until the author asks for it.
+    public var showInspector = false
+    /// The inspector of the Bible and the Ideas: closed too; choosing a sheet, an event or a card opens it, since that is
+    /// where it is edited. A selection made by the app itself does not.
+    public var showSheetInspector = false
+    /// The one of the current view.
+    public var inspectorShown: Bool {
+        get { view == .bible || view == .ideas ? showSheetInspector : showInspector }
+        set { if view == .bible || view == .ideas { showSheetInspector = newValue } else { showInspector = newValue } }
+    }
     public var navigatorTab: NavigatorTab = .scenes
     public var navigatorFilter = ""
     public var inspectorTab: InspectorTab = .scene

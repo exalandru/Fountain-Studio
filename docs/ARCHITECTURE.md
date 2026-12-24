@@ -588,7 +588,7 @@ assembly of project knowledge and are kept); the project context of every comman
 builder is called from `ProjectPages.swift` only and `wrap` from `Tasks.swift` only.
 
 **"What the assistant sees" (`AssistantSeesPanel`, `AssistantSeesModel`).** The Brief segment's tag "Sent to the assistant" and its button
-"What the assistant sees ≈ N tokens" show it in the inspector (open by default, as in the mockup). Rows: the five parts with title, a detail line,
+"What the assistant sees ≈ N tokens" show it in the inspector (the button opens the inspector when it is closed). Rows: the five parts with title, a detail line,
 size, a bar and a switch; the switch writes `manifest.context` (one undo step, `sees.undo.switch`); a row opens the exact text of that part;
 "Open full text" shows the string a request carries. The model is built by `SessionModel.assistantSees(selection:scene:)` for the editor's
 CURRENT selection and caret scene: the same inputs and the same builder a command that starts now would use.
@@ -1058,7 +1058,7 @@ so scroll position and layout survive).
 |---|---|
 | `AppModel/StatsDigest.swift`, `StatsChartLayout.swift` | The Stats tab's figures (key figures, action / dialogue and INT-EXT / day-night splits, scene-length columns grouped by act, characters ranked by dialogue lines) derived in `ScriptAnalysis` from the Core statistics, and the chart's column geometry shared by drawing and hit test. |
 | `AppModel/ScriptAnalysis.swift` | Pure: Core parse + pagination + statistics -> navigator items (sections and scenes in source order), characters, locations, page starts, stats tags, per-scene length / page / characters / notes. Computed off the main actor from a snapshot of the lexed document. |
-| `AppModel/SessionModel.swift` | `@Observable`: the latest analysis, caret offset -> current scene, page / scene status, navigator filter (accents and case ignored), view state (view, navigator / inspector, tabs, focus, palette). `textChanged` debounces 250 ms and supersedes stale results by generation. |
+| `AppModel/SessionModel.swift` | `@Observable`: the latest analysis, caret offset -> current scene, page / scene status, navigator filter (accents and case ignored), view state (view, navigator / inspector, tabs, focus, palette). A window opens with the inspector closed; whatever needs it opens it (the assistant, Ask the universe, choosing a sheet, an event or an idea card). The Bible and the Ideas have their own flag (`inspectorShown`). `textChanged` debounces 250 ms and supersedes stale results by generation. |
 | `AppModel/Palette.swift`, `Commands.swift` | `PaletteEngine` (subsequence match on folded text, ranges for the highlight, groups Scenes / Characters / Commands / Assistant, capped), `AppCommand` (title key, SF Symbol, key equivalent shared by the menu and the palette), `ShellView`, tabs. |
 | `AppModel/SceneColour.swift` | D16 colour classes (INT / EXT, time of day, none), as `scene-color.ts`. |
 | `Studio/ShellRoot.swift` | Toolbar / navigator / main / inspector / status bar, focus overlays, palette overlay, line bar, empty states. |

@@ -107,6 +107,17 @@ enum Fixture {
 
 @MainActor
 @Suite struct SessionTests {
+    @Test @MainActor func theInspectorStartsClosedInEveryView() {
+        let model = SessionModel()
+        for view in ShellView.allCases { model.view = view; #expect(!model.inspectorShown) }
+        // The sheets' one and the script's one keep the author's choice apart.
+        model.view = .bible
+        model.inspectorShown = true
+        #expect(model.showSheetInspector && !model.showInspector)
+        model.view = .script
+        #expect(!model.inspectorShown)
+    }
+
     @Test func analysisFollowsEditsAndSupersedesStaleOnes() async throws {
         let model = SessionModel()
         model.analysisDelay = .milliseconds(20)

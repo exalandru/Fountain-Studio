@@ -432,11 +432,7 @@ struct AssistantSettingsPane: View {
 
     private var helpers: some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(Loc.string("ai.helpers")).font(Theme.fontMD(.semibold)).foregroundStyle(Theme.text)
-                Text(Loc.string("ai.helpers.sub")).font(Theme.fontXS()).foregroundStyle(Theme.faint)
-            }
-            .padding(.horizontal, Theme.s3).padding(.top, 14).padding(.bottom, 10)
+            SettingsBlockHeader(symbol: "sparkles", title: Loc.string("ai.helpers"), hint: Loc.string("ai.helpers.sub"))
             row(Loc.string("assistant.settings.provider")) { providerMenu }
             if model.isOwnServer { row(Loc.string("assistant.settings.serverAddress")) { addressField } }
             if let account = model.openAIRow, account != .key { accountRow(account) }

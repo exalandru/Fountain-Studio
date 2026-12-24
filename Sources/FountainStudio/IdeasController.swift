@@ -87,6 +87,7 @@ final class IdeasController {
 
     func select(_ id: String?) {
         session.ideasSelection = id
+        if id != nil { session.showSheetInspector = true }
         if id == nil || editingID != id { cancelEdit() }
     }
 
@@ -193,6 +194,7 @@ final class IdeasController {
         session.bibleSearch = ""
         session.bibleTab = .notes
         session.bibleSelection = made
+        session.showSheetInspector = true
         window.perform(.showView(.bible))
     }
 

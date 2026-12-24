@@ -61,6 +61,7 @@ extension DocumentWindowController {
         session.bibleTab = BibleTab(kind: entry.kind)
         session.bibleSearch = ""
         session.bibleSelection = id
+        session.showSheetInspector = true
         session.view = .bible
     }
 }

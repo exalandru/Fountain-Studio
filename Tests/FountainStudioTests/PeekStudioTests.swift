@@ -107,7 +107,7 @@ import Testing
         window.orderFront(nil)
         defer { window.orderOut(nil) }
         await doc.controller.layOutWholeDocument()
-        #expect(doc.session.showInspector)
+        doc.session.showInspector = true
         doc.controller.notesBesideThePage = !doc.session.showInspector  // what the shell does (`ShellRoot`)
         #expect(!doc.controller.peekFitsOnDeskNow)
 
@@ -134,6 +134,7 @@ import Testing
         let shop = try #require(doc.createBibleEntry(kind: .location, name: "RADIO REPAIR SHOP"))
         wc.openBibleSheet(shop)
         #expect(doc.session.view == .bible && doc.session.bibleTab == .locations && doc.session.bibleSelection == shop)
+        #expect(doc.session.showSheetInspector && !doc.session.showInspector)
     }
 
     @Test func theContextTabOfAMemberFollowsTheCaretScene() async throws {

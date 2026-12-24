@@ -45,7 +45,7 @@ struct ToolbarView: View {
                 IconButton(symbol: "sparkles", help: Loc.string("toolbar.assistant"), on: session.showInspector && session.inspectorTab == .assistant && session.view != .bible && session.view != .ideas) {
                     actions.perform(.showAssistant)
                 }
-                IconButton(symbol: "sidebar.right", help: Loc.string("toolbar.inspector"), on: session.showInspector) {
+                IconButton(symbol: "sidebar.right", help: Loc.string("toolbar.inspector"), on: session.inspectorShown) {
                     actions.perform(.toggleInspector)
                 }
             }

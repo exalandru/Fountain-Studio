@@ -191,7 +191,7 @@ private struct ProposalCard: View {
         .overlay { if selected { RoundedRectangle(cornerRadius: Theme.radiusLg).strokeBorder(Theme.accentLine, lineWidth: 1).padding(1) } }
         .contentShape(RoundedRectangle(cornerRadius: Theme.radiusLg))
         .onHover { hover = $0 }
-        .onTapGesture { canon.select(row) }
+        .onTapGesture { canon.select(row); session.showSheetInspector = true }
     }
 
     private var border: Color {

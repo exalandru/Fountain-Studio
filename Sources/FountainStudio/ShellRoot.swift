@@ -34,7 +34,7 @@ struct ShellRoot: View {
                     }
                     MainArea(session: session, actions: actions)
                     // A loose script's Bible view is an empty state: no inspector beside it.
-                    if session.showInspector && !session.focusMode && !((session.view == .bible || session.view == .ideas) && !session.isProjectMember) {
+                    if session.inspectorShown && !session.focusMode && !((session.view == .bible || session.view == .ideas) && !session.isProjectMember) {
                         InspectorView(session: session, actions: actions)
                             .frame(width: layout.inspector)
                             .overlay(alignment: .leading) { SidebarResizeHandle(side: .inspector, actions: actions) }

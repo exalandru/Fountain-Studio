@@ -254,6 +254,29 @@ final class SpeechSettingsModel {
     }
 }
 
+/// The title band of a block of the AI pane: tinted and ruled off, so that it does not read as one more setting.
+struct SettingsBlockHeader: View {
+    let symbol: String
+    let title: String
+    let hint: String
+
+    var body: some View {
+        HStack(spacing: Theme.s2) {
+            Image(systemName: symbol).font(.system(size: Theme.iconL, weight: .medium)).foregroundStyle(Theme.accent)
+                .frame(width: 22).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(Theme.fontMD(.semibold)).foregroundStyle(Theme.text).accessibilityAddTraits(.isHeader)
+                Text(hint).font(Theme.fontXS()).foregroundStyle(Theme.muted)
+            }
+        }
+        .padding(.horizontal, Theme.s3).padding(.vertical, Theme.s2)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(UnevenRoundedRectangle(topLeadingRadius: Theme.radiusLg, topTrailingRadius: Theme.radiusLg).fill(Theme.accentTint))
+        .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
+        .padding(.bottom, Theme.s1)
+    }
+}
+
 struct SpeechSettingsBlock: View {
     @Bindable var model: SpeechSettingsModel
     @FocusState private var focus: Field?
@@ -262,11 +285,7 @@ struct SpeechSettingsBlock: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(Loc.string("speech.settings.title")).font(Theme.fontMD(.semibold)).foregroundStyle(Theme.text)
-                Text(Loc.string("speech.settings.sub")).font(Theme.fontXS()).foregroundStyle(Theme.faint)
-            }
-            .padding(.horizontal, Theme.s3).padding(.top, 14).padding(.bottom, 10)
+            SettingsBlockHeader(symbol: "play", title: Loc.string("speech.settings.title"), hint: Loc.string("speech.settings.sub"))
             row("speech.settings.provider", providerHint) {
                 SpeechPicker(id: "settings", provider: model.provider, open: $model.menu) { model.setProvider($0) }
             }

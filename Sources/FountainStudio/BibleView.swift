@@ -89,7 +89,10 @@ struct BibleView: View {
         switch session.bibleTab {
         case .brief:
             Tag(text: Loc.string("sees.sent"), style: .acc, symbol: "sparkles")
-            SeesButton(open: session.assistantSeesOpen, tokens: actions.assistant.liveProjectContext()?.tokenEstimate ?? 0) { session.assistantSeesOpen.toggle() }
+            SeesButton(open: session.assistantSeesOpen && session.showSheetInspector, tokens: actions.assistant.liveProjectContext()?.tokenEstimate ?? 0) {
+                session.assistantSeesOpen = !(session.assistantSeesOpen && session.showSheetInspector)
+                if session.assistantSeesOpen { session.showSheetInspector = true }
+            }
         case .world:
             Tag(text: Loc.string("world.tag.all"))
             Tag(text: Loc.string("world.tag.home"))
@@ -138,7 +141,7 @@ struct BibleView: View {
     }
 
     private func choose(_ card: BibleCard) {
-        if let id = card.entryID { session.bibleSelection = id; return }
+        if let id = card.entryID { session.bibleSelection = id; session.showSheetInspector = true; return }
         guard !session.bibleReadOnly else { return }
         actions.document_?.createBibleEntry(kind: card.kind, name: card.name)
     }

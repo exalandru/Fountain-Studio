@@ -92,7 +92,7 @@ struct WorldPageView: View {
                 ForEach(session.world.events, id: \.id) { event in
                     EventCard(
                         event: event, selected: session.worldSelection == event.id, resolve: resolve,
-                        select: { session.worldSelection = event.id },
+                        select: { session.worldSelection = event.id; session.showSheetInspector = true },
                         open: { path, offset in actions.openScene(inScript: path, offset: offset) },
                         missing: { session.statusMessage = Loc.string("world.source.notFound") })
                 }
@@ -106,7 +106,7 @@ struct WorldPageView: View {
 
     private func commitEvent() {
         actions.document_?.addEvent(label: eventLabel, title: eventTitle, text: eventText)
-        if let added = session.world.events.last { session.worldSelection = added.id }
+        if let added = session.world.events.last { session.worldSelection = added.id; session.showSheetInspector = true }
         resetEvent()
     }
 
@@ -164,6 +164,7 @@ struct WorldPageView: View {
                 ForEach(Array(terms.enumerated()), id: \.element.id) { index, term in
                     GlossaryRow(term: term, first: index == 0) {
                         session.bibleSelection = term.id
+                        session.showSheetInspector = true
                         session.bibleTab = .notes
                     }
                 }

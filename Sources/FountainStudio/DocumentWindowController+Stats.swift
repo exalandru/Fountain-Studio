@@ -17,6 +17,7 @@ extension DocumentWindowController {
         if let sheet {
             session.bibleSearch = ""
             session.bibleSelection = sheet.id
+            session.showSheetInspector = true
         } else {
             session.bibleSearch = name
         }
