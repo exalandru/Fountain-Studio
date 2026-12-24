@@ -248,13 +248,23 @@ extension FountainEditorController {
         return bottom >= textView.frame.height - textView.textContainerOrigin.y - 300
     }
 
+    /// The rectangle TextKit lays out for `bounds` (text container space). The blank part of a last sheet that is only partly
+    /// filled can fill a small or magnified window: with no text in its viewport TextKit forgets where the fragments are and
+    /// places them from an estimate on the way back up, which costs a layout of the whole document. The last lines stay in it.
+    func viewportKeepingText(_ bounds: CGRect) -> CGRect {
+        let lastRows = layoutValidY - metrics.em * 3
+        guard !lex.lines.isEmpty, layoutValidOffset >= textStorage.length, lastRows > 0, bounds.minY > lastRows else { return bounds }
+        return CGRect(x: bounds.minX, y: lastRows, width: bounds.width, height: bounds.maxY - lastRows)
+    }
+
     /// What TextKit lays out for a viewport covers the visible rectangle, except that the sheet gap at its
     /// top (a blank paragraph that carries the spacing) is not a fragment it needs to show.
-    func viewportCoversVisible(top: CGFloat, bottom: CGFloat, visTop: CGFloat, visBottom: CGFloat, atEnd: Bool) -> Bool {
+    func viewportCoversVisible(top: CGFloat, firstBottom: CGFloat, bottom: CGFloat, visTop: CGFloat, visBottom: CGFloat, atEnd: Bool) -> Bool {
         let topCovered = top <= max(visTop, 0) + 1
             || sheetGaps.gaps.contains { $0.top <= visTop + 1 + (metrics.em * 1.5) && $0.bottom + metrics.em * 1.5 >= top && top - visTop <= $0.bottom - $0.top + metrics.em * 3 }
-        // (A viewport that starts far above the visible rectangle has an anchor fragment at an estimated position.)
-        let sane = top >= visTop - (visBottom - visTop) * 2
+        // (A viewport whose first fragment lies far above the visible rectangle has its anchor at an estimated position. Its
+        // bottom counts, not its top: one that is taller than the window, a sheet's spacing, is where it belongs.)
+        let sane = firstBottom >= visTop - (visBottom - visTop) * 2
         return topCovered && sane && (bottom >= visBottom - 1 || atEnd)
     }
 
@@ -305,15 +315,17 @@ extension FountainEditorController {
             let visBottom = visTop + clip.height
             let end = contentStorage.offset(from: docStart, to: range.endLocation)
             var top = CGFloat.greatestFiniteMagnitude
+            var firstBottom: CGFloat?
             var bottom: CGFloat = 0
             layoutManager.enumerateTextLayoutFragments(from: range.location, options: []) { f in
                 if self.contentStorage.offset(from: docStart, to: f.rangeInElement.location) > end { return false }
                 top = min(top, f.layoutFragmentFrame.minY)
+                if firstBottom == nil { firstBottom = f.layoutFragmentFrame.maxY }
                 bottom = max(bottom, f.layoutFragmentFrame.maxY)
                 return true
             }
             let atEnd = reachesDocumentEnd(end: end, bottom: bottom)
-            if viewportCoversVisible(top: top, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd),
+            if viewportCoversVisible(top: top, firstBottom: firstBottom ?? 0, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd),
                 checkpointsHold(visTop: visTop, visBottom: visBottom) || lastResettledTop == visTop
             { return }
             // (Once per scroll position: at the very end of the document the frames move with every pass.)
@@ -346,14 +358,16 @@ extension FountainEditorController {
             guard let range = controller.viewportRange else { return }
             let end = contentStorage.offset(from: docStart, to: range.endLocation)
             var top = CGFloat.greatestFiniteMagnitude
+            var firstBottom: CGFloat?
             var bottom: CGFloat = 0
             layoutManager.enumerateTextLayoutFragments(from: range.location, options: []) { f in
                 if self.contentStorage.offset(from: docStart, to: f.rangeInElement.location) > end { return false }
                 top = min(top, f.layoutFragmentFrame.minY)
+                if firstBottom == nil { firstBottom = f.layoutFragmentFrame.maxY }
                 bottom = max(bottom, f.layoutFragmentFrame.maxY)
                 return true
             }
-            if viewportCoversVisible(top: top, bottom: bottom, visTop: visTop, visBottom: visTop + clip.height, atEnd: reachesDocumentEnd(end: end, bottom: bottom)) { return }
+            if viewportCoversVisible(top: top, firstBottom: firstBottom ?? 0, bottom: bottom, visTop: visTop, visBottom: visTop + clip.height, atEnd: reachesDocumentEnd(end: end, bottom: bottom)) { return }
         }
     }
 

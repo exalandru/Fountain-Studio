@@ -42,18 +42,20 @@ import Testing
             let end = c.contentStorage.offset(from: docStart, to: range.endLocation)
             let visTop = clip.bounds.minY - c.textView.textContainerOrigin.y
             let visBottom = visTop + clip.bounds.height
-            var top = CGFloat.greatestFiniteMagnitude, bottom: CGFloat = 0, off = 0
+            var top = CGFloat.greatestFiniteMagnitude, bottom: CGFloat = 0
+            var firstBottom: CGFloat?, off = 0
             c.layoutManager.enumerateTextLayoutFragments(from: range.location, options: []) { f in
                 let o = c.contentStorage.offset(from: docStart, to: f.rangeInElement.location)
                 if o > end { return false }
                 top = min(top, f.layoutFragmentFrame.minY)
+                if firstBottom == nil { firstBottom = f.layoutFragmentFrame.maxY }
                 bottom = max(bottom, f.layoutFragmentFrame.maxY)
                 if let e = expected[o], abs(e - Double(f.layoutFragmentFrame.minY)) > 4 { off += 1; if off == 1 { print("WINDOWED-DELTA page \(page) line \(c.lineIndex(containing: o)) got \(f.layoutFragmentFrame.minY) fresh \(e) clipY \(clip.bounds.minY) frameH \(c.textView.frame.height) freshFrameH \(fresh.textView.frame.height)") }
                 }
                 return true
             }
             let atEnd = bottom >= c.textView.frame.height - c.textView.textContainerOrigin.y - 300
-            if !c.viewportCoversVisible(top: top, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd) || off > 0 {
+            if !c.viewportCoversVisible(top: top, firstBottom: firstBottom ?? 0, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd) || off > 0 {
                 failures.append("page \(page): visible \(Int(visTop))...\(Int(visBottom)), laid out \(Int(top))...\(Int(bottom)), \(off) fragments off their fresh position")
             }
         }
@@ -77,15 +79,17 @@ import Testing
         let visTop = clip.bounds.minY - c.textView.textContainerOrigin.y
         let visBottom = visTop + clip.bounds.height
         var top = CGFloat.greatestFiniteMagnitude, bottom: CGFloat = 0
+        var firstBottom: CGFloat?
         c.layoutManager.enumerateTextLayoutFragments(from: range.location, options: []) { f in
             if c.contentStorage.offset(from: docStart, to: f.rangeInElement.location) > end { return false }
             top = min(top, f.layoutFragmentFrame.minY)
+            if firstBottom == nil { firstBottom = f.layoutFragmentFrame.maxY }
             bottom = max(bottom, f.layoutFragmentFrame.maxY)
             return true
         }
         let atEnd = bottom >= c.textView.frame.height - c.textView.textContainerOrigin.y - 300
         print("OPEN-AT-PAGE \(page): visible \(Int(visTop))...\(Int(visBottom)) laid out \(Int(top))...\(Int(bottom))")
-        #expect(c.viewportCoversVisible(top: top, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd), "page \(page): the fragments shown do not cover the visible rectangle")
+        #expect(c.viewportCoversVisible(top: top, firstBottom: firstBottom ?? 0, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd), "page \(page): the fragments shown do not cover the visible rectangle")
         #expect(c.counters.nestedViewportPasses == 0 && c.counters.layoutDiscontinuities == 0, "page \(page): in-order layout disturbed: nested \(c.counters.nestedViewportPasses) discontinuities \(c.counters.layoutDiscontinuities)")
     }
 
@@ -223,13 +227,14 @@ import Testing
     /// Zoom of the desk magnifies the scroll view: at 75 % and 200 % every page of a long script still lays out in order
     /// (no two rows over each other, the fragments cover the visible rectangle in magnified coordinates) and the printed
     /// pages (pagination) are the same as at 100 %.
-    @Test(arguments: [0.75, 2.0])
-    func zoomedDeskShowsNoOverprintAndNoBlankArea(_ zoom: Double) async throws {
+    /// The small window is a laptop's: magnified, it is shorter than a title sheet's spacing and than the blank part of the last sheet.
+    @Test(arguments: [0.75, 2.0], ["1100x900", "1024x668"])
+    func zoomedDeskShowsNoOverprintAndNoBlankArea(_ zoom: Double, size: String) async throws {
         EditorFixtures.registerFonts()
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("fs-zoom-\(UUID().uuidString).fountain")
         try namedScript("realistic-script").write(to: file, atomically: true, encoding: .utf8)
         defer { try? FileManager.default.removeItem(at: file) }
-        let demo = try EditorDemo(file: file, state: [:])
+        let demo = try EditorDemo(file: file, state: ["size": size])
         defer { demo.window.close() }
         await demo.show(state: [:])
         let c = demo.controller
@@ -252,9 +257,11 @@ import Testing
             let end = c.contentStorage.offset(from: docStart, to: range.endLocation)
             var rows: [(top: CGFloat, bottom: CGFloat)] = []
             var top = CGFloat.greatestFiniteMagnitude, bottom: CGFloat = 0
+            var firstBottom: CGFloat?
             c.layoutManager.enumerateTextLayoutFragments(from: range.location, options: []) { f in
                 if c.contentStorage.offset(from: docStart, to: f.rangeInElement.location) > end { return false }
                 top = min(top, f.layoutFragmentFrame.minY)
+                if firstBottom == nil { firstBottom = f.layoutFragmentFrame.maxY }
                 bottom = max(bottom, f.layoutFragmentFrame.maxY)
                 let shifts = (f as? PagedFragment)?.lineShifts() ?? [CGFloat](repeating: 0, count: f.textLineFragments.count)
                 for (i, l) in f.textLineFragments.enumerated() {
@@ -270,7 +277,7 @@ import Testing
             if bad > 0 { failures.append("page \(page): \(bad) overlapping row pairs") }
             // At the end of the document the visible rectangle (taller when zoomed out) runs past the last line.
             let atEnd = end >= c.textStorage.length - 1
-            if !c.viewportCoversVisible(top: top, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd) {
+            if !c.viewportCoversVisible(top: top, firstBottom: firstBottom ?? 0, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd) {
                 failures.append("page \(page): fragments do not cover the visible rectangle")
             }
         }
@@ -281,7 +288,7 @@ import Testing
     /// the elastic bounce past it and back must never lay the document out again from the top (the checkpoint test took
     /// fragments TextKit had dropped for moved ones, and a last sheet that is only partly filled was never "the end"), and every
     /// step shows the fragments a fresh layout puts there, without two rows over each other.
-    @Test(arguments: ["partly-filled-last-sheet/last sheets/10", "full-last-sheet/last sheets/40", "partly-filled-last-sheet/middle/40"])
+    @Test(arguments: ["partly-filled-last-sheet/last sheets/10", "full-last-sheet/last sheets/40", "partly-filled-last-sheet/middle/40", "partly-filled-last-sheet/last sheets/10/small"])
     func scrollingThroughTheLastSheetsNeverLaysTheDocumentOutAgain(_ scenario: String) async throws {
         let parts = scenario.split(separator: "/").map(String.init)
         let (variant, region, stepSize) = (parts[0], parts[1], CGFloat(Double(parts[2])!))
@@ -292,7 +299,7 @@ import Testing
             text = (text as NSString).substring(to: cut + 2)
         }
         let c = makeEditor(text) { $0.showNotes = false }
-        let window = EditorWindow.make(controller: c, size: NSSize(width: 1100, height: 900), title: "last sheets")
+        let window = EditorWindow.make(controller: c, size: parts.count > 3 ? NSSize(width: 1024, height: 668) : NSSize(width: 1100, height: 900), title: "last sheets")
         defer { window.close() }
         await c.layOutWholeDocument()
         window.makeKeyAndOrderFront(nil)

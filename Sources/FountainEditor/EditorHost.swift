@@ -148,8 +148,15 @@ public final class EditorHostView: NSView {
 /// A bare window hosting the editor (the Step 3 test window).
 @MainActor
 public enum EditorWindow {
+    /// Keeps the size it was given: AppKit shrinks a titled window to the screen when it is shown, and the tests measure the
+    /// layout at a given size whatever the screen of the machine.
+    private final class BareWindow: NSWindow {
+        override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }
+    }
+
+
     public static func make(controller: FountainEditorController, size: NSSize = NSSize(width: 1100, height: 900), title: String = "Editor") -> NSWindow {
-        let window = NSWindow(
+        let window = BareWindow(
             contentRect: NSRect(origin: NSPoint(x: 80, y: 80), size: size),
             styleMask: [.titled, .closable, .resizable, .miniaturizable], backing: .buffered, defer: false)
         window.title = title

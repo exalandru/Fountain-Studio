@@ -233,7 +233,7 @@ public final class FountainTextView: NSTextView {
     public override func viewportBounds(for textViewportLayoutController: NSTextViewportLayoutController) -> CGRect {
         let bounds = super.viewportBounds(for: textViewportLayoutController)
         controller?.prepareLayout(forViewport: bounds)
-        return bounds
+        return controller?.viewportKeepingText(bounds) ?? bounds
     }
 
     /// After a pass: when the fragments shown do not cover the visible rectangle (the pass anchored at an

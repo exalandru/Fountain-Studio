@@ -888,12 +888,14 @@ enum TypesetterScript {
             guard let range = c.layoutManager.textViewportLayoutController.viewportRange else { continue }
             let endOffset = c.contentStorage.offset(from: docStart, to: range.endLocation)
             var shown = 0
+            var firstBottom: CGFloat?
             var covTop = CGFloat.greatestFiniteMagnitude, covBottom = -CGFloat.greatestFiniteMagnitude
             c.layoutManager.enumerateTextLayoutFragments(from: range.location, options: []) { f in
                 let off = c.contentStorage.offset(from: docStart, to: f.rangeInElement.location)
                 if off > endOffset { return false }
                 shown += 1
                 covTop = min(covTop, f.layoutFragmentFrame.minY); covBottom = max(covBottom, f.layoutFragmentFrame.maxY)
+                if firstBottom == nil { firstBottom = f.layoutFragmentFrame.maxY }
                 if let e = expected[off], abs(e - Double(f.layoutFragmentFrame.minY / c.metrics.em)) > 0.3, worst.count < 5 {
                     worst.append("jump \(jump) to y \(Int(y)): line \(c.lineIndex(containing: off)) at \(f.layoutFragmentFrame.minY / c.metrics.em) expected \(e)")
                 }
@@ -903,7 +905,7 @@ enum TypesetterScript {
             // (TextKit may move the scroll position a little when it replaces estimated frames by real ones.)
             let visTop = clip.bounds.minY - c.textView.textContainerOrigin.y, visBottom = visTop + clip.bounds.height
             let atEnd = covBottom >= c.textView.frame.height - c.textView.textContainerOrigin.y - 200
-            if !c.viewportCoversVisible(top: covTop, bottom: covBottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd) { worst.append("jump \(jump) to y \(Int(y)) gaps \(c.sheetGaps.gaps.filter { $0.bottom > visTop - 300 && $0.top < visBottom }.map { "\(Int($0.top))-\(Int($0.bottom))" }) laid out \(Int(covTop))...\(Int(covBottom)) does not cover visible \(Int(visTop))...\(Int(visBottom))") }
+            if !c.viewportCoversVisible(top: covTop, firstBottom: firstBottom ?? 0, bottom: covBottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd) { worst.append("jump \(jump) to y \(Int(y)) gaps \(c.sheetGaps.gaps.filter { $0.bottom > visTop - 300 && $0.top < visBottom }.map { "\(Int($0.top))-\(Int($0.bottom))" }) laid out \(Int(covTop))...\(Int(covBottom)) does not cover visible \(Int(visTop))...\(Int(visBottom))") }
                         #expect(shown > 0)
         }
         for w in worst { print("JUMP-MISMATCH \(w)") }

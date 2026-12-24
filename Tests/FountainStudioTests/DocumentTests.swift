@@ -252,17 +252,19 @@ import Testing
         let docStart = c.contentStorage.documentRange.location
         let end = c.contentStorage.offset(from: docStart, to: range.endLocation)
         var shown: [Int: CGFloat] = [:]
+        var firstBottom: CGFloat?
         var top = CGFloat.greatestFiniteMagnitude, bottom: CGFloat = 0
         c.layoutManager.enumerateTextLayoutFragments(from: range.location, options: []) { f in
             let off = c.contentStorage.offset(from: docStart, to: f.rangeInElement.location)
             if off > end { return false }
             shown[off] = f.layoutFragmentFrame.minY
             top = min(top, f.layoutFragmentFrame.minY)
+            if firstBottom == nil { firstBottom = f.layoutFragmentFrame.maxY }
             bottom = max(bottom, f.layoutFragmentFrame.maxY)
             return true
         }
         let atEnd = bottom >= c.textView.frame.height - c.textView.textContainerOrigin.y - 300
-        #expect(c.viewportCoversVisible(top: top, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd), "page \(page): the fragments shown do not cover the visible rectangle")
+        #expect(c.viewportCoversVisible(top: top, firstBottom: firstBottom ?? 0, bottom: bottom, visTop: visTop, visBottom: visBottom, atEnd: atEnd), "page \(page): the fragments shown do not cover the visible rectangle")
         #expect(c.textView.selectedRange() == NSRange(location: scene.offset, length: 0))
         // A fresh layout of the same text, in order from the top.
         let fresh = FountainEditorController(text: c.text, options: c.options)

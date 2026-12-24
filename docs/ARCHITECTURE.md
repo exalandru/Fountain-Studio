@@ -855,7 +855,9 @@ fragments in `state == .layoutAvailable`. (2) `reachesDocumentEnd` required the 
 SHEET; a last sheet that is only partly filled (every real script) leaves padding below the last fragment, so a visible
 rectangle reaching into it (the last page, the elastic bounce) was never "covered", used four passes and the last-resort full
 re-layout at every step. The end of the text is now where the in-order layout put it (`layoutValidY` once the layout is valid
-to the end of the text); a visible rectangle above the first fragment (visTop < 0) counts as covered. Measured with
+to the end of the text); a visible rectangle above the first fragment (visTop < 0) counts as covered. In a small or magnified
+window that padding can fill the whole visible rectangle: `viewportKeepingText` keeps the last lines in the viewport, because
+with no text in it TextKit re-places the fragments from an estimate on the way back up (a full re-layout). Measured with
 `BENCH_SCROLL` (`make editor-bench`): scrolling in 2 / 10 / 40 pt steps through the last three sheets, past the bottom and back:
 no tail invalidation, no repass, median 0.3-0.6 ms and p95 under 10 ms per step, on the 120-page script, a short one and a 120-page script cut so that its last sheet is a third full (the first step after the positioning jump can take 40 ms: the display it had pending). Tests:
 `WindowedLayoutTests.scrollingThroughTheLastSheetsNeverLaysTheDocumentOutAgain`. Residual: in the middle of the 120-page script

@@ -19,4 +19,7 @@ jobs:
         run: swift build -c release -Xswiftc -warnings-as-errors
 
       # Through the guarded runner: a hang or a runaway allocation fails the job instead of stalling it.
+      # (The runner is several times slower than a desktop Mac: the default limit of 10 minutes is too short with the build.)
       - run: make test
+        env:
+          TEST_TIMEOUT_S: 2400
